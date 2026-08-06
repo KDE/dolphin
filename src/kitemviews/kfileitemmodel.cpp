@@ -21,6 +21,7 @@
 #include <KIO/ListJob>
 #include <KLocalizedString>
 #include <KUrlMimeData>
+#include <kio_version.h>
 
 #if HAVE_BALOO
 #include <Baloo/IndexerConfig>
@@ -380,6 +381,14 @@ KFileItemModel::KFileItemModel(QObject *parent)
     connect(m_dirLister, &KCoreDirLister::itemsAdded, this, &KFileItemModel::slotItemsAdded);
     connect(m_dirLister, &KCoreDirLister::itemsDeleted, this, &KFileItemModel::slotItemsDeleted);
     connect(m_dirLister, &KCoreDirLister::refreshItems, this, &KFileItemModel::slotRefreshItems);
+#if KIO_VERSION >= QT_VERSION_CHECK(6, 34, 0)
+    m_dirLister->setInPlaceChangeNotificationsEnabled(true);
+    connect(m_dirLister, &KCoreDirLister::itemsChangedInPlace, this, [this](const KFileItemList &items, KCoreDirLister::ItemChanges changes) {
+        if (changes & KCoreDirLister::ContentChanged) {
+            slotItemsContentChanged(items);
+        }
+    });
+#endif
     connect(m_dirLister, &KCoreDirLister::clear, this, &KFileItemModel::slotClear);
     connect(m_dirLister, &KCoreDirLister::infoMessage, this, &KFileItemModel::infoMessage);
     connect(m_dirLister, &KCoreDirLister::jobError, this, &KFileItemModel::slotListerError);
@@ -1726,6 +1735,20 @@ void KFileItemModel::slotItemsDeleted(const KFileItemList &items)
     removeItems(itemRanges, filteredParentsCount > 0 ? DeleteItemDataIfUnfiltered : DeleteItemData);
 
     Q_EMIT fileItemsChanged(dirsChanged);
+}
+
+void KFileItemModel::slotItemsContentChanged(const KFileItemList &items)
+{
+    KItemRangeList itemRanges;
+    for (const KFileItem &item : items) {
+        const int i = index(item);
+        if (i >= 0) {
+            itemRanges.append(KItemRange(i, 1));
+        }
+    }
+    if (!itemRanges.isEmpty()) {
+        Q_EMIT itemsContentChanged(itemRanges);
+    }
 }
 
 void KFileItemModel::slotRefreshItems(const QList<std::pair<KFileItem, KFileItem>> &items)

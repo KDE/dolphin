@@ -302,6 +302,12 @@ Q_SIGNALS:
     void fileItemsChanged(const KFileItemList &changedFileItems);
 
     /**
+     * Emitted for items whose file was written while their KFileItem stayed the same,
+     * for example by a rewrite that kept the modification time and the size.
+     */
+    void itemsContentChanged(const KItemRangeList &itemRanges);
+
+    /**
      * It is emitted when the parent directory was removed.
      */
     void currentDirectoryRemoved();
@@ -324,6 +330,7 @@ private Q_SLOTS:
     void slotItemsAdded(const QUrl &directoryUrl, const KFileItemList &items);
     void slotItemsDeleted(const KFileItemList &items);
     void slotRefreshItems(const QList<std::pair<KFileItem, KFileItem>> &items);
+    void slotItemsContentChanged(const KFileItemList &items);
     void slotClear();
     void slotSortingChoiceChanged();
     void slotListerError(KIO::Job *job);
