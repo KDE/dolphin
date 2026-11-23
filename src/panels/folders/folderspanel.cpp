@@ -347,7 +347,8 @@ void FoldersPanel::loadTree(const QUrl &url, FoldersPanel::NavigationBehaviour n
         baseUrl = QUrl::fromLocalFile(QDir::rootPath());
     }
 
-    if (m_model->directory() != baseUrl && !jumpHome) {
+    // KIO turns "C:/" into "C:"
+    if (m_model->directory().adjusted(QUrl::StripTrailingSlash) != baseUrl.adjusted(QUrl::StripTrailingSlash) && !jumpHome) {
         m_updateCurrentItem = true;
         m_model->refreshDirectory(baseUrl);
     }
