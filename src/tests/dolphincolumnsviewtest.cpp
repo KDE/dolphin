@@ -1032,26 +1032,30 @@ void DolphinColumnsViewTest::testAnEmptyFolderSaysSo()
 {
     // As the other view modes do, a column of an empty folder says that it is empty instead of
     // showing nothing at all.
-    auto placeholderOf = [](const DolphinColumnPane *pane) {
-        return pane->findChild<QLabel *>();
+    auto placeholderOf = [](const DolphinColumnPane *pane) -> QLabel * {
+        return pane ? pane->findChild<QLabel *>() : nullptr;
+    };
+    auto placeholderShown = [&](const DolphinColumnPane *pane) {
+        const QLabel *label = placeholderOf(pane);
+        return label && label->isVisible();
     };
     QVERIFY(placeholderOf(m_view->columnAt(0)));
-    QVERIFY(!placeholderOf(m_view->columnAt(0))->isVisible());
+    QVERIFY(!placeholderShown(m_view->columnAt(0)));
 
     selectItemInColumn(0, QStringLiteral("gamma"));
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
-    auto *gammaPane = m_view->columnAt(1);
-    QTRY_VERIFY_WITH_TIMEOUT(placeholderOf(gammaPane)->isVisible(), 5000);
+    const QPointer<DolphinColumnPane> gammaPane = m_view->columnAt(1);
+    QTRY_VERIFY_WITH_TIMEOUT(placeholderShown(gammaPane), 5000);
     QCOMPARE(placeholderOf(gammaPane)->text(), QStringLiteral("Folder is empty"));
 
     // A file created in the folder takes the place of the text.
     m_testDir->createFile(QStringLiteral("gamma/new-file.txt"));
-    QTRY_VERIFY_WITH_TIMEOUT(gammaPane->model()->count() > 0, 10000);
-    QVERIFY(!placeholderOf(gammaPane)->isVisible());
+    QTRY_VERIFY_WITH_TIMEOUT(gammaPane && gammaPane->model()->count() > 0, 10000);
+    QVERIFY(!placeholderShown(gammaPane));
 
     // A filter that matches nothing says so.
     m_view->setNameFilter(QStringLiteral("matches-nothing"));
-    QTRY_VERIFY_WITH_TIMEOUT(placeholderOf(m_view->columnAt(0))->isVisible(), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(placeholderShown(m_view->columnAt(0)), 5000);
     QCOMPARE(placeholderOf(m_view->columnAt(0))->text(), QStringLiteral("No items matching the filter"));
 }
 
@@ -2215,14 +2219,14 @@ void DolphinColumnsViewTest::testAFileChangeOutsideDolphinOpensNothing()
     // moved there, so nothing is selected and no column opens.
     m_view->setUrl(urlOf(QStringLiteral("alpha")));
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
-    auto *alphaPane = m_view->columnAt(1);
+    const QPointer<DolphinColumnPane> alphaPane = m_view->columnAt(1);
     QTRY_VERIFY_WITH_TIMEOUT(indexOfName(alphaPane, QStringLiteral("alpha-child")) >= 0, 5000);
     alphaPane->container()->setFocus();
     QTRY_VERIFY(alphaPane->container()->hasFocus());
     QVERIFY(!alphaPane->controller()->selectionManager()->hasSelection());
 
     m_testDir->createDir("alpha/aaa");
-    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(alphaPane, QStringLiteral("aaa")) >= 0, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(alphaPane && indexOfName(alphaPane, QStringLiteral("aaa")) >= 0, 10000);
     QTest::qWait(200); // UNAVOIDABLE: proving that nothing opens needs time for it to happen
     QVERIFY(!alphaPane->controller()->selectionManager()->hasSelection());
     QCOMPARE(m_view->columnCount(), 2);
@@ -2361,10 +2365,11 @@ void DolphinColumnsViewTest::testACreatedFolderIsSelected()
     QMetaObject::invokeMethod(m_view, "observeCreatedDirectory", Q_ARG(QUrl, createdUrl));
     QCOMPARE(m_view->activeColumnIndex(), 2);
 
-    auto *childPane = m_view->columnAt(2);
-    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
+    const QPointer<DolphinColumnPane> childPane = m_view->columnAt(2);
+    QVERIFY(childPane);
+    QTRY_VERIFY_WITH_TIMEOUT(childPane && indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
     const int createdIndex = indexOfName(childPane, QStringLiteral("created"));
-    QTRY_VERIFY_WITH_TIMEOUT(childPane->controller()->selectionManager()->isSelected(createdIndex), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(childPane && childPane->controller()->selectionManager()->isSelected(createdIndex), 5000);
     QCOMPARE(childPane->controller()->selectionManager()->selectedItems().count(), 1);
     QCOMPARE(childPane->controller()->selectionManager()->currentItem(), createdIndex);
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnAt(m_view->columnCount() - 1)->dirUrl(), createdUrl, 5000);
@@ -2392,7 +2397,7 @@ void DolphinColumnsViewTest::testDeletingSelectsTheNextItem()
     confirmations.writeEntry("ConfirmDelete", false);
     m_view->setUrl(urlOf(QStringLiteral("alpha")));
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
-    auto *alphaPane = m_view->columnAt(1);
+    const QPointer<DolphinColumnPane> alphaPane = m_view->columnAt(1);
     QTRY_COMPARE_WITH_TIMEOUT(alphaPane->model()->count(), 3, 5000);
     // The first file, whichever the sorting puts first, so that another item follows it.
     int deletedIndex = 0;
@@ -2406,8 +2411,8 @@ void DolphinColumnsViewTest::testDeletingSelectsTheNextItem()
     QCOMPARE(m_view->activeColumnIndex(), 1);
 
     m_view->deleteSelectedItems();
-    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(alphaPane, deletedName) < 0, 10000);
-    QTRY_VERIFY_WITH_TIMEOUT(alphaPane->controller()->selectionManager()->isSelected(indexOfName(alphaPane, nextName)), 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(alphaPane && indexOfName(alphaPane, deletedName) < 0, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(alphaPane && alphaPane->controller()->selectionManager()->isSelected(indexOfName(alphaPane, nextName)), 5000);
     confirmations.deleteEntry("ConfirmDelete");
 }
 
@@ -2467,16 +2472,18 @@ void DolphinColumnsViewTest::testAFolderCreatedBeforeAColumnClickIsNotSelectedLa
     QCOMPARE(m_view->activeColumnIndex(), 2);
     activateColumn(1);
 
-    auto *childPane = m_view->columnAt(2);
-    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
+    const QPointer<DolphinColumnPane> childPane = m_view->columnAt(2);
+    QVERIFY(childPane);
+    QTRY_VERIFY_WITH_TIMEOUT(childPane && indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
     QVERIFY(childPane->controller()->selectionManager()->selectedItems().isEmpty());
 
     QVERIFY(QDir(createdUrl.toLocalFile()).removeRecursively());
-    QTRY_COMPARE_WITH_TIMEOUT(indexOfName(childPane, QStringLiteral("created")), -1, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(childPane && indexOfName(childPane, QStringLiteral("created")) == -1, 10000);
     activateColumn(2);
     m_testDir->createDir("alpha/alpha-child/created");
-    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(childPane && indexOfName(childPane, QStringLiteral("created")) >= 0, 10000);
     QTest::qWait(100); // UNAVOIDABLE: checks that no selection is made after the insertion
+    QVERIFY(childPane);
     QVERIFY(childPane->controller()->selectionManager()->selectedItems().isEmpty());
 }
 
