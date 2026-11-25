@@ -717,16 +717,23 @@ void DolphinColumnsViewTest::testFittingTheColumnsShowsEveryColumnThatFits()
     settings->setMinColumnWidth(10);
     settings->setMinContentColumnWidth(10);
 
-    m_view->resize(700, 400);
     m_view->setUrl(urlOf(QStringLiteral("alpha/alpha-child")));
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 3, 5000);
     auto *scrollBar = m_view->m_scrollArea->horizontalScrollBar();
     auto *viewport = m_view->m_scrollArea->viewport();
-    // The three columns fit once fitted.
+    // Room for the three columns once fitted, whatever width the font gives the names.
+    for (int i = 0; i < 3; ++i) {
+        QTRY_VERIFY_WITH_TIMEOUT(m_view->columnAt(i)->model()->count() > 0, 5000);
+    }
+    int fittedWidth = 0;
+    for (int i = 0; i < 3; ++i) {
+        fittedWidth += m_view->columnAt(i)->calculateOptimalWidth() + m_view->m_splitter->handleWidth();
+    }
+    m_view->resize(fittedWidth + m_view->width() - viewport->width() + 50, 400);
     QTRY_COMPARE_WITH_TIMEOUT(scrollBar->maximum(), 0, 5000);
 
     // The user widened the first column, and scrolled to the last one.
-    m_view->m_customColumnWidths[0] = 900;
+    m_view->m_customColumnWidths[0] = viewport->width() + 200;
     m_view->recalculateColumnWidths();
     QTRY_VERIFY_WITH_TIMEOUT(scrollBar->maximum() > 0, 5000);
     scrollBar->setValue(scrollBar->maximum());
