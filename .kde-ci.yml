@@ -58,3 +58,5 @@ Options:
   - appiumtests/
  # Set to True once all existing findings are resolved
  require-cppcheck-clean: false
+ report-compiler-warnings: true
+ run-clang-tidy: true

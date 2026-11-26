@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: None
+# SPDX-License-Identifier: CC0-1.0
+
+# clazy level0 and level1
+Checks: '
+    -*
+    ,clazy-overloaded-signal
+    ,clazy-connect-by-name
+    ,clazy-connect-non-signal
+    ,clazy-qstring-comparison-to-implicit-char
+    ,clazy-wrong-qevent-cast
+    ,clazy-lambda-in-connect
+    ,clazy-lambda-unique-connection
+    ,clazy-qdatetime-utc
+    ,clazy-qgetenv
+    ,clazy-qstring-insensitive-allocation
+    ,clazy-fully-qualified-moc-types
+    ,clazy-unused-non-trivial-variable
+    ,clazy-connect-not-normalized
+    ,clazy-mutable-container-key
+    ,clazy-qenums
+    ,clazy-qmap-with-pointer-key
+    ,clazy-strict-iterators
+    ,clazy-writing-to-temporary
+    ,clazy-container-anti-pattern
+    ,clazy-qcolor-from-literal
+    ,clazy-qfileinfo-exists
+    ,clazy-qstring-arg
+    ,clazy-empty-qstringliteral
+    ,clazy-qt-macros
+    ,clazy-temporary-iterator
+    ,clazy-wrong-qglobalstatic
+    ,clazy-lowercase-qml-type-name
+    ,clazy-no-module-include
+    ,clazy-use-static-qregularexpression
+    ,clazy-auto-unexpected-qstringbuilder
+    ,clazy-connect-3arg-lambda
+    ,clazy-const-signal-or-slot
+    ,clazy-detaching-temporary
+    ,clazy-foreach
+    ,clazy-incorrect-emit
+    ,clazy-install-event-filter
+    ,clazy-non-pod-global-static
+    ,clazy-post-event
+    ,clazy-qdeleteall
+    ,clazy-qlatin1string-non-ascii
+    ,clazy-qproperty-without-notify
+    ,clazy-qstring-left
+    ,clazy-range-loop-detach
+    ,clazy-range-loop-reference
+    ,clazy-returning-data-from-temporary
+    ,clazy-rule-of-two-soft
+    ,clazy-child-event-qobject-cast
+    ,clazy-virtual-signal
+    ,clazy-overridden-signal
+    ,clazy-qhash-namespace
+    ,clazy-skipped-base-method
+    ,clazy-readlock-detaching
+    ,clazy-modernize-overloaded-connects
+    ,bugprone-*
+    ,-bugprone-easily-swappable-parameters
+    ,-bugprone-narrowing-conversions
+    ,performance-*
+'
+
+HeaderFilterRegex: '.*/src/.*'
