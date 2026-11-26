@@ -443,6 +443,11 @@ public:
      */
     void expandToUrl(const QUrl &directory);
 
+    /**
+     * Whether or not the current view has the default settings
+     */
+    bool isViewSettingsDefaults() const;
+
 public Q_SLOTS:
 
     virtual void reload();
@@ -536,11 +541,6 @@ public Q_SLOTS:
      * to the view.
      */
     void updateViewState();
-
-    /**
-     * Whether or not the current has the default settings
-     */
-    bool isViewSettingsDefaults() const;
 
     void restoreViewSettingsToDefaults();
 
