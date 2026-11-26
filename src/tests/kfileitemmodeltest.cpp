@@ -2497,7 +2497,8 @@ void KFileItemModelTest::testRatingRoleGroups()
 
     auto getGroupRatings = [this]() {
         QList<int> ratings;
-        for (const auto &group : m_model->groups()) {
+        const auto groups = m_model->groups();
+        for (const auto &group : groups) {
             ratings.append(group.second.toInt());
         }
         return ratings;

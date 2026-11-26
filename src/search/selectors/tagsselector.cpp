@@ -165,7 +165,7 @@ void TagsSelector::updateMenu(const std::shared_ptr<const DolphinQuery> &dolphin
             Q_EMIT configurationChanged(searchConfigurationCopy);
 
             if (qobject_cast<ChipBase *>(parent())) {
-                auto tagActions = menu()->actions();
+                const auto tagActions = menu()->actions();
                 for (auto tagAction : tagActions) {
                     tagAction->setEnabled(/* When in a Chip, at least one tags needs to stay checked or the Chip will unexepectedly remove itself. */
                                           !tagAction->isChecked() || searchConfigurationCopy.requiredTags().size() != 1);

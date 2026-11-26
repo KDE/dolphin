@@ -42,7 +42,8 @@ protected:
         option.menuItemType = QStyleOptionMenuItem::Normal;
 
         option.maxIconWidth = 0;
-        for (QAction *action : qobject_cast<QMenu *>(parent())->actions()) {
+        const auto actions = qobject_cast<QMenu *>(parent())->actions();
+        for (QAction *action : actions) {
             if (!action->icon().isNull()) {
                 option.maxIconWidth = style()->pixelMetric(QStyle::PM_SmallIconSize) + 4;
                 break;

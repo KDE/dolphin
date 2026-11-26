@@ -445,7 +445,8 @@ void DolphinItemListViewTest::testTheViewStaysAtTheStartOrTheEndWhenResized_data
 
     for (const auto &[layoutName, layout] : layouts) {
         for (const bool atEnd : {false, true}) {
-            for (const auto &[resizeName, from, to] : resizes()) {
+            const auto resizeList = resizes();
+            for (const auto &[resizeName, from, to] : resizeList) {
                 QTest::addRow("%s, at the %s, %s", layoutName, atEnd ? "end" : "start", resizeName) << layout << atEnd << from << to;
             }
         }
@@ -503,7 +504,8 @@ void DolphinItemListViewTest::testASelectedItemOnScreenStaysOnScreenWhenResized_
 
     for (const auto &[layoutName, layout, layoutDirection] : layouts) {
         for (const auto &[positionName, position] : positions) {
-            for (const auto &[resizeName, from, to] : resizes()) {
+            const auto resizeList = resizes();
+            for (const auto &[resizeName, from, to] : resizeList) {
                 QTest::addRow("%s, %s, %s", layoutName, positionName, resizeName) << layout << layoutDirection << QByteArray(position) << from << to;
             }
         }

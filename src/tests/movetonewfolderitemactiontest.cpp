@@ -88,7 +88,8 @@ void MoveToNewFolderItemActionTest::notOfferedForRecentlyUsedItems()
     // Recently used items keep a recentlyused:/ url, with the file as their target.
     QTemporaryDir dir;
     KFileItemList items;
-    for (const KFileItem &file : createFiles(dir.path())) {
+    const auto files = createFiles(dir.path());
+    for (const KFileItem &file : files) {
         KIO::UDSEntry entry;
         entry.fastInsert(KIO::UDSEntry::UDS_NAME, file.name() + QStringLiteral("-1"));
         entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);

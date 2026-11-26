@@ -853,7 +853,8 @@ void ViewProperties::save()
             // with a custom folder icon) are left untouched by sync().
             const QString settingsFile = m_filePath + QDir::separator() + ViewPropertiesFileName;
             KConfig fileConfig(settingsFile, KConfig::SimpleConfig);
-            for (const QString &group : m_node->config()->groupList()) {
+            const auto groups = m_node->config()->groupList();
+            for (const QString &group : groups) {
                 KConfigGroup srcGrp(m_node->config(), group);
                 KConfigGroup dstGrp(&fileConfig, group);
                 srcGrp.copyTo(&dstGrp);

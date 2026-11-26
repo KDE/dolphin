@@ -40,7 +40,8 @@ static void triggerContextMenuEmptyArea(KFilePlacesView &view)
 static QStringList visibleMenuActionTexts(QMenu *menu)
 {
     QStringList texts;
-    for (QAction *action : menu->actions()) {
+    const auto actions = menu->actions();
+    for (QAction *action : actions) {
         if (!action->isSeparator() && action->isVisible()) {
             texts << action->text();
         }
@@ -165,7 +166,8 @@ void PlacesPanelTest::testOpenInSplitViewEmitsSignal()
         this,
         [](const QModelIndex &, QMenu *menu) {
             QTimer::singleShot(0, menu, [menu]() {
-                for (QAction *action : menu->actions()) {
+                const auto actions = menu->actions();
+                for (QAction *action : actions) {
                     if (action->isVisible() && action->text() == i18nc("@action:inmenu", "Open in Split View")) {
                         menu->setActiveAction(action);
                         QTest::keyClick(menu, Qt::Key_Return);
@@ -254,7 +256,8 @@ void PlacesPanelTest::testCustomContextMenuActionsInEmptyArea()
         this,
         [&allActions](const QModelIndex &, QMenu *menu) {
             QTimer::singleShot(0, menu, [menu, &allActions]() {
-                for (QAction *action : menu->actions()) {
+                const auto actions = menu->actions();
+                for (QAction *action : actions) {
                     if (!action->isSeparator()) {
                         allActions << action->text();
                     }
@@ -288,7 +291,8 @@ void PlacesPanelTest::testCustomContextMenuActionsHiddenForItems()
         this,
         [&allActions](const QModelIndex &, QMenu *menu) {
             QTimer::singleShot(0, menu, [menu, &allActions]() {
-                for (QAction *action : menu->actions()) {
+                const auto actions = menu->actions();
+                for (QAction *action : actions) {
                     if (!action->isSeparator()) {
                         allActions << action->text();
                     }
@@ -323,7 +327,8 @@ void PlacesPanelTest::testCustomContextMenuActionsRoundTrip()
         this,
         [&itemMenuActions](const QModelIndex &, QMenu *menu) {
             QTimer::singleShot(0, menu, [menu, &itemMenuActions]() {
-                for (QAction *action : menu->actions()) {
+                const auto actions = menu->actions();
+                for (QAction *action : actions) {
                     if (!action->isSeparator()) {
                         itemMenuActions << action->text();
                     }
@@ -344,7 +349,8 @@ void PlacesPanelTest::testCustomContextMenuActionsRoundTrip()
         this,
         [&emptyAreaActions](const QModelIndex &, QMenu *menu) {
             QTimer::singleShot(0, menu, [menu, &emptyAreaActions]() {
-                for (QAction *action : menu->actions()) {
+                const auto actions = menu->actions();
+                for (QAction *action : actions) {
                     if (!action->isSeparator()) {
                         emptyAreaActions << action->text();
                     }
