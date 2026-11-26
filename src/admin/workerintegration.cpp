@@ -60,7 +60,7 @@ void Admin::guideUserTowardsInstallingAdminWorker()
 
         /// Installing admin worker
         DolphinPackageInstaller adminWorkerInstaller{ADMIN_WORKER_PACKAGE_NAME, QUrl(QStringLiteral("appstream://org.kde.kio.admin")), isWorkerInstalled};
-        QObject::connect(&adminWorkerInstaller, &KJob::result, [](KJob *job) {
+        QObject::connect(&adminWorkerInstaller, &KJob::result, &adminWorkerInstaller, [](KJob *job) {
             if (job->error()) {
                 std::cout << qPrintable(job->errorString()) << '\n';
                 exit(1);

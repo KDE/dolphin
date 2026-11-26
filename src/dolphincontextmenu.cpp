@@ -256,7 +256,7 @@ void DolphinContextMenu::addDirectoryItemContextMenu()
 
 void DolphinContextMenu::addOpenParentFolderActions()
 {
-    addAction(QIcon::fromTheme(QStringLiteral("document-open-folder")), i18nc("@action:inmenu", "Open Path"), [this]() {
+    addAction(QIcon::fromTheme(QStringLiteral("document-open-folder")), i18nc("@action:inmenu", "Open Path"), this, [this]() {
         const QUrl url = m_fileInfo.targetUrl();
         const QUrl parentUrl = KIO::upUrl(url);
         m_mainWindow->changeUrl(parentUrl);
@@ -264,7 +264,7 @@ void DolphinContextMenu::addOpenParentFolderActions()
         m_mainWindow->activeViewContainer()->view()->markUrlAsCurrent(url);
     });
 
-    addAction(QIcon::fromTheme(QStringLiteral("tab-new")), i18nc("@action:inmenu", "Open Path in New Tab"), [this]() {
+    addAction(QIcon::fromTheme(QStringLiteral("tab-new")), i18nc("@action:inmenu", "Open Path in New Tab"), this, [this]() {
         const QUrl url = m_fileInfo.targetUrl();
         const QUrl parentUrl = KIO::upUrl(url);
         DolphinTabPage *tabPage = m_mainWindow->openNewTab(parentUrl);
@@ -272,7 +272,7 @@ void DolphinContextMenu::addOpenParentFolderActions()
         tabPage->activeViewContainer()->view()->markUrlAsCurrent(url);
     });
 
-    addAction(QIcon::fromTheme(QStringLiteral("window-new")), i18nc("@action:inmenu", "Open Path in New Window"), [this]() {
+    addAction(QIcon::fromTheme(QStringLiteral("window-new")), i18nc("@action:inmenu", "Open Path in New Window"), this, [this]() {
         Dolphin::openNewWindow({m_fileInfo.targetUrl()}, m_mainWindow, Dolphin::OpenNewWindowFlag::Select);
     });
 }
