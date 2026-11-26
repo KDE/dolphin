@@ -1004,7 +1004,7 @@ void DolphinViewActionHandler::slotSelectionChanged(const KFileItemList &selecti
 
     // Add or remove contextual actions
     while (!basicActionsMenu->menu()->actions().constLast()->isSeparator()) {
-        basicActionsMenu->menu()->removeAction(basicActionsMenu->menu()->actions().last());
+        basicActionsMenu->menu()->removeAction(basicActionsMenu->menu()->actions().constLast());
     }
     if (selection.count() == 1) {
         if (selection.first().isLink()) {

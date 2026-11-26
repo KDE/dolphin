@@ -186,7 +186,7 @@ KItemListController::MouseDoubleClickAction KItemListController::mouseDoubleClic
 
 int KItemListController::indexCloseToMousePressedPosition() const
 {
-    const QPointF pressedMousePos = m_view->transform().map(m_view->scene()->views().first()->mapFromGlobal(m_pressedMouseGlobalPos.toPoint()));
+    const QPointF pressedMousePos = m_view->transform().map(m_view->scene()->views().constFirst()->mapFromGlobal(m_pressedMouseGlobalPos.toPoint()));
 
     QHashIterator<int, KItemListGroupHeader *> it(m_view->m_visibleGroups);
     while (it.hasNext()) {
@@ -802,7 +802,7 @@ bool KItemListController::contextMenuEvent(QContextMenuEvent *event)
 
         if (index >= 0) {
             const QRectF contextRect = m_view->itemContextRect(index);
-            const QPointF pos(m_view->scene()->views().first()->mapToGlobal(contextRect.bottomRight().toPoint()));
+            const QPointF pos(m_view->scene()->views().constFirst()->mapToGlobal(contextRect.bottomRight().toPoint()));
             Q_EMIT itemContextMenuRequested(index, pos);
         } else {
             Q_EMIT viewContextMenuRequested(event->globalPos());
@@ -1952,7 +1952,7 @@ bool KItemListController::onRelease(const QPointF &pos, const Qt::KeyboardModifi
 void KItemListController::startRubberBand()
 {
     if (m_selectionBehavior == MultiSelection) {
-        QPoint startPos = m_view->transform().map(m_view->scene()->views().first()->mapFromGlobal(m_pressedMouseGlobalPos.toPoint()));
+        QPoint startPos = m_view->transform().map(m_view->scene()->views().constFirst()->mapFromGlobal(m_pressedMouseGlobalPos.toPoint()));
         if (m_view->scrollOrientation() == Qt::Vertical) {
             startPos.ry() += m_view->scrollOffset();
         } else {

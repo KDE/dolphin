@@ -124,7 +124,7 @@ QRect KItemListDelegateAccessible::rect() const
     }
 
     rect.translate(m_view->mapToScene(QPointF(0.0, 0.0)).toPoint());
-    rect.translate(m_view->scene()->views()[0]->mapToGlobal(QPoint(0, 0)));
+    rect.translate(m_view->scene()->views().constFirst()->mapToGlobal(QPoint(0, 0)));
     return rect;
 }
 

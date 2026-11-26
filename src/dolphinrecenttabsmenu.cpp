@@ -52,7 +52,7 @@ void DolphinRecentTabsMenu::rememberClosedTab(const QUrl &url, const QByteArray 
     // Assure that only up to 6 closed tabs are shown in the menu.
     // 8 because of clear action + separator + 6 closed tabs
     if (menu()->actions().size() > 8) {
-        removeAction(menu()->actions().last());
+        removeAction(menu()->actions().constLast());
     }
     setEnabled(true);
     KAcceleratorManager::manage(menu());

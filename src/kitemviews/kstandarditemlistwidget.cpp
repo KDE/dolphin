@@ -866,7 +866,7 @@ void KStandardItemListWidget::editedRoleChanged(const QByteArray &current, const
 {
     Q_UNUSED(previous)
 
-    QGraphicsView *parent = !scene() || scene()->views().isEmpty() ? nullptr : scene()->views()[0];
+    QGraphicsView *parent = !scene() || scene()->views().isEmpty() ? nullptr : scene()->views().constFirst();
     if (current.isEmpty() || !parent || current != "text") {
         if (m_roleEditor) {
             Q_EMIT roleEditingCanceled(index(), current, data().value(current));
@@ -997,7 +997,7 @@ void KStandardItemListWidget::updateRoleEditorGeometry()
         return;
     }
 
-    auto *parent = scene()->views()[0];
+    auto *parent = scene()->views().constFirst();
     QRectF rect = roleEditingRect(editedRole());
     const int frameWidth = m_roleEditor->frameWidth();
     rect.adjust(-frameWidth, -frameWidth, frameWidth, frameWidth);
@@ -1147,7 +1147,7 @@ void KStandardItemListWidget::updatePixmapCache()
                 // use a generic icon as fallback
                 iconName = QStringLiteral("unknown");
             }
-            const bool hasFocus = scene()->views()[0]->parentWidget()->hasFocus();
+            const bool hasFocus = scene()->views().constFirst()->parentWidget()->hasFocus();
             m_pixmap = pixmapForIcon(iconName,
                                      QSize(maxIconWidth, maxIconHeight),
                                      m_layout != IconsLayout && isActiveWindow() && isPressed() && hasFocus ? QIcon::Selected : QIcon::Normal);
@@ -1581,7 +1581,7 @@ void KStandardItemListWidget::updateDetailsLayoutTextCache()
 void KStandardItemListWidget::updateAdditionalInfoTextColor()
 {
     QColor c1;
-    const bool hasFocus = scene()->views()[0]->parentWidget()->hasFocus();
+    const bool hasFocus = scene()->views().constFirst()->parentWidget()->hasFocus();
     if (m_customTextColor.isValid()) {
         c1 = m_customTextColor;
     } else if (isSelected() && hasFocus && (m_layout != DetailsLayout || m_highlightEntireRow)) {
@@ -1747,7 +1747,7 @@ void KStandardItemListWidget::closeRoleEditor()
     if (!otherWidgetHasFocus) {
         // If the editing was not ended by transferring focus to another widget in this window,
         // transfer the keyboard focus back to the KItemListContainer.
-        scene()->views()[0]->parentWidget()->setFocus();
+        scene()->views().constFirst()->parentWidget()->setFocus();
     }
 
     if (m_oldRoleEditor) {

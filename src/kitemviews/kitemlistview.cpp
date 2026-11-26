@@ -940,7 +940,7 @@ QPixmap KItemListView::createDragPixmap(const KItemSet &indexes) const
 
     if (indexes.count() == 1) {
         KItemListWidget *item = m_visibleItems.value(indexes.first());
-        QGraphicsView *graphicsView = scene()->views()[0];
+        QGraphicsView *graphicsView = scene()->views().constFirst();
         if (item && graphicsView) {
             pixmap = item->createDragPixmap(nullptr, graphicsView);
         }
@@ -1424,7 +1424,7 @@ void KItemListView::updateFont()
 {
     if (scene() && !scene()->views().isEmpty()) {
         KItemListStyleOption option = styleOption();
-        option.font = scene()->views().first()->font();
+        option.font = scene()->views().constFirst()->font();
         option.fontMetrics = QFontMetrics(option.font);
 
         setStyleOption(option);

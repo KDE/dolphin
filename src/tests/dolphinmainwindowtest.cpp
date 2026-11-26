@@ -1352,7 +1352,7 @@ void DolphinMainWindowTest::testOpenFilesAtStartupInSplitView()
         const QUrl &file = urls.at(i);
         QCOMPARE(containers.at(i)->url(), file.adjusted(QUrl::RemoveFilename | QUrl::StripTrailingSlash));
         QTRY_COMPARE(containers.at(i)->view()->selectedItems().count(), 1);
-        QCOMPARE(containers.at(i)->view()->selectedItems().first().url(), file);
+        QCOMPARE(containers.at(i)->view()->selectedItems().constFirst().url(), file);
     }
 }
 

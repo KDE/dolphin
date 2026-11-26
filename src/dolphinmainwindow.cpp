@@ -483,7 +483,7 @@ void DolphinMainWindow::addToPlaces()
         url = m_activeViewContainer->url();
         name = m_activeViewContainer->placesText();
     } else {
-        const auto dirToAdd = m_activeViewContainer->view()->selectedItems().first();
+        const auto dirToAdd = m_activeViewContainer->view()->selectedItems().constFirst();
         url = dirToAdd.url();
         name = dirToAdd.name();
     }
