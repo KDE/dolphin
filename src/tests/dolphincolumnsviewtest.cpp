@@ -31,6 +31,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
 #include <QGraphicsSceneDragDropEvent>
 #include <QGraphicsView>
 #include <QKeyEvent>
@@ -862,6 +863,9 @@ void DolphinColumnsViewTest::testTheContentWidthFollowsInsertedAndRemovedNames()
     const int widthWithTheName = pane->calculateOptimalWidth();
     QVERIFY(widthWithTheName > widthBefore);
 
+    // KDirWatch's QFileSystemWatcher backend (Windows) compares folder times in seconds and misses a removal in the second of the creation.
+    const qint64 createdAt = QFileInfo(m_testDir->path()).lastModified().toSecsSinceEpoch();
+    QTRY_VERIFY_WITH_TIMEOUT(QDateTime::currentSecsSinceEpoch() > createdAt, 2000);
     QVERIFY(QFile::remove(m_testDir->url().toLocalFile() + QLatin1Char('/') + longName));
     QTRY_COMPARE_WITH_TIMEOUT(indexOfName(pane, longName), -1, 5000);
     QCOMPARE(pane->calculateOptimalWidth(), widthBefore);
