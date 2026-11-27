@@ -552,6 +552,7 @@ QRectF KStandardItemListWidget::selectionRectCore() const
 {
     // Allow dragging from selection area in details view.
     if (m_layout == DetailsLayout && highlightEntireRow() && !isSelected()) {
+        const_cast<KStandardItemListWidget *>(this)->triggerCacheRefreshing();
         QRectF result = m_iconRect | m_textRect;
         return result;
     }
