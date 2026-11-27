@@ -2751,7 +2751,9 @@ void DolphinColumnsViewTest::testASmallWindowKeepsTheWidthOfAFixedColumnForLongN
     const int viewportWidth = m_view->m_splitter->sizes().at(0) + 2 * nameWidth + nameWidth / 2;
     m_view->resize(m_view->width() - m_view->m_scrollArea->viewport()->width() + viewportWidth, 400);
     QTRY_COMPARE_WITH_TIMEOUT(m_view->m_scrollArea->viewport()->width(), viewportWidth, 5000);
-    QVERIFY(viewportWidth / settings->maxVisibleColumns() < settings->minColumnWidth());
+    // So the cap is the fixed width with any font.
+    settings->setMinColumnWidth(qMax(settings->minColumnWidth(), viewportWidth / settings->maxVisibleColumns() + 1));
+    QVERIFY(nameWidth > settings->minColumnWidth());
 
     m_view->openChild(1, urlOf(QStringLiteral("names/more")));
     QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(2) > 0, 5000);
@@ -3178,6 +3180,9 @@ void DolphinColumnsViewTest::testAReplacingColumnKeepsTheWidthWhenItsNamesDoNotF
 
     selectItemInColumn(0, QStringLiteral("fits"));
     QTRY_VERIFY_WITH_TIMEOUT(m_view->columnCount() > 1 && m_view->columnAt(1)->model()->count() == 1, 5000);
+    // Room for the name that fits, whatever width the font gives it.
+    const int frame = m_view->width() - m_view->m_scrollArea->viewport()->width();
+    m_view->resize(qMax(m_view->width(), frame + m_view->columnAt(1)->calculateOptimalWidth() + 100), 400);
     const int cap = qMax(settings->minColumnWidth(),
                          (m_view->m_scrollArea->viewport()->width() - (settings->maxVisibleColumns() - 1) * m_view->m_splitter->handleWidth())
                              / settings->maxVisibleColumns());
@@ -3274,6 +3279,9 @@ void DolphinColumnsViewTest::testResizingKeepsTheWidthOfTheLastColumn()
     QTRY_COMPARE_WITH_TIMEOUT(m_view->m_splitter->sizes().at(2), last->calculateOptimalWidth(), 5000);
 
     QWidget *viewport = m_view->m_scrollArea->viewport();
+    // The narrowest window still shows the names of the last column, whatever width the font gives them.
+    const int narrowest = qMax(700, m_view->width() - viewport->width() + last->calculateOptimalWidth() + 100);
+    const int widest = narrowest + 700;
     QScrollBar *scrollBar = m_view->m_scrollArea->horizontalScrollBar();
     const int sliver = m_view->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, m_view);
     QHash<int, std::pair<QList<int>, int>> layouts;
@@ -3289,10 +3297,10 @@ void DolphinColumnsViewTest::testResizingKeepsTheWidthOfTheLastColumn()
         }
         layouts.insert(width, layout);
     };
-    for (int width = 1400; width >= 700; width -= 25) {
+    for (int width = widest; width >= narrowest; width -= 25) {
         step(width);
     }
-    for (int width = 700; width <= 1400; width += 25) {
+    for (int width = narrowest; width <= widest; width += 25) {
         step(width);
     }
 }
@@ -3331,6 +3339,10 @@ void DolphinColumnsViewTest::testDoubleClickRightOfTheLastColumnKeepsItInView()
     m_view->openChild(1, urlOf(QStringLiteral("books/sub")));
     QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(2) > 0, 5000);
     DolphinColumnPane *last = m_view->columnAt(2);
+    // Room for the names of the last column, whatever width the font gives them.
+    QTRY_VERIFY_WITH_TIMEOUT(last->model()->count() > 0, 5000);
+    const int frame = m_view->width() - m_view->m_scrollArea->viewport()->width();
+    m_view->resize(qMax(m_view->width(), frame + last->calculateOptimalWidth() + 100), 400);
     m_view->resizeColumn(2, 200);
     QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(2) < last->calculateOptimalWidth(), 5000);
 
