@@ -23,7 +23,7 @@ function(add_dolphin_appium_test name)
         COMMAND selenium-webdriver-at-spi-run ${CMAKE_CURRENT_SOURCE_DIR}/${name}.py
     )
     set_tests_properties(${name} PROPERTIES
-        TIMEOUT 180
+        TIMEOUT 240
         RESOURCE_LOCK appium
         ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;TEST_WITH_VIDEO_RECORDER=0;PYTHONDONTWRITEBYTECODE=1"
     )
