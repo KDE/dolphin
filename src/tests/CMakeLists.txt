@@ -169,7 +169,7 @@ endif()
 
 # Smoke test: launch Dolphin, verify it starts without crashing, then quit.
 if(NOT WIN32)
-    add_test(NAME dolphin_smoketest COMMAND "$<TARGET_FILE:dolphin>" --self-test)
+    add_test(NAME dolphin_smoketest COMMAND "$<TARGET_FILE:dolphin>" --self-test --new-window)
     set_tests_properties(dolphin_smoketest PROPERTIES TIMEOUT 30)
 endif()
 

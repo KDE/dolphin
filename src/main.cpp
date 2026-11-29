@@ -14,6 +14,9 @@
 #include "dolphindebug.h"
 #include "dolphinmainwindow.h"
 #include "global.h"
+#ifdef BUILD_TESTING
+#include "dolphinviewcontainer.h"
+#endif
 #if HAVE_KUSERFEEDBACK
 #include "userfeedback/dolphinfeedbackprovider.h"
 #endif
@@ -36,8 +39,8 @@
 #include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
+#include <QEvent>
 #include <QSessionManager>
-#include <QTimer>
 
 #if HAVE_X11
 #include <private/qtx11extras_p.h>
@@ -46,6 +49,7 @@
 #ifndef Q_OS_WIN
 #include <unistd.h>
 #endif
+#include <cstdlib>
 #include <iostream>
 
 #ifdef Q_OS_MACOS
@@ -262,6 +266,31 @@ int main(int argc, char **argv)
         mainWindow->openDirectories(urls, splitView);
     }
 
+#ifdef BUILD_TESTING
+    if (parser.isSet(QStringLiteral("self-test"))) {
+        const auto finishSelfTest = [mainWindow](int exitCode) {
+            delete mainWindow;
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            QCoreApplication::exit(exitCode);
+        };
+        const auto failSelfTest = [finishSelfTest] {
+            qCWarning(DolphinDebug) << "Self-test: loading the initial directory failed.";
+            finishSelfTest(EXIT_FAILURE);
+        };
+        const DolphinView *view = mainWindow->activeViewContainer()->view();
+        QObject::connect(
+            view,
+            &DolphinView::directoryLoadingCompleted,
+            mainWindow,
+            [finishSelfTest] {
+                finishSelfTest(EXIT_SUCCESS);
+            },
+            Qt::QueuedConnection);
+        QObject::connect(view, &DolphinView::directoryLoadingCanceled, mainWindow, failSelfTest, Qt::QueuedConnection);
+        QObject::connect(view, &DolphinView::errorMessage, mainWindow, failSelfTest, Qt::QueuedConnection);
+    }
+#endif
+
     mainWindow->show();
 
     // Allow starting Dolphin on a system that is not running DBus:
@@ -327,12 +356,6 @@ int main(int argc, char **argv)
 #if HAVE_KUSERFEEDBACK
     auto feedbackProvider = DolphinFeedbackProvider::instance();
     Q_UNUSED(feedbackProvider)
-#endif
-
-#ifdef BUILD_TESTING
-    if (parser.isSet(QStringLiteral("self-test"))) {
-        QTimer::singleShot(std::chrono::milliseconds(500), &app, &QCoreApplication::quit);
-    }
 #endif
 
     return app.exec(); // krazy:exclude=crash;
