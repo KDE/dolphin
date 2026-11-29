@@ -45,7 +45,7 @@ RuntimeDependencies:
 Options:
  use-ccache: true
  per-test-timeout: 300
- require-passing-tests-on: ['Linux/Qt6', 'FreeBSD/Qt6']
+ require-passing-tests-on: ['Linux/Qt6', 'FreeBSD/Qt6', 'Windows/Qt6']
  commit-checks: ['bug-links', 'missing-since', 'since-version']
  enable-lsan: true
  cppcheck-arguments: >-
