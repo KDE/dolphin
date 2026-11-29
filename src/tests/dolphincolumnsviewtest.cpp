@@ -3380,6 +3380,15 @@ void DolphinColumnsViewTest::testResizingSlidesTheColumnsAPixelAtATime()
     m_view->setActiveColumn(2);
 
     QWidget *viewport = m_view->m_scrollArea->viewport();
+    // Start from a width where all columns fit. A resize narrows a column that grew past the cap,
+    // so the sweep starts from the layout a resize gives.
+    DolphinColumnPane *last = m_view->columnAt(3);
+    const int columnsWidth = last->mapTo(m_view->m_splitter, QPoint(last->width(), 0)).x();
+    const int widest = qMax(1000, m_view->width() - viewport->width() + columnsWidth + 100);
+    m_view->resize(widest, 400);
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->width(), widest, 5000);
+    QCoreApplication::processEvents();
+
     auto lefts = [this, viewport]() {
         QList<int> result;
         for (int i = 0; i < m_view->columnCount(); ++i) {
@@ -3387,7 +3396,6 @@ void DolphinColumnsViewTest::testResizingSlidesTheColumnsAPixelAtATime()
         }
         return result;
     };
-    DolphinColumnPane *last = m_view->columnAt(3);
     DolphinColumnPane *active = m_view->columnAt(2);
     QList<int> previous = lefts();
     auto step = [&](int width) {
@@ -3406,10 +3414,10 @@ void DolphinColumnsViewTest::testResizingSlidesTheColumnsAPixelAtATime()
             QVERIFY2(gap >= 0 && gap <= m_view->m_splitter->handleWidth(), qPrintable(QStringLiteral("width %1: gap %2").arg(width).arg(gap)));
         }
     };
-    for (int width = 1000; width >= 300 && !QTest::currentTestFailed(); --width) {
+    for (int width = widest; width >= 300 && !QTest::currentTestFailed(); --width) {
         step(width);
     }
-    for (int width = 300; width <= 1000 && !QTest::currentTestFailed(); ++width) {
+    for (int width = 300; width <= widest && !QTest::currentTestFailed(); ++width) {
         step(width);
     }
 }
