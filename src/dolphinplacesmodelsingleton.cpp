@@ -11,6 +11,7 @@
 #include <KAboutData>
 
 #include <QCoreApplication>
+#include <QEvent>
 #include <QIcon>
 #include <QMimeData>
 
@@ -124,6 +125,7 @@ DolphinPlacesModelSingleton::DolphinPlacesModelSingleton()
     // Destroy during QCoreApplication teardown, while KIO's KCoreDirListerCache is still alive.
     qAddPostRoutine([] {
         instance().m_placesModel.reset();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     });
 }
 
