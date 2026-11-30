@@ -331,19 +331,12 @@ target_sources(dolphinstatic PRIVATE
     selectionmode/bottombarcontentscontainer.cpp
     selectionmode/topbar.cpp
     settings/interface/folderstabssettingspage.cpp
-    settings/interface/statusandlocationbarssettingspage.cpp
-    settings/interface/confirmationssettingspage.cpp
     settings/interface/interfacesettingspage.cpp
     settings/interface/panelsettingspage.cpp
-    settings/interface/previewssettingspage.cpp
     settings/dolphinsettingsdialog.cpp
     settings/contextmenu/contextmenusettingspage.cpp
-    settings/settingspagebase.cpp
-    settings/servicemodel.cpp
     settings/trash/trashsettingspage.cpp
-    settings/viewmodes/dolphinfontrequester.cpp
     settings/viewmodes/viewsettingspage.cpp
-    settings/viewmodes/viewsettingstab.cpp
     settings/viewmodes/contentdisplaytab.cpp
     settings/viewmodes/generalviewsettingspage.cpp
     statusbar/diskspaceusagemenu.cpp
@@ -352,8 +345,6 @@ target_sources(dolphinstatic PRIVATE
     statusbar/mountpointobservercache.cpp
     statusbar/spaceinfoobserver.cpp
     statusbar/statusbarspaceinfo.cpp
-    dolphindebug.cpp
-    global.cpp
     dolphin.qrc
 
     admin/bar.h
@@ -397,19 +388,12 @@ target_sources(dolphinstatic PRIVATE
     selectionmode/bottombarcontentscontainer.h
     selectionmode/topbar.h
     settings/interface/folderstabssettingspage.h
-    settings/interface/statusandlocationbarssettingspage.h
-    settings/interface/confirmationssettingspage.h
     settings/interface/interfacesettingspage.h
     settings/interface/panelsettingspage.h
-    settings/interface/previewssettingspage.h
     settings/dolphinsettingsdialog.h
     settings/contextmenu/contextmenusettingspage.h
-    settings/settingspagebase.h
-    settings/servicemodel.h
     settings/trash/trashsettingspage.h
-    settings/viewmodes/dolphinfontrequester.h
     settings/viewmodes/viewsettingspage.h
-    settings/viewmodes/viewsettingstab.h
     settings/viewmodes/contentdisplaytab.h
     settings/viewmodes/generalviewsettingspage.h
     statusbar/diskspaceusagemenu.h
@@ -418,8 +402,6 @@ target_sources(dolphinstatic PRIVATE
     statusbar/mountpointobservercache.h
     statusbar/spaceinfoobserver.h
     statusbar/statusbarspaceinfo.h
-    dolphindebug.h
-    global.h
 )
 
 if(HAVE_BALOO)
@@ -472,15 +454,48 @@ kconfig_add_kcfg_files(dolphinstatic
 
 qt_generate_dbus_interface(${CMAKE_CURRENT_SOURCE_DIR}/dolphinmainwindow.h org.kde.DolphinMainWindow.xml)
 qt_add_dbus_adaptor(dolphin_dbus_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.DolphinMainWindow.xml dolphinmainwindow.h DolphinMainWindow)
-qt_add_dbus_interface(dolphin_dbus_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.DolphinMainWindow.xml dolphinmainwindowinterface)
+qt_add_dbus_interface(dolphin_mainwindow_interface_SRCS ${CMAKE_CURRENT_BINARY_DIR}/org.kde.DolphinMainWindow.xml dolphinmainwindowinterface)
 qt_add_dbus_interface(dolphin_dbus_SRCS panels/terminal/org.kde.KIOFuse.VFS.xml kiofuse_interface)
 
 target_sources(dolphinstatic PRIVATE
     ${dolphin_dbus_SRCS}
 )
 
+# The settings pages and helpers that the settings modules show too. The modules
+# link them from this library, which compiles them once for all its users.
+add_library(dolphinsettingsshared STATIC)
+set_target_properties(dolphinsettingsshared PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+target_sources(dolphinsettingsshared PRIVATE
+    settings/interface/confirmationssettingspage.cpp
+    settings/interface/previewssettingspage.cpp
+    settings/interface/statusandlocationbarssettingspage.cpp
+    settings/servicemodel.cpp
+    settings/settingspagebase.cpp
+    settings/viewmodes/dolphinfontrequester.cpp
+    settings/viewmodes/viewsettingstab.cpp
+    dolphindebug.cpp
+    global.cpp
+    ${dolphin_mainwindow_interface_SRCS}
+
+    settings/interface/confirmationssettingspage.h
+    settings/interface/previewssettingspage.h
+    settings/interface/statusandlocationbarssettingspage.h
+    settings/servicemodel.h
+    settings/settingspagebase.h
+    settings/viewmodes/dolphinfontrequester.h
+    settings/viewmodes/viewsettingstab.h
+    dolphindebug.h
+    global.h
+)
+
+target_link_libraries(dolphinsettingsshared PUBLIC
+    dolphinprivate
+)
+
 target_link_libraries(dolphinstatic
     dolphinprivate
+    dolphinsettingsshared
     KF6::CoreAddons
     KF6::GuiAddons
     KF6::KCMUtils
@@ -562,38 +577,17 @@ if(NOT WIN32)
 
     target_sources(kcm_dolphinviewmodes PRIVATE
         settings/kcm/kcmdolphinviewmodes.cpp
-        settings/viewmodes/dolphinfontrequester.cpp
-        settings/viewmodes/viewsettingstab.cpp
-        settings/settingspagebase.cpp
-        settings/kcm/kcmdolphinviewmodes.h
-        settings/viewmodes/dolphinfontrequester.h
-        settings/viewmodes/viewsettingstab.h)
+        settings/kcm/kcmdolphinviewmodes.h)
 
     target_sources(kcm_dolphingeneral PRIVATE
         settings/kcm/kcmdolphingeneral.cpp
         settings/interface/folderstabssettingspage.cpp
-        settings/interface/statusandlocationbarssettingspage.cpp
-        settings/interface/previewssettingspage.cpp
-        settings/interface/confirmationssettingspage.cpp
-        settings/settingspagebase.cpp
-        settings/servicemodel.cpp
-        dolphindebug.cpp
-        dolphinmainwindowinterface.cpp
-        global.cpp
         settings/kcm/kcmdolphingeneral.h
         settings/interface/folderstabssettingspage.h
-        settings/interface/statusandlocationbarssettingspage.h
-        settings/interface/previewssettingspage.h
-        settings/interface/confirmationssettingspage.h
-        settings/settingspagebase.h
-        settings/servicemodel.h
-        dolphindebug.h
-        dolphinmainwindowinterface.h
-        global.h
     )
 
-    target_link_libraries(kcm_dolphinviewmodes dolphinprivate)
-    target_link_libraries(kcm_dolphingeneral dolphinprivate)
+    target_link_libraries(kcm_dolphinviewmodes dolphinprivate dolphinsettingsshared)
+    target_link_libraries(kcm_dolphingeneral dolphinprivate dolphinsettingsshared)
 
     install( FILES org.kde.dolphin.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR} )
 
