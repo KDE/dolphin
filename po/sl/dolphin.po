@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-28 01:12+0000\n"
-"PO-Revision-Date: 2026-11-09 07:10+0100\n"
+"PO-Revision-Date: 2026-11-29 18:56+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -772,13 +772,13 @@ msgstr ""
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
-msgstr "Zaloga"
+msgstr "Skrivališče"
 
 #: dolphinmainwindow.cpp:2089
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
-msgstr "Odpre navidezno mapo z zalogo v razdeljenemu oknu"
+msgstr "Odpre navidezno mapo skrivališča v razdeljenemu oknu"
 
 #: dolphinmainwindow.cpp:2098
 #, kde-format
