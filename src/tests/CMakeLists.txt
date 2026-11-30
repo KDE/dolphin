@@ -7,6 +7,10 @@ set( EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR} )
 find_package(Qt6Test CONFIG REQUIRED)
 include(ECMAddTests)
 
+# The tests share one build of the helper that fills a temporary folder.
+add_library(testdir STATIC testdir.cpp)
+target_link_libraries(testdir PUBLIC Qt6::Core)
+
 # KItemSetTest
 ecm_add_test(kitemsettest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
 
@@ -18,47 +22,47 @@ ecm_add_test(kitemlistsmoothscrollertest.cpp LINK_LIBRARIES dolphinprivate Qt6::
 
 
 # KItemListContainerTest
-ecm_add_test(kitemlistcontainertest.cpp testdir.cpp
+ecm_add_test(kitemlistcontainertest.cpp
 TEST_NAME kitemlistcontainertest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # KItemListSelectionManagerTest
 ecm_add_test(kitemlistselectionmanagertest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
 
 # KItemListControllerTest
-ecm_add_test(kitemlistcontrollertest.cpp testdir.cpp
+ecm_add_test(kitemlistcontrollertest.cpp
 TEST_NAME kitemlistcontrollertest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # KItemListControllerExpandTest
-ecm_add_test(kitemlistcontrollerexpandtest.cpp testdir.cpp
+ecm_add_test(kitemlistcontrollerexpandtest.cpp
 TEST_NAME kitemlistcontrollerexpandtest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # KFileItemListViewTest
-ecm_add_test(kfileitemlistviewtest.cpp testdir.cpp
+ecm_add_test(kfileitemlistviewtest.cpp
 TEST_NAME kfileitemlistviewtest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # KFileItemModelRolesUpdaterTest
-ecm_add_test(kfileitemmodelrolesupdatertest.cpp testdir.cpp
+ecm_add_test(kfileitemmodelrolesupdatertest.cpp
 TEST_NAME kfileitemmodelrolesupdatertest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # DolphinItemListViewTest
-ecm_add_test(dolphinitemlistviewtest.cpp testdir.cpp
+ecm_add_test(dolphinitemlistviewtest.cpp
 TEST_NAME dolphinitemlistviewtest
-LINK_LIBRARIES dolphinprivate Qt6::Test)
+LINK_LIBRARIES dolphinprivate Qt6::Test testdir)
 
 # DolphinViewTest
-ecm_add_test(dolphinviewtest.cpp testdir.cpp
+ecm_add_test(dolphinviewtest.cpp
 TEST_NAME dolphinviewtest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 
 # DolphinTabPageTest
-ecm_add_test(dolphintabpagetest.cpp testdir.cpp
+ecm_add_test(dolphintabpagetest.cpp
 TEST_NAME dolphintabpagetest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 
 # KItemListRoleEditorTest
 ecm_add_test(kitemlistroleeditortest.cpp
@@ -71,13 +75,13 @@ TEST_NAME mountpointobservertest
 LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
 # KFileItemModelTest
-ecm_add_test(kfileitemmodeltest.cpp testdir.cpp
+ecm_add_test(kfileitemmodeltest.cpp
 TEST_NAME kfileitemmodeltest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 
 # KFileItemModelBenchmark, not run automatically with `ctest` or `make test`
-add_executable(kfileitemmodelbenchmark kfileitemmodelbenchmark.cpp testdir.cpp)
-target_link_libraries(kfileitemmodelbenchmark dolphinprivate Qt6::Test)
+add_executable(kfileitemmodelbenchmark kfileitemmodelbenchmark.cpp)
+target_link_libraries(kfileitemmodelbenchmark dolphinprivate Qt6::Test testdir)
 
 # KItemListKeyboardSearchManagerTest
 ecm_add_test(kitemlistkeyboardsearchmanagertest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
@@ -97,26 +101,26 @@ if (HAVE_BALOO)
 endif()
 
 # ViewPropertiesTest
-ecm_add_test(viewpropertiestest.cpp testdir.cpp
+ecm_add_test(viewpropertiestest.cpp
 TEST_NAME viewpropertiestest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test KF6::FileMetaData)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test KF6::FileMetaData testdir)
 
 # DolphinMainWindowTest (requires a real window desktop; not reliable on Windows CI)
 if(NOT WIN32)
-    ecm_add_test(dolphinmainwindowtest.cpp testdir.cpp ${CMAKE_SOURCE_DIR}/src/dolphin.qrc
+    ecm_add_test(dolphinmainwindowtest.cpp ${CMAKE_SOURCE_DIR}/src/dolphin.qrc
     TEST_NAME dolphinmainwindowtest
-    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 endif()
 
 # DolphinColumnsViewTest
-ecm_add_test(dolphincolumnsviewtest.cpp testdir.cpp
+ecm_add_test(dolphincolumnsviewtest.cpp
 TEST_NAME dolphincolumnsviewtest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 
 # DolphinViewContainerTest
-ecm_add_test(dolphinviewcontainertest.cpp testdir.cpp
+ecm_add_test(dolphinviewcontainertest.cpp
 TEST_NAME dolphinviewcontainertest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 # A drag runs its own event loop on the minimal platform. The offscreen platform ends it at once.
 set_tests_properties(dolphinviewcontainertest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=minimal")
 
@@ -173,9 +177,9 @@ ecm_add_test(placespaneltest.cpp
     LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
 
 # FoldersPanelTest
-ecm_add_test(folderspaneltest.cpp testdir.cpp
+ecm_add_test(folderspaneltest.cpp
     TEST_NAME folderspaneltest
-    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test)
+    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 
 # The information panel is built only where Baloo is, and so are the tests of it.
 if(HAVE_BALOO)
