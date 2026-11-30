@@ -7,10 +7,13 @@
 
 #include <QMimeData>
 #include <QRandomGenerator>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
 #include <QTimer>
+
+#include <limits>
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -46,6 +49,37 @@ void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QS
 Q_DECLARE_METATYPE(KItemRange)
 Q_DECLARE_METATYPE(KItemRangeList)
 Q_DECLARE_METATYPE(QList<int>)
+
+struct GroupingItem {
+    QString name;
+    qint64 size = 0;
+    QDate date = QDate(2020, 3, 20);
+    bool isDir = false;
+};
+
+namespace
+{
+KFileItem groupingItem(const GroupingItem &item, const QUrl &parent = QUrl(QStringLiteral("file:///grouping/")))
+{
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, item.name);
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, item.isDir ? 0040000 : 0100000);
+    entry.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0644);
+    entry.fastInsert(KIO::UDSEntry::UDS_SIZE, item.size);
+    const QDateTime time(item.date, QTime(12, 0));
+    if (time.isValid()) {
+        for (const uint field : {KIO::UDSEntry::UDS_MODIFICATION_TIME, KIO::UDSEntry::UDS_CREATION_TIME, KIO::UDSEntry::UDS_ACCESS_TIME}) {
+            entry.fastInsert(field, time.toSecsSinceEpoch());
+        }
+    }
+    entry.fastInsert(KIO::UDSEntry::UDS_EXTRA, QStringLiteral("/grouping/") + item.name);
+    if (time.isValid()) {
+        entry.fastInsert(KIO::UDSEntry::UDS_EXTRA + 1, time.toString(Qt::ISODate));
+    }
+    return KFileItem(entry, parent, false, true);
+}
+
+}
 
 class KFileItemModelTest : public QObject
 {
@@ -109,6 +143,18 @@ private Q_SLOTS:
     void testGroupRoleNotResetBySortRoleChange();
     void testGroupRoleChangedSignal();
     void testResortAfterChangingGroupedSorting();
+    void testNameGroups_data();
+    void testNameGroups();
+    void testNameGroupOrdering_data();
+    void testNameGroupOrdering();
+    void testSizeGroups_data();
+    void testSizeGroups();
+    void testTimeGroups_data();
+    void testTimeGroups();
+    void testFutureTimeGroups_data();
+    void testFutureTimeGroups();
+    void testTimeGroupConsistency_data();
+    void testTimeGroupConsistency();
     void testInconsistentModel();
     void testChangeRolesForFilteredItems();
     void testChangeSortRoleWhileFiltering();
@@ -3347,6 +3393,227 @@ void KFileItemModelTest::testResortAfterChangingGroupedSorting()
     QCOMPARE(itemsInModel(), sortedBySize);
     m_model->setGroupedSorting(true);
     QCOMPARE(itemsInModel(), groupedByName);
+}
+
+void KFileItemModelTest::testNameGroups_data()
+{
+    QTest::addColumn<QLocale>("locale");
+    QTest::addColumn<QString>("name");
+    QTest::addColumn<QString>("expectedGroup");
+    QTest::addColumn<bool>("knownLimitation");
+
+    const QLocale german(QLocale::German, QLocale::Germany);
+    QTest::newRow("lowercase") << german << QStringLiteral("apple") << QStringLiteral("A") << false;
+    QTest::newRow("uppercase") << german << QStringLiteral("Zebra") << QStringLiteral("Z") << false;
+    QTest::newRow("tilde-prefix") << german << QStringLiteral("~bar") << QStringLiteral("B") << false;
+    QTest::newRow("umlaut") << german << QStringLiteral("Äpfel") << QStringLiteral("A") << false;
+    QTest::newRow("fullwidth-latin") << german << QStringLiteral("Ａpple") << QStringLiteral("A") << false;
+    QTest::newRow("supplementary-latin-uppercase") << german << QStringLiteral("\U0001D400pple") << QStringLiteral("A") << false;
+    QTest::newRow("supplementary-latin-lowercase") << german << QStringLiteral("\U0001D41Apple") << QStringLiteral("A") << false;
+    QTest::newRow("supplementary-latin-B") << german << QStringLiteral("\U0001D401anana") << QStringLiteral("B") << false;
+    QTest::newRow("supplementary-latin-Z") << german << QStringLiteral("\U0001D419ebra") << QStringLiteral("Z") << false;
+    QTest::newRow("tilde-supplementary-latin") << german << QStringLiteral("~\U0001D400pple") << QStringLiteral("A") << false;
+    QTest::newRow("accent") << german << QStringLiteral("élan") << QStringLiteral("E") << false;
+    QTest::newRow("accent-after-Z") << german << QStringLiteral("Žaba") << QStringLiteral("Z") << true;
+    QTest::newRow("other-script") << german << QStringLiteral("яблоко") << QStringLiteral("Я") << false;
+    QTest::newRow("arabic") << QLocale(QStringLiteral("ar_EG")) << QStringLiteral("باب") << QStringLiteral("ب") << false;
+    QTest::newRow("cjk") << QLocale(QStringLiteral("zh_CN")) << QStringLiteral("中文") << QStringLiteral("中") << false;
+    QTest::newRow("supplementary-cjk") << german << QStringLiteral("\U00020000-file") << QStringLiteral("\U00020000") << false;
+    QTest::newRow("another-supplementary-cjk") << german << QStringLiteral("\U00020001-file") << QStringLiteral("\U00020001") << false;
+    QTest::newRow("tilde-supplementary-cjk") << german << QStringLiteral("~\U00020000-file") << QStringLiteral("\U00020000") << false;
+    QTest::newRow("supplementary-uppercase") << german << QStringLiteral("\U00010400-file") << QStringLiteral("\U00010400") << false;
+    QTest::newRow("supplementary-lowercase") << german << QStringLiteral("\U00010428-file") << QStringLiteral("\U00010400") << false;
+    QTest::newRow("supplementary-symbol") << german << QStringLiteral("\U0001F600-file") << QStringLiteral("Others") << false;
+    QTest::newRow("unpaired-high-surrogate") << german << QString(QChar(char16_t(0xD840))) << QStringLiteral("Others") << false;
+    QTest::newRow("unpaired-low-surrogate") << german << QString(QChar(char16_t(0xDC00))) << QStringLiteral("Others") << false;
+    QTest::newRow("high-surrogate-before-letter") << german << (QString(QChar(char16_t(0xD840))) + QStringLiteral("a")) << QStringLiteral("Others") << false;
+    QTest::newRow("tilde-unpaired-high-surrogate") << german << (QStringLiteral("~") + QChar(char16_t(0xD840))) << QStringLiteral("Others") << false;
+    QTest::newRow("digit") << german << QStringLiteral("3d") << QStringLiteral("0 - 9") << false;
+    QTest::newRow("punctuation") << german << QStringLiteral("_notes") << QStringLiteral("Others") << false;
+    QTest::newRow("tilde-only") << german << QStringLiteral("~") << QStringLiteral("Others") << false;
+    QTest::newRow("empty") << german << QString() << QStringLiteral("Others") << false;
+    for (const QString &localeName : {QStringLiteral("lt_LT"), QStringLiteral("az_AZ")}) {
+        const QLocale locale(localeName);
+        QTest::newRow(qPrintable(localeName + QStringLiteral("-O"))) << locale << QStringLiteral("Öl") << QStringLiteral("O") << false;
+        QTest::newRow(qPrintable(localeName + QStringLiteral("-N"))) << locale << QStringLiteral("Ñame") << QStringLiteral("N") << false;
+        QTest::newRow(qPrintable(localeName + QStringLiteral("-U"))) << locale << QStringLiteral("Übel") << QStringLiteral("U") << false;
+    }
+}
+
+void KFileItemModelTest::testNameGroups()
+{
+    QFETCH(QLocale, locale);
+    QFETCH(QString, name);
+    QFETCH(QString, expectedGroup);
+    QFETCH(bool, knownLimitation);
+    QCollator collator(locale);
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    const QString group = KFileItemModel::nameGroupName(KFileItemModel::nameGroupId(name, collator));
+    if (knownLimitation) {
+        QEXPECT_FAIL("", "Letters collated after Z still get a group of their own", Continue);
+    }
+    QCOMPARE(group, expectedGroup);
+}
+
+void KFileItemModelTest::testNameGroupOrdering_data()
+{
+    QTest::addColumn<QString>("left");
+    QTest::addColumn<QString>("right");
+    QTest::addColumn<bool>("sameGroup");
+    QTest::newRow("punctuation-before-digits") << QStringLiteral("_notes") << QStringLiteral("3d") << false;
+    QTest::newRow("digits-before-letters") << QStringLiteral("3d") << QStringLiteral("apple") << false;
+    QTest::newRow("latin-alphabet") << QStringLiteral("apple") << QStringLiteral("Zebra") << false;
+    QTest::newRow("latin-before-other-script") << QStringLiteral("Zebra") << QStringLiteral("яблоко") << false;
+    QTest::newRow("diacritic-same-group") << QStringLiteral("apple") << QStringLiteral("Äpfel") << true;
+    QTest::newRow("supplementary-latin-same-group") << QStringLiteral("Apple") << QStringLiteral("\U0001D400pple") << true;
+    QTest::newRow("digits-same-group") << QStringLiteral("3d") << QStringLiteral("9") << true;
+    QTest::newRow("tilde-same-group") << QStringLiteral("~bar") << QStringLiteral("bar") << true;
+}
+
+void KFileItemModelTest::testNameGroupOrdering()
+{
+    QFETCH(QString, left);
+    QFETCH(QString, right);
+    QFETCH(bool, sameGroup);
+    const QCollator collator(QLocale(QLocale::German, QLocale::Germany));
+    const qint64 leftId = KFileItemModel::nameGroupId(left, collator);
+    const qint64 rightId = KFileItemModel::nameGroupId(right, collator);
+    if (sameGroup) {
+        QCOMPARE(leftId, rightId);
+    } else {
+        QVERIFY(leftId < rightId);
+    }
+}
+
+void KFileItemModelTest::testSizeGroups_data()
+{
+    QTest::addColumn<qint64>("size");
+    QTest::addColumn<bool>("isDir");
+    QTest::addColumn<QString>("expectedGroup");
+    constexpr qint64 MiB = 1024 * 1024;
+    QTest::newRow("empty") << qint64(0) << false << QStringLiteral("Small");
+    QTest::newRow("below-5-MiB") << 5 * MiB - 1 << false << QStringLiteral("Small");
+    QTest::newRow("at-5-MiB") << 5 * MiB << false << QStringLiteral("Medium");
+    QTest::newRow("above-5-MiB") << 5 * MiB + 1 << false << QStringLiteral("Medium");
+    QTest::newRow("below-10-MiB") << 10 * MiB - 1 << false << QStringLiteral("Medium");
+    QTest::newRow("at-10-MiB") << 10 * MiB << false << QStringLiteral("Big");
+    QTest::newRow("above-10-MiB") << 10 * MiB + 1 << false << QStringLiteral("Big");
+    QTest::newRow("directory-with-folders-first") << 100 * MiB << true << QStringLiteral("Folders");
+}
+
+void KFileItemModelTest::testSizeGroups()
+{
+    QFETCH(qint64, size);
+    QFETCH(bool, isDir);
+    QFETCH(QString, expectedGroup);
+    KFileItemModel::ItemData itemData;
+    itemData.item = groupingItem({QStringLiteral("item"), size, QDate(2020, 3, 20), isDir});
+    QCOMPARE(KFileItemModel::sizeGroupName(m_model->sizeGroupId(&itemData)), expectedGroup);
+}
+
+void KFileItemModelTest::testTimeGroups_data()
+{
+    QTest::addColumn<QDate>("currentDate");
+    QTest::addColumn<QDate>("fileDate");
+    QTest::addColumn<QDate>("firstDay");
+    QTest::addColumn<QString>("expectedGroup");
+    const QDate monthEnd(2026, 3, 31);
+    const QDate monthStart(2026, 3, 1);
+    QTest::newRow("today") << monthEnd << QDate(2026, 3, 31) << QDate(2026, 3, 31) << QStringLiteral("Today");
+    QTest::newRow("yesterday") << monthEnd << QDate(2026, 3, 30) << QDate(2026, 3, 30) << QStringLiteral("Yesterday");
+    QTest::newRow("weekday") << monthEnd << QDate(2026, 3, 29) << QDate(2026, 3, 29) << QStringLiteral("Sunday");
+    QTest::newRow("six-days") << monthEnd << QDate(2026, 3, 25) << QDate(2026, 3, 25) << QStringLiteral("Wednesday");
+    QTest::newRow("seven-days") << monthEnd << QDate(2026, 3, 24) << QDate(2026, 3, 18) << QStringLiteral("One Week Ago");
+    QTest::newRow("thirteen-days") << monthEnd << QDate(2026, 3, 18) << QDate(2026, 3, 18) << QStringLiteral("One Week Ago");
+    QTest::newRow("fourteen-days") << monthEnd << QDate(2026, 3, 17) << QDate(2026, 3, 11) << QStringLiteral("Two Weeks Ago");
+    QTest::newRow("twenty-days") << monthEnd << QDate(2026, 3, 11) << QDate(2026, 3, 11) << QStringLiteral("Two Weeks Ago");
+    QTest::newRow("twenty-one-days") << monthEnd << QDate(2026, 3, 10) << QDate(2026, 3, 4) << QStringLiteral("Three Weeks Ago");
+    QTest::newRow("twenty-seven-days") << monthEnd << QDate(2026, 3, 4) << QDate(2026, 3, 4) << QStringLiteral("Three Weeks Ago");
+    QTest::newRow("twenty-eight-days") << monthEnd << QDate(2026, 3, 3) << monthStart << QStringLiteral("Earlier this Month");
+    QTest::newRow("clipped-at-month-start") << QDate(2026, 3, 10) << monthStart << monthStart << QStringLiteral("One Week Ago");
+    QTest::newRow("previous-month-yesterday") << monthStart << QDate(2026, 2, 28) << QDate(2026, 2, 28) << QStringLiteral("Yesterday (February, 2026)");
+    QTest::newRow("previous-month-seven-days") << monthStart << QDate(2026, 2, 22) << QDate(2026, 2, 22) << QStringLiteral("Sunday (February, 2026)");
+    QTest::newRow("previous-month-eight-days") << monthStart << QDate(2026, 2, 21) << QDate(2026, 2, 15) << QStringLiteral("One Week Ago (February, 2026)");
+    QTest::newRow("previous-month-fourteen-days") << monthStart << QDate(2026, 2, 15) << QDate(2026, 2, 15) << QStringLiteral("One Week Ago (February, 2026)");
+    QTest::newRow("previous-month-fifteen-days") << monthStart << QDate(2026, 2, 14) << QDate(2026, 2, 8) << QStringLiteral("Two Weeks Ago (February, 2026)");
+    QTest::newRow("previous-month-twenty-one-days") << monthStart << QDate(2026, 2, 8) << QDate(2026, 2, 8) << QStringLiteral("Two Weeks Ago (February, 2026)");
+    QTest::newRow("previous-month-twenty-two-days") << monthStart << QDate(2026, 2, 7) << QDate(2026, 2, 1)
+                                                    << QStringLiteral("Three Weeks Ago (February, 2026)");
+    QTest::newRow("previous-month-twenty-eight-days") << QDate(2026, 4, 1) << QDate(2026, 3, 4) << QDate(2026, 3, 4)
+                                                      << QStringLiteral("Three Weeks Ago (March, 2026)");
+    QTest::newRow("previous-month-twenty-nine-days") << QDate(2026, 4, 1) << QDate(2026, 3, 3) << monthStart << QStringLiteral("Earlier on March, 2026");
+    QTest::newRow("older-month") << monthEnd << QDate(2026, 1, 20) << QDate(2026, 1, 1) << QStringLiteral("January, 2026");
+    QTest::newRow("year-boundary") << QDate(2026, 1, 1) << QDate(2025, 12, 31) << QDate(2025, 12, 31) << QStringLiteral("Yesterday (December, 2025)");
+    QTest::newRow("leap-day") << QDate(2024, 3, 1) << QDate(2024, 2, 29) << QDate(2024, 2, 29) << QStringLiteral("Yesterday (February, 2024)");
+    QTest::newRow("missing-time") << monthEnd << QDate() << QDate() << QStringLiteral("No Date");
+}
+
+void KFileItemModelTest::testTimeGroups()
+{
+    QFETCH(QDate, currentDate);
+    QFETCH(QDate, fileDate);
+    QFETCH(QDate, firstDay);
+    QFETCH(QString, expectedGroup);
+    const QLocale previousLocale;
+    const auto restoreLocale = qScopeGuard([previousLocale]() {
+        QLocale::setDefault(previousLocale);
+    });
+    QLocale::setDefault(QLocale::c());
+    const qint64 expectedId = firstDay.isValid() ? firstDay.toJulianDay() : std::numeric_limits<qint64>::min();
+    QCOMPARE(KFileItemModel::timeGroupId(fileDate, currentDate), expectedId);
+    QCOMPARE(KFileItemModel::timeGroupName(QDateTime(fileDate, QTime(12, 0)), currentDate), expectedGroup);
+}
+
+void KFileItemModelTest::testFutureTimeGroups_data()
+{
+    QTest::addColumn<QDate>("currentDate");
+    QTest::addColumn<QDate>("fileDate");
+    const QDate reference(2026, 11, 5);
+    for (const int days : {1, 6, 7, 9, 15, 22, 30, 400}) {
+        QTest::newRow(qPrintable(QStringLiteral("%1-days-ahead").arg(days))) << reference << reference.addDays(days);
+    }
+    QTest::newRow("month-boundary") << QDate(2026, 11, 30) << QDate(2026, 12, 1);
+    QTest::newRow("year-boundary") << QDate(2026, 12, 31) << QDate(2027, 1, 1);
+    QTest::newRow("leap-day") << QDate(2024, 2, 28) << QDate(2024, 2, 29);
+    QTest::newRow("after-leap-day") << QDate(2024, 2, 29) << QDate(2024, 3, 1);
+}
+
+void KFileItemModelTest::testFutureTimeGroups()
+{
+    QFETCH(QDate, currentDate);
+    QFETCH(QDate, fileDate);
+    const qint64 futureId = KFileItemModel::timeGroupId(fileDate, currentDate);
+    QCOMPARE(futureId, KFileItemModel::timeGroupId(currentDate.addDays(1), currentDate));
+    QVERIFY(KFileItemModel::timeGroupId(currentDate, currentDate) < futureId);
+    QCOMPARE(KFileItemModel::timeGroupName(QDateTime(fileDate, QTime(12, 0)), currentDate), QStringLiteral("In the Future"));
+}
+
+void KFileItemModelTest::testTimeGroupConsistency_data()
+{
+    QTest::addColumn<QDate>("currentDate");
+    QTest::newRow("month-start") << QDate(2026, 3, 1);
+    QTest::newRow("month-middle") << QDate(2026, 3, 15);
+    QTest::newRow("month-end") << QDate(2026, 3, 31);
+    QTest::newRow("year-start") << QDate(2026, 1, 1);
+    QTest::newRow("leap-day") << QDate(2024, 2, 29);
+}
+
+void KFileItemModelTest::testTimeGroupConsistency()
+{
+    QFETCH(QDate, currentDate);
+    QDate date = currentDate.addDays(400);
+    qint64 previousId = KFileItemModel::timeGroupId(date, currentDate);
+    QString previousName = KFileItemModel::timeGroupName(QDateTime(date, QTime(12, 0)), currentDate);
+    for (int i = 0; i < 520; ++i) {
+        date = date.addDays(-1);
+        const qint64 id = KFileItemModel::timeGroupId(date, currentDate);
+        const QString name = KFileItemModel::timeGroupName(QDateTime(date, QTime(12, 0)), currentDate);
+        QVERIFY2(!name.isEmpty(), qPrintable(date.toString(Qt::ISODate)));
+        QVERIFY2(id <= previousId, qPrintable(date.toString(Qt::ISODate)));
+        QVERIFY2((id == previousId) == (name == previousName), qPrintable(date.toString(Qt::ISODate) + QLatin1Char(' ') + name));
+        previousId = id;
+        previousName = name;
+    }
 }
 
 QTEST_MAIN(KFileItemModelTest)

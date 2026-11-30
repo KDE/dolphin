@@ -16,12 +16,11 @@
 #include <KLazyLocalizedString>
 
 #include <QCollator>
+#include <QDate>
 #include <QHash>
 #include <QSet>
 #include <QUrl>
 #include <QVariant>
-
-#include <functional>
 
 class KDirLister;
 
@@ -468,6 +467,26 @@ private:
 
     QString groupKeyForItem(const ItemData *item, const QByteArray &role) const;
 
+    static bool isTimeRole(RoleType roleType);
+
+    static bool hasGroupId(RoleType roleType);
+
+    /**
+     * @return The group of \a itemData for \a roleType. Equal ids mean the same group,
+     *         and the ids sort like the groups. Date groups are relative to \a currentDate.
+     */
+    qint64 groupIdForItem(const ItemData *itemData, RoleType roleType, const QDate &currentDate, const QCollator &collator) const;
+
+    static QVariant groupNameForItem(const ItemData *itemData, RoleType roleType, qint64 id, const QDate &currentDate);
+
+    static qint64 nameGroupId(const QString &name, const QCollator &collator);
+    static QString nameGroupName(qint64 id);
+    qint64 sizeGroupId(const ItemData *itemData) const;
+    static QString sizeGroupName(qint64 id);
+    static qint64 timeGroupId(const QDate &fileDate, const QDate &currentDate);
+    static QString timeGroupName(const QDateTime &fileTime, const QDate &currentDate);
+    static QDateTime groupTime(const ItemData *itemData, RoleType roleType);
+
     /**
      * Sorts the items between \a begin and \a end using the comparison
      * function lessThan().
@@ -483,11 +502,8 @@ private:
 
     int stringCompare(const QString &a, const QString &b, const QCollator &collator) const;
 
-    QList<std::pair<int, QVariant>> nameRoleGroups() const;
-    QList<std::pair<int, QVariant>> sizeRoleGroups() const;
-    QList<std::pair<int, QVariant>> timeRoleGroups(const std::function<QDateTime(const ItemData *)> &fileTimeCb) const;
+    QList<std::pair<int, QVariant>> idRoleGroups(RoleType roleType) const;
     QList<std::pair<int, QVariant>> permissionRoleGroups() const;
-    QList<std::pair<int, QVariant>> ratingRoleGroups() const;
     QList<std::pair<int, QVariant>> genericStringRoleGroups(const QByteArray &typeForRole) const;
 
     /**

@@ -36,7 +36,9 @@
 #include <QWidget>
 #include <QtCore/qcompare.h>
 #include <algorithm>
+#include <array>
 #include <klazylocalizedstring.h>
+#include <limits>
 #include <memory>
 #include <utility>
 
@@ -93,6 +95,24 @@ bool hasBackupName(const QString &name)
 
 namespace
 {
+// Group ids of KFileItemModel::nameGroupId(), in the order of the groups
+enum NameGroupId : qint64 {
+    OtherCharactersGroup = 0,
+    DigitsGroup = 1,
+    LatinLettersGroup = 2, // 'A' has this id, 'Z' has LatinLettersGroup + 25
+    OtherScriptsGroup = LatinLettersGroup + 26,
+};
+
+enum SizeGroupId : qint64 {
+    FoldersGroup = 0,
+    SmallGroup = 1,
+    MediumGroup = 2,
+    BigGroup = 3,
+};
+
+constexpr qint64 NoTimeGroup = std::numeric_limits<qint64>::min();
+constexpr qint64 FutureTimeGroup = std::numeric_limits<qint64>::max();
+
 bool isAsciiDigit(QChar c)
 {
     return c >= QLatin1Char('0') && c <= QLatin1Char('9');
@@ -726,42 +746,13 @@ QList<std::pair<int, QVariant>> KFileItemModel::groups() const
         QElapsedTimer timer;
         timer.start();
 #endif
-        switch (typeForRole(groupRole())) {
-        case NameRole:
-            m_groups = nameRoleGroups();
-            break;
-        case SizeRole:
-            m_groups = sizeRoleGroups();
-            break;
-        case ModificationTimeRole:
-            m_groups = timeRoleGroups([](const ItemData *item) {
-                return item->item.time(KFileItem::ModificationTime);
-            });
-            break;
-        case CreationTimeRole:
-            m_groups = timeRoleGroups([](const ItemData *item) {
-                return item->item.time(KFileItem::CreationTime);
-            });
-            break;
-        case AccessTimeRole:
-            m_groups = timeRoleGroups([](const ItemData *item) {
-                return item->item.time(KFileItem::AccessTime);
-            });
-            break;
-        case DeletionTimeRole:
-            m_groups = timeRoleGroups([](const ItemData *item) {
-                return item->values.value("deletiontime").toDateTime();
-            });
-            break;
-        case PermissionsRole:
+        const RoleType groupRoleType = typeForRole(groupRole());
+        if (hasGroupId(groupRoleType)) {
+            m_groups = idRoleGroups(groupRoleType);
+        } else if (groupRoleType == PermissionsRole) {
             m_groups = permissionRoleGroups();
-            break;
-        case RatingRole:
-            m_groups = ratingRoleGroups();
-            break;
-        default:
+        } else {
             m_groups = genericStringRoleGroups(groupRole());
-            break;
         }
 
 #ifdef KFILEITEMMODEL_DEBUG
@@ -2491,6 +2482,225 @@ QString KFileItemModel::groupKeyForItem(const ItemData *item, const QByteArray &
     }
 }
 
+bool KFileItemModel::isTimeRole(RoleType roleType)
+{
+    return roleType == ModificationTimeRole || roleType == CreationTimeRole || roleType == AccessTimeRole || roleType == DeletionTimeRole;
+}
+
+bool KFileItemModel::hasGroupId(RoleType roleType)
+{
+    return roleType == NameRole || roleType == SizeRole || isTimeRole(roleType) || roleType == RatingRole;
+}
+
+qint64 KFileItemModel::groupIdForItem(const ItemData *itemData, RoleType roleType, const QDate &currentDate, const QCollator &collator) const
+{
+    if (isTimeRole(roleType)) {
+        return timeGroupId(groupTime(itemData, roleType).date(), currentDate);
+    }
+
+    switch (roleType) {
+    case NameRole:
+        return nameGroupId(itemData->item.text(), collator);
+    case SizeRole:
+        return sizeGroupId(itemData);
+    case RatingRole:
+        return itemData->values.value("rating", 0).toInt();
+    default:
+        Q_ASSERT_X(false, "KFileItemModel::groupIdForItem", "The role has no group id");
+        return 0;
+    }
+}
+
+QVariant KFileItemModel::groupNameForItem(const ItemData *itemData, RoleType roleType, qint64 id, const QDate &currentDate)
+{
+    if (isTimeRole(roleType)) {
+        return timeGroupName(groupTime(itemData, roleType), currentDate);
+    }
+
+    switch (roleType) {
+    case NameRole:
+        return nameGroupName(id);
+    case SizeRole:
+        return sizeGroupName(id);
+    case RatingRole:
+        // The group header shows the rating as stars
+        return id;
+    default:
+        Q_ASSERT_X(false, "KFileItemModel::groupNameForItem", "The role has no group id");
+        return QVariant();
+    }
+}
+
+qint64 KFileItemModel::nameGroupId(const QString &name, const QCollator &prototype)
+{
+    if (name.isEmpty()) {
+        return OtherCharactersGroup;
+    }
+
+    const qsizetype firstIndex = name.at(0) == QLatin1Char('~') && name.size() > 1 ? 1 : 0;
+    const QChar firstCodeUnit = name.at(firstIndex);
+    char32_t firstCodePoint = firstCodeUnit.unicode();
+    if (firstCodeUnit.isHighSurrogate() && firstIndex + 1 < name.size() && name.at(firstIndex + 1).isLowSurrogate()) {
+        firstCodePoint = QChar::surrogateToUcs4(firstCodeUnit, name.at(firstIndex + 1));
+    }
+    firstCodePoint = QChar::toUpper(firstCodePoint);
+
+    if (firstCodePoint >= U'A' && firstCodePoint <= U'Z') {
+        return LatinLettersGroup + (firstCodePoint - U'A');
+    }
+    if (firstCodePoint >= U'0' && firstCodePoint <= U'9') {
+        return DigitsGroup;
+    }
+    if (!QChar::isLetter(firstCodePoint)) {
+        return OtherCharactersGroup;
+    }
+    // Encode only the first code point, without allocating a string for the whole name.
+    const auto firstCharacter = QChar::fromUcs4(firstCodePoint);
+    const QStringView firstChar(firstCharacter.begin(), firstCharacter.size());
+    const QCollator &collator = collatorForThisThread(prototype);
+    if (collator.compare(firstChar, QStringView(u"A")) >= 0 && collator.compare(firstChar, QStringView(u"Z")) <= 0) {
+        // Latin letters with diacritics or stylistic variants belong to the ASCII letter they collate with or follow.
+        // WARNING! Symbols based on latin 'Z' like 'Z' with acute are treated wrong as non Latin and put in a new group.
+        auto localeAwareLessThan = [&collator](QChar a, QChar b) {
+            return collator.compare(a, b) < 0;
+        };
+        // ASCII order need not match the locale's alphabet (e.g. Lithuanian Y).
+        // Only the locale affects the order of these uppercase ASCII letters.
+        thread_local std::array<QChar, 26> lettersAtoZ;
+        thread_local QLocale lettersLocale;
+        if (lettersAtoZ.front().isNull() || lettersLocale != collator.locale()) {
+            lettersLocale = collator.locale();
+            for (char letter = 'A'; letter <= 'Z'; ++letter) {
+                lettersAtoZ[letter - 'A'] = QLatin1Char(letter);
+            }
+            std::stable_sort(lettersAtoZ.begin(), lettersAtoZ.end(), localeAwareLessThan);
+        }
+
+        auto letter = std::lower_bound(lettersAtoZ.begin(), lettersAtoZ.end(), firstChar, [&collator](QChar left, QStringView right) {
+            return collator.compare(QStringView(&left, 1), right) < 0;
+        });
+        if (letter == lettersAtoZ.end() || collator.compare(firstChar, QStringView(&*letter, 1)) < 0) {
+            --letter;
+        }
+        return LatinLettersGroup + (letter->unicode() - 'A');
+    }
+
+    return OtherScriptsGroup + firstCodePoint;
+}
+
+QString KFileItemModel::nameGroupName(qint64 id)
+{
+    if (id == OtherCharactersGroup) {
+        return i18nc("@title:group", "Others");
+    }
+    if (id == DigitsGroup) {
+        return i18nc("@title:group Groups that start with a digit", "0 - 9");
+    }
+    if (id < OtherScriptsGroup) {
+        return QChar(QLatin1Char(static_cast<char>('A' + (id - LatinLettersGroup))));
+    }
+    const char32_t codePoint = static_cast<char32_t>(id - OtherScriptsGroup);
+    return QString::fromUcs4(&codePoint, 1);
+}
+
+qint64 KFileItemModel::sizeGroupId(const ItemData *itemData) const
+{
+    const KFileItem &item = itemData->item;
+    KIO::filesize_t fileSize = !item.isNull() ? item.size() : ~0U;
+    if (!item.isNull() && item.isDir()) {
+        if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || m_sortDirsFirst) {
+            return FoldersGroup;
+        }
+        fileSize = itemData->values.value("size").toULongLong();
+    }
+
+    if (fileSize < 5 * 1024 * 1024) {
+        return SmallGroup;
+    } else if (fileSize < 10 * 1024 * 1024) {
+        return MediumGroup;
+    }
+    return BigGroup;
+}
+
+QString KFileItemModel::sizeGroupName(qint64 id)
+{
+    switch (id) {
+    case FoldersGroup:
+        return i18nc("@title:group Size", "Folders");
+    case SmallGroup:
+        return i18nc("@title:group Size", "Small");
+    case MediumGroup:
+        return i18nc("@title:group Size", "Medium");
+    default:
+        return i18nc("@title:group Size", "Big");
+    }
+}
+
+qint64 KFileItemModel::timeGroupId(const QDate &fileDate, const QDate &currentDate)
+{
+    // Except for missing or future dates the id is the Julian day of the first day of the group
+    if (!fileDate.isValid()) {
+        return NoTimeGroup;
+    }
+    if (fileDate > currentDate) {
+        return FutureTimeGroup;
+    }
+
+    const int daysDistance = fileDate.daysTo(currentDate);
+
+    if (currentDate.year() == fileDate.year() && currentDate.month() == fileDate.month()) {
+        if (daysDistance < 7) {
+            // "Today", "Yesterday" and the names of the week days
+            return fileDate.toJulianDay();
+        }
+        const QDate monthStart(currentDate.year(), currentDate.month(), 1);
+        // "One Week Ago", "Two Weeks Ago" and "Three Weeks Ago"
+        for (const int lastDaysDistance : {13, 20, 27}) {
+            if (daysDistance <= lastDaysDistance) {
+                return std::max(monthStart, currentDate.addDays(-lastDaysDistance)).toJulianDay();
+            }
+        }
+        // "Earlier this Month"
+        return monthStart.toJulianDay();
+    }
+
+    const QDate lastMonthDate = currentDate.addMonths(-1);
+    if (lastMonthDate.year() == fileDate.year() && lastMonthDate.month() == fileDate.month()) {
+        if (daysDistance <= 7) {
+            // "Yesterday" and the names of the week days with the month
+            return fileDate.toJulianDay();
+        }
+        const QDate lastMonthStart(lastMonthDate.year(), lastMonthDate.month(), 1);
+        // "One Week Ago", "Two Weeks Ago" and "Three Weeks Ago" with the month
+        for (const int lastDaysDistance : {14, 21, 28}) {
+            if (daysDistance <= lastDaysDistance) {
+                return std::max(lastMonthStart, currentDate.addDays(-lastDaysDistance)).toJulianDay();
+            }
+        }
+        // "Earlier on" the month
+        return lastMonthStart.toJulianDay();
+    }
+
+    return QDate(fileDate.year(), fileDate.month(), 1).toJulianDay();
+}
+
+QDateTime KFileItemModel::groupTime(const ItemData *itemData, RoleType roleType)
+{
+    switch (roleType) {
+    case ModificationTimeRole:
+        return itemData->item.time(KFileItem::ModificationTime);
+    case CreationTimeRole:
+        return itemData->item.time(KFileItem::CreationTime);
+    case AccessTimeRole:
+        return itemData->item.time(KFileItem::AccessTime);
+    case DeletionTimeRole:
+        return itemData->values.value("deletiontime").toDateTime();
+    default:
+        Q_ASSERT_X(false, "KFileItemModel::groupTime", "The role is no time");
+        return QDateTime();
+    }
+}
+
 bool KFileItemModel::lessThan(const ItemData *a, const ItemData *b, const QCollator &collator) const
 {
     int result = 0;
@@ -2796,326 +3006,215 @@ int KFileItemModel::stringCompare(const QString &a, const QString &b, const QCol
     return QString::compare(a, b, Qt::CaseSensitive);
 }
 
-QList<std::pair<int, QVariant>> KFileItemModel::nameRoleGroups() const
+QList<std::pair<int, QVariant>> KFileItemModel::idRoleGroups(RoleType roleType) const
 {
     Q_ASSERT(!m_itemData.isEmpty());
-
-    const int maxIndex = count() - 1;
-    QList<std::pair<int, QVariant>> groups;
-
-    QString groupValue;
-    QChar firstChar;
-    for (int i = 0; i <= maxIndex; ++i) {
-        if (isChildItem(i)) {
-            continue;
-        }
-
-        const QString name = m_itemData.at(i)->item.text();
-
-        // Use the first character of the name as group indication
-        QChar newFirstChar = name.at(0).toUpper();
-        if (newFirstChar == QLatin1Char('~') && name.length() > 1) {
-            newFirstChar = name.at(1).toUpper();
-        }
-
-        if (firstChar != newFirstChar) {
-            QString newGroupValue;
-            if (newFirstChar.isLetter()) {
-                if (m_collator.compare(newFirstChar, QChar(QLatin1Char('A'))) >= 0 && m_collator.compare(newFirstChar, QChar(QLatin1Char('Z'))) <= 0) {
-                    // WARNING! Symbols based on latin 'Z' like 'Z' with acute are treated wrong as non Latin and put in a new group.
-
-                    // Try to find a matching group in the range 'A' to 'Z'.
-                    static std::vector<QChar> lettersAtoZ;
-                    lettersAtoZ.reserve('Z' - 'A' + 1);
-                    if (lettersAtoZ.empty()) {
-                        for (char c = 'A'; c <= 'Z'; ++c) {
-                            lettersAtoZ.push_back(QLatin1Char(c));
-                        }
-                    }
-
-                    auto localeAwareLessThan = [this](QChar c1, QChar c2) -> bool {
-                        return m_collator.compare(c1, c2) < 0;
-                    };
-
-                    std::vector<QChar>::iterator it = std::lower_bound(lettersAtoZ.begin(), lettersAtoZ.end(), newFirstChar, localeAwareLessThan);
-                    if (it != lettersAtoZ.end()) {
-                        if (localeAwareLessThan(newFirstChar, *it)) {
-                            // newFirstChar belongs to the group preceding *it.
-                            // Example: for an umlaut 'A' in the German locale, *it would be 'B' now.
-                            --it;
-                        }
-                        newGroupValue = *it;
-                    }
-
-                } else {
-                    // Symbols from non Latin-based scripts
-                    newGroupValue = newFirstChar;
-                }
-            } else if (newFirstChar >= QLatin1Char('0') && newFirstChar <= QLatin1Char('9')) {
-                // Apply group '0 - 9' for any name that starts with a digit
-                newGroupValue = i18nc("@title:group Groups that start with a digit", "0 - 9");
-            } else {
-                newGroupValue = i18nc("@title:group", "Others");
-            }
-
-            if (newGroupValue != groupValue) {
-                groupValue = newGroupValue;
-                groups.append(std::pair<int, QVariant>(i, newGroupValue));
-            }
-
-            firstChar = newFirstChar;
-        }
-    }
-    return groups;
-}
-
-QList<std::pair<int, QVariant>> KFileItemModel::sizeRoleGroups() const
-{
-    Q_ASSERT(!m_itemData.isEmpty());
-
-    const int maxIndex = count() - 1;
-    QList<std::pair<int, QVariant>> groups;
-
-    QString groupValue;
-    for (int i = 0; i <= maxIndex; ++i) {
-        if (isChildItem(i)) {
-            continue;
-        }
-
-        const KFileItem &item = m_itemData.at(i)->item;
-        KIO::filesize_t fileSize = !item.isNull() ? item.size() : ~0U;
-        QString newGroupValue;
-        if (!item.isNull() && item.isDir()) {
-            if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || m_sortDirsFirst) {
-                newGroupValue = i18nc("@title:group Size", "Folders");
-            } else {
-                fileSize = m_itemData.at(i)->values.value("size").toULongLong();
-            }
-        }
-
-        if (newGroupValue.isEmpty()) {
-            if (fileSize < 5 * 1024 * 1024) { // < 5 MB
-                newGroupValue = i18nc("@title:group Size", "Small");
-            } else if (fileSize < 10 * 1024 * 1024) { // < 10 MB
-                newGroupValue = i18nc("@title:group Size", "Medium");
-            } else {
-                newGroupValue = i18nc("@title:group Size", "Big");
-            }
-        }
-
-        if (newGroupValue != groupValue) {
-            groupValue = newGroupValue;
-            groups.append(std::pair<int, QVariant>(i, newGroupValue));
-        }
-    }
-
-    return groups;
-}
-
-QList<std::pair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<QDateTime(const ItemData *)> &fileTimeCb) const
-{
-    Q_ASSERT(!m_itemData.isEmpty());
-
-    const int maxIndex = count() - 1;
-    QList<std::pair<int, QVariant>> groups;
 
     const QDate currentDate = QDate::currentDate();
 
-    QDate previousFileDate;
-    QString groupValue;
+    const int maxIndex = count() - 1;
+    QList<std::pair<int, QVariant>> groups;
+
+    qint64 previousGroupId = 0;
     for (int i = 0; i <= maxIndex; ++i) {
         if (isChildItem(i)) {
             continue;
         }
 
-        const QLocale locale;
-        const QDateTime fileTime = fileTimeCb(m_itemData.at(i));
-        const QDate fileDate = fileTime.date();
-        if (fileDate == previousFileDate) {
-            // The current item is in the same group as the previous item
+        ItemData *itemData = m_itemData.at(i);
+        if (roleType == RatingRole && itemData->values.isEmpty()) {
+            itemData->values = retrieveData(itemData->item, itemData->parent);
+        }
+        const qint64 itemGroupId = groupIdForItem(itemData, roleType, currentDate, m_collator);
+        if (!groups.isEmpty() && itemGroupId == previousGroupId) {
             continue;
         }
-        previousFileDate = fileDate;
-
-        const int daysDistance = fileDate.daysTo(currentDate);
-
-        QString newGroupValue;
-        if (currentDate.year() == fileDate.year() && currentDate.month() == fileDate.month()) {
-            switch (daysDistance / 7) {
-            case 0:
-                switch (daysDistance) {
-                case 0:
-                    newGroupValue = i18nc("@title:group Date", "Today");
-                    break;
-                case 1:
-                    newGroupValue = i18nc("@title:group Date", "Yesterday");
-                    break;
-                default:
-                    newGroupValue = locale.toString(fileTime, i18nc("@title:group Date: The week day name: dddd", "dddd"));
-                    newGroupValue = i18nc(
-                        "Can be used to script translation of \"dddd\""
-                        "with context @title:group Date",
-                        "%1",
-                        newGroupValue);
-                }
-                break;
-            case 1:
-                newGroupValue = i18nc("@title:group Date", "One Week Ago");
-                break;
-            case 2:
-                newGroupValue = i18nc("@title:group Date", "Two Weeks Ago");
-                break;
-            case 3:
-                newGroupValue = i18nc("@title:group Date", "Three Weeks Ago");
-                break;
-            case 4:
-            case 5:
-                newGroupValue = i18nc("@title:group Date", "Earlier this Month");
-                break;
-            default:
-                Q_ASSERT(false);
-            }
-        } else {
-            const QDate lastMonthDate = currentDate.addMonths(-1);
-            if (lastMonthDate.year() == fileDate.year() && lastMonthDate.month() == fileDate.month()) {
-                if (daysDistance == 1) {
-                    const KLocalizedString format = ki18nc(
-                        "@title:group Date: "
-                        "MMMM is full month name in current locale, and yyyy is "
-                        "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
-                        "part of the text that should not be formatted as a date",
-                        "'Yesterday' (MMMM, yyyy)");
-                    const QString translatedFormat = format.toString();
-                    if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
-                        newGroupValue = locale.toString(fileTime, translatedFormat);
-                        newGroupValue = i18nc(
-                            "Can be used to script translation of "
-                            "\"'Yesterday' (MMMM, yyyy)\" with context @title:group Date",
-                            "%1",
-                            newGroupValue);
-                    } else {
-                        qCWarning(DolphinDebug).nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
-                        const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
-                        newGroupValue = locale.toString(fileTime, untranslatedFormat);
-                    }
-                } else if (daysDistance <= 7) {
-                    newGroupValue = locale.toString(fileTime,
-                                                    i18nc("@title:group Date: "
-                                                          "The week day name: dddd, MMMM is full month name "
-                                                          "in current locale, and yyyy is full year number.",
-                                                          "dddd (MMMM, yyyy)"));
-                    newGroupValue = i18nc(
-                        "Can be used to script translation of "
-                        "\"dddd (MMMM, yyyy)\" with context @title:group Date",
-                        "%1",
-                        newGroupValue);
-                } else if (daysDistance <= 7 * 2) {
-                    const KLocalizedString format = ki18nc(
-                        "@title:group Date: "
-                        "MMMM is full month name in current locale, and yyyy is "
-                        "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
-                        "part of the text that should not be formatted as a date",
-                        "'One Week Ago' (MMMM, yyyy)");
-                    const QString translatedFormat = format.toString();
-                    if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
-                        newGroupValue = locale.toString(fileTime, translatedFormat);
-                        newGroupValue = i18nc(
-                            "Can be used to script translation of "
-                            "\"'One Week Ago' (MMMM, yyyy)\" with context @title:group Date",
-                            "%1",
-                            newGroupValue);
-                    } else {
-                        qCWarning(DolphinDebug).nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
-                        const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
-                        newGroupValue = locale.toString(fileTime, untranslatedFormat);
-                    }
-                } else if (daysDistance <= 7 * 3) {
-                    const KLocalizedString format = ki18nc(
-                        "@title:group Date: "
-                        "MMMM is full month name in current locale, and yyyy is "
-                        "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
-                        "part of the text that should not be formatted as a date",
-                        "'Two Weeks Ago' (MMMM, yyyy)");
-                    const QString translatedFormat = format.toString();
-                    if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
-                        newGroupValue = locale.toString(fileTime, translatedFormat);
-                        newGroupValue = i18nc(
-                            "Can be used to script translation of "
-                            "\"'Two Weeks Ago' (MMMM, yyyy)\" with context @title:group Date",
-                            "%1",
-                            newGroupValue);
-                    } else {
-                        qCWarning(DolphinDebug).nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
-                        const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
-                        newGroupValue = locale.toString(fileTime, untranslatedFormat);
-                    }
-                } else if (daysDistance <= 7 * 4) {
-                    const KLocalizedString format = ki18nc(
-                        "@title:group Date: "
-                        "MMMM is full month name in current locale, and yyyy is "
-                        "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
-                        "part of the text that should not be formatted as a date",
-                        "'Three Weeks Ago' (MMMM, yyyy)");
-                    const QString translatedFormat = format.toString();
-                    if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
-                        newGroupValue = locale.toString(fileTime, translatedFormat);
-                        newGroupValue = i18nc(
-                            "Can be used to script translation of "
-                            "\"'Three Weeks Ago' (MMMM, yyyy)\" with context @title:group Date",
-                            "%1",
-                            newGroupValue);
-                    } else {
-                        qCWarning(DolphinDebug).nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
-                        const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
-                        newGroupValue = locale.toString(fileTime, untranslatedFormat);
-                    }
-                } else {
-                    const KLocalizedString format = ki18nc(
-                        "@title:group Date: "
-                        "MMMM is full month name in current locale, and yyyy is "
-                        "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
-                        "part of the text that should not be formatted as a date",
-                        "'Earlier on' MMMM, yyyy");
-                    const QString translatedFormat = format.toString();
-                    if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
-                        newGroupValue = locale.toString(fileTime, translatedFormat);
-                        newGroupValue = i18nc(
-                            "Can be used to script translation of "
-                            "\"'Earlier on' MMMM, yyyy\" with context @title:group Date",
-                            "%1",
-                            newGroupValue);
-                    } else {
-                        qCWarning(DolphinDebug).nospace()
-                            << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
-                        const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
-                        newGroupValue = locale.toString(fileTime, untranslatedFormat);
-                    }
-                }
-            } else {
-                newGroupValue = locale.toString(fileTime,
-                                                i18nc("@title:group "
-                                                      "The month and year: MMMM is full month name in current locale, "
-                                                      "and yyyy is full year number",
-                                                      "MMMM, yyyy"));
-                newGroupValue = i18nc(
-                    "Can be used to script translation of "
-                    "\"MMMM, yyyy\" with context @title:group Date",
-                    "%1",
-                    newGroupValue);
-            }
-        }
-
-        if (newGroupValue != groupValue) {
-            groupValue = newGroupValue;
-            groups.append(std::pair<int, QVariant>(i, newGroupValue));
-        }
+        previousGroupId = itemGroupId;
+        groups.append(std::pair<int, QVariant>(i, groupNameForItem(itemData, roleType, itemGroupId, currentDate)));
     }
 
     return groups;
+}
+
+QString KFileItemModel::timeGroupName(const QDateTime &fileTime, const QDate &currentDate)
+{
+    const QDate fileDate = fileTime.date();
+    if (!fileDate.isValid()) {
+        return i18nc("@title:group Date", "No Date");
+    }
+    if (fileDate > currentDate) {
+        return i18nc("@title:group Date", "In the Future");
+    }
+
+    const QLocale locale;
+    const int daysDistance = fileDate.daysTo(currentDate);
+
+    QString newGroupValue;
+    if (currentDate.year() == fileDate.year() && currentDate.month() == fileDate.month()) {
+        switch (daysDistance / 7) {
+        case 0:
+            switch (daysDistance) {
+            case 0:
+                newGroupValue = i18nc("@title:group Date", "Today");
+                break;
+            case 1:
+                newGroupValue = i18nc("@title:group Date", "Yesterday");
+                break;
+            default:
+                newGroupValue = locale.toString(fileTime, i18nc("@title:group Date: The week day name: dddd", "dddd"));
+                newGroupValue = i18nc(
+                    "Can be used to script translation of \"dddd\""
+                    "with context @title:group Date",
+                    "%1",
+                    newGroupValue);
+            }
+            break;
+        case 1:
+            newGroupValue = i18nc("@title:group Date", "One Week Ago");
+            break;
+        case 2:
+            newGroupValue = i18nc("@title:group Date", "Two Weeks Ago");
+            break;
+        case 3:
+            newGroupValue = i18nc("@title:group Date", "Three Weeks Ago");
+            break;
+        case 4:
+        case 5:
+            newGroupValue = i18nc("@title:group Date", "Earlier this Month");
+            break;
+        default:
+            Q_ASSERT(false);
+        }
+    } else {
+        const QDate lastMonthDate = currentDate.addMonths(-1);
+        if (lastMonthDate.year() == fileDate.year() && lastMonthDate.month() == fileDate.month()) {
+            if (daysDistance == 1) {
+                const KLocalizedString format = ki18nc(
+                    "@title:group Date: "
+                    "MMMM is full month name in current locale, and yyyy is "
+                    "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
+                    "part of the text that should not be formatted as a date",
+                    "'Yesterday' (MMMM, yyyy)");
+                const QString translatedFormat = format.toString();
+                if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
+                    newGroupValue = locale.toString(fileTime, translatedFormat);
+                    newGroupValue = i18nc(
+                        "Can be used to script translation of "
+                        "\"'Yesterday' (MMMM, yyyy)\" with context @title:group Date",
+                        "%1",
+                        newGroupValue);
+                } else {
+                    qCWarning(DolphinDebug).nospace() << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                    const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
+                    newGroupValue = locale.toString(fileTime, untranslatedFormat);
+                }
+            } else if (daysDistance <= 7) {
+                newGroupValue = locale.toString(fileTime,
+                                                i18nc("@title:group Date: "
+                                                      "The week day name: dddd, MMMM is full month name "
+                                                      "in current locale, and yyyy is full year number.",
+                                                      "dddd (MMMM, yyyy)"));
+                newGroupValue = i18nc(
+                    "Can be used to script translation of "
+                    "\"dddd (MMMM, yyyy)\" with context @title:group Date",
+                    "%1",
+                    newGroupValue);
+            } else if (daysDistance <= 7 * 2) {
+                const KLocalizedString format = ki18nc(
+                    "@title:group Date: "
+                    "MMMM is full month name in current locale, and yyyy is "
+                    "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
+                    "part of the text that should not be formatted as a date",
+                    "'One Week Ago' (MMMM, yyyy)");
+                const QString translatedFormat = format.toString();
+                if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
+                    newGroupValue = locale.toString(fileTime, translatedFormat);
+                    newGroupValue = i18nc(
+                        "Can be used to script translation of "
+                        "\"'One Week Ago' (MMMM, yyyy)\" with context @title:group Date",
+                        "%1",
+                        newGroupValue);
+                } else {
+                    qCWarning(DolphinDebug).nospace() << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                    const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
+                    newGroupValue = locale.toString(fileTime, untranslatedFormat);
+                }
+            } else if (daysDistance <= 7 * 3) {
+                const KLocalizedString format = ki18nc(
+                    "@title:group Date: "
+                    "MMMM is full month name in current locale, and yyyy is "
+                    "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
+                    "part of the text that should not be formatted as a date",
+                    "'Two Weeks Ago' (MMMM, yyyy)");
+                const QString translatedFormat = format.toString();
+                if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
+                    newGroupValue = locale.toString(fileTime, translatedFormat);
+                    newGroupValue = i18nc(
+                        "Can be used to script translation of "
+                        "\"'Two Weeks Ago' (MMMM, yyyy)\" with context @title:group Date",
+                        "%1",
+                        newGroupValue);
+                } else {
+                    qCWarning(DolphinDebug).nospace() << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                    const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
+                    newGroupValue = locale.toString(fileTime, untranslatedFormat);
+                }
+            } else if (daysDistance <= 7 * 4) {
+                const KLocalizedString format = ki18nc(
+                    "@title:group Date: "
+                    "MMMM is full month name in current locale, and yyyy is "
+                    "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
+                    "part of the text that should not be formatted as a date",
+                    "'Three Weeks Ago' (MMMM, yyyy)");
+                const QString translatedFormat = format.toString();
+                if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
+                    newGroupValue = locale.toString(fileTime, translatedFormat);
+                    newGroupValue = i18nc(
+                        "Can be used to script translation of "
+                        "\"'Three Weeks Ago' (MMMM, yyyy)\" with context @title:group Date",
+                        "%1",
+                        newGroupValue);
+                } else {
+                    qCWarning(DolphinDebug).nospace() << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                    const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
+                    newGroupValue = locale.toString(fileTime, untranslatedFormat);
+                }
+            } else {
+                const KLocalizedString format = ki18nc(
+                    "@title:group Date: "
+                    "MMMM is full month name in current locale, and yyyy is "
+                    "full year number. You must keep the ' don't use any fancy \" or « or similar. The ' is not shown to the user, it's there to mark a "
+                    "part of the text that should not be formatted as a date",
+                    "'Earlier on' MMMM, yyyy");
+                const QString translatedFormat = format.toString();
+                if (const int count = translatedFormat.count(QLatin1Char('\'')); count >= 2 && count % 2 == 0) {
+                    newGroupValue = locale.toString(fileTime, translatedFormat);
+                    newGroupValue = i18nc(
+                        "Can be used to script translation of "
+                        "\"'Earlier on' MMMM, yyyy\" with context @title:group Date",
+                        "%1",
+                        newGroupValue);
+                } else {
+                    qCWarning(DolphinDebug).nospace() << "A wrong translation was found: " << translatedFormat << ". Please file a bug report at bugs.kde.org";
+                    const QString untranslatedFormat = format.toString({QLatin1String("en_US")});
+                    newGroupValue = locale.toString(fileTime, untranslatedFormat);
+                }
+            }
+        } else {
+            newGroupValue = locale.toString(fileTime,
+                                            i18nc("@title:group "
+                                                  "The month and year: MMMM is full month name in current locale, "
+                                                  "and yyyy is full year number",
+                                                  "MMMM, yyyy"));
+            newGroupValue = i18nc(
+                "Can be used to script translation of "
+                "\"MMMM, yyyy\" with context @title:group Date",
+                "%1",
+                newGroupValue);
+        }
+    }
+
+    return newGroupValue;
 }
 
 QList<std::pair<int, QVariant>> KFileItemModel::permissionRoleGroups() const
@@ -3181,31 +3280,6 @@ QList<std::pair<int, QVariant>> KFileItemModel::permissionRoleGroups() const
         others = others.isEmpty() ? i18nc("@item:intext Access permission, concatenated", "Forbidden") : others.mid(0, others.length() - 2);
 
         const QString newGroupValue = i18nc("@title:group Files and folders by permissions", "User: %1 | Group: %2 | Others: %3", user, group, others);
-        if (newGroupValue != groupValue) {
-            groupValue = newGroupValue;
-            groups.append(std::pair<int, QVariant>(i, newGroupValue));
-        }
-    }
-
-    return groups;
-}
-
-QList<std::pair<int, QVariant>> KFileItemModel::ratingRoleGroups() const
-{
-    Q_ASSERT(!m_itemData.isEmpty());
-
-    const int maxIndex = count() - 1;
-    QList<std::pair<int, QVariant>> groups;
-
-    int groupValue = -1;
-    for (int i = 0; i <= maxIndex; ++i) {
-        if (isChildItem(i)) {
-            continue;
-        }
-        if (m_itemData.at(i)->values.isEmpty()) {
-            m_itemData[i]->values = retrieveData(m_itemData.at(i)->item, m_itemData.at(i)->parent);
-        }
-        const int newGroupValue = m_itemData.at(i)->values.value("rating", 0).toInt();
         if (newGroupValue != groupValue) {
             groupValue = newGroupValue;
             groups.append(std::pair<int, QVariant>(i, newGroupValue));
