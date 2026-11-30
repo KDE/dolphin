@@ -7,9 +7,11 @@ set( EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR} )
 find_package(Qt6Test CONFIG REQUIRED)
 include(ECMAddTests)
 
-# The tests share one build of the helper that fills a temporary folder.
+# The tests share one build of the helper that fills a temporary folder. Like the tests, it keeps
+# its assertions in release builds.
 add_library(testdir STATIC testdir.cpp)
 target_link_libraries(testdir PUBLIC Qt6::Core)
+target_compile_definitions(testdir PRIVATE QT_FORCE_ASSERTS)
 
 # KItemSetTest
 ecm_add_test(kitemsettest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
