@@ -60,8 +60,20 @@ DolphinColumnsView::DolphinColumnsView(const QUrl &url, QWidget *parent, std::op
 
 DolphinColumnsView::~DolphinColumnsView()
 {
-    // The models of the columns are deleted with them.
-    setBaseModel(m_baseModel);
+    // First release the active column.
+    connectActivePane(nullptr);
+
+    // Second take the columns out for the event filter.
+    m_pendingAutoSelect = nullptr;
+    const QList<DolphinColumnPane *> columns = std::exchange(m_columns, {});
+
+    // Third disconnect and destroy them.
+    for (DolphinColumnPane *pane : columns) {
+        disconnect(pane, nullptr, this, nullptr);
+        disconnect(pane->controller(), nullptr, this, nullptr);
+        disconnect(pane->model(), nullptr, this, nullptr);
+        delete pane;
+    }
 }
 
 void DolphinColumnsView::initColumnsUi()
