@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include <KIO/UDSEntry>
+
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -50,6 +52,8 @@ private Q_SLOTS:
     void insertAndRemoveManyItems();
     void sortManyItemsNaturally_data();
     void sortManyItemsNaturally();
+    void insertAndSortGroupedItems_data();
+    void insertAndSortGroupedItems();
 
 private:
     static KFileItemList createFileItemList(const QStringList &fileNames, const QString &urlPrefix = QLatin1String("file:///"));
@@ -232,6 +236,75 @@ void KFileItemModelBenchmark::sortManyItemsNaturally()
         model.slotCompleted();
         QCOMPARE(model.count(), items.count());
     }
+}
+
+void KFileItemModelBenchmark::insertAndSortGroupedItems_data()
+{
+    QTest::addColumn<QByteArray>("sortRole");
+    QTest::addColumn<QByteArray>("groupRole");
+    QTest::addColumn<bool>("groupedSorting");
+    QTest::addColumn<QStringList>("namePrefixes");
+
+    const QStringList singleGroup{QString()};
+    const QStringList asciiGroups{QStringLiteral("A"), QStringLiteral("B"), QStringLiteral("C"), QStringLiteral("D"), QStringLiteral("E"), QStringLiteral("F")};
+    const QStringList mixedLetters{QStringLiteral("Ä"),
+                                   QStringLiteral("É"),
+                                   QStringLiteral("Ž"),
+                                   QStringLiteral("Я"),
+                                   QStringLiteral("ω"),
+                                   QStringLiteral("ñ")};
+    QTest::newRow("name/ungrouped") << QByteArray("text") << QByteArray() << false << singleGroup;
+    QTest::newRow("name/same-as-sort") << QByteArray("text") << QByteArray() << true << singleGroup;
+    QTest::newRow("name/size-groups") << QByteArray("text") << QByteArray("size") << true << singleGroup;
+    QTest::newRow("name/date-groups") << QByteArray("text") << QByteArray("modificationtime") << true << singleGroup;
+    QTest::newRow("size/ungrouped") << QByteArray("size") << QByteArray() << false << singleGroup;
+    QTest::newRow("size/same-as-sort") << QByteArray("size") << QByteArray() << true << singleGroup;
+    QTest::newRow("size/name-single-group") << QByteArray("size") << QByteArray("text") << true << singleGroup;
+    QTest::newRow("size/name-ascii-groups") << QByteArray("size") << QByteArray("text") << true << asciiGroups;
+    QTest::newRow("size/name-mixed-letters") << QByteArray("size") << QByteArray("text") << true << mixedLetters;
+    QTest::newRow("size/date-groups") << QByteArray("size") << QByteArray("modificationtime") << true << singleGroup;
+}
+
+void KFileItemModelBenchmark::insertAndSortGroupedItems()
+{
+    QFETCH(QByteArray, sortRole);
+    QFETCH(QByteArray, groupRole);
+    QFETCH(bool, groupedSorting);
+    QFETCH(QStringList, namePrefixes);
+
+    const int n = 50000;
+    const qint64 now = QDateTime::currentSecsSinceEpoch();
+    std::mt19937 generator(0);
+    KFileItemList items;
+    items.reserve(n);
+    for (int i = 0; i < n; ++i) {
+        KIO::UDSEntry entry;
+        const QString name = QStringLiteral("Report %1.%2 of %3.txt").arg(i % 977).arg(i % 31).arg(n - i);
+        entry.fastInsert(KIO::UDSEntry::UDS_NAME, namePrefixes.at(i % namePrefixes.count()) + name);
+        entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, 0100000); // A regular file
+        entry.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0644);
+        entry.fastInsert(KIO::UDSEntry::UDS_SIZE, generator() % (20 * 1024 * 1024));
+        entry.fastInsert(KIO::UDSEntry::UDS_MODIFICATION_TIME, now - generator() % (400 * 24 * 3600));
+        items << KFileItem(entry, QUrl::fromLocalFile(QStringLiteral("/benchmark/")), false, true);
+    }
+
+    KFileItemModel model;
+    model.m_naturalSorting = true;
+    model.m_collator.setLocale(QLocale(QLocale::English, QLocale::UnitedStates));
+    model.m_collator.setCaseSensitivity(Qt::CaseInsensitive);
+    model.setRoles({"text"});
+    model.setSortRole(sortRole);
+    model.setGroupedSorting(groupedSorting);
+    model.setGroupRole(groupRole);
+
+    QBENCHMARK {
+        model.slotClear();
+        model.slotItemsAdded(model.directory(), items);
+        model.slotCompleted();
+        QCOMPARE(model.count(), items.count());
+    }
+
+    QVERIFY(model.isConsistent());
 }
 
 KFileItemList KFileItemModelBenchmark::createFileItemList(const QStringList &fileNames, const QString &prefix)
