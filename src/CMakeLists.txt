@@ -309,7 +309,6 @@ target_sources(dolphinstatic PRIVATE
     dolphinurlnavigatorscontroller.cpp
     trash/dolphintrash.cpp
     filterbar/filterbar.cpp
-    kitemviews/kfileitemlisttostring.cpp
     panels/places/placespanel.cpp
     panels/panel.cpp
     panels/folders/foldersitemlistwidget.cpp
@@ -326,7 +325,6 @@ target_sources(dolphinstatic PRIVATE
     search/selectors/minimumratingselector.cpp
     search/selectors/tagsselector.cpp
     search/widgetmenu.cpp
-    selectionmode/actiontexthelper.cpp
     selectionmode/actionwithwidget.cpp
     selectionmode/backgroundcolorhelper.cpp
     selectionmode/bottombar.cpp
@@ -345,7 +343,6 @@ target_sources(dolphinstatic PRIVATE
     settings/trash/trashsettingspage.cpp
     settings/viewmodes/dolphinfontrequester.cpp
     settings/viewmodes/viewsettingspage.cpp
-    settings/viewmodes/viewmodesettings.cpp
     settings/viewmodes/viewsettingstab.cpp
     settings/viewmodes/contentdisplaytab.cpp
     settings/viewmodes/generalviewsettingspage.cpp
@@ -355,7 +352,6 @@ target_sources(dolphinstatic PRIVATE
     statusbar/mountpointobservercache.cpp
     statusbar/spaceinfoobserver.cpp
     statusbar/statusbarspaceinfo.cpp
-    views/zoomlevelinfo.cpp
     dolphindebug.cpp
     global.cpp
     dolphin.qrc
@@ -379,7 +375,6 @@ target_sources(dolphinstatic PRIVATE
     dolphinurlnavigatorscontroller.h
     trash/dolphintrash.h
     filterbar/filterbar.h
-    kitemviews/kfileitemlisttostring.h
     panels/places/placespanel.h
     panels/panel.h
     panels/folders/foldersitemlistwidget.h
@@ -396,7 +391,6 @@ target_sources(dolphinstatic PRIVATE
     search/selectors/minimumratingselector.h
     search/selectors/tagsselector.h
     search/widgetmenu.h
-    selectionmode/actiontexthelper.h
     selectionmode/actionwithwidget.h
     selectionmode/backgroundcolorhelper.h
     selectionmode/bottombar.h
@@ -415,7 +409,6 @@ target_sources(dolphinstatic PRIVATE
     settings/trash/trashsettingspage.h
     settings/viewmodes/dolphinfontrequester.h
     settings/viewmodes/viewsettingspage.h
-    settings/viewmodes/viewmodesettings.h
     settings/viewmodes/viewsettingstab.h
     settings/viewmodes/contentdisplaytab.h
     settings/viewmodes/generalviewsettingspage.h
@@ -425,7 +418,6 @@ target_sources(dolphinstatic PRIVATE
     statusbar/mountpointobservercache.h
     statusbar/spaceinfoobserver.h
     statusbar/statusbarspaceinfo.h
-    views/zoomlevelinfo.h
     dolphindebug.h
     global.h
 )
@@ -571,15 +563,11 @@ if(NOT WIN32)
     target_sources(kcm_dolphinviewmodes PRIVATE
         settings/kcm/kcmdolphinviewmodes.cpp
         settings/viewmodes/dolphinfontrequester.cpp
-        settings/viewmodes/viewmodesettings.cpp
         settings/viewmodes/viewsettingstab.cpp
         settings/settingspagebase.cpp
-        views/zoomlevelinfo.cpp
         settings/kcm/kcmdolphinviewmodes.h
         settings/viewmodes/dolphinfontrequester.h
-        settings/viewmodes/viewmodesettings.h
-        settings/viewmodes/viewsettingstab.h
-        views/zoomlevelinfo.h)
+        settings/viewmodes/viewsettingstab.h)
 
     target_sources(kcm_dolphingeneral PRIVATE
         settings/kcm/kcmdolphingeneral.cpp
@@ -589,11 +577,8 @@ if(NOT WIN32)
         settings/interface/confirmationssettingspage.cpp
         settings/settingspagebase.cpp
         settings/servicemodel.cpp
-        dolphin_generalsettings.cpp
         dolphindebug.cpp
         dolphinmainwindowinterface.cpp
-        views/viewproperties.cpp
-        dolphin_directoryviewpropertysettings.cpp
         global.cpp
         settings/kcm/kcmdolphingeneral.h
         settings/interface/folderstabssettingspage.h
@@ -602,11 +587,8 @@ if(NOT WIN32)
         settings/interface/confirmationssettingspage.h
         settings/settingspagebase.h
         settings/servicemodel.h
-        dolphin_generalsettings.h
         dolphindebug.h
         dolphinmainwindowinterface.h
-        views/viewproperties.h
-        dolphin_directoryviewpropertysettings.h
         global.h
     )
 

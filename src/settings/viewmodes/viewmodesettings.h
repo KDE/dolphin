@@ -7,6 +7,7 @@
 #ifndef VIEWMODESETTINGS_H
 #define VIEWMODESETTINGS_H
 
+#include "dolphin_export.h"
 #include "kitemviews/kstandarditemlistview.h"
 #include "views/dolphinview.h"
 #include "viewsettingstab.h"
@@ -22,7 +23,7 @@ class IconsModeSettings;
  * @short Helper class for accessing similar properties of IconsModeSettings,
  *        CompactModeSettings and DetailsModeSettings.
  */
-class ViewModeSettings
+class DOLPHIN_EXPORT ViewModeSettings
 {
 public:
     explicit ViewModeSettings(DolphinView::Mode mode);

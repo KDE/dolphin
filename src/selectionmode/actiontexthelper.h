@@ -8,6 +8,8 @@
 #ifndef ACTIONTEXTHELPER_H
 #define ACTIONTEXTHELPER_H
 
+#include "dolphin_export.h"
+
 #include <QAction>
 #include <QPointer>
 #include <QString>
@@ -23,7 +25,7 @@ namespace SelectionMode
  * selected but when no items are selected it can read "Copy…" since triggering it will enter selection
  * mode and ask users to select the files they want to copy first.
  */
-class ActionTextHelper : QObject
+class DOLPHIN_EXPORT ActionTextHelper : QObject
 {
 public:
     explicit ActionTextHelper(QObject *parent);

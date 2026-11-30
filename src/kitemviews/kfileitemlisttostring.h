@@ -8,6 +8,8 @@
 #ifndef KFILEITEMLISTTOSTRING_H
 #define KFILEITEMLISTTOSTRING_H
 
+#include "dolphin_export.h"
+
 class KFileItemList;
 class QFontMetrics;
 class QString;
@@ -53,6 +55,9 @@ enum ItemsState {
  *          while being as specific as possible.
  */
 // clang-format on
-QString fileItemListToString(KFileItemList items, int maximumTextWidth, const QFontMetrics &fontMetrics, ItemsState itemsState = ItemsState::None);
+DOLPHIN_EXPORT QString fileItemListToString(KFileItemList items,
+                                            int maximumTextWidth,
+                                            const QFontMetrics &fontMetrics,
+                                            ItemsState itemsState = ItemsState::None);
 
 #endif // KFILEITEMLISTTOSTRING_H
