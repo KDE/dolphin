@@ -209,6 +209,20 @@ ecm_add_test(movetonewfolderitemactiontest.cpp ../itemactions/movetonewfolderite
 TEST_NAME movetonewfolderitemactiontest
 LINK_LIBRARIES Qt6::Test KF6::I18n KF6::KIOCore KF6::KIOWidgets KF6::KIOFileWidgets)
 
+# The tests that ecm_add_test() builds share their flags, QT_FORCE_ASSERTS among them, so they
+# reuse the precompiled headers of one of them.
+target_precompile_headers(kitemsettest PRIVATE ${DOLPHIN_PRECOMPILED_HEADERS} <QSignalSpy> <QTest>)
+get_property(dolphin_tests DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(dolphin_test ${dolphin_tests})
+    get_target_property(dolphin_test_libraries ${dolphin_test} LINK_LIBRARIES)
+    get_target_property(dolphin_test_definitions ${dolphin_test} COMPILE_DEFINITIONS)
+    if(NOT dolphin_test STREQUAL "kitemsettest"
+            AND "dolphinprivate" IN_LIST dolphin_test_libraries
+            AND "QT_FORCE_ASSERTS" IN_LIST dolphin_test_definitions)
+        target_precompile_headers(${dolphin_test} REUSE_FROM kitemsettest)
+    endif()
+endforeach()
+
 # The Windows CI has no desktop, so a window of the windows platform is never exposed there.
 if(WIN32)
     set_property(TEST dolphinitemlistviewtest dolphinviewtest kitemlistroleeditortest folderspaneltest dolphincolumnsviewtest

@@ -254,6 +254,38 @@ if(HAVE_BALOO)
     )
 endif()
 
+# The Qt and KDE Frameworks headers that most of Dolphin includes. Each family of targets that
+# compiles with the same flags parses them once, in the precompiled header of one of its targets.
+set(DOLPHIN_PRECOMPILED_HEADERS
+    <QAction>
+    <QApplication>
+    <QHash>
+    <QLabel>
+    <QList>
+    <QMenu>
+    <QObject>
+    <QPainter>
+    <QPointer>
+    <QString>
+    <QStyle>
+    <QTimer>
+    <QUrl>
+    <QVBoxLayout>
+    <QWidget>
+    <KConfigGroup>
+    <KFileItem>
+    <KLocalizedString>
+    <KSharedConfig>
+)
+# GCC uses a precompiled header only where every macro of its build is defined, so this target
+# builds the one of the position-independent targets without any macro of its own.
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/dolphinprecompiledheaders.cpp "")
+add_library(dolphinprecompiledheaders OBJECT ${CMAKE_CURRENT_BINARY_DIR}/dolphinprecompiledheaders.cpp)
+set_target_properties(dolphinprecompiledheaders PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(dolphinprecompiledheaders PRIVATE Qt6::Widgets KF6::ConfigCore KF6::I18n KF6::KIOCore)
+target_precompile_headers(dolphinprecompiledheaders PRIVATE ${DOLPHIN_PRECOMPILED_HEADERS})
+target_precompile_headers(dolphinprivate REUSE_FROM dolphinprecompiledheaders)
+
 set_target_properties(dolphinprivate PROPERTIES
     VERSION ${DOLPHINPRIVATE_VERSION}
     SOVERSION ${DOLPHINPRIVATE_SOVERSION}
@@ -280,6 +312,7 @@ target_sources(dolphinpart PRIVATE
 target_link_libraries(dolphinpart
     dolphinprivate
 )
+target_precompile_headers(dolphinpart REUSE_FROM dolphinprecompiledheaders)
 
 install(TARGETS dolphinpart DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/parts)
 install(FILES dolphinpartactions.desktop DESTINATION "${KDE_INSTALL_DATADIR}/dolphin/")
@@ -492,6 +525,9 @@ target_sources(dolphinsettingsshared PRIVATE
 target_link_libraries(dolphinsettingsshared PUBLIC
     dolphinprivate
 )
+target_precompile_headers(dolphinsettingsshared REUSE_FROM dolphinprecompiledheaders)
+
+target_precompile_headers(dolphinstatic PRIVATE ${DOLPHIN_PRECOMPILED_HEADERS})
 
 target_link_libraries(dolphinstatic
     dolphinprivate
@@ -551,6 +587,7 @@ target_link_libraries(dolphin
     dolphinstatic
     KF6::Crash
 )
+target_precompile_headers(dolphin REUSE_FROM dolphinstatic)
 
 if (HAVE_X11)
     target_link_libraries(dolphin PRIVATE Qt::GuiPrivate)
@@ -588,6 +625,8 @@ if(NOT WIN32)
 
     target_link_libraries(kcm_dolphinviewmodes dolphinprivate dolphinsettingsshared)
     target_link_libraries(kcm_dolphingeneral dolphinprivate dolphinsettingsshared)
+    target_precompile_headers(kcm_dolphinviewmodes REUSE_FROM dolphinprecompiledheaders)
+    target_precompile_headers(kcm_dolphingeneral REUSE_FROM dolphinprecompiledheaders)
 
     install( FILES org.kde.dolphin.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR} )
 
