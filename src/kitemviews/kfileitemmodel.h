@@ -392,6 +392,8 @@ private:
         KFileItem item;
         SmallHash values;
         ItemData *parent = nullptr;
+        qint64 groupId = 0;
+        int groupRank = 0;
     };
 
     enum RemoveItemsBehavior {
@@ -417,6 +419,8 @@ private:
      * sort role data is stored in 'values'.
      */
     void prepareItemsForSorting(const QList<ItemData *> &itemDataList);
+
+    void prepareItemsForRole(const QList<ItemData *> &itemDataList, RoleType roleType);
 
     static int expandedParentsCount(const ItemData *data);
 
@@ -465,15 +469,14 @@ private:
      */
     bool lessThan(const ItemData *a, const ItemData *b, const QCollator &collator) const;
 
-    QString groupKeyForItem(const ItemData *item, const QByteArray &role) const;
-
     static bool isTimeRole(RoleType roleType);
 
     static bool hasGroupId(RoleType roleType);
 
     /**
      * @return The group of \a itemData for \a roleType. Equal ids mean the same group,
-     *         and the ids sort like the groups. Date groups are relative to \a currentDate.
+     *         and the ids sort like the groups except for name groups, which use the collator.
+     *         Date groups are relative to \a currentDate.
      */
     qint64 groupIdForItem(const ItemData *itemData, RoleType roleType, const QDate &currentDate, const QCollator &collator) const;
 
@@ -487,11 +490,17 @@ private:
     static QString timeGroupName(const QDateTime &fileTime, const QDate &currentDate);
     static QDateTime groupTime(const ItemData *itemData, RoleType roleType);
 
+    void updateGroupCompareRole();
+
+    void scheduleGroupDateUpdate();
+
+    void updateGroupIds(const QList<ItemData *>::iterator &begin, const QList<ItemData *>::iterator &end);
+
     /**
      * Sorts the items between \a begin and \a end using the comparison
      * function lessThan().
      */
-    void sort(const QList<ItemData *>::iterator &begin, const QList<ItemData *>::iterator &end) const;
+    void sort(const QList<ItemData *>::iterator &begin, const QList<ItemData *>::iterator &end);
 
     /**
      * Helper method for lessThan() and expandedParentsCountCompare(): Compares
@@ -594,6 +603,10 @@ private:
     bool m_sortHiddenLast;
 
     RoleType m_sortRole;
+    // The group role lessThan() orders by before the sort role, or NoRole
+    RoleType m_groupCompareRole;
+    QDate m_groupDate;
+    QHash<qint64, int> m_nameGroupRanks;
     int m_sortingProgressPercent; // Value of directorySortingProgress() signal
     QSet<QByteArray> m_roles;
 
@@ -612,6 +625,7 @@ private:
 
     QTimer *m_maximumUpdateIntervalTimer;
     QTimer *m_resortAllItemsTimer;
+    QTimer *m_groupDateTimer;
     QList<ItemData *> m_pendingItemsToInsert;
 
     // Cache for KFileItemModel::groups()

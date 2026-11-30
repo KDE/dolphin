@@ -5,20 +5,31 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include <QFile>
 #include <QMimeData>
 #include <QRandomGenerator>
 #include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
+#include <QTimeZone>
 #include <QTimer>
 
+#include <algorithm>
+#include <cerrno>
+#include <cstring>
 #include <limits>
+
+#ifdef Q_OS_UNIX
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
 
 #include <KConfig>
 #include <KConfigGroup>
 #include <KDirLister>
 #include <KIO/SimpleJob>
+#include <KIO/UDSEntry>
 
 #include <KFileMetaData/UserMetaData>
 
@@ -57,6 +68,27 @@ struct GroupingItem {
     bool isDir = false;
 };
 
+using GroupingItems = QList<GroupingItem>;
+using ItemGroups = QList<std::pair<int, QVariant>>;
+
+enum class GroupingUpdate {
+    Refresh,
+    Insert,
+    RefreshAndRemove,
+};
+
+enum class GroupingConfigurationChange {
+    GroupRole,
+    SortRoleDeferred,
+    EnableGrouping,
+};
+
+Q_DECLARE_METATYPE(GroupingItem)
+Q_DECLARE_METATYPE(GroupingItems)
+Q_DECLARE_METATYPE(ItemGroups)
+Q_DECLARE_METATYPE(GroupingUpdate)
+Q_DECLARE_METATYPE(GroupingConfigurationChange)
+
 namespace
 {
 KFileItem groupingItem(const GroupingItem &item, const QUrl &parent = QUrl(QStringLiteral("file:///grouping/")))
@@ -79,6 +111,10 @@ KFileItem groupingItem(const GroupingItem &item, const QUrl &parent = QUrl(QStri
     return KFileItem(entry, parent, false, true);
 }
 
+QString monthGroupName(const QDate &date)
+{
+    return QLocale().toString(date, QStringLiteral("MMMM, yyyy"));
+}
 }
 
 class KFileItemModelTest : public QObject
@@ -138,6 +174,8 @@ private Q_SLOTS:
     void testNameRoleGroupsWithExpandedItems();
     void testRatingRoleGroups();
     void testLoadingDirectoryWithRatings();
+    void testGroupRoleChangeDuringItemsChanged_data();
+    void testGroupRoleChangeDuringItemsChanged();
     void testGroupRoleFallsBackToSortRole();
     void testGroupRoleIndependentFromSortRole();
     void testGroupRoleNotResetBySortRoleChange();
@@ -147,14 +185,47 @@ private Q_SLOTS:
     void testNameGroups();
     void testNameGroupOrdering_data();
     void testNameGroupOrdering();
+    void testLocalizedNameGroupOrdering_data();
+    void testLocalizedNameGroupOrdering();
+    void testEquivalentNameGroups_data();
+    void testEquivalentNameGroups();
+    void testSupplementaryNameGroupsSameAsSort_data();
+    void testSupplementaryNameGroupsSameAsSort();
     void testSizeGroups_data();
     void testSizeGroups();
     void testTimeGroups_data();
     void testTimeGroups();
+    void testMissingTimeGroupedSorting_data();
+    void testMissingTimeGroupedSorting();
     void testFutureTimeGroups_data();
     void testFutureTimeGroups();
+    void testFutureGroupedSorting_data();
+    void testFutureGroupedSorting();
     void testTimeGroupConsistency_data();
     void testTimeGroupConsistency();
+    void testGroupedSorting_data();
+    void testGroupedSorting();
+    void testPermissionGroups_data();
+    void testPermissionGroups();
+    void testGroupMembershipChanges_data();
+    void testGroupMembershipChanges();
+    void testGroupingConfigurationChanges_data();
+    void testGroupingConfigurationChanges();
+    void testDeferredGroupingChanges();
+    void testGroupDataPreparedWhenEnabled_data();
+    void testGroupDataPreparedWhenEnabled();
+    void testNameGroupRanksAfterUpdates_data();
+    void testNameGroupRanksAfterUpdates();
+    void testGroupDateTimerLifecycle();
+    void testGroupDateTimerTimeout_data();
+    void testGroupDateTimerTimeout();
+    void testDateGroupsAtMidnight_data();
+    void testDateGroupsAtMidnight();
+    void testDateGroupsMergeAtMidnight();
+    void testDateGroupsDuringUpdates_data();
+    void testDateGroupsDuringUpdates();
+    void testSortingCompletion_data();
+    void testSortingCompletion();
     void testInconsistentModel();
     void testChangeRolesForFilteredItems();
     void testChangeSortRoleWhileFiltering();
@@ -170,6 +241,8 @@ private Q_SLOTS:
 private:
     [[nodiscard]] QStringList itemsInModel() const;
     [[nodiscard]] static QUrl subDir(QUrl parent, const QString &relativePath);
+    void insertGroupingItems(const GroupingItems &items);
+    void setGroupingSnapshot(const QDate &date, bool cacheHeaders = true);
 
 private:
     KFileItemModel *m_model;
@@ -2647,6 +2720,93 @@ void KFileItemModelTest::testLoadingDirectoryWithRatings()
     QCOMPARE(itemsInModel().mid(0, 2), (QStringList() << "e.txt" << "b.txt"));
 }
 
+void KFileItemModelTest::testGroupRoleChangeDuringItemsChanged_data()
+{
+    QTest::addColumn<QByteArray>("role");
+    QTest::addColumn<bool>("previousIndependentGroup");
+    QTest::addColumn<Qt::SortOrder>("order");
+    for (const QByteArray &role : {QByteArray("rating"), QByteArray("deletiontime")}) {
+        for (const bool independent : {false, true}) {
+            for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+                const QString previous = independent ? QStringLiteral("/from-size/") : QStringLiteral("/from-same-as-sort/");
+                const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+                QTest::newRow(qPrintable(QString::fromLatin1(role) + previous + direction)) << role << independent << order;
+            }
+        }
+    }
+}
+
+void KFileItemModelTest::testGroupRoleChangeDuringItemsChanged()
+{
+    QFETCH(QByteArray, role);
+    QFETCH(bool, previousIndependentGroup);
+    QFETCH(Qt::SortOrder, order);
+    const bool rating = role == "rating";
+    if (rating) {
+        m_testDir->createFiles({"a.txt", "b.txt"});
+        KFileMetaData::UserMetaData highRating(m_testDir->path() + "/a.txt");
+        KFileMetaData::UserMetaData lowRating(m_testDir->path() + "/b.txt");
+        if (!highRating.isSupported() || !lowRating.isSupported()) {
+            QSKIP("The test filesystem does not support user metadata.");
+        }
+        if (highRating.setRating(8) != KFileMetaData::UserMetaData::NoError || lowRating.setRating(2) != KFileMetaData::UserMetaData::NoError) {
+            QSKIP("Ratings cannot be stored on the test filesystem.");
+        }
+        if (highRating.rating() != 8 || lowRating.rating() != 2) {
+            QSKIP("Stored ratings cannot be read back on the test filesystem.");
+        }
+    }
+
+    m_model->setSortOrder(order);
+    if (previousIndependentGroup) {
+        m_model->setGroupRole("size");
+    }
+    m_model->setGroupedSorting(true);
+    const QUrl parent = rating ? m_testDir->url() : QUrl(QStringLiteral("trash:/"));
+    const QDate newerDate(2020, 3, 20);
+    const QDate olderDate(2019, 1, 10);
+    const KFileItemList items{groupingItem({QStringLiteral("a.txt"), 20, newerDate}, parent), groupingItem({QStringLiteral("b.txt"), 10, olderDate}, parent)};
+    m_model->slotItemsAdded(m_model->directory(), items);
+    m_model->slotCompleted();
+    QVERIFY(!m_model->roles().contains(role));
+    QCOMPARE(m_model->count(), 2);
+    for (int i = 0; i < m_model->count(); ++i) {
+        QVERIFY(!m_model->data(i).contains(role));
+    }
+    // Cache the old headers as well as the old role data before switching groups.
+    QVERIFY(!m_model->groups().isEmpty());
+    const QStringList previousItems = itemsInModel();
+    const QVariant newerValue = rating ? QVariant(8) : QVariant(QDateTime(newerDate, QTime(12, 0)));
+    const QVariant olderValue = rating ? QVariant(2) : QVariant(QDateTime(olderDate, QTime(12, 0)));
+    const QVariant newerHeader = rating ? QVariant(8) : QVariant(monthGroupName(newerDate));
+    const QVariant olderHeader = rating ? QVariant(2) : QVariant(monthGroupName(olderDate));
+    const bool ascending = order == Qt::AscendingOrder;
+    const QVariantList expectedValues = ascending ? QVariantList{newerValue, olderValue} : QVariantList{olderValue, newerValue};
+    const ItemGroups expectedDuringChange = ascending ? ItemGroups{{0, newerHeader}, {1, olderHeader}} : ItemGroups{{0, olderHeader}, {1, newerHeader}};
+    QList<ItemGroups> observedGroups;
+    QList<QVariantList> observedValues;
+    QList<QStringList> observedItems;
+    const auto connection = connect(m_model, &KFileItemModel::itemsChanged, this, [&](const KItemRangeList &, const QSet<QByteArray> &roles) {
+        if (roles.contains(role)) {
+            observedValues.append({m_model->data(0).value(role), m_model->data(1).value(role)});
+            observedGroups.append(m_model->groups());
+            observedItems.append(itemsInModel());
+        }
+    });
+    const auto disconnectObserver = qScopeGuard([connection]() {
+        disconnect(connection);
+    });
+    m_model->setGroupRole(role);
+    // Check the synchronous callback, not just the state after setGroupRole() returns.
+    QCOMPARE(observedGroups.count(), 1);
+    QCOMPARE(observedValues.first(), expectedValues);
+    QCOMPARE(observedItems.first(), previousItems);
+    QCOMPARE(observedGroups.first(), expectedDuringChange);
+    QCOMPARE(itemsInModel(), (QStringList{"b.txt", "a.txt"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, olderHeader}, {1, newerHeader}}));
+    QVERIFY(m_model->isConsistent());
+}
+
 void KFileItemModelTest::testInconsistentModel()
 {
     QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
@@ -3395,6 +3555,27 @@ void KFileItemModelTest::testResortAfterChangingGroupedSorting()
     QCOMPARE(itemsInModel(), groupedByName);
 }
 
+void KFileItemModelTest::insertGroupingItems(const GroupingItems &items)
+{
+    const QUrl parent = m_model->groupRole() == "deletiontime" ? QUrl(QStringLiteral("trash:/")) : QUrl(QStringLiteral("file:///grouping/"));
+    KFileItemList fileItems;
+    for (const GroupingItem &item : items) {
+        fileItems.append(groupingItem(item, parent));
+    }
+    m_model->slotItemsAdded(m_model->directory(), fileItems);
+    m_model->slotCompleted();
+}
+
+void KFileItemModelTest::setGroupingSnapshot(const QDate &date, bool cacheHeaders)
+{
+    m_model->m_groupDate = date;
+    m_model->updateGroupIds(m_model->m_itemData.begin(), m_model->m_itemData.end());
+    m_model->m_groups.clear();
+    if (cacheHeaders && m_model->count() > 0) {
+        m_model->m_groups = m_model->idRoleGroups(m_model->typeForRole(m_model->groupRole()));
+    }
+}
+
 void KFileItemModelTest::testNameGroups_data()
 {
     QTest::addColumn<QLocale>("locale");
@@ -3485,6 +3666,167 @@ void KFileItemModelTest::testNameGroupOrdering()
     }
 }
 
+void KFileItemModelTest::testLocalizedNameGroupOrdering_data()
+{
+    QTest::addColumn<QLocale>("locale");
+    QTest::addColumn<QStringList>("letters");
+    QTest::addColumn<Qt::SortOrder>("order");
+    for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+        const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+        QTest::newRow(qPrintable(QStringLiteral("lithuanian/") + direction))
+            << QLocale(QStringLiteral("lt_LT")) << QStringList{QStringLiteral("Y"), QStringLiteral("J")} << order;
+        QTest::newRow(qPrintable(QStringLiteral("russian/") + direction))
+            << QLocale(QStringLiteral("ru_RU")) << QStringList{QStringLiteral("Е"), QStringLiteral("Ё")} << order;
+        QTest::newRow(qPrintable(QStringLiteral("swedish/") + direction))
+            << QLocale(QStringLiteral("sv_SE")) << QStringList{QStringLiteral("Å"), QStringLiteral("Ä")} << order;
+        QTest::newRow(qPrintable(QStringLiteral("chinese/") + direction))
+            << QLocale(QStringLiteral("zh_CN")) << QStringList{QStringLiteral("丁"), QStringLiteral("一")} << order;
+
+        const QLocale chinese(QStringLiteral("zh_CN"));
+        const QCollator collator(chinese);
+        QStringList mixedCjk{QStringLiteral("中"), QStringLiteral("\U00020000")};
+        std::stable_sort(mixedCjk.begin(), mixedCjk.end(), [&collator](const QString &left, const QString &right) {
+            return collator.compare(left, right) < 0;
+        });
+        QTest::newRow(qPrintable(QStringLiteral("chinese-supplementary/") + direction)) << chinese << mixedCjk << order;
+    }
+}
+
+void KFileItemModelTest::testLocalizedNameGroupOrdering()
+{
+    QFETCH(QLocale, locale);
+    QFETCH(QStringList, letters);
+    QFETCH(Qt::SortOrder, order);
+    m_model->m_collator.setLocale(locale);
+    m_model->m_naturalSorting = true;
+    m_model->setSortRole("size");
+    m_model->setGroupRole("text");
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+
+    GroupingItems items{{QStringLiteral("_notes"), 1}, {QStringLiteral("3d"), 100}};
+    QStringList expectedItems{QStringLiteral("_notes"), QStringLiteral("3d")};
+    ItemGroups expectedGroups{{0, QStringLiteral("Others")}, {1, QStringLiteral("0 - 9")}};
+    for (const QString &letter : letters) {
+        const QString small = letter + QStringLiteral("-small");
+        const QString big = letter + QStringLiteral("-big");
+        // Sizes also oppose the group order, so they must only order members of each group.
+        const qint64 size = 100 - items.count();
+        items.append({small, size});
+        items.append({big, size + 1});
+        expectedGroups.append({expectedItems.count(), letter});
+        expectedItems.append(order == Qt::AscendingOrder ? QStringList{small, big} : QStringList{big, small});
+    }
+
+    insertGroupingItems(items);
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+
+    const QString inserted = letters.first() + QStringLiteral("-inserted");
+    insertGroupingItems({{inserted, 200}});
+    expectedItems.insert(order == Qt::AscendingOrder ? 4 : 2, inserted);
+    ++expectedGroups.last().first;
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testEquivalentNameGroups_data()
+{
+    QTest::addColumn<QByteArray>("sortRole");
+    QTest::addColumn<Qt::SortOrder>("order");
+    for (const QByteArray &role : {QByteArray("text"), QByteArray("size")}) {
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/ascending"))) << role << Qt::AscendingOrder;
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/descending"))) << role << Qt::DescendingOrder;
+    }
+}
+
+void KFileItemModelTest::testEquivalentNameGroups()
+{
+    QFETCH(QByteArray, sortRole);
+    QFETCH(Qt::SortOrder, order);
+    m_model->m_collator.setLocale(QLocale(QStringLiteral("de_DE")));
+    m_model->m_collator.setCaseSensitivity(Qt::CaseInsensitive);
+    m_model->m_naturalSorting = true;
+    m_model->setSortRole(sortRole);
+    m_model->setGroupRole("text");
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+
+    const QString plainA = QStringLiteral("Apple-4");
+    const QString boldA = QStringLiteral("\U0001D400pple-1");
+    const QString umlautA = QStringLiteral("Äpple-3");
+    const QString fullwidthA = QStringLiteral("Ａpple-2");
+    const QString plainB = QStringLiteral("Banana-6");
+    const QString boldB = QStringLiteral("\U0001D401anana-5");
+    // Within each group, sizes oppose the natural filename order.
+    insertGroupingItems({{plainA, 10}, {boldA, 40}, {umlautA, 20}, {fullwidthA, 30}, {plainB, 50}, {boldB, 60}});
+
+    QStringList expectedItems;
+    ItemGroups expectedGroups{{0, QStringLiteral("A")}, {4, QStringLiteral("B")}};
+    if (sortRole == "size") {
+        expectedItems = order == Qt::AscendingOrder ? QStringList{plainA, umlautA, fullwidthA, boldA, plainB, boldB}
+                                                    : QStringList{boldA, fullwidthA, umlautA, plainA, boldB, plainB};
+    } else if (order == Qt::AscendingOrder) {
+        expectedItems = {boldA, fullwidthA, umlautA, plainA, boldB, plainB};
+    } else {
+        expectedItems = {plainB, boldB, plainA, umlautA, fullwidthA, boldA};
+        expectedGroups = {{0, QStringLiteral("B")}, {2, QStringLiteral("A")}};
+    }
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+
+    if (sortRole == "size") {
+        const QString inserted = QStringLiteral("~\U0001D400pple-new");
+        insertGroupingItems({{inserted, 25}});
+        expectedItems.insert(2, inserted);
+        ++expectedGroups.last().first;
+        QCOMPARE(itemsInModel(), expectedItems);
+        QCOMPARE(m_model->groups(), expectedGroups);
+        QVERIFY(m_model->isConsistent());
+    }
+}
+
+void KFileItemModelTest::testSupplementaryNameGroupsSameAsSort_data()
+{
+    QTest::addColumn<Qt::SortOrder>("order");
+    QTest::newRow("ascending") << Qt::AscendingOrder;
+    QTest::newRow("descending") << Qt::DescendingOrder;
+}
+
+void KFileItemModelTest::testSupplementaryNameGroupsSameAsSort()
+{
+    QFETCH(Qt::SortOrder, order);
+    const QCollator collator(QLocale(QStringLiteral("zh_CN")));
+    m_model->m_collator = collator;
+    m_model->m_naturalSorting = true;
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+
+    QStringList letters{QStringLiteral("\U00020001"), QStringLiteral("中"), QStringLiteral("\U00020000")};
+    GroupingItems items;
+    for (const QString &letter : letters) {
+        items.append({letter + QStringLiteral("-file")});
+    }
+    std::stable_sort(letters.begin(), letters.end(), [&collator, order](const QString &left, const QString &right) {
+        const int result = collator.compare(left, right);
+        return order == Qt::AscendingOrder ? result < 0 : result > 0;
+    });
+    QStringList expectedItems;
+    ItemGroups expectedGroups;
+    for (const QString &letter : std::as_const(letters)) {
+        expectedGroups.append({expectedItems.count(), letter});
+        expectedItems.append(letter + QStringLiteral("-file"));
+    }
+
+    insertGroupingItems(items);
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
 void KFileItemModelTest::testSizeGroups_data()
 {
     QTest::addColumn<qint64>("size");
@@ -3564,6 +3906,79 @@ void KFileItemModelTest::testTimeGroups()
     QCOMPARE(KFileItemModel::timeGroupName(QDateTime(fileDate, QTime(12, 0)), currentDate), expectedGroup);
 }
 
+void KFileItemModelTest::testMissingTimeGroupedSorting_data()
+{
+    QTest::addColumn<QByteArray>("role");
+    QTest::addColumn<bool>("sameAsSort");
+    QTest::addColumn<Qt::SortOrder>("order");
+    QTest::addColumn<bool>("mixedDates");
+    for (const QByteArray &role : {QByteArray("modificationtime"), QByteArray("creationtime"), QByteArray("accesstime"), QByteArray("deletiontime")}) {
+        for (const bool sameAsSort : {false, true}) {
+            for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+                for (const bool mixedDates : {false, true}) {
+                    const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+                    const QString configuration = sameAsSort ? QStringLiteral("/same-as-sort/") : QStringLiteral("/size-sort/");
+                    const QString dates = mixedDates ? QStringLiteral("/mixed-dates") : QStringLiteral("/all-missing");
+                    QTest::newRow(qPrintable(QString::fromLatin1(role) + configuration + direction + dates)) << role << sameAsSort << order << mixedDates;
+                }
+            }
+        }
+    }
+}
+
+void KFileItemModelTest::testMissingTimeGroupedSorting()
+{
+    QFETCH(QByteArray, role);
+    QFETCH(bool, sameAsSort);
+    QFETCH(Qt::SortOrder, order);
+    QFETCH(bool, mixedDates);
+    m_model->setSortRole(sameAsSort ? role : QByteArray("size"));
+    if (!sameAsSort) {
+        m_model->setGroupRole(role);
+    }
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+
+    // Missing UDS timestamps must stay missing, not turn into an epoch date.
+    // Sizes oppose the filename order within the undated group.
+    GroupingItems items{{QStringLiteral("missing-a"), 30, QDate()}, {QStringLiteral("missing-z"), 10, QDate()}};
+    if (mixedDates) {
+        items.append({QStringLiteral("valid-old"), 20, QDate(2019, 1, 10)});
+        items.append({QStringLiteral("valid-new"), 40, QDate(2020, 3, 20)});
+    }
+    insertGroupingItems(items);
+
+    const bool missingNamesAscending = sameAsSort ? order == Qt::AscendingOrder : order == Qt::DescendingOrder;
+    QStringList expectedItems = missingNamesAscending ? QStringList{"missing-a", "missing-z"} : QStringList{"missing-z", "missing-a"};
+    ItemGroups expectedGroups{{0, QStringLiteral("No Date")}};
+    if (mixedDates) {
+        if (sameAsSort && order == Qt::DescendingOrder) {
+            expectedItems.prepend(QStringLiteral("valid-old"));
+            expectedItems.prepend(QStringLiteral("valid-new"));
+            expectedGroups = {{0, monthGroupName(QDate(2020, 3, 1))}, {1, monthGroupName(QDate(2019, 1, 1))}, {2, QStringLiteral("No Date")}};
+        } else {
+            expectedItems.append(QStringLiteral("valid-old"));
+            expectedItems.append(QStringLiteral("valid-new"));
+            expectedGroups.append({2, monthGroupName(QDate(2019, 1, 1))});
+            expectedGroups.append({3, monthGroupName(QDate(2020, 3, 1))});
+        }
+    }
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+
+    insertGroupingItems({{QStringLiteral("missing-m"), 20, QDate()}});
+    const int missingGroupIndex = mixedDates && sameAsSort && order == Qt::DescendingOrder ? 2 : 0;
+    expectedItems.insert(missingGroupIndex + 1, QStringLiteral("missing-m"));
+    if (mixedDates && missingGroupIndex == 0) {
+        ++expectedGroups[1].first;
+        ++expectedGroups[2].first;
+    }
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
 void KFileItemModelTest::testFutureTimeGroups_data()
 {
     QTest::addColumn<QDate>("currentDate");
@@ -3586,6 +4001,84 @@ void KFileItemModelTest::testFutureTimeGroups()
     QCOMPARE(futureId, KFileItemModel::timeGroupId(currentDate.addDays(1), currentDate));
     QVERIFY(KFileItemModel::timeGroupId(currentDate, currentDate) < futureId);
     QCOMPARE(KFileItemModel::timeGroupName(QDateTime(fileDate, QTime(12, 0)), currentDate), QStringLiteral("In the Future"));
+}
+
+void KFileItemModelTest::testFutureGroupedSorting_data()
+{
+    QTest::addColumn<QByteArray>("role");
+    QTest::addColumn<bool>("sameAsSort");
+    QTest::addColumn<Qt::SortOrder>("order");
+    for (const QByteArray &role : {QByteArray("modificationtime"), QByteArray("creationtime"), QByteArray("accesstime"), QByteArray("deletiontime")}) {
+        for (const bool sameAsSort : {false, true}) {
+            for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+                const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+                QTest::newRow(
+                    qPrintable(QString::fromLatin1(role) + (sameAsSort ? QStringLiteral("/same-as-sort/") : QStringLiteral("/size-sort/")) + direction))
+                    << role << sameAsSort << order;
+            }
+        }
+    }
+}
+
+void KFileItemModelTest::testFutureGroupedSorting()
+{
+    QFETCH(QByteArray, role);
+    QFETCH(bool, sameAsSort);
+    QFETCH(Qt::SortOrder, order);
+    const QDate today = QDate::currentDate();
+    const QString pastGroup = monthGroupName(QDate(2020, 3, 1));
+    m_model->setSortRole(sameAsSort ? role : QByteArray("size"));
+    if (!sameAsSort) {
+        m_model->setGroupRole(role);
+    }
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+    insertGroupingItems({{QStringLiteral("old"), 100},
+                         {QStringLiteral("today"), 200, today},
+                         {QStringLiteral("future-small"), 10, today.addDays(22)},
+                         {QStringLiteral("future-large"), 30, today.addDays(9)},
+                         {QStringLiteral("future-medium"), 20, today.addDays(15)},
+                         {QStringLiteral("future-next-month"), 15, today.addMonths(1)},
+                         {QStringLiteral("future-next-year"), 25, today.addYears(1)}});
+
+    QStringList expectedItems;
+    ItemGroups expectedGroups{{0, pastGroup}, {1, QStringLiteral("Today")}, {2, QStringLiteral("In the Future")}};
+    if (!sameAsSort) {
+        expectedItems = order == Qt::AscendingOrder
+            ? QStringList{"old", "today", "future-small", "future-next-month", "future-medium", "future-next-year", "future-large"}
+            : QStringList{"old", "today", "future-large", "future-next-year", "future-medium", "future-next-month", "future-small"};
+    } else if (order == Qt::AscendingOrder) {
+        expectedItems = {"old", "today", "future-large", "future-medium", "future-small", "future-next-month", "future-next-year"};
+    } else {
+        expectedItems = {"future-next-year", "future-next-month", "future-small", "future-medium", "future-large", "today", "old"};
+        expectedGroups = {{0, QStringLiteral("In the Future")}, {5, QStringLiteral("Today")}, {6, pastGroup}};
+    }
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+
+    insertGroupingItems({{QStringLiteral("future-inserted"), 17, today.addDays(10)}});
+    const int insertedIndex = !sameAsSort ? (order == Qt::AscendingOrder ? 4 : 5) : (order == Qt::AscendingOrder ? 3 : 4);
+    expectedItems.insert(insertedIndex, QStringLiteral("future-inserted"));
+    if (sameAsSort && order == Qt::DescendingOrder) {
+        expectedGroups = {{0, QStringLiteral("In the Future")}, {6, QStringLiteral("Today")}, {7, pastGroup}};
+    }
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+
+    const QUrl parent = role == "deletiontime" ? QUrl(QStringLiteral("trash:/")) : QUrl(QStringLiteral("file:///grouping/"));
+    m_model->slotRefreshItems(
+        {{groupingItem({QStringLiteral("future-small"), 10, today.addDays(22)}, parent), groupingItem({QStringLiteral("future-small"), 10, today}, parent)}});
+    expectedItems.removeAll(QStringLiteral("future-small"));
+    const int refreshedIndex = sameAsSort ? (order == Qt::AscendingOrder ? 1 : 6) : (order == Qt::AscendingOrder ? 1 : 2);
+    expectedItems.insert(refreshedIndex, QStringLiteral("future-small"));
+    expectedGroups = sameAsSort && order == Qt::DescendingOrder
+        ? ItemGroups{{0, QStringLiteral("In the Future")}, {5, QStringLiteral("Today")}, {7, pastGroup}}
+        : ItemGroups{{0, pastGroup}, {1, QStringLiteral("Today")}, {3, QStringLiteral("In the Future")}};
+    QTRY_COMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
 }
 
 void KFileItemModelTest::testTimeGroupConsistency_data()
@@ -3614,6 +4107,657 @@ void KFileItemModelTest::testTimeGroupConsistency()
         previousId = id;
         previousName = name;
     }
+}
+
+void KFileItemModelTest::testGroupedSorting_data()
+{
+    QTest::addColumn<GroupingItems>("items");
+    QTest::addColumn<QByteArray>("sortRole");
+    QTest::addColumn<QByteArray>("groupRole");
+    QTest::addColumn<Qt::SortOrder>("order");
+    QTest::addColumn<QStringList>("expectedItems");
+    QTest::addColumn<ItemGroups>("expectedGroups");
+    for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+        const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+        const GroupingItems names{{QStringLiteral("a1"), 30}, {QStringLiteral("a2"), 10}, {QStringLiteral("b1"), 20}, {QStringLiteral("b2"), 5}};
+        const QStringList bySize = order == Qt::AscendingOrder ? QStringList{"a2", "a1", "b2", "b1"} : QStringList{"a1", "a2", "b1", "b2"};
+        QTest::newRow(qPrintable(QStringLiteral("name/") + direction))
+            << names << QByteArray("size") << QByteArray("text") << order << bySize << ItemGroups{{0, QStringLiteral("A")}, {2, QStringLiteral("B")}};
+        const GroupingItems sizes{{QStringLiteral("a"), 20},
+                                  {QStringLiteral("b"), 10},
+                                  {QStringLiteral("c"), 5},
+                                  {QStringLiteral("big"), 11 * 1024 * 1024},
+                                  {QStringLiteral("medium"), 5 * 1024 * 1024}};
+        const QStringList byName = order == Qt::AscendingOrder ? QStringList{"a", "b", "c", "medium", "big"} : QStringList{"c", "b", "a", "medium", "big"};
+        QTest::newRow(qPrintable(QStringLiteral("size/") + direction))
+            << sizes << QByteArray("text") << QByteArray("size") << order << byName
+            << ItemGroups{{0, QStringLiteral("Small")}, {3, QStringLiteral("Medium")}, {4, QStringLiteral("Big")}};
+        const GroupingItems dates{{QStringLiteral("a"), 0, QDate(2020, 3, 20)},
+                                  {QStringLiteral("b"), 0, QDate(2020, 3, 5)},
+                                  {QStringLiteral("c"), 0, QDate(2019, 1, 10)}};
+        const QStringList byDateGroup = order == Qt::AscendingOrder ? QStringList{"c", "a", "b"} : QStringList{"c", "b", "a"};
+        for (const QByteArray &role : {QByteArray("modificationtime"), QByteArray("creationtime"), QByteArray("accesstime"), QByteArray("deletiontime")}) {
+            QTest::newRow(qPrintable(QString::fromLatin1(role) + QLatin1Char('/') + direction))
+                << dates << QByteArray("text") << role << order << byDateGroup
+                << ItemGroups{{0, monthGroupName(QDate(2019, 1, 1))}, {1, monthGroupName(QDate(2020, 3, 1))}};
+        }
+    }
+}
+
+void KFileItemModelTest::testGroupedSorting()
+{
+    QFETCH(GroupingItems, items);
+    QFETCH(QByteArray, sortRole);
+    QFETCH(QByteArray, groupRole);
+    QFETCH(Qt::SortOrder, order);
+    QFETCH(QStringList, expectedItems);
+    QFETCH(ItemGroups, expectedGroups);
+    m_model->setSortRole(sortRole);
+    m_model->setGroupRole(groupRole);
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+    insertGroupingItems(items);
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testPermissionGroups_data()
+{
+    QTest::addColumn<int>("executableMode");
+    QTest::addColumn<int>("nonExecutableMode");
+    QTest::addColumn<bool>("naturalSorting");
+    QTest::addColumn<Qt::SortOrder>("order");
+    for (const bool natural : {false, true}) {
+        for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+            const QString suffix = (natural ? QStringLiteral("/natural/") : QStringLiteral("/lexical/"))
+                + (order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending"));
+            QTest::newRow(qPrintable(QStringLiteral("setuid") + suffix)) << 04755 << 04655 << natural << order;
+            QTest::newRow(qPrintable(QStringLiteral("setgid") + suffix)) << 02755 << 02745 << natural << order;
+            QTest::newRow(qPrintable(QStringLiteral("sticky") + suffix)) << 01755 << 01754 << natural << order;
+        }
+    }
+}
+
+void KFileItemModelTest::testPermissionGroups()
+{
+#ifndef Q_OS_UNIX
+    QSKIP("Special Unix permission bits are not available on this platform.");
+#else
+    QFETCH(int, executableMode);
+    QFETCH(int, nonExecutableMode);
+    QFETCH(bool, naturalSorting);
+    QFETCH(Qt::SortOrder, order);
+    m_model->m_naturalSorting = naturalSorting;
+    m_model->m_collator.setLocale(QLocale(QStringLiteral("en_US")));
+    m_model->m_collator.setCaseSensitivity(Qt::CaseInsensitive);
+    m_model->setGroupRole("permissions");
+    m_model->setGroupedSorting(true);
+    m_model->setSortOrder(order);
+    m_testDir->createFiles({"a", "b", "c", "d"});
+    const auto itemWithPermissions = [this](const QString &name, int mode) {
+        KIO::UDSEntry entry;
+        entry.fastInsert(KIO::UDSEntry::UDS_NAME, name);
+        entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, 0100000);
+        entry.fastInsert(KIO::UDSEntry::UDS_ACCESS, mode);
+        return KFileItem(entry, m_testDir->url(), false, true);
+    };
+    for (const QString &name : {QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c"), QStringLiteral("d")}) {
+        const int mode = name == QLatin1String("a") || name == QLatin1String("c") ? executableMode : nonExecutableMode;
+        const QString path = m_testDir->filePath(name);
+        const QByteArray encodedPath = QFile::encodeName(path);
+        // BSD files inherit the directory's group for which setgid may be refused.
+        QVERIFY(::chown(encodedPath.constData(), static_cast<uid_t>(-1), ::getegid()) == 0);
+        if (::chmod(encodedPath.constData(), mode) != 0) {
+            // E.g. FreeBSD refuses the sticky bit on files for non-root users.
+            QSKIP(qPrintable(QStringLiteral("Cannot set mode %1: %2").arg(mode, 0, 8).arg(QString::fromLocal8Bit(strerror(errno)))));
+        }
+        if (KFileItem(QUrl::fromLocalFile(path)).permissionsString() != itemWithPermissions(name, mode).permissionsString()) {
+            QSKIP("The test filesystem does not preserve the requested special permission bits.");
+        }
+    }
+    const KFileItem a = itemWithPermissions(QStringLiteral("a"), executableMode);
+    const KFileItem b = itemWithPermissions(QStringLiteral("b"), nonExecutableMode);
+    // These are distinct permissions, even when their strings collate equally ignoring case.
+    QVERIFY(a.permissionsString() != b.permissionsString());
+    QCOMPARE(a.permissionsString().compare(b.permissionsString(), Qt::CaseInsensitive), 0);
+    m_model->slotItemsAdded(m_model->directory(), {a, b, itemWithPermissions(QStringLiteral("c"), executableMode)});
+    m_model->slotCompleted();
+    const bool ascending = order == Qt::AscendingOrder;
+    QCOMPARE(itemsInModel(), ascending ? QStringList({"b", "a", "c"}) : QStringList({"b", "c", "a"}));
+    const ItemGroups groups = m_model->groups();
+    QCOMPARE(groups.count(), 2);
+    QCOMPARE(groups.at(0).first, 0);
+    QCOMPARE(groups.at(1).first, 1);
+    QVERIFY(groups.at(0).second != groups.at(1).second);
+
+    m_model->slotItemsAdded(m_model->directory(), {itemWithPermissions(QStringLiteral("d"), nonExecutableMode)});
+    m_model->slotCompleted();
+    QCOMPARE(itemsInModel(), ascending ? QStringList({"b", "d", "a", "c"}) : QStringList({"d", "b", "c", "a"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, groups.at(0).second}, {2, groups.at(1).second}}));
+
+    QVERIFY(::chmod(QFile::encodeName(m_testDir->filePath(QStringLiteral("a"))).constData(), nonExecutableMode) == 0);
+    m_model->slotRefreshItems({{a, itemWithPermissions(QStringLiteral("a"), nonExecutableMode)}});
+    QTRY_COMPARE(itemsInModel(), ascending ? QStringList({"a", "b", "d", "c"}) : QStringList({"d", "b", "a", "c"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, groups.at(0).second}, {3, groups.at(1).second}}));
+    QVERIFY(m_model->isConsistent());
+#endif
+}
+
+void KFileItemModelTest::testGroupMembershipChanges_data()
+{
+    QTest::addColumn<GroupingItems>("items");
+    QTest::addColumn<QByteArray>("groupRole");
+    QTest::addColumn<QByteArray>("sortRole");
+    QTest::addColumn<GroupingItem>("replacement");
+    QTest::addColumn<bool>("throughRefresh");
+    QTest::addColumn<QStringList>("expectedItems");
+    QTest::addColumn<ItemGroups>("expectedGroups");
+    const GroupingItems names{{QStringLiteral("a1"), 30}, {QStringLiteral("a2"), 10}, {QStringLiteral("b1"), 20}};
+    for (const bool throughRefresh : {false, true}) {
+        const QString delivery = throughRefresh ? QStringLiteral("refresh") : QStringLiteral("set-data");
+        QTest::newRow(qPrintable(QStringLiteral("between-name-groups/") + delivery))
+            << names << QByteArray("text") << QByteArray("size") << GroupingItem{QStringLiteral("c1"), 30} << throughRefresh << QStringList{"a2", "b1", "c1"}
+            << ItemGroups{{0, QStringLiteral("A")}, {1, QStringLiteral("B")}, {2, QStringLiteral("C")}};
+        QTest::newRow(qPrintable(QStringLiteral("within-name-group/") + delivery))
+            << names << QByteArray("text") << QByteArray("size") << GroupingItem{QStringLiteral("a3"), 30} << throughRefresh << QStringList{"a2", "a3", "b1"}
+            << ItemGroups{{0, QStringLiteral("A")}, {2, QStringLiteral("B")}};
+    }
+    QTest::newRow("size-category-changes") << GroupingItems{{QStringLiteral("a"), 20}, {QStringLiteral("b"), 11 * 1024 * 1024}, {QStringLiteral("c"), 10}}
+                                           << QByteArray("size") << QByteArray("text") << GroupingItem{QStringLiteral("a"), 12 * 1024 * 1024} << true
+                                           << QStringList{"c", "a", "b"} << ItemGroups{{0, QStringLiteral("Small")}, {1, QStringLiteral("Big")}};
+    QTest::newRow("date-category-changes") << GroupingItems{{QStringLiteral("a"), 0, QDate(2020, 3, 20)},
+                                                            {QStringLiteral("b"), 0, QDate(2020, 3, 5)},
+                                                            {QStringLiteral("c"), 0, QDate(2019, 1, 10)}}
+                                           << QByteArray("modificationtime") << QByteArray("text") << GroupingItem{QStringLiteral("a"), 0, QDate(2019, 1, 12)}
+                                           << true << QStringList{"a", "c", "b"}
+                                           << ItemGroups{{0, monthGroupName(QDate(2019, 1, 1))}, {2, monthGroupName(QDate(2020, 3, 1))}};
+}
+
+void KFileItemModelTest::testGroupMembershipChanges()
+{
+    QFETCH(GroupingItems, items);
+    QFETCH(QByteArray, groupRole);
+    QFETCH(QByteArray, sortRole);
+    QFETCH(GroupingItem, replacement);
+    QFETCH(bool, throughRefresh);
+    QFETCH(QStringList, expectedItems);
+    QFETCH(ItemGroups, expectedGroups);
+    m_model->setGroupRole(groupRole);
+    m_model->setSortRole(sortRole);
+    m_model->setGroupedSorting(true);
+    insertGroupingItems(items);
+    m_model->groups(); // Populate the cache before changing a member.
+    const KFileItem oldItem = groupingItem(items.first());
+    if (throughRefresh) {
+        m_model->slotRefreshItems({{oldItem, groupingItem(replacement)}});
+    } else {
+        SmallHash values;
+        values.insert("text", replacement.name);
+        QVERIFY(m_model->setData(m_model->index(oldItem), values));
+    }
+    QTRY_COMPARE(itemsInModel(), expectedItems);
+    QTRY_COMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testGroupingConfigurationChanges_data()
+{
+    QTest::addColumn<GroupingConfigurationChange>("change");
+    QTest::addColumn<QByteArray>("groupRole");
+    QTest::addColumn<bool>("staleSnapshot");
+    for (const auto change :
+         {GroupingConfigurationChange::GroupRole, GroupingConfigurationChange::SortRoleDeferred, GroupingConfigurationChange::EnableGrouping}) {
+        const QString action = change == GroupingConfigurationChange::GroupRole ? QStringLiteral("group-role")
+            : change == GroupingConfigurationChange::SortRoleDeferred           ? QStringLiteral("sort-role-deferred")
+                                                                                : QStringLiteral("enable-grouping");
+        for (const QByteArray &role : {QByteArray("text"), QByteArray("modificationtime")}) {
+            for (const bool stale : {false, true}) {
+                QTest::newRow(
+                    qPrintable(action + QLatin1Char('/') + QString::fromLatin1(role) + (stale ? QStringLiteral("/stale") : QStringLiteral("/current"))))
+                    << change << role << stale;
+            }
+        }
+    }
+}
+
+void KFileItemModelTest::testGroupingConfigurationChanges()
+{
+    QFETCH(GroupingConfigurationChange, change);
+    QFETCH(QByteArray, groupRole);
+    QFETCH(bool, staleSnapshot);
+    if (change == GroupingConfigurationChange::SortRoleDeferred) {
+        m_model->setSortRole(groupRole);
+        m_model->setGroupRole(groupRole);
+    } else {
+        m_model->setSortRole("size");
+        if (change == GroupingConfigurationChange::EnableGrouping) {
+            m_model->setGroupRole(groupRole);
+        }
+    }
+    m_model->setGroupedSorting(change != GroupingConfigurationChange::EnableGrouping);
+    const QDate today = QDate::currentDate();
+    insertGroupingItems({{QStringLiteral("a"), 20, today}, {QStringLiteral("b"), 10, today}});
+    setGroupingSnapshot(staleSnapshot ? today.addDays(-9) : today);
+    const ItemGroups expectedGroups =
+        groupRole == "text" ? ItemGroups{{0, QStringLiteral("A")}, {1, QStringLiteral("B")}} : ItemGroups{{0, QStringLiteral("Today")}};
+    QList<ItemGroups> observedGroups;
+    const auto connection = connect(m_model, &KFileItemModel::itemsChanged, this, [&]() {
+        observedGroups.append(m_model->groups());
+    });
+    const auto disconnectObserver = qScopeGuard([connection]() {
+        disconnect(connection);
+    });
+    const QStringList previousOrder = itemsInModel();
+    switch (change) {
+    case GroupingConfigurationChange::GroupRole:
+        m_model->setGroupRole(groupRole);
+        break;
+    case GroupingConfigurationChange::SortRoleDeferred:
+        m_model->setSortRole("size", false);
+        QCOMPARE(itemsInModel(), previousOrder);
+        break;
+    case GroupingConfigurationChange::EnableGrouping:
+        m_model->setGroupedSorting(true);
+        break;
+    }
+    // Observers may query groups synchronously; they must never see a stale date classification.
+    for (const ItemGroups &groups : std::as_const(observedGroups)) {
+        QCOMPARE(groups, expectedGroups);
+    }
+    QCOMPARE(m_model->groups(), expectedGroups);
+    m_model->resortAllItems();
+    QCOMPARE(itemsInModel(), groupRole == "text" ? QStringList({"a", "b"}) : QStringList({"b", "a"}));
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testDeferredGroupingChanges()
+{
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("text");
+    m_model->setSortRole("size");
+    insertGroupingItems({{QStringLiteral("a"), 20}, {QStringLiteral("b"), 10}});
+    m_model->setSortRole("text", false);
+    SmallHash values;
+    values.insert("text", QStringLiteral("z"));
+    QVERIFY(m_model->setData(m_model->index(groupingItem({QStringLiteral("a")})), values));
+    m_model->setSortRole("size", false);
+    // The order is deliberately deferred, but group headers must describe the current names.
+    QCOMPARE(itemsInModel(), QStringList({"z", "b"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("Z")}, {1, QStringLiteral("B")}}));
+    m_model->resortAllItems();
+    QCOMPARE(itemsInModel(), QStringList({"b", "z"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("B")}, {1, QStringLiteral("Z")}}));
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testGroupDataPreparedWhenEnabled_data()
+{
+    QTest::addColumn<QByteArray>("role");
+    QTest::addColumn<bool>("activateAsSortRole");
+    for (const QByteArray &role : {QByteArray("extension"), QByteArray("owner"), QByteArray("group")}) {
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/group"))) << role << false;
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/sort"))) << role << true;
+    }
+}
+
+void KFileItemModelTest::testGroupDataPreparedWhenEnabled()
+{
+    QFETCH(QByteArray, role);
+    QFETCH(bool, activateAsSortRole);
+    m_model->setGroupRole(role);
+    KFileItemList items;
+    for (const QString &name : {QStringLiteral("a.z"), QStringLiteral("b.a")}) {
+        KIO::UDSEntry entry;
+        const QString group = name.endsWith(QLatin1Char('a')) ? QStringLiteral("a") : QStringLiteral("z");
+        entry.fastInsert(KIO::UDSEntry::UDS_NAME, name);
+        entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, 0100000);
+        entry.fastInsert(KIO::UDSEntry::UDS_USER, group);
+        entry.fastInsert(KIO::UDSEntry::UDS_GROUP, group);
+        items.append(KFileItem(entry, QUrl(QStringLiteral("file:///grouping/")), false, true));
+    }
+    m_model->slotItemsAdded(m_model->directory(), items);
+    m_model->slotCompleted();
+    QCOMPARE(itemsInModel(), (QStringList{"a.z", "b.a"}));
+    for (const auto *itemData : std::as_const(m_model->m_itemData)) {
+        // Merely remembering a group role must not eagerly populate its data.
+        QVERIFY(itemData->values.isEmpty());
+    }
+
+    // No data() calls or asynchronous roles updater may be needed when activating the role.
+    if (activateAsSortRole) {
+        m_model->setSortRole(role);
+    } else {
+        m_model->setGroupedSorting(true);
+    }
+    QCOMPARE(itemsInModel(), (QStringList{"b.a", "a.z"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("a")}, {1, QStringLiteral("z")}}));
+    for (const auto *itemData : std::as_const(m_model->m_itemData)) {
+        QVERIFY(itemData->values.contains(role));
+    }
+    m_model->setGroupedSorting(false);
+    m_model->setSortRole("text");
+    QCOMPARE(itemsInModel(), (QStringList{"a.z", "b.a"}));
+    m_model->setGroupedSorting(true);
+    QCOMPARE(itemsInModel(), (QStringList{"b.a", "a.z"}));
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testNameGroupRanksAfterUpdates_data()
+{
+    QTest::addColumn<Qt::SortOrder>("order");
+    QTest::addColumn<bool>("throughRefresh");
+    for (const auto order : {Qt::AscendingOrder, Qt::DescendingOrder}) {
+        for (const bool refresh : {false, true}) {
+            const QString direction = order == Qt::AscendingOrder ? QStringLiteral("ascending") : QStringLiteral("descending");
+            QTest::newRow(qPrintable(direction + (refresh ? QStringLiteral("/refresh") : QStringLiteral("/set-data")))) << order << refresh;
+        }
+    }
+}
+
+void KFileItemModelTest::testNameGroupRanksAfterUpdates()
+{
+    QFETCH(Qt::SortOrder, order);
+    QFETCH(bool, throughRefresh);
+    m_model->m_collator.setLocale(QLocale(QStringLiteral("de_DE")));
+    m_model->setSortRole("size");
+    m_model->setGroupRole("text");
+    m_model->setSortOrder(order);
+    m_model->setGroupedSorting(true);
+    insertGroupingItems({{QStringLiteral("A"), 30}, {QStringLiteral("Z"), 10}});
+    insertGroupingItems({{QStringLiteral("M"), 20}});
+    QCOMPARE(itemsInModel(), (QStringList{"A", "M", "Z"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("A")}, {1, QStringLiteral("M")}, {2, QStringLiteral("Z")}}));
+
+    // Introducing a group in a partial refresh must update the ranks of untouched items too.
+    if (throughRefresh) {
+        m_model->slotRefreshItems({{groupingItem({QStringLiteral("A"), 30}), groupingItem({QStringLiteral("Y"), 30})}});
+    } else {
+        SmallHash values;
+        values.insert("text", QStringLiteral("Y"));
+        QVERIFY(m_model->setData(m_model->index(groupingItem({QStringLiteral("A")})), values));
+    }
+    QTRY_COMPARE(itemsInModel(), (QStringList{"M", "Y", "Z"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("M")}, {1, QStringLiteral("Y")}, {2, QStringLiteral("Z")}}));
+    m_model->slotItemsDeleted({groupingItem({QStringLiteral("M")})});
+    insertGroupingItems({{QStringLiteral("B"), 50}});
+    QCOMPARE(itemsInModel(), (QStringList{"B", "Y", "Z"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("B")}, {1, QStringLiteral("Y")}, {2, QStringLiteral("Z")}}));
+    QVERIFY(m_model->isConsistent());
+
+    m_model->slotClear();
+    QVERIFY(m_model->m_nameGroupRanks.isEmpty());
+    insertGroupingItems({{QStringLiteral("C"), 10}, {QStringLiteral("A"), 20}});
+    QCOMPARE(itemsInModel(), (QStringList{"A", "C"}));
+    m_model->slotSortingChoiceChanged();
+    QCOMPARE(itemsInModel(), (QStringList{"A", "C"}));
+    QVERIFY(m_model->isConsistent());
+
+    m_model->slotClear();
+    insertGroupingItems({{QStringLiteral("J"), 10}, {QStringLiteral("Y"), 20}});
+    QCOMPARE(itemsInModel(), (QStringList{"J", "Y"}));
+    m_model->m_collator.setLocale(QLocale(QStringLiteral("lt_LT")));
+    m_model->slotSortingChoiceChanged();
+    QCOMPARE(itemsInModel(), (QStringList{"Y", "J"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("Y")}, {1, QStringLiteral("J")}}));
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testGroupDateTimerLifecycle()
+{
+    m_model->setGroupRole("modificationtime");
+    QVERIFY(!m_model->m_groupDateTimer->isActive());
+    m_model->setGroupedSorting(true);
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    QVERIFY(m_model->m_groupDateTimer->isSingleShot());
+    QCOMPARE(m_model->m_groupDateTimer->timerType(), Qt::PreciseTimer);
+    const QDateTime now = QDateTime::currentDateTime();
+    const qint64 untilMidnight = now.msecsTo(now.date().addDays(1).startOfDay(now.timeZone()));
+    const qint64 expectedInterval = std::min(untilMidnight, qint64(60 * 60 * 1000));
+    QVERIFY(qAbs(m_model->m_groupDateTimer->remainingTime() - expectedInterval) < 1000);
+    m_model->setGroupRole("creationtime");
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    m_model->setGroupedSorting(false);
+    QVERIFY(!m_model->m_groupDateTimer->isActive());
+    m_model->setGroupedSorting(true);
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    m_model->setSortRole("creationtime");
+    QVERIFY(!m_model->m_groupDateTimer->isActive());
+    m_model->setSortRole("size");
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    m_model->setGroupRole("text");
+    QVERIFY(!m_model->m_groupDateTimer->isActive());
+}
+
+void KFileItemModelTest::testGroupDateTimerTimeout_data()
+{
+    QTest::addColumn<bool>("staleSnapshot");
+    QTest::addColumn<bool>("emptyModel");
+    QTest::newRow("current/populated") << false << false;
+    QTest::newRow("stale/populated") << true << false;
+    QTest::newRow("current/empty") << false << true;
+    QTest::newRow("stale/empty") << true << true;
+}
+
+void KFileItemModelTest::testGroupDateTimerTimeout()
+{
+    QFETCH(bool, staleSnapshot);
+    QFETCH(bool, emptyModel);
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("modificationtime");
+    const QDate today = QDate::currentDate();
+    if (!emptyModel) {
+        insertGroupingItems({{QStringLiteral("a"), 0, today.addDays(-1)}});
+    }
+    const QDate snapshot = staleSnapshot ? today.addDays(-1) : today;
+    setGroupingSnapshot(snapshot);
+    QSignalSpy sortingFinishedSpy(m_model, &KFileItemModel::sortingFinished);
+
+    // Simulate expiration after a suspend or an hourly date check.
+    m_model->m_groupDateTimer->stop();
+    QVERIFY(QMetaObject::invokeMethod(m_model->m_groupDateTimer, "timeout", Qt::DirectConnection));
+    if (staleSnapshot && !emptyModel) {
+        QVERIFY(m_model->m_resortAllItemsTimer->isActive());
+        QCOMPARE(m_model->m_groupDate, snapshot); // Keep the snapshot until the deferred resort.
+        QTRY_COMPARE(sortingFinishedSpy.count(), 1);
+        QCOMPARE(m_model->m_groupDate, today);
+    } else {
+        QVERIFY(!m_model->m_resortAllItemsTimer->isActive());
+        QVERIFY(sortingFinishedSpy.isEmpty());
+    }
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    QVERIFY(m_model->m_groupDateTimer->remainingTime() > 0);
+    QVERIFY(m_model->m_groupDateTimer->interval() <= 60 * 60 * 1000);
+}
+
+void KFileItemModelTest::testDateGroupsAtMidnight_data()
+{
+    QTest::addColumn<QByteArray>("role");
+    QTest::addColumn<bool>("cacheHeaders");
+    for (const QByteArray &role : {QByteArray("modificationtime"), QByteArray("creationtime"), QByteArray("accesstime"), QByteArray("deletiontime")}) {
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/uncached"))) << role << false;
+        QTest::newRow(qPrintable(QString::fromLatin1(role) + QStringLiteral("/cached"))) << role << true;
+    }
+}
+
+void KFileItemModelTest::testDateGroupsAtMidnight()
+{
+    QFETCH(QByteArray, role);
+    QFETCH(bool, cacheHeaders);
+    const QDate today = QDate::currentDate();
+    const QDate yesterday = today.addDays(-1);
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole(role);
+    insertGroupingItems({{QStringLiteral("a"), 0, yesterday}, {QStringLiteral("b"), 0, yesterday}});
+    setGroupingSnapshot(yesterday, cacheHeaders);
+    const QString expectedName = yesterday.month() == today.month() && yesterday.year() == today.year()
+        ? QStringLiteral("Yesterday")
+        : QLocale().toString(yesterday, QStringLiteral("'Yesterday' (MMMM, yyyy)"));
+    const ItemGroups expectedGroups{{0, expectedName}};
+    QSignalSpy groupsChangedSpy(m_model, &KFileItemModel::groupsChanged);
+    QSignalSpy sortingFinishedSpy(m_model, &KFileItemModel::sortingFinished);
+    QSignalSpy itemsMovedSpy(m_model, &KFileItemModel::itemsMoved);
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("Today")}}));
+    QVERIFY(!m_model->m_resortAllItemsTimer->isActive());
+    // Trigger the actual timer path without waiting for wall-clock midnight.
+    m_model->m_groupDateTimer->start(0);
+    QTRY_COMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(!groupsChangedSpy.isEmpty());
+    QCOMPARE(sortingFinishedSpy.count(), 1);
+    QVERIFY(itemsMovedSpy.isEmpty());
+    QCOMPARE(m_model->m_groupDate, today);
+    QVERIFY(m_model->m_groupDateTimer->isActive());
+    QVERIFY(m_model->m_groupDateTimer->remainingTime() > 0);
+}
+
+void KFileItemModelTest::testDateGroupsMergeAtMidnight()
+{
+    const QDate today = QDate::currentDate();
+    const QDate oldMonth = QDate(today.year(), today.month(), 1).addMonths(-3);
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("modificationtime");
+    insertGroupingItems({{QStringLiteral("a"), 0, oldMonth.addDays(1)}, {QStringLiteral("b"), 0, oldMonth}});
+    // Simulate a model whose snapshot predates a day boundary (or a longer suspension).
+    setGroupingSnapshot(oldMonth, false);
+    m_model->sort(m_model->m_itemData.begin(), m_model->m_itemData.end());
+    m_model->m_items.clear();
+    QCOMPARE(itemsInModel(), (QStringList{"b", "a"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, QStringLiteral("Today")}, {1, QStringLiteral("In the Future")}}));
+    QSignalSpy itemsMovedSpy(m_model, &KFileItemModel::itemsMoved);
+    QSignalSpy sortingFinishedSpy(m_model, &KFileItemModel::sortingFinished);
+    m_model->m_groupDateTimer->start(0);
+    QTRY_COMPARE(itemsInModel(), (QStringList{"a", "b"}));
+    QCOMPARE(m_model->groups(), (ItemGroups{{0, monthGroupName(oldMonth)}}));
+    QCOMPARE(itemsMovedSpy.count(), 1);
+    QCOMPARE(sortingFinishedSpy.count(), 1);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testDateGroupsDuringUpdates_data()
+{
+    QTest::addColumn<GroupingUpdate>("update");
+    QTest::addColumn<int>("referenceAge");
+    QTest::addColumn<GroupingItem>("replacement");
+    QTest::addColumn<QStringList>("expectedItems");
+    QTest::addColumn<ItemGroups>("expectedGroups");
+    const QDate today = QDate::currentDate();
+    const QString oldMonth = monthGroupName(QDate(2020, 3, 1));
+    for (const int age : {9, 61}) {
+        QTest::newRow(qPrintable(QStringLiteral("insert/%1-days").arg(age)))
+            << GroupingUpdate::Insert << age << GroupingItem{QStringLiteral("c"), 0, today} << QStringList{"a", "b", "c"}
+            << ItemGroups{{0, oldMonth}, {2, QStringLiteral("Today")}};
+        QTest::newRow(qPrintable(QStringLiteral("refresh/%1-days").arg(age)))
+            << GroupingUpdate::Refresh << age << GroupingItem{QStringLiteral("a"), 0, today} << QStringList{"b", "a"}
+            << ItemGroups{{0, oldMonth}, {1, QStringLiteral("Today")}};
+        QTest::newRow(qPrintable(QStringLiteral("refresh-then-remove/%1-days").arg(age)))
+            << GroupingUpdate::RefreshAndRemove << age << GroupingItem{QStringLiteral("a"), 0, today} << QStringList{"a"}
+            << ItemGroups{{0, QStringLiteral("Today")}};
+    }
+}
+
+void KFileItemModelTest::testDateGroupsDuringUpdates()
+{
+    QFETCH(GroupingUpdate, update);
+    QFETCH(int, referenceAge);
+    QFETCH(GroupingItem, replacement);
+    QFETCH(QStringList, expectedItems);
+    QFETCH(ItemGroups, expectedGroups);
+    const QDate today = QDate::currentDate();
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("modificationtime");
+    insertGroupingItems({{QStringLiteral("a")}, {QStringLiteral("b")}});
+    setGroupingSnapshot(today.addDays(-referenceAge));
+    if (update == GroupingUpdate::Insert) {
+        insertGroupingItems({replacement});
+    } else {
+        m_model->slotRefreshItems({{groupingItem({QStringLiteral("a")}), groupingItem(replacement)}});
+        if (update == GroupingUpdate::RefreshAndRemove) {
+            m_model->slotItemsDeleted({groupingItem({QStringLiteral("b")})});
+        }
+    }
+    // Updates before the timeout keep using the common date snapshot.
+    QCOMPARE(m_model->m_groupDate, today.addDays(-referenceAge));
+    m_model->m_groupDateTimer->start(0);
+    QTRY_COMPARE(itemsInModel(), expectedItems);
+    QTRY_COMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
+}
+
+void KFileItemModelTest::testSortingCompletion_data()
+{
+    QTest::addColumn<GroupingItems>("items");
+    QTest::addColumn<GroupingItem>("replacement");
+    QTest::addColumn<GroupingUpdate>("update");
+    QTest::addColumn<QString>("filter");
+    QTest::addColumn<bool>("staleSnapshot");
+    QTest::addColumn<QStringList>("expectedItems");
+    QTest::addColumn<ItemGroups>("expectedGroups");
+    const GroupingItems items{{QStringLiteral("a")}, {QStringLiteral("b")}};
+    const GroupingItem renamed{QStringLiteral("z")};
+    const ItemGroups monthGroup{{0, monthGroupName(QDate(2020, 3, 1))}};
+    QTest::newRow("rename/current") << items << renamed << GroupingUpdate::Refresh << QString() << false << QStringList{"b", "z"} << monthGroup;
+    QTest::newRow("rename/stale") << items << renamed << GroupingUpdate::Refresh << QString() << true << QStringList{"b", "z"} << monthGroup;
+    QTest::newRow("unchanged-sort-roles") << items << GroupingItem{QStringLiteral("a"), 7} << GroupingUpdate::Refresh << QString() << true
+                                          << QStringList{"a", "b"} << monthGroup;
+    QTest::newRow("insert") << items << renamed << GroupingUpdate::Insert << QString() << true << QStringList{"a", "b", "z"} << monthGroup;
+    QTest::newRow("rename-out-of-filter") << items << renamed << GroupingUpdate::Refresh << QStringLiteral("[ab]") << true << QStringList{"b"} << monthGroup;
+    QTest::newRow("rename-last-item-out-of-filter") << GroupingItems{{QStringLiteral("a")}} << renamed << GroupingUpdate::Refresh << QStringLiteral("[ab]")
+                                                    << true << QStringList() << ItemGroups();
+    QTest::newRow("refresh-then-remove") << items << GroupingItem{QStringLiteral("a"), 0, QDate::currentDate()} << GroupingUpdate::RefreshAndRemove << QString()
+                                         << true << QStringList{"a"} << ItemGroups{{0, QStringLiteral("Today")}};
+}
+
+void KFileItemModelTest::testSortingCompletion()
+{
+    QFETCH(GroupingItems, items);
+    QFETCH(GroupingItem, replacement);
+    QFETCH(GroupingUpdate, update);
+    QFETCH(QString, filter);
+    QFETCH(bool, staleSnapshot);
+    QFETCH(QStringList, expectedItems);
+    QFETCH(ItemGroups, expectedGroups);
+    m_model->setNameFilter(filter);
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("modificationtime");
+    insertGroupingItems(items);
+    for (int i = 0; i < m_model->count(); ++i) {
+        m_model->data(i);
+    }
+    const QDate today = QDate::currentDate();
+    setGroupingSnapshot(staleSnapshot ? today.addDays(-1) : today);
+    if (staleSnapshot) {
+        // Let midnight request one deferred resort, then update before that resort runs.
+        QVERIFY(QMetaObject::invokeMethod(m_model->m_groupDateTimer, "timeout", Qt::DirectConnection));
+    }
+    int completionCount = 0;
+    QStringList notifiedItems;
+    ItemGroups notifiedGroups;
+    const auto connection = connect(m_model, &KFileItemModel::sortingFinished, this, [&]() {
+        if (completionCount++ == 0) {
+            // Record what a one-shot consumer observes, whether completion is synchronous or delayed.
+            notifiedItems = itemsInModel();
+            notifiedGroups = m_model->groups();
+        }
+    });
+    const auto disconnectObserver = qScopeGuard([connection]() {
+        disconnect(connection);
+    });
+    if (update == GroupingUpdate::Insert) {
+        insertGroupingItems({replacement});
+    } else {
+        m_model->slotRefreshItems({{groupingItem(items.first()), groupingItem(replacement)}});
+        if (update == GroupingUpdate::RefreshAndRemove) {
+            m_model->slotItemsDeleted({groupingItem(items.last())});
+        }
+    }
+    QTRY_VERIFY(completionCount > 0);
+    QCOMPARE(completionCount, 1);
+    QCOMPARE(notifiedItems, expectedItems);
+    QCOMPARE(notifiedGroups, expectedGroups);
+    QCOMPARE(itemsInModel(), expectedItems);
+    QCOMPARE(m_model->groups(), expectedGroups);
+    QVERIFY(m_model->isConsistent());
 }
 
 QTEST_MAIN(KFileItemModelTest)
