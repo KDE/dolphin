@@ -955,7 +955,7 @@ void DolphinMainWindow::updatePasteAction()
     const std::pair<bool, QString> pasteInfo = m_activeViewContainer->view()->pasteInfo();
     pasteAction->setEnabled(pasteInfo.first);
     m_disabledActionNotifier->setDisabledReason(pasteAction,
-                                                m_activeViewContainer->rootItem().isWritable()
+                                                m_activeViewContainer->view()->isFolderWritable()
                                                     ? i18nc("@info", "Cannot paste: The clipboard is empty.")
                                                     : i18nc("@info", "Cannot paste: You do not have permission to write into this folder."));
     pasteAction->setText(pasteInfo.second);
