@@ -280,10 +280,35 @@ void DolphinTabWidget::openDirectories(const QList<QUrl> &dirs, bool splitView)
 {
     Q_ASSERT(dirs.size() > 0);
 
+    QList<QUrl> dirsToOpen;
+    dirsToOpen.reserve(dirs.size());
+
+    // Record which files to select based on the #select= URL hash.
+    QList<QUrl> urlsToSelect;
+    constexpr QLatin1String selectPrefix{"select="};
+    for (QUrl dir : dirs) {
+        const QString fragment = dir.fragment();
+        if (!fragment.startsWith(selectPrefix)) {
+            dirsToOpen.append(dir);
+            continue;
+        }
+
+        const auto filesToSelect = QStringView(fragment).mid(selectPrefix.size()).split(QLatin1Char('/'));
+        // Don't leak the fragment into the view, otherwise e.g. KUrlNavigator would no longer match up with a place.
+        dir.setFragment(QString());
+        dirsToOpen.append(dir);
+
+        for (const auto &fileName : filesToSelect) {
+            QUrl urlToSelect = dir;
+            urlToSelect.setPath(urlToSelect.path() + QLatin1Char('/') + fileName);
+            urlsToSelect.append(urlToSelect);
+        }
+    }
+
     bool somethingWasAlreadyOpen = false;
 
-    QList<QUrl>::const_iterator it = dirs.constBegin();
-    while (it != dirs.constEnd()) {
+    QList<QUrl>::const_iterator it = dirsToOpen.constBegin();
+    while (it != dirsToOpen.constEnd()) {
         const QUrl &primaryUrl = *(it++);
         const std::optional<ViewIndex> viewIndexAtDirectory = viewOpenAtDirectory(primaryUrl);
 
@@ -292,7 +317,7 @@ void DolphinTabWidget::openDirectories(const QList<QUrl> &dirs, bool splitView)
         if (viewIndexAtDirectory.has_value()) {
             somethingWasAlreadyOpen = true;
             activateViewContainerAt(viewIndexAtDirectory.value());
-        } else if (splitView && (it != dirs.constEnd())) {
+        } else if (splitView && (it != dirsToOpen.constEnd())) {
             const QUrl &secondaryUrl = *(it++);
             if (somethingWasAlreadyOpen) {
                 openNewTab(primaryUrl, secondaryUrl);
@@ -305,23 +330,6 @@ void DolphinTabWidget::openDirectories(const QList<QUrl> &dirs, bool splitView)
             } else {
                 openNewActivatedTab(primaryUrl);
             }
-        }
-    }
-
-    // Now select any files based on the #select= URL hash.
-    QList<QUrl> urlsToSelect;
-    constexpr QLatin1String selectPrefix{"select="};
-    for (const QUrl &dir : dirs) {
-        const QString fragment = dir.fragment();
-        if (!fragment.startsWith(selectPrefix)) {
-            continue;
-        }
-
-        const auto filesToSelect = QStringView(fragment).mid(selectPrefix.size()).split(QLatin1Char('/'));
-        for (const auto &fileName : filesToSelect) {
-            QUrl urlToSelect = dir;
-            urlToSelect.setPath(urlToSelect.path() + QLatin1Char('/') + fileName);
-            urlsToSelect.append(urlToSelect);
         }
     }
 
