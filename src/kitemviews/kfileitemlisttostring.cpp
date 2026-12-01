@@ -8,11 +8,12 @@
 #include "kfileitemlisttostring.h"
 
 #include <KFileItem>
-#include <KFileItemListProperties>
 #include <KLocalizedString>
 
 #include <QFontMetrics>
 #include <QString>
+
+#include <algorithm>
 
 QString fileItemListToString(KFileItemList items, int maximumTextWidth, const QFontMetrics &fontMetrics, ItemsState itemsState)
 {
@@ -61,11 +62,18 @@ QString fileItemListToString(KFileItemList items, int maximumTextWidth, const QF
         return text;
     }
 
-    const KFileItemListProperties properties(items);
+    // KFileItemListProperties would also check whether each item is writable, which waits for the
+    // server on a network mount.
+    const bool isFile = !items.isEmpty() && std::all_of(items.cbegin(), items.cend(), [](const KFileItem &item) {
+        return item.isFile();
+    });
+    const bool isDirectory = !items.isEmpty() && std::all_of(items.cbegin(), items.cend(), [](const KFileItem &item) {
+        return item.isDir();
+    });
     if (itemsState == Selected) {
-        if (properties.isFile()) {
+        if (isFile) {
             text = i18ncp("Textual representation of selected files. %1 is the number of files.", "One Selected File", "%1 Selected Files", items.count());
-        } else if (properties.isDirectory()) {
+        } else if (isDirectory) {
             text =
                 i18ncp("Textual representation of selected folders. %1 is the number of folders.", "One Selected Folder", "%1 Selected Folders", items.count());
         } else {
@@ -80,9 +88,9 @@ QString fileItemListToString(KFileItemList items, int maximumTextWidth, const QF
         }
     }
 
-    if (properties.isFile()) {
+    if (isFile) {
         return i18ncp("Textual representation of files. %1 is the number of files.", "One File", "%1 Files", items.count());
-    } else if (properties.isDirectory()) {
+    } else if (isDirectory) {
         return i18ncp("Textual representation of folders. %1 is the number of folders.", "One Folder", "%1 Folders", items.count());
     } else {
         return i18ncp("Textual representation of fileitems. %1 is the number of files/folders.", "One Item", "%1 Items", items.count());
