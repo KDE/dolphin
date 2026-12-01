@@ -136,6 +136,7 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent, std::optional<Mode> i
     , m_selectedUrls()
     , m_clearSelectionBeforeSelectingNewItems(false)
     , m_markFirstNewlySelectedItemAsCurrent(false)
+    , m_selectJobCreatedItems(false)
     , m_versionControlObserver(nullptr)
     , m_twoClicksRenamingTimer(nullptr)
     , m_placeholderLabel(nullptr)
