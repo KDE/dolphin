@@ -45,6 +45,7 @@ RuntimeDependencies:
 Options:
  use-ccache: true
  per-test-timeout: 300
+ tests-run-in-parallel: true
  require-passing-tests-on: ['@all']
  commit-checks: ['bug-links', 'missing-since', 'since-version']
  enable-lsan: true
