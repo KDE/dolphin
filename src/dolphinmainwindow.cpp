@@ -282,12 +282,11 @@ DolphinMainWindow::~DolphinMainWindow()
     // This fixes a crash on Wayland when closing the mainwindow while another dialog is open.
     disconnect(QGuiApplication::clipboard(), &QClipboard::dataChanged, this, &DolphinMainWindow::updatePasteAction);
 
-    // This fixes a crash in dolphinmainwindowtest where the connection below fires even though the KMainWindow destructor of this object is already running.
-    Q_ASSERT(qobject_cast<DolphinDockWidget *>(m_placesPanel->parent()));
-    disconnect(static_cast<DolphinDockWidget *>(m_placesPanel->parent()),
-               &DolphinDockWidget::visibilityChanged,
-               this,
-               &DolphinMainWindow::slotPlacesPanelVisibilityChanged);
+    // The docks hide while the base class destructors run which would call slots of this object.
+    const auto docks = findChildren<DolphinDockWidget *>();
+    for (DolphinDockWidget *dock : docks) {
+        disconnect(dock, &DolphinDockWidget::visibilityChanged, this, nullptr);
+    }
 }
 
 QVector<DolphinViewContainer *> DolphinMainWindow::viewContainers() const
