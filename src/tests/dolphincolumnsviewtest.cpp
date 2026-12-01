@@ -217,6 +217,7 @@ private Q_SLOTS:
 private:
     void waitForStableState();
     void resetSettings();
+    bool isLoading() const;
     static int indexOfName(const DolphinColumnPane *pane, const QString &name);
     /// A left press and its release on the item at @p index, as a click delivers them.
     void clickItem(DolphinColumnPane *pane, int index);
@@ -238,6 +239,7 @@ void DolphinColumnsViewTest::initTestCase()
 
 void DolphinColumnsViewTest::init()
 {
+    QCOMPARE(QGuiApplication::keyboardModifiers(), Qt::NoModifier);
     resetSettings();
     m_testDir = new TestDir();
 
@@ -252,6 +254,7 @@ void DolphinColumnsViewTest::init()
     m_testDir->createFile("single-file.txt");
 
     m_view = new DolphinColumnsView(m_testDir->url(), nullptr, DolphinView::ColumnsView);
+    m_view->setPreviewsShown(false);
     m_view->resize(800, 400);
 
     m_view->show();
@@ -262,13 +265,36 @@ void DolphinColumnsViewTest::init()
 
 void DolphinColumnsViewTest::cleanup()
 {
+    // Qt keeps the modifiers of the last key or mouse event until a modifier key is released
+    if (m_view) {
+        for (const auto &[modifier, key] : {std::pair{Qt::ControlModifier, Qt::Key_Control}, std::pair{Qt::ShiftModifier, Qt::Key_Shift}}) {
+            if (QGuiApplication::keyboardModifiers() & modifier) {
+                QTest::keyRelease(m_view, key);
+            }
+        }
+        QVERIFY(QTest::qWaitFor([this] {
+            return !isLoading();
+        }));
+    }
+
     delete m_view;
     m_view = nullptr;
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 
     delete m_testDir;
     m_testDir = nullptr;
 
     resetSettings();
+}
+
+bool DolphinColumnsViewTest::isLoading() const
+{
+    for (int i = 0; i < m_view->columnCount(); ++i) {
+        if (m_view->columnAt(i)->isLoading()) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void DolphinColumnsViewTest::resetSettings()
