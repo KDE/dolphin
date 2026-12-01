@@ -17,6 +17,8 @@ if(NOT SeleniumWebDriverATSPI_FOUND AND NOT DEFINED ENV{KDECI_BUILD})
     return()
 endif()
 
+# Each test runs its own KWin and Dolphin, so the tests run in parallel with a server port each
+set(dolphin_appium_port 4723)
 function(add_dolphin_appium_test name)
     add_test(
         NAME ${name}
@@ -24,9 +26,10 @@ function(add_dolphin_appium_test name)
     )
     set_tests_properties(${name} PROPERTIES
         TIMEOUT 240
-        RESOURCE_LOCK appium
-        ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;TEST_WITH_VIDEO_RECORDER=0;PYTHONDONTWRITEBYTECODE=1"
+        ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;TEST_WITH_VIDEO_RECORDER=0;PYTHONDONTWRITEBYTECODE=1;FLASK_PORT=${dolphin_appium_port}"
     )
+    math(EXPR next_port "${dolphin_appium_port} + 1")
+    set(dolphin_appium_port ${next_port} PARENT_SCOPE)
 endfunction()
 
 add_dolphin_appium_test(locationbartest)

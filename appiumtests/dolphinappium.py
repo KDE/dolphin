@@ -67,7 +67,9 @@ class DolphinTestCase(unittest.TestCase):
         options.set_capability("environ", {
             "LC_ALL": "en_US.UTF-8",
         })
-        cls.driver = webdriver.Remote(command_executor="http://127.0.0.1:4723", options=options)
+        # Tests that run in parallel each start the server on a port of their own
+        port = os.environ.get("FLASK_PORT", "4723")
+        cls.driver = webdriver.Remote(command_executor="http://127.0.0.1:{}".format(port), options=options)
 
     @classmethod
     def tearDownClass(cls):
