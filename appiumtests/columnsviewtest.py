@@ -34,17 +34,21 @@ class ColumnsViewTests(DolphinTestCase):
         with open("{}/.directory".format(cls.root), "w") as f:
             f.write("[Dolphin]\nVersion=4\nViewMode=3\n")
 
-    def columns(self):
-        """Returns the folder name and the item names of each column, from left to right."""
-        columns = [column for column in self.itemLists() if COLUMN_LIST in column.get("accessibility-id", "")]
+    def columnsAndFolder(self):
+        """
+        Returns the folder name and the item names of each column, from left to right, and the
+        folder that the window title names. Both come from one read of the accessible tree.
+        """
+        tree = self.accessibleTree()
+        columns = [column for column in tree.iter("list") if COLUMN_LIST in column.get("accessibility-id", "")]
         # The description holds the location, and each column lists a subfolder of the one on its left
         columns.sort(key=lambda column: column.get("description").count("/"))
-        return [(column.get("name"), [item.get("name") for item in column.findall("list_item")]) for column in columns]
+        columns = [(column.get("name"), [item.get("name") for item in column.findall("list_item")]) for column in columns]
+        return columns, tree.find(".//frame").get("name").split(" ")[0]
 
     def assertColumns(self, expected, folder):
         """Waits until the view shows the expected columns and the window title names folder."""
-        self.assertEventually(self.columns, expected)
-        self.assertEventually(lambda: self.windowTitle().split(" ")[0], folder)
+        self.assertEventually(self.columnsAndFolder, (expected, folder))
 
     def pressKeys(self, column, keys):
         """Types keys into the column that lists the folder called column, which has the keyboard focus."""
