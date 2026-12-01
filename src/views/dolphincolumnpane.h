@@ -20,6 +20,7 @@ class DolphinItemListView;
 class KFileItemModel;
 class KItemListContainer;
 class KItemListController;
+class QGraphicsSceneDragDropEvent;
 class QLabel;
 class QTimer;
 class VersionControlObserver;
@@ -88,6 +89,26 @@ Q_SIGNALS:
     void infoMessage(const QString &msg);
     void errorMessage(const QString &msg);
     void operationCompletedMessage(const QString &msg);
+
+    // The listing of the folder, from the model.
+    void directoryLoadingStarted();
+    void directoryLoadingCanceled();
+    void directoryLoadingProgress(int percent);
+    void listingErrorMessage(const QString &message, int kioErrorCode);
+    void urlIsFileError(const QUrl &fileUrl);
+    void currentDirectoryRemoved();
+    void directoryRedirection(const QUrl &oldUrl, const QUrl &newUrl);
+    void itemsInserted();
+    /// An item was inserted, removed or renamed, so the widest name may differ.
+    void namesChanged();
+
+    // The input on the items, from the controller.
+    void itemDropEvent(int index, QGraphicsSceneDragDropEvent *event);
+    void mouseButtonPressed(int itemIndex, Qt::MouseButtons buttons);
+    void mouseButtonReleased(int itemIndex);
+    void draggingStarted();
+    void itemHovered(int index);
+    void itemUnhovered(int index);
 
 private Q_SLOTS:
     void slotItemActivated(int index);

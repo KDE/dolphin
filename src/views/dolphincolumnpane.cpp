@@ -109,7 +109,7 @@ DolphinColumnPane::DolphinColumnPane(KFileItemModel *model, QWidget *parent)
     connect(m_model, &KFileItemModel::itemsInserted, this, &DolphinColumnPane::updatePlaceholderLabel);
     connect(m_model, &KFileItemModel::itemsRemoved, this, &DolphinColumnPane::updatePlaceholderLabel);
 
-    // Before the columns view connects, which reads the widest name on the same signals.
+    // Before namesChanged, whose receivers read the widest name.
     connect(m_model, &KFileItemModel::itemsInserted, this, &DolphinColumnPane::measureInsertedNames);
     connect(m_model, &KFileItemModel::itemsRemoved, this, [this]() {
         m_widestNameValid = false;
@@ -119,6 +119,31 @@ DolphinColumnPane::DolphinColumnPane(KFileItemModel *model, QWidget *parent)
             m_widestNameValid = false;
         }
     });
+
+    connect(m_model, &KFileItemModel::directoryLoadingStarted, this, &DolphinColumnPane::directoryLoadingStarted);
+    connect(m_model, &KFileItemModel::directoryLoadingCanceled, this, &DolphinColumnPane::directoryLoadingCanceled);
+    connect(m_model, &KFileItemModel::directoryLoadingProgress, this, &DolphinColumnPane::directoryLoadingProgress);
+    connect(m_model, &KFileItemModel::errorMessage, this, &DolphinColumnPane::listingErrorMessage);
+    connect(m_model, &KFileItemModel::urlIsFileError, this, &DolphinColumnPane::urlIsFileError);
+    connect(m_model, &KFileItemModel::currentDirectoryRemoved, this, &DolphinColumnPane::currentDirectoryRemoved);
+    connect(m_model, &KFileItemModel::directoryRedirection, this, &DolphinColumnPane::directoryRedirection);
+    connect(m_model, &KFileItemModel::itemsInserted, this, &DolphinColumnPane::itemsInserted);
+    connect(m_model, &KFileItemModel::itemsInserted, this, &DolphinColumnPane::namesChanged);
+    connect(m_model, &KFileItemModel::itemsRemoved, this, &DolphinColumnPane::namesChanged);
+    connect(m_model, &KFileItemModel::itemsChanged, this, [this](const KItemRangeList &, const QSet<QByteArray> &changedRoles) {
+        if (changedRoles.contains("text")) {
+            Q_EMIT namesChanged();
+        }
+    });
+
+    connect(m_controller, &KItemListController::itemDropEvent, this, &DolphinColumnPane::itemDropEvent);
+    connect(m_controller, &KItemListController::mouseButtonPressed, this, &DolphinColumnPane::mouseButtonPressed);
+    connect(m_controller, &KItemListController::mouseButtonReleased, this, [this](int itemIndex) {
+        Q_EMIT mouseButtonReleased(itemIndex);
+    });
+    connect(m_controller, &KItemListController::draggingStarted, this, &DolphinColumnPane::draggingStarted);
+    connect(m_controller, &KItemListController::itemHovered, this, &DolphinColumnPane::itemHovered);
+    connect(m_controller, &KItemListController::itemUnhovered, this, &DolphinColumnPane::itemUnhovered);
 }
 
 DolphinColumnPane::~DolphinColumnPane() = default;
