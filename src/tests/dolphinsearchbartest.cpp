@@ -6,10 +6,10 @@
 
 #include "search/bar.h"
 #include "search/popup.h"
+#include "testenvironment.h"
 
 #include <QLineEdit>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 #include <QToolButton>
 
@@ -17,8 +17,13 @@ class DolphinSearchBarTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
 
@@ -29,11 +34,6 @@ private Q_SLOTS:
 private:
     Search::Bar *m_searchBar;
 };
-
-void DolphinSearchBarTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void DolphinSearchBarTest::init()
 {

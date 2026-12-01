@@ -6,13 +6,13 @@
 */
 
 #include "search/dolphinquery.h"
+#include "testenvironment.h"
 
 #include <QTest>
 
 #include <QDate>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QStandardPaths>
 #include <QStringList>
 #include <QUrl>
 #include <QUrlQuery>
@@ -20,6 +20,12 @@
 class DolphinQueryTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void initTestCase();
@@ -50,7 +56,6 @@ QUrl balooQueryUrl(const QString &searchString)
 
 void DolphinQueryTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
     Search::setTestMode();
 }
 

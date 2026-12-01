@@ -5,6 +5,7 @@
  */
 
 #include "panels/information/pixmapviewer.h"
+#include "testenvironment.h"
 
 #include <QPainter>
 #include <QTest>
@@ -35,6 +36,12 @@ static QImage renderOf(PixmapViewer &viewer)
 class PixmapViewerTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void testPixmapLargerThanTheViewerIsDrawnToFit();

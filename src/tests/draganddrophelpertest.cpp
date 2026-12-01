@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-#include <QStandardPaths>
+#include "testenvironment.h"
+
 #include <QTest>
 #include <views/draganddrophelper.h>
 
@@ -12,16 +13,16 @@ class DragAndDropHelperTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void testUrlListMatchesUrl_data();
     void testUrlListMatchesUrl();
 };
-
-void DragAndDropHelperTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void DragAndDropHelperTest::testUrlListMatchesUrl_data()
 {

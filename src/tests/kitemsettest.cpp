@@ -5,8 +5,8 @@
  */
 
 #include "kitemviews/kitemset.h"
+#include "testenvironment.h"
 
-#include <QStandardPaths>
 #include <QTest>
 
 Q_DECLARE_METATYPE(KItemRangeList)
@@ -84,6 +84,12 @@ class KItemSetTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
     void initTestCase();
 
@@ -110,8 +116,6 @@ private:
 
 void KItemSetTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
-
     m_testCases.insert("empty", KItemRangeList());
     m_testCases.insert("[0]", KItemRangeList() << KItemRange(0, 1));
     m_testCases.insert("[1]", KItemRangeList() << KItemRange(1, 1));

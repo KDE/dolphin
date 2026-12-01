@@ -126,8 +126,6 @@ LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 ecm_add_test(dolphinviewcontainertest.cpp
 TEST_NAME dolphinviewcontainertest
 LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
-# A drag runs its own event loop on the minimal platform. The offscreen platform ends it at once.
-set_tests_properties(dolphinviewcontainertest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=minimal")
 
 # DragAndDropHelperTest
 ecm_add_test(draganddrophelpertest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
@@ -173,7 +171,10 @@ endif()
 # Smoke test: launch Dolphin, verify it starts without crashing, then quit.
 if(NOT WIN32)
     add_test(NAME dolphin_smoketest COMMAND "$<TARGET_FILE:dolphin>" --self-test --new-window)
-    set_tests_properties(dolphin_smoketest PROPERTIES TIMEOUT 30)
+    # Dolphin itself is not a QTest, so it gets the isolation of TestEnvironment::isolate() here
+    set(smoketest_home "${CMAKE_CURRENT_BINARY_DIR}/smoketesthome")
+    set_tests_properties(dolphin_smoketest PROPERTIES TIMEOUT 30 ENVIRONMENT
+        "HOME=${smoketest_home};XDG_CONFIG_HOME=${smoketest_home}/.config;XDG_DATA_HOME=${smoketest_home}/.local/share;XDG_STATE_HOME=${smoketest_home}/.local/state;XDG_CACHE_HOME=${smoketest_home}/.cache;LANG=C.UTF-8;LANGUAGE=en_US;LC_ALL=C.UTF-8;QT_QPA_PLATFORM=offscreen")
 endif()
 
 # PlacesPanelTest
@@ -228,8 +229,8 @@ foreach(dolphin_test ${dolphin_tests})
     endif()
 endforeach()
 
-# The Windows CI has no desktop, so a window of the windows platform is never exposed there.
-if(WIN32)
-    set_property(TEST dolphinitemlistviewtest dolphinviewtest kitemlistroleeditortest folderspaneltest dolphincolumnsviewtest
-        APPEND PROPERTY ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# Without HOME, Windows and macOS keep the configuration of every test in one test mode folder
+if(WIN32 OR APPLE)
+    get_property(dolphin_tests DIRECTORY PROPERTY TESTS)
+    set_tests_properties(${dolphin_tests} PROPERTIES RESOURCE_LOCK qttest)
 endif()

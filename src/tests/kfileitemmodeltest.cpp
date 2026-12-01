@@ -23,6 +23,7 @@
 #include "dolphinconfigsync.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "testdir.h"
+#include "testenvironment.h"
 
 void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
@@ -50,9 +51,14 @@ class KFileItemModelTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
     void init();
-    void initTestCase();
     void cleanup();
 
     void testDefaultRoles();
@@ -123,11 +129,6 @@ private:
     KFileItemModel *m_model;
     TestDir *m_testDir;
 };
-
-void KFileItemModelTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KFileItemModelTest::init()
 {

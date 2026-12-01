@@ -5,6 +5,7 @@
  */
 
 #include "kitemviews/private/kitemlistroleeditor.h"
+#include "testenvironment.h"
 
 #include <QCoreApplication>
 #include <QSignalSpy>
@@ -14,6 +15,12 @@
 class KItemListRoleEditorTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void init();

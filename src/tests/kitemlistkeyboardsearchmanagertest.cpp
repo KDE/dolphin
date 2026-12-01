@@ -5,9 +5,9 @@
  */
 
 #include "kitemviews/private/kitemlistkeyboardsearchmanager.h"
+#include "testenvironment.h"
 
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 #include <source_location>
@@ -16,8 +16,13 @@ class KItemListKeyboardSearchManagerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
 
     void testBasicKeyboardSearch();
@@ -106,11 +111,6 @@ private:
         // Ignore the fourth parameter (bool* found)
     }
 };
-
-void KItemListKeyboardSearchManagerTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KItemListKeyboardSearchManagerTest::init()
 {

@@ -23,6 +23,7 @@
 
 #include "settings/viewpropertiesdialog.h"
 #include "testdir.h"
+#include "testenvironment.h"
 #include "views/dolphincolumnpane.h"
 #include "views/dolphincolumnsview.h"
 #include "views/dolphinitemlistview.h"
@@ -57,6 +58,13 @@
 class DolphinViewContainerTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        // A drag runs its own event loop on the minimal platform. The offscreen platform ends it at once.
+        TestEnvironment::isolate("minimal");
+    }
 
 private Q_SLOTS:
     void initTestCase();
@@ -118,7 +126,6 @@ private:
 
 void DolphinViewContainerTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
     // Use per-folder view properties so each test's fresh TestDir isolates
     // persistence (the global store would leak modes between tests).
     GeneralSettings::setGlobalViewProps(false);

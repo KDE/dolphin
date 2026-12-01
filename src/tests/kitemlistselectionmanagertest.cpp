@@ -7,9 +7,9 @@
 
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "kitemviews/kitemmodelbase.h"
+#include "testenvironment.h"
 
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 class DummyModel : public KItemModelBase
@@ -51,8 +51,13 @@ class KItemListSelectionManagerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
 
@@ -76,11 +81,6 @@ private:
     KItemListSelectionManager *m_selectionManager;
     DummyModel *m_model;
 };
-
-void KItemListSelectionManagerTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KItemListSelectionManagerTest::init()
 {

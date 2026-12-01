@@ -10,6 +10,7 @@
 #include "kitemviews/kitemlistcontroller.h"
 
 #include "testdir.h"
+#include "testenvironment.h"
 #include <KDirLister>
 
 #include <QApplication>
@@ -18,7 +19,6 @@
 #include <QScopeGuard>
 #include <QScrollBar>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 /**
@@ -45,18 +45,18 @@ class KItemListContainerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void testScrollBarCatchesUpWithAViewWhichGrewWhileScrolling();
     void testItemsFollowThePaletteOfTheViewWidget();
     void testBackgroundOfTheViewWidgetLeavesItemsAlone();
     void testFramelessTextFollowsTheApplicationPalette();
 };
-
-void KItemListContainerTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KItemListContainerTest::testScrollBarCatchesUpWithAViewWhichGrewWhileScrolling()
 {

@@ -5,6 +5,7 @@
  */
 
 #include "panels/places/placespanel.h"
+#include "testenvironment.h"
 
 #include <KFilePlacesModel>
 #include <KLocalizedString>
@@ -15,7 +16,6 @@
 #include <QMenu>
 #include <QSignalSpy>
 #include <QStandardPaths>
-#include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
 
@@ -53,8 +53,13 @@ class PlacesPanelTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void cleanupTestCase();
 
     void testOpenInSplitViewVisibleForPlace();
@@ -69,16 +74,7 @@ private Q_SLOTS:
 private:
     // Find the first model index whose URL matches the given scheme.
     QModelIndex indexForScheme(KFilePlacesModel *model, const QString &scheme) const;
-
-    QTemporaryDir m_tmpHome;
 };
-
-void PlacesPanelTest::initTestCase()
-{
-    QVERIFY(m_tmpHome.isValid());
-    qputenv("HOME", m_tmpHome.path().toUtf8());
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void PlacesPanelTest::cleanupTestCase()
 {

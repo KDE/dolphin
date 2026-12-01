@@ -12,6 +12,7 @@
 #include "kitemviews/kitemlistcontainer.h"
 #include "kitemviews/kitemlistcontroller.h"
 #include "testdir.h"
+#include "testenvironment.h"
 #include "views/viewproperties.h"
 #include "views/zoomlevelinfo.h"
 
@@ -31,8 +32,13 @@ class DolphinViewTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
 
@@ -57,11 +63,6 @@ private:
     TestDir *m_testDir = nullptr;
     DolphinView *m_view = nullptr;
 };
-
-void DolphinViewTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void DolphinViewTest::init()
 {

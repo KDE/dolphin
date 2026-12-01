@@ -10,14 +10,20 @@
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "testdir.h"
+#include "testenvironment.h"
 
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 class KItemListControllerExpandTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void initTestCase();
@@ -40,7 +46,6 @@ private:
 
 void KItemListControllerExpandTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
     qRegisterMetaType<KItemSet>("KItemSet");
 
     m_testDir = new TestDir();

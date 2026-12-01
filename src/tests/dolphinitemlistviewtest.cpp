@@ -14,12 +14,12 @@
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "testdir.h"
+#include "testenvironment.h"
 #include "views/zoomlevelinfo.h"
 
 #include <QGuiApplication>
 #include <QScopeGuard>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 #include <memory>
@@ -30,8 +30,13 @@ class DolphinItemListViewTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
 
@@ -93,11 +98,6 @@ private:
     std::unique_ptr<TestDir> m_testDir;
     bool m_globalViewProps = true;
 };
-
-void DolphinItemListViewTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void DolphinItemListViewTest::init()
 {

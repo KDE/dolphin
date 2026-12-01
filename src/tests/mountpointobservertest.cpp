@@ -5,12 +5,12 @@
  */
 
 #include "statusbar/mountpointobserver.h"
+#include "testenvironment.h"
 
 #include <KMountPoint>
 
 #include <QDir>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QStorageInfo>
 #include <QTemporaryDir>
 #include <QTest>
@@ -19,8 +19,13 @@ class MountPointObserverTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void testSpaceOfTheFolderFileSystem();
     void testOneObserverPerMountPoint();
 };
@@ -37,11 +42,6 @@ std::optional<std::pair<quint64, quint64>> reportedSpace(MountPointObserver *obs
     }
     return std::make_pair(spy.at(0).at(0).value<quint64>(), spy.at(0).at(1).value<quint64>());
 }
-}
-
-void MountPointObserverTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
 }
 
 void MountPointObserverTest::testSpaceOfTheFolderFileSystem()

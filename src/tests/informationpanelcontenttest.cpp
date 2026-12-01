@@ -9,13 +9,13 @@
 #include "panels/information/informationpanel.h"
 #include "panels/information/mediawidget.h"
 #include "panels/information/pixmapviewer.h"
+#include "testenvironment.h"
 
 #include <KFileItem>
 
 #include <QDir>
 #include <QPainter>
 #include <QScopeGuard>
-#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTextEdit>
@@ -25,6 +25,12 @@
 class InformationPanelContentTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void initTestCase();
@@ -38,7 +44,6 @@ private:
 
 void InformationPanelContentTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
     QVERIFY(m_dir.isValid());
     m_imagePath = m_dir.path() + QLatin1String("/big.png");
 

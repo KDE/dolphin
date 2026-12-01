@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include "testenvironment.h"
+
 #include <servicemenushortcutmanager.h>
 
 #include <KActionCollection>
@@ -13,7 +15,6 @@
 
 #include <QDir>
 #include <QFile>
-#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -24,13 +25,18 @@ class ServiceMenuShortcutManagerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
     void initTestCase()
     {
 #ifdef Q_OS_WIN
         QSKIP("Service menu discovery does not work on Windows");
 #endif
-        QStandardPaths::setTestModeEnabled(true);
 
         // Sandbox service menu discovery: KIO's test does the same with
         // QFINDTESTDATA + XDG_DATA_DIRS.

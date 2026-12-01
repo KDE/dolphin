@@ -8,6 +8,7 @@
 #include "kitemviews/kfileitemmodel.h"
 #include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
+#include "testenvironment.h"
 
 #include <KDirLister>
 
@@ -15,15 +16,19 @@
 #include <QGraphicsWidget>
 #include <QProxyStyle>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 class KFileItemListViewTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
     void testGroupedItemChanges();
@@ -35,11 +40,6 @@ private:
     TestDir *m_testDir;
     QGraphicsView *m_graphicsView;
 };
-
-void KFileItemListViewTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KFileItemListViewTest::init()
 {

@@ -5,6 +5,7 @@
  */
 
 #include "../itemactions/movetonewfolderitemaction.h"
+#include "testenvironment.h"
 
 #include <KFileItem>
 #include <KFileItemListProperties>
@@ -13,7 +14,6 @@
 #include <QAction>
 #include <QFile>
 #include <QScopeGuard>
-#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -21,8 +21,13 @@ class MoveToNewFolderItemActionTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void offeredForFilesInAWritableFolder();
     void notOfferedInAReadOnlyFolder();
     void notOfferedForRecentlyUsedItems();
@@ -31,11 +36,6 @@ private:
     static KFileItemList createFiles(const QString &folder);
     static int actionCount(const KFileItemList &items);
 };
-
-void MoveToNewFolderItemActionTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 KFileItemList MoveToNewFolderItemActionTest::createFiles(const QString &folder)
 {

@@ -15,6 +15,7 @@
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "testdir.h"
+#include "testenvironment.h"
 #include "views/dolphincolumnpane.h"
 #include "views/dolphinitemlistview.h"
 #include "views/viewproperties.h"
@@ -71,8 +72,13 @@ class DolphinColumnsViewTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void init();
     void cleanup();
 
@@ -231,11 +237,6 @@ private:
     DolphinColumnsView *m_view = nullptr;
     TestDir *m_testDir = nullptr;
 };
-
-void DolphinColumnsViewTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void DolphinColumnsViewTest::init()
 {

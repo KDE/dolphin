@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include "testenvironment.h"
+
 #include <QDebug>
 #include <QDir>
 #include <QFile>
@@ -18,6 +20,12 @@ using namespace Qt::StringLiterals;
 class ServiceMenuInstallerTest : public QObject
 {
     Q_OBJECT
+
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
 
 private Q_SLOTS:
     void initTestCase();

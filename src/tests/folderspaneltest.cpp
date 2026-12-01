@@ -14,20 +14,25 @@
 #include "kitemviews/kitemlistview.h"
 
 #include "testdir.h"
+#include "testenvironment.h"
 
 #include <QDir>
 #include <QFileInfo>
 #include <QScrollBar>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 class FoldersPanelTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void cleanup();
     void testCurrentFolderIsSelected();
     void testCurrentFolderNameIsShown();
@@ -41,11 +46,6 @@ private:
     /** Where that name begins. */
     static qreal nameStart(const KItemListView *view, const KFileItemModel *model, int index);
 };
-
-void FoldersPanelTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void FoldersPanelTest::cleanup()
 {

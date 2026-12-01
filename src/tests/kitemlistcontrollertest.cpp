@@ -12,6 +12,7 @@
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "kitemviews/private/kitemlistviewlayouter.h"
 #include "testdir.h"
+#include "testenvironment.h"
 
 #include <QContextMenuEvent>
 #include <QGraphicsSceneDragDropEvent>
@@ -19,7 +20,6 @@
 #include <QMimeData>
 #include <QProxyStyle>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 /**
@@ -70,6 +70,12 @@ class KItemListControllerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
     void initTestCase();
     void cleanupTestCase();
@@ -119,7 +125,6 @@ private:
  */
 void KItemListControllerTest::initTestCase()
 {
-    QStandardPaths::setTestModeEnabled(true);
     qRegisterMetaType<KItemSet>("KItemSet");
 
     m_testDir = new TestDir();

@@ -5,26 +5,26 @@
  */
 
 #include "kitemviews/private/kitemlistsmoothscroller.h"
+#include "testenvironment.h"
 
 #include <QScrollBar>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QTest>
 
 class KItemListSmoothScrollerTest : public QObject
 {
     Q_OBJECT
 
+public:
+    static void initMain()
+    {
+        TestEnvironment::isolate();
+    }
+
 private Q_SLOTS:
-    void initTestCase();
     void testScrollToCurrentPositionEmitsScrollingStopped();
     void testScrollToClampedPositionEmitsScrollingStopped();
 };
-
-void KItemListSmoothScrollerTest::initTestCase()
-{
-    QStandardPaths::setTestModeEnabled(true);
-}
 
 void KItemListSmoothScrollerTest::testScrollToCurrentPositionEmitsScrollingStopped()
 {

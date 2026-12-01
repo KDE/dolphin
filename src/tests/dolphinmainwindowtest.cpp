@@ -54,6 +54,7 @@
 #include <QTest>
 #include <QUrlQuery>
 
+#include "testenvironment.h"
 #include "testhelpers.h"
 
 #include <set>
@@ -127,7 +128,6 @@ private Q_SLOTS:
 private:
     bool createDirectory(QAction *action, const QString &name);
 
-    QTemporaryDir m_tmpHome;
     QScopedPointer<DolphinMainWindow> m_mainWindow;
     decltype(GeneralSettings::showStatusBar()) m_previousShowStatusBar = {};
     bool m_previousShowZoomSlider = false;
@@ -144,9 +144,6 @@ QList<QUrl> tabUrls(const KConfigGroup &group, int index)
 
 void DolphinMainWindowTest::initTestCase()
 {
-    QVERIFY(m_tmpHome.isValid());
-    qputenv("HOME", m_tmpHome.path().toUtf8());
-    QStandardPaths::setTestModeEnabled(true);
     TestHelpers::disableAnimations();
     // Use fullWidth statusbar during testing, to test out most of the features.
     GeneralSettings *settings = GeneralSettings::self();
@@ -2839,12 +2836,7 @@ void DolphinMainWindowTest::cleanupTestCase()
 
 int main(int argc, char *argv[])
 {
-    // Force the English locale before QApplication and any translation lookup, so that
-    // tests comparing user-visible strings (such as window titles) do not depend on the
-    // language configured on the developer's or CI machine.
-    qputenv("LANG", "C.UTF-8");
-    qputenv("LANGUAGE", "en_US");
-    qputenv("LC_ALL", "C.UTF-8");
+    TestEnvironment::isolate();
 
     QApplication app(argc, argv);
     app.setAttribute(Qt::AA_Use96Dpi, true);
