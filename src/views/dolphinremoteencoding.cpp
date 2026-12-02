@@ -12,6 +12,7 @@
 
 #include "dolphinremoteencoding.h"
 
+#include "dolphinconfigsync.h"
 #include "dolphindebug.h"
 #include "dolphinviewactionhandler.h"
 
@@ -156,7 +157,7 @@ void DolphinRemoteEncoding::slotItemSelected(QAction *action)
             QString charset = KCharsets::charsets()->encodingForName(m_encodingDescriptions.at(id));
             KConfigGroup cg(&config, host);
             cg.writeEntry(DATA_KEY, charset);
-            config.sync();
+            Dolphin::syncConfig(config);
 
             // Update the io-slaves...
             updateView();
@@ -202,7 +203,7 @@ void DolphinRemoteEncoding::slotDefault()
             }
         }
     }
-    config.sync();
+    Dolphin::syncConfig(config);
 
     // Update the io-slaves.
     updateView();

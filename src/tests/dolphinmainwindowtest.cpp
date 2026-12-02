@@ -7,6 +7,7 @@
 #include "dolphinmainwindow.h"
 #include "dolphin_detailsmodesettings.h"
 #include "dolphin_generalsettings.h"
+#include "dolphinconfigsync.h"
 #include "dolphincontextmenu.h"
 #include "dolphinnewfilemenu.h"
 #include "dolphinplacesmodelsingleton.h"
@@ -1534,7 +1535,7 @@ void DolphinMainWindowTest::testAutoSaveSession()
     KConfig *config = KConfigGui::sessionConfig();
     m_mainWindow->saveGlobalProperties(config);
     m_mainWindow->savePropertiesInternal(config, 1);
-    config->sync();
+    Dolphin::syncConfig(*config);
 
     // Setup watcher for config file changes
     const QString configFileName = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/" + KConfigGui::sessionConfig()->name();

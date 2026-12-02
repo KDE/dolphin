@@ -6,6 +6,7 @@
 
 #include "views/viewproperties.h"
 #include "dolphin_generalsettings.h"
+#include "dolphinconfigsync.h"
 #include "testdir.h"
 
 #include <KFileMetaData/UserMetaData>
@@ -916,7 +917,7 @@ void ViewPropertiesTest::testLocalFallbackMigration()
     {
         KConfig oldConfig(oldPath + QStringLiteral("/.directory"), KConfig::SimpleConfig);
         oldConfig.group(QStringLiteral("Dolphin")).writeEntry("ViewMode", int(DolphinView::DetailsView));
-        oldConfig.sync();
+        Dolphin::syncConfig(oldConfig);
     }
     QVERIFY(!QFileInfo::exists(newPath));
 

@@ -7,6 +7,7 @@
 #include "previewssettingspage.h"
 
 #include "dolphin_generalsettings.h"
+#include "dolphinconfigsync.h"
 #include "settings/servicemodel.h"
 
 #include <KContextualHelpButton>
@@ -168,7 +169,7 @@ void PreviewsSettingsPage::applySettings()
 
     globalConfig.writeEntry("EnableRemoteFolderThumbnail", m_enableRemoteFolderThumbnail->isChecked(), KConfigBase::Normal | KConfigBase::Global);
 
-    globalConfig.sync();
+    Dolphin::syncConfig(globalConfig);
 }
 
 void PreviewsSettingsPage::restoreDefaults()

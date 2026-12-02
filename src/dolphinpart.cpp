@@ -6,6 +6,7 @@
 
 #include "dolphinpart.h"
 
+#include "dolphinconfigsync.h"
 #include "dolphindebug.h"
 #include "dolphinnewfilemenu.h"
 #include "dolphinpart_ext.h"
@@ -489,7 +490,7 @@ void DolphinPart::openSelectionDialog(const QString &title, const QString &text,
             KConfigGroup group = KSharedConfig::openConfig("dolphinpartrc")->group(QStringLiteral("Select Dialog"));
             // Limit the size of the saved history.
             group.writeEntry("History", items.mid(0, 10));
-            group.sync();
+            Dolphin::syncConfig(group);
 
             const QRegularExpression patternRegExp(QRegularExpression::wildcardToRegularExpression(pattern));
             m_view->selectItems(patternRegExp, selectItems);

@@ -9,6 +9,7 @@
 
 #include "dolphin_directoryviewpropertysettings.h"
 #include "dolphin_generalsettings.h"
+#include "dolphinconfigsync.h"
 #include "dolphindebug.h"
 #include "views/dolphinview.h"
 
@@ -268,7 +269,7 @@ bool ViewProperties::cleanDotDirectoryFile() const
         return QFile::remove(settingsFile);
     }
     if (cfg.isDirty()) {
-        return cfg.sync();
+        return Dolphin::syncConfig(cfg);
     }
     return true;
 }
@@ -859,7 +860,7 @@ void ViewProperties::save()
                 KConfigGroup dstGrp(&fileConfig, group);
                 srcGrp.copyTo(&dstGrp);
             }
-            if (!fileConfig.sync()) {
+            if (!Dolphin::syncConfig(fileConfig)) {
                 qCWarning(DolphinDebug) << "could not save viewproperties to .directory for" << m_filePath;
             }
         } else {

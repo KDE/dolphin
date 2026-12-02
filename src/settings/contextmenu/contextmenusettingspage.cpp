@@ -8,6 +8,7 @@
 
 #include "dolphin_contextmenusettings.h"
 #include "dolphin_versioncontrolsettings.h"
+#include "dolphinconfigsync.h"
 #include "global.h"
 #include "settings/servicemodel.h"
 
@@ -188,7 +189,7 @@ void ContextMenuSettingsPage::applySettings()
             KSharedConfig::Ptr globalConfig = KSharedConfig::openConfig(QStringLiteral("kdeglobals"), KConfig::NoGlobals);
             KConfigGroup configGroup(globalConfig, QStringLiteral("KDE"));
             configGroup.writeEntry("ShowDeleteCommand", checked);
-            configGroup.sync();
+            Dolphin::syncConfig(configGroup);
         } else if (service == QLatin1String(CopyToMoveToService)) {
             ContextMenuSettings::setShowCopyMoveMenu(checked);
             ContextMenuSettings::self()->save();
@@ -200,7 +201,7 @@ void ContextMenuSettingsPage::applySettings()
         }
     }
 
-    showGroup.sync();
+    Dolphin::syncConfig(showGroup);
 
     if (m_enabledVcsPlugins != enabledPlugins) {
         VersionControlSettings::setEnabledPlugins(enabledPlugins);

@@ -4,6 +4,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include "dolphinconfigsync.h"
+
 #include <KConfigGroup>
 #include <KSharedConfig>
 
@@ -24,5 +26,5 @@ int main()
         general.writeEntry(showStatusBar, QStringLiteral("Disabled"));
     }
 
-    return general.sync() ? EXIT_SUCCESS : EXIT_FAILURE;
+    return Dolphin::syncConfig(general) ? EXIT_SUCCESS : EXIT_FAILURE;
 }

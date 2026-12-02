@@ -11,6 +11,7 @@
 #include "dolphin_compactmodesettings.h"
 #include "dolphin_detailsmodesettings.h"
 #include "dolphin_iconsmodesettings.h"
+#include "dolphinconfigsync.h"
 
 #include "dolphin_generalsettings.h"
 
@@ -44,7 +45,7 @@ ViewModeSettings::ViewModeSettings()
             group.writeEntry("ViewFont", font);
         }
 
-        config->sync();
+        Dolphin::syncConfig(*config);
     }
 }
 

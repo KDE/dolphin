@@ -5,6 +5,7 @@
  */
 
 #include "dolphintabpage.h"
+#include "dolphinconfigsync.h"
 #include "dolphinviewcontainer.h"
 #include "testdir.h"
 #include "views/dolphinview.h"
@@ -93,7 +94,7 @@ void DolphinTabPageTest::theStateOfALargeSelectionComesBackFromTheSessionFile()
     {
         KConfig config(sessionFile, KConfig::SimpleConfig);
         config.group(QStringLiteral("Tab 0")).writeEntry("State", state);
-        QVERIFY(config.sync());
+        QVERIFY(Dolphin::syncConfig(config));
     }
     KConfig config(sessionFile, KConfig::SimpleConfig);
     QCOMPARE(config.group(QStringLiteral("Tab 0")).readEntry("State", QByteArray()), state);

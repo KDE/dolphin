@@ -20,6 +20,7 @@
 #include <KFileMetaData/UserMetaData>
 
 #include "config-dolphin.h"
+#include "dolphinconfigsync.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "testdir.h"
 
@@ -165,7 +166,7 @@ void KFileItemModelTest::testIndexerUnavailableReason()
         KConfigGroup general = config.group(QStringLiteral("General"));
         general.writeEntry("only basic indexing", onlyBasicIndexing);
         general.writePathEntry("folders", QStringList{indexedFolder});
-        config.sync();
+        Dolphin::syncConfig(config);
     };
 
     writeConfig(true, false, m_testDir->path());
