@@ -106,6 +106,7 @@ private Q_SLOTS:
     void testShownHiddenFileWidensColumn();
     void testTheContentWidthFollowsInsertedAndRemovedNames();
     void testTheBaseModelDoesNotListTheFolder();
+    void testDeletingTheViewWhileAColumnReportsItems();
     void testColumnIsNeverWiderThanTheViewport();
 
     void testSelectionMatchesActiveColumn();
@@ -876,6 +877,36 @@ void DolphinColumnsViewTest::testTheContentWidthFollowsInsertedAndRemovedNames()
 
     m_view->setZoomLevel(m_view->zoomLevel() + 2);
     QTRY_VERIFY_WITH_TIMEOUT(pane->calculateOptimalWidth() > widthWithTheName, 5000);
+}
+
+/**
+ * A column starts a listing and reports items while the view destroys the columns. In a debug
+ * build, Qt aborts when the column reaches the view after the members of the view are destroyed.
+ */
+void DolphinColumnsViewTest::testDeletingTheViewWhileAColumnReportsItems()
+{
+    activateColumn(0);
+    selectItemInColumn(0, "alpha");
+    navigateRight();
+    QVERIFY(m_view->m_columns.size() >= 2);
+    // The columns can be destroyed in any order, so each one reports items of the others.
+    QList<QPointer<KFileItemModel>> models;
+    for (DolphinColumnPane *pane : std::as_const(m_view->m_columns)) {
+        models.append(pane->model());
+    }
+    for (DolphinColumnPane *pane : std::as_const(m_view->m_columns)) {
+        connect(pane, &QObject::destroyed, [models, ownModel = pane->model()]() {
+            for (KFileItemModel *model : models) {
+                if (model && model != ownModel) {
+                    Q_EMIT model->directoryLoadingStarted();
+                    Q_EMIT model->itemsInserted(KItemRangeList());
+                }
+            }
+        });
+    }
+
+    delete m_view;
+    m_view = nullptr;
 }
 
 void DolphinColumnsViewTest::testTheBaseModelDoesNotListTheFolder()
