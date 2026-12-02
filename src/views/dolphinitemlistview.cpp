@@ -230,11 +230,11 @@ void DolphinItemListView::updateGridSize()
     case KFileItemListView::IconsLayout: {
         // an exponential factor based on zoom, 0 -> 1, 4 -> 1.36 8 -> ~1.85, 16 -> 3.4
         auto zoomFactor = qExp(m_zoomLevel / 13.0);
-        // 9 is the average char width for 10pt Noto Sans, making fontFactor =1
-        // by each pixel the font gets larger the factor increases by 1/9
-        auto fontFactor = option.fontMetrics.averageCharWidth() / 9.0;
+        // Measure '0' (1ch) instead of averageCharWidth(), which is skewed ~1.7x
+        // wider in CJK fonts, and allocate 8 character widths per text width step.
+        const int charWidth = option.fontMetrics.horizontalAdvance(u'0');
         // 48 is chosen as the magic number here to give more room for the text to be readable
-        itemWidth = 48 + IconsModeSettings::textWidthIndex() * 64 * fontFactor * zoomFactor;
+        itemWidth = 48 + IconsModeSettings::textWidthIndex() * 8 * charWidth * zoomFactor;
 
         if (itemWidth < iconSize + padding * 2 * zoomFactor) {
             itemWidth = iconSize + padding * 2 * zoomFactor;
