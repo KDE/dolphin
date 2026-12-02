@@ -126,6 +126,27 @@ LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
 # A drag runs its own event loop on the minimal platform. The offscreen platform ends it at once.
 set_tests_properties(dolphinviewcontainertest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=minimal")
 
+# Copies of dolphinviewcontainertest that ctest runs in parallel, each with its own home, to catch
+# the heap corruption seen on the FreeBSD CI. junk: freed memory reads 0x5a with jemalloc.
+if(UNIX AND NOT APPLE)
+    set(DOLPHIN_STRESS_COPIES 40 CACHE STRING "Copies of dolphinviewcontainertest for each stress variant")
+    foreach(variant plain junk nokiothreads)
+        foreach(copy RANGE 1 ${DOLPHIN_STRESS_COPIES})
+            set(name dolphinviewcontainertest_${variant}_${copy})
+            set(home ${CMAKE_CURRENT_BINARY_DIR}/stress/${name})
+            add_test(NAME ${name}
+                COMMAND sh -c "rm -rf \"$0\" && mkdir -p \"$0\" && exec \"$1\"" ${home} $<TARGET_FILE:dolphinviewcontainertest>)
+            set(environment "QT_QPA_PLATFORM=minimal" "HOME=${home}")
+            if(variant STREQUAL "junk")
+                list(APPEND environment "MALLOC_CONF=junk:true,abort_conf:true")
+            elseif(variant STREQUAL "nokiothreads")
+                list(APPEND environment "KIO_ENABLE_WORKER_THREADS=0")
+            endif()
+            set_tests_properties(${name} PROPERTIES ENVIRONMENT "${environment}")
+        endforeach()
+    endforeach()
+endif()
+
 # DragAndDropHelperTest
 ecm_add_test(draganddrophelpertest.cpp LINK_LIBRARIES dolphinprivate Qt6::Test)
 
