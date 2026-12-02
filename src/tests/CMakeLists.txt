@@ -118,9 +118,15 @@ if(NOT WIN32)
 endif()
 
 # DolphinColumnsViewTest
-ecm_add_test(dolphincolumnsviewtest.cpp
-TEST_NAME dolphincolumnsviewtest
-LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir)
+# The tests of DolphinColumnsView are split into topic so that they run in parallel
+add_library(dolphincolumnsviewtestbase STATIC dolphincolumnsviewtestbase.cpp)
+target_link_libraries(dolphincolumnsviewtestbase PUBLIC dolphinprivate dolphinstatic Qt6::Test testdir)
+target_compile_definitions(dolphincolumnsviewtestbase PRIVATE QT_FORCE_ASSERTS)
+foreach(topic navigation selection layout content)
+    ecm_add_test(dolphincolumnsview${topic}test.cpp
+    TEST_NAME dolphincolumnsview${topic}test
+    LINK_LIBRARIES dolphinprivate dolphinstatic Qt6::Test testdir dolphincolumnsviewtestbase)
+endforeach()
 
 # DolphinViewContainerTest
 ecm_add_test(dolphinviewcontainertest.cpp
