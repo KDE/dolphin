@@ -314,8 +314,7 @@ int main(int argc, char **argv)
     // 4. There is a session available to restore
     if (app.isSessionRestored() || (!parser.isSet(QStringLiteral("new-window")) && GeneralSettings::rememberOpenedTabs())) {
         // Get saved state data for the last-closed Dolphin instance
-        const QString serviceName = QStringLiteral("org.kde.dolphin-%1").arg(QCoreApplication::applicationPid());
-        const auto instancesCount = Dolphin::dolphinGuiInstances(serviceName).size();
+        const auto instancesCount = Dolphin::dolphinGuiInstanceCount();
         if (instancesCount == 1 || (app.isSessionRestored() && instancesCount > 0)) {
             const QString className = KXmlGuiWindow::classNameOfToplevel(1);
             if (className == QLatin1String("DolphinMainWindow")) {

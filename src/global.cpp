@@ -19,6 +19,8 @@
 
 #include <QApplication>
 
+#include <algorithm>
+
 QList<QUrl> Dolphin::validateUris(const QStringList &uriList)
 {
     const QString currentDir = QDir::currentPath();
@@ -139,6 +141,16 @@ bool Dolphin::attachToExistingInstance(const QList<QUrl> &inputUrls,
     }
 
     return attached;
+}
+
+qsizetype Dolphin::dolphinGuiInstanceCount()
+{
+    QDBusConnectionInterface *sessionInterface = QDBusConnection::sessionBus().interface();
+    const QStringList dbusServices = sessionInterface ? sessionInterface->registeredServiceNames().value() : QStringList();
+    return std::count_if(dbusServices.cbegin(), dbusServices.cend(), [](const QString &service) {
+        // The service without a trailing "-" belongs to the daemon not a GUI instance.
+        return service.startsWith(QLatin1String("org.kde.dolphin-"));
+    });
 }
 
 QVector<std::pair<QSharedPointer<OrgKdeDolphinMainWindowInterface>, QStringList>> Dolphin::dolphinGuiInstances(const QString &preferredService)

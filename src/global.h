@@ -45,6 +45,12 @@ void openNewWindow(const QList<QUrl> &urls = {}, QWidget *window = nullptr, cons
 bool attachToExistingInstance(const QList<QUrl> &inputUrls, bool openFiles, bool splitView, const QString &preferredService, const QString &activationToken);
 
 /**
+ * Returns the number of registered GUI Dolphin instances including this process if registered.
+ * Does not call the instances which may not be processing D-Bus requests yet.
+ */
+qsizetype dolphinGuiInstanceCount();
+
+/**
  * Returns a QVector with all GUI-capable Dolphin instances
  */
 QVector<std::pair<QSharedPointer<OrgKdeDolphinMainWindowInterface>, QStringList>> dolphinGuiInstances(const QString &preferredService = QString());
