@@ -14,7 +14,7 @@ class SetFolderIconItemAction : public KAbstractFileItemActionPlugin
     Q_OBJECT
 
 public:
-    SetFolderIconItemAction(QObject *parent);
+    explicit SetFolderIconItemAction(QObject *parent);
 
     QList<QAction *> actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget) override;
 

@@ -28,13 +28,13 @@ public:
      * Applies all Dolphin-specific settings to a KUrlNavigator
      * @see KUrlNavigator::KurlNavigator()
      */
-    DolphinUrlNavigator(QWidget *parent = nullptr);
+    explicit DolphinUrlNavigator(QWidget *parent = nullptr);
 
     /**
      * Applies all Dolphin-specific settings to a KUrlNavigator
      * @see KUrlNavigator::KurlNavigator()
      */
-    DolphinUrlNavigator(const QUrl &url, QWidget *parent = nullptr);
+    explicit DolphinUrlNavigator(const QUrl &url, QWidget *parent = nullptr);
 
     ~DolphinUrlNavigator() override;
 

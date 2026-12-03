@@ -20,7 +20,7 @@ class MoveToNewFolderItemAction : public KAbstractFileItemActionPlugin
     Q_OBJECT
 
 public:
-    MoveToNewFolderItemAction(QObject *parent);
+    explicit MoveToNewFolderItemAction(QObject *parent);
 
     QList<QAction *> actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget) override;
 };

@@ -26,8 +26,10 @@
 class PreventFocusWhileHidden : public QObject
 {
 public:
-    PreventFocusWhileHidden(QObject *parent)
-        : QObject(parent) {};
+    explicit PreventFocusWhileHidden(QObject *parent)
+        : QObject(parent)
+    {
+    }
 
 protected:
     bool eventFilter(QObject *obj, QEvent *ev) override

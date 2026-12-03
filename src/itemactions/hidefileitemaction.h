@@ -18,7 +18,7 @@ class HideFileItemAction : public KAbstractFileItemActionPlugin
     Q_OBJECT
 
 public:
-    HideFileItemAction(QObject *parent);
+    explicit HideFileItemAction(QObject *parent);
 
     QList<QAction *> actions(const KFileItemListProperties &fileItemInfos, QWidget *parentWidget) override;
 };

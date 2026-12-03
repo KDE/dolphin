@@ -28,7 +28,7 @@ namespace SelectionMode
 class ActionWithWidget
 {
 public:
-    ActionWithWidget(QAction *action);
+    explicit ActionWithWidget(QAction *action);
 
     /**
      * Connect @p action and @p button using copyActionDataToButton() and

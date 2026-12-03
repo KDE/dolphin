@@ -18,7 +18,7 @@ class ContentDisplayTab : public SettingsPageBase
     Q_OBJECT
 
 public:
-    ContentDisplayTab(QWidget *parent);
+    explicit ContentDisplayTab(QWidget *parent);
 
 public:
     // SettingsPageBase interface

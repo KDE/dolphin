@@ -26,7 +26,7 @@ class TopBar : public AnimatedHeightWidget
     Q_OBJECT
 
 public:
-    TopBar(QWidget *parent);
+    explicit TopBar(QWidget *parent);
 
 Q_SIGNALS:
     void selectionModeLeavingRequested();

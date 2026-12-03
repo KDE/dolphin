@@ -26,7 +26,7 @@ class FoldersTabsSettingsPage : public SettingsPageBase
     Q_OBJECT
 
 public:
-    FoldersTabsSettingsPage(QWidget *parent);
+    explicit FoldersTabsSettingsPage(QWidget *parent);
     ~FoldersTabsSettingsPage() override;
 
     /** @see SettingsPageBase::applySettings() */

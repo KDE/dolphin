@@ -18,7 +18,7 @@ class DisabledActionNotifier : public QObject
     Q_OBJECT
 
 public:
-    DisabledActionNotifier(QObject *parent = nullptr);
+    explicit DisabledActionNotifier(QObject *parent = nullptr);
 
     /**
      * Set the reason why the action is disabled.

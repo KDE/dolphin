@@ -41,7 +41,7 @@ class DolphinNavigatorsWidgetAction : public QWidgetAction
     Q_OBJECT
 
 public:
-    DolphinNavigatorsWidgetAction(QWidget *parent = nullptr);
+    explicit DolphinNavigatorsWidgetAction(QWidget *parent = nullptr);
 
     /**
      * Adjusts the width of the spacings used to align the UrlNavigators with ViewContainers.

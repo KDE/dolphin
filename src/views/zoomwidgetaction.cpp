@@ -21,7 +21,7 @@
 class ZoomWidget : public QWidget
 {
 public:
-    ZoomWidget(QWidget *parent)
+    explicit ZoomWidget(QWidget *parent)
         : QWidget(parent)
     {
     }

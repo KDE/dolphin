@@ -37,7 +37,7 @@ class ChipBase : public QWidget, public UpdatableStateInterface
     Q_OBJECT
 
 public:
-    ChipBase(std::shared_ptr<const DolphinQuery> dolphinQuery, QWidget *parent = nullptr);
+    explicit ChipBase(std::shared_ptr<const DolphinQuery> dolphinQuery, QWidget *parent = nullptr);
 
 Q_SIGNALS:
     /** Is emitted whenever settings have changed and a new search might be necessary. */
@@ -63,7 +63,7 @@ template<class Selector>
 class Chip : public ChipBase
 {
 public:
-    Chip(std::shared_ptr<const DolphinQuery> dolphinQuery, QWidget *parent = nullptr)
+    explicit Chip(std::shared_ptr<const DolphinQuery> dolphinQuery, QWidget *parent = nullptr)
         : ChipBase{dolphinQuery, parent}
         , m_selector{new Selector{dolphinQuery, this}}
     {

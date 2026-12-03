@@ -26,7 +26,7 @@ class InterfaceSettingsPage : public SettingsPageBase
     Q_OBJECT
 
 public:
-    InterfaceSettingsPage(QWidget *parent);
+    explicit InterfaceSettingsPage(QWidget *parent);
     ~InterfaceSettingsPage() override;
 
     /** @see SettingsPageBase::applySettings() */
