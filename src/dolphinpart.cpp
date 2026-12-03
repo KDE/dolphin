@@ -43,6 +43,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTextDocument>
+#include <algorithm>
 
 #include <KPluginFactory>
 
@@ -251,7 +252,10 @@ void DolphinPart::slotSelectionChanged(const KFileItemList &selection)
         KFileItemListProperties capabilities(selection);
         const bool enableMoveToTrash = capabilities.isLocal() && capabilities.supportsMoving();
 
-        renameAction->setEnabled(capabilities.supportsMoving());
+        const bool isInTrash = std::ranges::any_of(selection, [](const KFileItem &item) {
+            return item.url().scheme() == QLatin1String("trash");
+        });
+        renameAction->setEnabled(capabilities.supportsMoving() && !isInTrash);
         moveToTrashAction->setEnabled(enableMoveToTrash);
         deleteAction->setEnabled(capabilities.supportsDeleting());
         deleteWithTrashShortcut->setEnabled(capabilities.supportsDeleting() && !enableMoveToTrash);

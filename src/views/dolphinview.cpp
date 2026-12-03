@@ -1687,7 +1687,7 @@ void DolphinView::slotSelectedItemTextPressed(int index)
     if (GeneralSettings::renameInline() && !m_view->style()->styleHint(QStyle::SH_ItemView_ActivateItemOnSingleClick)) {
         const KFileItem item = m_model->fileItem(index);
         const KFileItemListProperties capabilities(KFileItemList() << item);
-        if (capabilities.supportsMoving()) {
+        if (capabilities.supportsMoving() && item.url().scheme() != QLatin1String("trash")) {
             m_twoClicksRenamingItemUrl = item.url();
             m_twoClicksRenamingTimer->start(QApplication::doubleClickInterval());
         }

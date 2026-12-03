@@ -2703,8 +2703,13 @@ void DolphinMainWindow::updateFileAndEditActions()
 
         const bool enableMoveToTrash = capabilitiesSource.isLocal() && capabilitiesSource.supportsMoving();
 
-        renameAction->setEnabled(capabilitiesSource.supportsMoving());
-        m_disabledActionNotifier->setDisabledReason(renameAction, i18nc("@info", "Cannot rename: You do not have permission to rename items in this folder."));
+        const bool isInTrash = std::ranges::any_of(list, [](const KFileItem &item) {
+            return item.url().scheme() == QLatin1String("trash");
+        });
+        renameAction->setEnabled(capabilitiesSource.supportsMoving() && !isInTrash);
+        m_disabledActionNotifier->setDisabledReason(renameAction,
+                                                    isInTrash ? i18nc("@info", "Cannot rename: Items in the Trash cannot be renamed.")
+                                                              : i18nc("@info", "Cannot rename: You do not have permission to rename items in this folder."));
         deleteAction->setEnabled(capabilitiesSource.supportsDeleting());
         m_disabledActionNotifier->setDisabledReason(deleteAction,
                                                     i18nc("@info", "Cannot delete: You do not have permission to remove items from this folder."));
