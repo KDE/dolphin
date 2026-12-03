@@ -131,7 +131,7 @@ void DolphinColumnsViewContentTest::testDeletingTheViewWhileAColumnReportsItems(
         models.append(pane->model());
     }
     for (DolphinColumnPane *pane : std::as_const(m_view->m_columns)) {
-        connect(pane, &QObject::destroyed, [models, ownModel = pane->model()]() {
+        connect(pane, &QObject::destroyed, this, [models, ownModel = pane->model()]() {
             for (KFileItemModel *model : models) {
                 if (model && model != ownModel) {
                     Q_EMIT model->directoryLoadingStarted();

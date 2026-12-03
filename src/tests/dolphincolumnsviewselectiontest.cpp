@@ -138,7 +138,8 @@ void DolphinColumnsViewSelectionTest::testClosingTheActiveColumnReportsTheSelect
     // Information panel and the status bar follow selectionChanged(), so the selection of that
     // column is reported, not the one of the closed column.
     QStringList reported{QStringLiteral("<none>")};
-    connect(m_view, &DolphinView::selectionChanged, this, [&reported](const KFileItemList &selection) {
+    QObject connectionContext;
+    connect(m_view, &DolphinView::selectionChanged, &connectionContext, [&reported](const KFileItemList &selection) {
         reported.clear();
         for (const KFileItem &item : selection) {
             reported << item.name();

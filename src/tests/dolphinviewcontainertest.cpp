@@ -1092,7 +1092,8 @@ void DolphinViewContainerTest::testADragRunsWhenItsStartIsReported()
     KItemListController *controller = itemContainer->controller();
     int starts = 0;
     bool draggingAtTheStart = false;
-    connect(controller, &KItemListController::draggingStarted, this, [&] {
+    QObject connectionContext;
+    connect(controller, &KItemListController::draggingStarted, &connectionContext, [controller, &starts, &draggingAtTheStart] {
         ++starts;
         draggingAtTheStart = controller->isDragging();
     });

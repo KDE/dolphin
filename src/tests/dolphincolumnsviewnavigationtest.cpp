@@ -178,10 +178,11 @@ void DolphinColumnsViewNavigationTest::testEnteringAColumnReportsItsSelection()
     selectItemInColumn(0, "alpha");
     QTest::qWait(400); // UNAVOIDABLE: the selection of alpha is reported on a timer, let it go first
     QStringList signalOrder;
-    connect(m_view, &DolphinView::urlChanged, this, [&signalOrder](const QUrl &url) {
+    QObject connectionContext;
+    connect(m_view, &DolphinView::urlChanged, &connectionContext, [&signalOrder](const QUrl &url) {
         signalOrder << QStringLiteral("url ") + url.fileName();
     });
-    connect(m_view, &DolphinView::selectionChanged, this, [&signalOrder](const KFileItemList &selection) {
+    connect(m_view, &DolphinView::selectionChanged, &connectionContext, [&signalOrder](const KFileItemList &selection) {
         signalOrder << QStringLiteral("selection ") + (selection.count() == 1 ? selection.first().name() : QString::number(selection.count()));
     });
 
@@ -917,7 +918,8 @@ void DolphinColumnsViewNavigationTest::testActivatingAnotherColumnKeepsWhatTheUs
     QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
 
     bool leavesBehindOnColumnSwitch = true;
-    auto columnSwitch = connect(m_view, &DolphinView::urlChanged, this, [this, &leavesBehindOnColumnSwitch]() {
+    QObject columnSwitchContext;
+    auto columnSwitch = connect(m_view, &DolphinView::urlChanged, &columnSwitchContext, [this, &leavesBehindOnColumnSwitch]() {
         leavesBehindOnColumnSwitch = m_view->urlChangeLeavesTheSelectionBehind();
     });
     selectItemInColumn(0, QStringLiteral("beta"));
@@ -928,7 +930,8 @@ void DolphinColumnsViewNavigationTest::testActivatingAnotherColumnKeepsWhatTheUs
     // A url that none of the columns shows is somewhere else, and there selection mode goes.
     TestDir otherDir;
     bool leavesBehindOnNavigation = false;
-    auto navigation = connect(m_view, &DolphinView::urlChanged, this, [this, &leavesBehindOnNavigation]() {
+    QObject navigationContext;
+    auto navigation = connect(m_view, &DolphinView::urlChanged, &navigationContext, [this, &leavesBehindOnNavigation]() {
         leavesBehindOnNavigation = m_view->urlChangeLeavesTheSelectionBehind();
     });
     m_view->setUrl(otherDir.url());
@@ -941,7 +944,8 @@ void DolphinColumnsViewNavigationTest::testTheColumnLeftActiveAfterAClosedOneSti
     // The folder of the active column is deleted, and the column before it becomes active. A
     // selection in that column is reported and opens the folder it selects, as in any active column.
     QStringList reported;
-    connect(m_view, &DolphinView::selectionChanged, this, [&reported](const KFileItemList &selection) {
+    QObject connectionContext;
+    connect(m_view, &DolphinView::selectionChanged, &connectionContext, [&reported](const KFileItemList &selection) {
         reported.clear();
         for (const KFileItem &item : selection) {
             reported << item.name();

@@ -99,10 +99,11 @@ void DolphinViewTest::selectionIsAnnouncedBeforeTheBackgroundContextMenu()
     QCOMPARE(selectionChanged.last().first().value<KFileItemList>().count(), 2);
 
     QStringList signalsInOrder;
-    connect(m_view, &DolphinView::selectionChanged, this, [&signalsInOrder] {
+    QObject connectionContext;
+    connect(m_view, &DolphinView::selectionChanged, &connectionContext, [&signalsInOrder] {
         signalsInOrder << QStringLiteral("selectionChanged");
     });
-    connect(m_view, &DolphinView::requestContextMenu, this, [&signalsInOrder] {
+    connect(m_view, &DolphinView::requestContextMenu, &connectionContext, [&signalsInOrder] {
         signalsInOrder << QStringLiteral("requestContextMenu");
     });
 
