@@ -110,7 +110,6 @@ ViewPropertiesDialog::ViewPropertiesDialog(DolphinView *dolphinView)
         m_listWidget = new QListWidget();
         connect(m_listWidget, &QListWidget::itemChanged, this, &ViewPropertiesDialog::slotItemChanged);
         m_listWidget->setSelectionMode(QAbstractItemView::NoSelection);
-        const QList<KFileItemModel::RoleInfo> rolesInfo = KFileItemModel::rolesInformation();
         for (const KFileItemModel::RoleInfo &info : rolesInfo) {
             QListWidgetItem *item = new QListWidgetItem(info.translation, m_listWidget);
             item->setCheckState(visibleRoles.contains(info.role) ? Qt::Checked : Qt::Unchecked);
