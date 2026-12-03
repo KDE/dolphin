@@ -15,6 +15,7 @@
 #include <KSeparator>
 #include <KSharedConfig>
 #include <KStringHandler>
+#include <kguiaddons_version.h>
 
 #include <QIcon>
 #include <QStyle>
@@ -407,7 +408,11 @@ void InformationPanelContent::showIcon(const KFileItem &item)
 {
     m_outdatedPreviewTimer->stop();
     QIcon icon = QIcon::fromTheme(item.iconName());
+#if KGUIADDONS_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    QPixmap pixmap = KIconUtils::addOverlays(icon, item.overlays(), Qt::BottomLeftCorner).pixmap(m_preview->size(), devicePixelRatioF());
+#else
     QPixmap pixmap = KIconUtils::addOverlays(icon, item.overlays()).pixmap(m_preview->size(), devicePixelRatioF());
+#endif
     pixmap.setDevicePixelRatio(devicePixelRatioF());
     m_preview->setPixmap(pixmap);
 }
@@ -430,7 +435,11 @@ void InformationPanelContent::showPreview(const KFileItem &item, const QPixmap &
                                    .toPoint(),
                                pixmap);
         }
+#if KGUIADDONS_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+        p = KIconUtils::addOverlays(p, item.overlays(), Qt::BottomLeftCorner).pixmap(m_preview->size(), devicePixelRatioF());
+#else
         p = KIconUtils::addOverlays(p, item.overlays()).pixmap(m_preview->size(), devicePixelRatioF());
+#endif
         p.setDevicePixelRatio(devicePixelRatioF());
     }
 
