@@ -41,6 +41,7 @@
 #include <QScopedValueRollback>
 #include <QTimer>
 #include <chrono>
+#include <utility>
 
 using namespace std::chrono_literals;
 
@@ -980,7 +981,7 @@ void KFileItemModelRolesUpdater::startUpdating()
 
         startPreviewJob();
     } else {
-        m_pendingIndexes = indexes;
+        m_pendingIndexes = std::move(indexes);
         // Trigger the asynchronous resolving of all roles.
         m_state = ResolvingAllRoles;
         QTimer::singleShot(0, this, &KFileItemModelRolesUpdater::resolveNextPendingRoles);
