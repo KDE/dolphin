@@ -368,7 +368,7 @@ QUrl DolphinColumnPane::folderUrlFor(const KFileItem &item)
     if (GeneralSettings::browseThroughArchives() && resolved.isFile() && resolved.targetUrl().isLocalFile() && !resolved.isMimeTypeKnown()) {
         resolved.determineMimeType();
     }
-    const QUrl folderUrl = DolphinView::openItemAsFolderUrl(resolved, GeneralSettings::browseThroughArchives());
+    QUrl folderUrl = DolphinView::openItemAsFolderUrl(resolved, GeneralSettings::browseThroughArchives());
     if (!folderUrl.isEmpty()) {
         return folderUrl;
     }

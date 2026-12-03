@@ -522,7 +522,7 @@ void DolphinPart::setNameFilter(const QString &nameFilter)
 
 QString DolphinPart::localFilePathOrHome() const
 {
-    const QString localPath = localFilePath();
+    QString localPath = localFilePath();
     if (!localPath.isEmpty()) {
         return localPath;
     }
