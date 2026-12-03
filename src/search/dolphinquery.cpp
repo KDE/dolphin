@@ -66,8 +66,10 @@ bool Search::isContentIndexingEnabled()
 
 namespace
 {
+#if HAVE_BALOO
 /** The path to be passed so Baloo searches everywhere. */
 constexpr auto balooSearchEverywherePath = QLatin1String("");
+#endif
 /** The path to be passed so Filenamesearch searches everywhere. */
 constexpr auto filenamesearchEverywherePath = QLatin1String("file:///");
 
