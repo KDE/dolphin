@@ -38,6 +38,7 @@
 #include <algorithm>
 #include <klazylocalizedstring.h>
 #include <memory>
+#include <utility>
 
 namespace
 {
@@ -507,7 +508,7 @@ bool KFileItemModel::setData(int index, const SmallHash &values)
     }
     // "url" is injected by data(), not stored per item.
     currentValues.remove(sharedValue("url"));
-    m_itemData[index]->values = currentValues;
+    m_itemData[index]->values = std::move(currentValues);
 
     emitItemsChangedAndTriggerResorting(KItemRangeList() << KItemRange(index, 1), changedRoles);
 
