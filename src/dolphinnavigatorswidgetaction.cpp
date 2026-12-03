@@ -329,7 +329,7 @@ QPushButton *DolphinNavigatorsWidgetAction::newKdeConnectButton(const DolphinUrl
 {
     auto kdeConnectButton = createNavigatorButton(QStringLiteral("kdeconnect"), i18nc("@action:button", "Open KDE Connect"), parent);
     kdeConnectButton->setObjectName(QStringLiteral("KdeConnectButton"));
-    connect(kdeConnectButton, &QPushButton::clicked, urlNavigator, [kdeConnectButton, urlNavigator]() {
+    connect(kdeConnectButton, &QPushButton::clicked, urlNavigator, [urlNavigator]() {
         QStringList args;
         if (const QString deviceId = urlNavigator->locationUrl().host(); !deviceId.isEmpty()) {
             args << QStringLiteral("--device") << deviceId;
