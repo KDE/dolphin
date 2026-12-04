@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdebase\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-03 01:05+0000\n"
+"POT-Creation-Date: 2026-12-04 01:05+0000\n"
 "PO-Revision-Date: 2025-12-22 16:19-0500\n"
 "Last-Translator: Agron Selimaj <as9902613@gmail.com>\n"
 "Language-Team: sq\n"
@@ -1593,35 +1593,35 @@ msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
 msgstr ""
 
-#: dolphinnavigatorswidgetaction.cpp:230
+#: dolphinnavigatorswidgetaction.cpp:244
 #, kde-format
 msgid "Enter server URL (e.g. smb://[ip address])"
 msgstr ""
 
-#: dolphinnavigatorswidgetaction.cpp:257
+#: dolphinnavigatorswidgetaction.cpp:271
 #, kde-format
 msgctxt "@action:button"
 msgid "Empty Trash"
 msgstr "Zbraz Koshin"
 
-#: dolphinnavigatorswidgetaction.cpp:258
+#: dolphinnavigatorswidgetaction.cpp:272
 #, kde-format
 msgid "Empties Trash to create free space"
 msgstr ""
 
-#: dolphinnavigatorswidgetaction.cpp:292
+#: dolphinnavigatorswidgetaction.cpp:300
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Network Folder"
 msgstr "Shto skedar rrjeti"
 
-#: dolphinnavigatorswidgetaction.cpp:323
+#: dolphinnavigatorswidgetaction.cpp:330
 #, kde-format
 msgctxt "@action:button"
 msgid "Open KDE Connect"
 msgstr ""
 
-#: dolphinnavigatorswidgetaction.cpp:360
+#: dolphinnavigatorswidgetaction.cpp:366
 #, fuzzy, kde-format
 #| msgctxt "@label:textbox"
 #| msgid "Location:"
@@ -2411,20 +2411,20 @@ msgctxt "accessibility announcement"
 msgid "Selection mode disabled"
 msgstr "Ndërro Zgjedhjen"
 
-#: kitemviews/kfileitemlisttostring.cpp:22
+#: kitemviews/kfileitemlisttostring.cpp:23
 #, kde-format
 msgctxt "Textual representation of a file. %1 is the name of the file/folder."
 msgid "\"%1\""
 msgstr "\"%1\""
 
-#: kitemviews/kfileitemlisttostring.cpp:26
+#: kitemviews/kfileitemlisttostring.cpp:27
 #, kde-format
 msgctxt ""
 "Textual representation of two files. %1 and %2 are names of files/folders."
 msgid "\"%1\" and \"%2\""
 msgstr "\"%1\" dhe \"%2\""
 
-#: kitemviews/kfileitemlisttostring.cpp:32
+#: kitemviews/kfileitemlisttostring.cpp:33
 #, kde-format
 msgctxt ""
 "Textual representation of three files. %1, %2 and %3 are names of files/"
@@ -2432,7 +2432,7 @@ msgctxt ""
 msgid "\"%1\", \"%2\" and \"%3\""
 msgstr "\"%1\", \"%2\" dhe \"%3\""
 
-#: kitemviews/kfileitemlisttostring.cpp:39
+#: kitemviews/kfileitemlisttostring.cpp:40
 #, kde-format
 msgctxt ""
 "Textual representation of four files. %1, %2, %3 and %4 are names of files/"
@@ -2440,7 +2440,7 @@ msgctxt ""
 msgid "\"%1\", \"%2\", \"%3\" and \"%4\""
 msgstr "\"%1\", \"%2\", \"%3\" dhe \"%4\""
 
-#: kitemviews/kfileitemlisttostring.cpp:47
+#: kitemviews/kfileitemlisttostring.cpp:48
 #, kde-format
 msgctxt ""
 "Textual representation of five files. %1, %2, %3, %4 and %5 are names of "
@@ -2448,7 +2448,7 @@ msgctxt ""
 msgid "\"%1\", \"%2\", \"%3\", \"%4\" and \"%5\""
 msgstr "\"%1\", \"%2\", \"%3\", \"%4\" dhe \"%5\""
 
-#: kitemviews/kfileitemlisttostring.cpp:67
+#: kitemviews/kfileitemlisttostring.cpp:75
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu Edit"
 #| msgid "Invert Selection"
@@ -2458,7 +2458,7 @@ msgid_plural "%1 Selected Files"
 msgstr[0] "Ndërro Zgjedhjen"
 msgstr[1] "Ndërro Zgjedhjen"
 
-#: kitemviews/kfileitemlisttostring.cpp:70
+#: kitemviews/kfileitemlisttostring.cpp:78
 #, kde-format
 msgctxt ""
 "Textual representation of selected folders. %1 is the number of folders."
@@ -2467,7 +2467,7 @@ msgid_plural "%1 Selected Folders"
 msgstr[0] "Një skedar është zgjedhur"
 msgstr[1] "%1 skedarë të zgjedhur"
 
-#: kitemviews/kfileitemlisttostring.cpp:73
+#: kitemviews/kfileitemlisttostring.cpp:81
 #, kde-format
 msgctxt ""
 "Textual representation of selected fileitems. %1 is the number of files/"
@@ -2477,7 +2477,7 @@ msgid_plural "%1 Selected Items"
 msgstr[0] "Një element është zgjedhur"
 msgstr[1] "%1 elemente  të zgjedhura"
 
-#: kitemviews/kfileitemlisttostring.cpp:84
+#: kitemviews/kfileitemlisttostring.cpp:92
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "1 File"
@@ -2488,7 +2488,7 @@ msgid_plural "%1 Files"
 msgstr[0] "1 skedar"
 msgstr[1] "%1 skedarë"
 
-#: kitemviews/kfileitemlisttostring.cpp:86
+#: kitemviews/kfileitemlisttostring.cpp:94
 #, fuzzy, kde-format
 #| msgctxt "@title:group Size"
 #| msgid "Folders"
@@ -2498,7 +2498,7 @@ msgid_plural "%1 Folders"
 msgstr[0] "1 dosje"
 msgstr[1] "%1 dosje"
 
-#: kitemviews/kfileitemlisttostring.cpp:88
+#: kitemviews/kfileitemlisttostring.cpp:96
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Rename Item"
