@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:11+0000\n"
 "PO-Revision-Date: 2024-08-02 15:58+0700\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: Interlingue <>\n"
@@ -151,7 +151,7 @@ msgid "Empty Trash"
 msgstr "Vacuar li Paper-corb"
 
 #: dolphincontextmenu.cpp:163 panels/places/placespanel.cpp:53
-#: tests/placespaneltest.cpp:214 tests/placespaneltest.cpp:242
+#: tests/placespaneltest.cpp:210 tests/placespaneltest.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Trash…"
@@ -968,8 +968,8 @@ msgid "Open in New Window"
 msgstr "Aperter in un nov fenestre"
 
 #: dolphinmainwindow.cpp:2353 panels/places/placespanel.cpp:45
-#: tests/placespaneltest.cpp:126 tests/placespaneltest.cpp:148
-#: tests/placespaneltest.cpp:171
+#: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
+#: tests/placespaneltest.cpp:167
 #, fuzzy, kde-format
 #| msgid "Open in application"
 msgctxt "@action:inmenu"
@@ -3354,13 +3354,13 @@ msgctxt "@action:inmenu"
 msgid "Condensed Date"
 msgstr "Compresset date"
 
-#: panels/information/informationpanelcontent.cpp:103
+#: panels/information/informationpanelcontent.cpp:104
 #, fuzzy, kde-format
 msgctxt "@label::textbox"
 msgid "Select which data should be shown:"
 msgstr "Selecter"
 
-#: panels/information/informationpanelcontent.cpp:323
+#: panels/information/informationpanelcontent.cpp:324
 #, kde-format
 msgctxt "@label"
 msgid "%1 item selected"

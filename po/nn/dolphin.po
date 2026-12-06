@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:05+0000\n"
+"POT-Creation-Date: 2026-12-06 01:11+0000\n"
 "PO-Revision-Date: 2026-11-25 19:03+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -154,7 +154,7 @@ msgid "Empty Trash"
 msgstr "Tøm papirkorga"
 
 #: dolphincontextmenu.cpp:163 panels/places/placespanel.cpp:53
-#: tests/placespaneltest.cpp:214 tests/placespaneltest.cpp:242
+#: tests/placespaneltest.cpp:210 tests/placespaneltest.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Trash…"
@@ -1047,8 +1047,8 @@ msgid "Open in New Window"
 msgstr "Opna i nytt vindauge"
 
 #: dolphinmainwindow.cpp:2353 panels/places/placespanel.cpp:45
-#: tests/placespaneltest.cpp:126 tests/placespaneltest.cpp:148
-#: tests/placespaneltest.cpp:171
+#: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
+#: tests/placespaneltest.cpp:167
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in Split View"
@@ -3502,13 +3502,13 @@ msgctxt "@action:inmenu"
 msgid "Condensed Date"
 msgstr "Kort dato"
 
-#: panels/information/informationpanelcontent.cpp:103
+#: panels/information/informationpanelcontent.cpp:104
 #, kde-format
 msgctxt "@label::textbox"
 msgid "Select which data should be shown:"
 msgstr "Vel kva data som skal visast:"
 
-#: panels/information/informationpanelcontent.cpp:323
+#: panels/information/informationpanelcontent.cpp:324
 #, kde-format
 msgctxt "@label"
 msgid "%1 item selected"
