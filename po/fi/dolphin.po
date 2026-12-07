@@ -23,7 +23,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-06 01:11+0000\n"
-"PO-Revision-Date: 2026-10-30 12:15+0200\n"
+"PO-Revision-Date: 2026-11-05 17:00+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -748,26 +748,20 @@ msgstr ""
 "toinen näkymistä napsauttamalla tätä painiketta uudestaan."
 
 #: dolphinmainwindow.cpp:2072
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Split view"
+#, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
-msgstr "Puolita näkymä"
+msgstr "Jaa näkymä välilehdiksi"
 
 #: dolphinmainwindow.cpp:2073
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "If the view has been split, this will pop the view in focus out into a "
-#| "new window."
+#, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "If the view has been split, this will move both views to tabs and close "
 "split view."
 msgstr ""
-"Jos kansionäkymä on jaettu, tämä ponnauttaa kohdistetun kansionäkymän uuteen "
-"ikkunaan."
+"Jos kansionäkymä on jaettu, tämä siirtää kummankin näkymän välilehtiin ja "
+"sulkee jakonäkymän."
 
 #: dolphinmainwindow.cpp:2080
 #, kde-kuit-format
@@ -1996,15 +1990,13 @@ msgstr "Irrota välilehti"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Unpin Tab"
-msgstr ""
+msgstr "Poista välilehden kiinnitys"
 
 #: dolphintabbar.cpp:369
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Previous Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Pin Tab"
-msgstr "Edellinen välilehti"
+msgstr "Kiinnitä välilehti"
 
 #: dolphintabbar.cpp:372
 #, kde-format
@@ -2647,6 +2639,8 @@ msgid ""
 "File Search is disabled. Enable it in System Settings to see this "
 "information."
 msgstr ""
+"Tiedostohaku on poistettu käytöstä. Katso tiedot ottamalla se käyttöön "
+"järjestelmäasetuksista."
 
 #: kitemviews/kfileitemmodel.cpp:1323
 #, kde-format
@@ -2655,14 +2649,14 @@ msgid ""
 "File Search indexes only file names. Enable indexing of file content in "
 "System Settings to see this information."
 msgstr ""
+"Tiedostohaku indeksoi vain tiedostonimiä. Katso tiedot ottamalla sisällön "
+"indeksointi käyttöön järjestelmäasetuksista."
 
 #: kitemviews/kfileitemmodel.cpp:1326
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip of a 'locked' symbol in url navigator"
-#| msgid "This folder is not writable for you."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
-msgstr "Sinulla ei ole kansioon kirjoitusoikeutta."
+msgstr "Tiedostohaku ei indeksoi tätä kansiota."
 
 #: kitemviews/kfileitemmodel.cpp:1331
 #, kde-format
@@ -2671,6 +2665,8 @@ msgid ""
 "This information comes from File Search, which this version of Dolphin was "
 "built without."
 msgstr ""
+"Tämä tieto tulisi tiedostohausta, mutta Dolphinin tämä versio on koostettu "
+"ilman sitä."
 
 #: kitemviews/kfileitemmodel.cpp:2855
 #, kde-format
@@ -3367,7 +3363,7 @@ msgstr "Dokumentaatio"
 #, kde-format
 msgctxt "@info:credit"
 msgid "Yuma Kakei"
-msgstr ""
+msgstr "Yuma Kakei"
 
 #: main.cpp:180
 #, kde-format
@@ -5047,7 +5043,7 @@ msgstr "Tekstin leveyden indeksi"
 #: settings/dolphin_iconsmodesettings.kcfg:31
 #, kde-format
 msgid "Place the items closer together"
-msgstr ""
+msgstr "Sijoita kohteet lähemmäs toisiaan"
 
 #. i18n: ectx: label, entry (MaximumTextLines), group (IconsMode)
 #: settings/dolphin_iconsmodesettings.kcfg:35
@@ -5455,11 +5451,10 @@ msgid "Information Panel:"
 msgstr "Tietopaneeli:"
 
 #: settings/interface/panelsettingspage.cpp:64
-#, fuzzy, kde-format
-#| msgid "Limit folders panel to home directory if inside home"
+#, kde-format
 msgctxt "@option:check"
 msgid "Limit to home directory when inside it"
-msgstr "Rajoita Kansiot-paneeli kotikansioon, jos ollaan kotikansion sisällä"
+msgstr "Rajaa kotikansioon, kun ollaan sen alla"
 
 #: settings/interface/panelsettingspage.cpp:65
 #, kde-format
@@ -5468,6 +5463,8 @@ msgid ""
 "Start the folder tree of the Folders panel at your home folder while you are "
 "inside it."
 msgstr ""
+"Aloita kansiopaneelin kansiopuu kotikansiosta, kun nykyinen sijainti on "
+"siellä."
 
 #: settings/interface/panelsettingspage.cpp:67
 #, kde-kuit-format
@@ -5479,14 +5476,16 @@ msgid ""
 "para><para>Outside your home folder, the panel shows all folders, starting "
 "from the root folder.</para>"
 msgstr ""
+"<para>Kun tämä on käytössä ja nykyinen kansio on kotikansio, kansiopaneeli "
+"näyttää vain kotikansion alikansioineen. Juurikansiota ja muita asemia ei "
+"tällöin näytetä.</para><para>Kotikansion ulkopuolella paneeli näyttää kaikki "
+"kansiot juuresta alkaen.</para>"
 
 #: settings/interface/panelsettingspage.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@label:checkbox"
-#| msgid "Folders:"
+#, kde-format
 msgctxt "@label:checkbox"
 msgid "Folders Panel:"
-msgstr "Kansiot:"
+msgstr "Kansiopaneeli:"
 
 #: settings/interface/panelsettingspage.cpp:75
 #, kde-format
@@ -6071,9 +6070,7 @@ msgid "Maximum lines:"
 msgstr "Rivejä enintään:"
 
 #: settings/viewmodes/viewsettingstab.cpp:99
-#, fuzzy, kde-format
-#| msgctxt "@title:tab"
-#| msgid "Compact"
+#, kde-format
 msgctxt "@option:check Icons view item spacing"
 msgid "Compact"
 msgstr "Tiivis"
@@ -6082,15 +6079,13 @@ msgstr "Tiivis"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Places the items closer together, so that more of them fit in a row."
-msgstr ""
+msgstr "Sijoita kohteet lähemmäs toisiaan, jotta riville mahtuu useampi."
 
 #: settings/viewmodes/viewsettingstab.cpp:101
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Grid spacing:"
+#, kde-format
 msgctxt "@label:checkbox"
 msgid "Spacing:"
-msgstr "Kuvakkeiden etäisyys:"
+msgstr "Välistys:"
 
 #: settings/viewmodes/viewsettingstab.cpp:106
 #, kde-format
@@ -7209,7 +7204,9 @@ msgid "Details view mode"
 msgstr "Yksityiskohtainen näkymä"
 
 #: views/dolphinviewactionhandler.cpp:841
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu View Mode"
+#| msgid "Columns"
 msgctxt "@action:inmenu View Mode"
 msgid "Columns"
 msgstr "Sarakkeet"
