@@ -20,7 +20,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-25 03:28+0000\n"
-"PO-Revision-Date: 2026-11-12 18:54+0900\n"
+"PO-Revision-Date: 2026-12-09 00:21+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -28,7 +28,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Lokalize 26.11.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -4164,7 +4164,7 @@ msgstr "離開選取模式"
 #, kde-format
 msgctxt "@title:group"
 msgid "Context Menu Actions"
-msgstr "內文選單動作"
+msgstr "情境選單動作"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:60
 #, kde-format
@@ -4471,7 +4471,7 @@ msgid ""
 "This option controls the style of the view. Currently supported values "
 "include icons (0), details (1), compact (2) and columns (3) views."
 msgstr ""
-"此選項控制檢視的樣式。目前支援的樣式有圖示 (0)、詳細資料 (1)、簡潔 (2) 與欄位"
+"此選項控制檢視的樣式。目前支援的樣式有圖示 (0)、詳細資料 (1)、簡潔 (2) 與分欄"
 "檢視 (3)。"
 
 #. i18n: ectx: label, entry (ZoomLevel), group (Dolphin)
@@ -4906,7 +4906,7 @@ msgstr "檢視"
 #, kde-format
 msgctxt "@title:group"
 msgid "Context Menu"
-msgstr "內文選單"
+msgstr "情境選單"
 
 #: settings/dolphinsettingsdialog.cpp:80
 #, kde-format
@@ -5306,7 +5306,7 @@ msgctxt "@info"
 msgid ""
 "Panel settings are also available through their context menu. Open it by "
 "pressing the right mouse button on a panel."
-msgstr "面板設定也可以從內文選單存取。在面板上按滑鼠右鍵即可開啟。"
+msgstr "面板設定也可以從情境選單存取。在面板上按滑鼠右鍵即可開啟。"
 
 #: settings/interface/previewssettingspage.cpp:46
 #, kde-format
@@ -6003,7 +6003,7 @@ msgstr "詳細模式"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Columns"
-msgstr "欄位模式"
+msgstr "分欄模式"
 
 #: settings/viewpropertiesdialog.cpp:74
 #, kde-format
@@ -6740,7 +6740,7 @@ msgid ""
 "</para><para>Selecting a folder opens its contents in the next column to the "
 "right.</para>"
 msgstr ""
-"<para>這會切換到欄位檢視模式 (Miller Columns)。每個目錄層級以一個欄位顯示，從"
+"<para>這會切換到分欄檢視模式 (Miller Columns)。每個目錄層級以一個欄位顯示，從"
 "左到右分層顯示。</para><para>選取資料夾時會在右方欄位開啟它的內容。</para>"
 
 #: views/dolphinviewactionhandler.cpp:239
@@ -6982,13 +6982,13 @@ msgstr "詳細檢視模式"
 #, kde-format
 msgctxt "@action:inmenu View Mode"
 msgid "Columns"
-msgstr "欄位模式"
+msgstr "分欄模式"
 
 #: views/dolphinviewactionhandler.cpp:841
 #, kde-format
 msgctxt "@info"
 msgid "Columns view mode"
-msgstr "欄位檢視模式"
+msgstr "分欄檢視模式"
 
 #: views/dolphinviewactionhandler.cpp:864
 #, kde-format
