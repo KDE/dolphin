@@ -1,0 +1,150 @@
+# Bosnian translations for dolphin package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the dolphin package.
+# Automatically generated, 2026.
+#
+# SPDX-FileCopyrightText: 2026 Bolja škola <boljaskola@proton.me>
+msgid ""
+msgstr ""
+"Project-Id-Version: dolphin\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-24 16:41+0000\n"
+"PO-Revision-Date: 2026-11-30 20:31+0100\n"
+"Last-Translator: Bolja škola <boljaskola@proton.me>\n"
+"Language-Team: Bosnian <kde-i18n-doc@kde.org>\n"
+"Language: bs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: servicemenuinstaller.cpp:46
+#, kde-format
+msgid "Dolphin service menu installation failed"
+msgstr "Instalacija servisnog menija za Dolphin nije uspjela"
+
+#: servicemenuinstaller.cpp:73
+#, kde-format
+msgid "Failed to install \"%1\", exited with status \"%2\""
+msgstr "Instalacija „%1“ nije uspjela. Proces je završio sa statusom „%2“"
+
+#: servicemenuinstaller.cpp:102
+#, kde-format
+msgid "Failed to uninstall \"%1\", exited with status \"%2\""
+msgstr "Deinstalacija „%1“ nije uspjela. Proces je završio sa statusom „%2“"
+
+#: servicemenuinstaller.cpp:114
+#, kde-format
+msgid "The file does not exist!"
+msgstr "Datoteka ne postoji!"
+
+#: servicemenuinstaller.cpp:123
+#, kde-format
+msgid "Unknown error when installing package"
+msgstr "Nepoznata greška pri instalaciji paketa"
+
+#: servicemenuinstaller.cpp:189
+#, kde-format
+msgid "Unsupported archive type %1: %2"
+msgstr "Nepodržana vrsta arhive %1: %2"
+
+#: servicemenuinstaller.cpp:195
+#, kde-format
+msgid "Failed to run uncompressor command for %1"
+msgstr "Naredba za raspakivanje nije se mogla pokrenuti za %1"
+
+#: servicemenuinstaller.cpp:199
+#, kde-format
+msgid "Process did not finish in reasonable time: %1 %2"
+msgstr "Proces nije završen u razumnom roku: %1 %2"
+
+#: servicemenuinstaller.cpp:203
+#, kde-format
+msgid "Failed to uncompress %1"
+msgstr "Nije moguće raspakovati %1"
+
+#: servicemenuinstaller.cpp:240
+#, kde-format
+msgid "Failed to run installer script %1"
+msgstr "Nije moguće pokrenuti instalacijsku skriptu %1"
+
+#: servicemenuinstaller.cpp:263
+#, kde-format
+msgid "Failed to set permissions on %1: %2"
+msgstr "Nije moguće postaviti dozvole za %1: %2"
+
+#: servicemenuinstaller.cpp:279
+#, kde-format
+msgctxt "%2 = comma separated list of arguments"
+msgid "Installer script %1 failed, tried arguments \"%2\"."
+msgstr "Instalacijska skripta %1 nije uspjela. Isprobani su argumenti „%2“."
+
+#: servicemenuinstaller.cpp:281
+#, kde-format
+msgctxt "Separator between arguments"
+msgid "\", \""
+msgstr "\", \""
+
+#: servicemenuinstaller.cpp:295
+#, kde-format
+msgid "Failed to create path %1"
+msgstr "Nije moguće kreirati putanju %1"
+
+#: servicemenuinstaller.cpp:309
+#, kde-format
+msgid "Failed to copy .desktop file %1 to %2: %3"
+msgstr "Nije moguće kopirati .desktop datoteku %1 u %2: %3"
+
+#: servicemenuinstaller.cpp:321 servicemenuinstaller.cpp:430
+#, kde-format
+msgid "Failed to remove directory %1"
+msgstr "Nije moguće ukloniti fasciklu %1"
+
+#: servicemenuinstaller.cpp:327
+#, kde-format
+msgid "Failed to create directory %1"
+msgstr "Nije moguće kreirati fasciklu %1"
+
+#: servicemenuinstaller.cpp:367
+#, kde-format
+msgid "Failed to find an installation script in %1"
+msgstr "Nije moguće pronaći instalacijsku skriptu u %1"
+
+#: servicemenuinstaller.cpp:381
+#, kde-format
+msgid "Failed to remove .desktop file %1: %2"
+msgstr "Nije moguće ukloniti .desktop datoteku %1: %2"
+
+#: servicemenuinstaller.cpp:424
+#, kde-format
+msgid "Failed to find an uninstallation script in %1"
+msgstr "Nije moguće pronaći skriptu za deinstalaciju u %1"
+
+#: servicemenuinstaller.cpp:443
+#, kde-format
+msgctxt "@info:shell"
+msgid "Command to execute: install or uninstall."
+msgstr "Naredba za izvršavanje: install ili uninstall."
+
+#: servicemenuinstaller.cpp:444
+#, kde-format
+msgctxt "@info:shell"
+msgid "Path to archive."
+msgstr "Putanja do arhive."
+
+#: servicemenuinstaller.cpp:449
+#, kde-format
+msgid "Command is required."
+msgstr "Naredba je obavezna."
+
+#: servicemenuinstaller.cpp:452
+#, kde-format
+msgid "Path to archive is required."
+msgstr "Putanja do arhive je obavezna."
+
+#: servicemenuinstaller.cpp:468
+#, kde-format
+msgid "Unsupported command %1"
+msgstr "Nepodržana naredba %1"
