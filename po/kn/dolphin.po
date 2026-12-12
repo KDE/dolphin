@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:11+0000\n"
+"POT-Creation-Date: 2026-12-12 01:06+0000\n"
 "PO-Revision-Date: 2011-01-12 15:09+0530\n"
 "Last-Translator: Shankar Prasad <svenkate@redhat.com>\n"
 "Language-Team: kn_IN <kde-i18n-doc@kde.org>\n"
@@ -270,7 +270,7 @@ msgstr ""
 "ಬಯಸುತ್ತೀರೆ?"
 
 #: dolphinmainwindow.cpp:664 dolphinmainwindow.cpp:714
-#: views/dolphinview.cpp:2534
+#: views/dolphinview.cpp:2536
 #, kde-format
 msgid "Do not ask again"
 msgstr "ಇನ್ನೊಮ್ಮೆ ಕೇಳಬೇಡ"
@@ -6775,14 +6775,14 @@ msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "A subset of Dolphin settings."
 msgstr ""
 
-#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3018
+#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3023
 #, fuzzy, kde-format
 #| msgctxt "@info:progress"
 #| msgid "Loading folder..."
 msgid "Loading…"
 msgstr "ಕಡತಕೋಶವನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
 
-#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3110
+#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3115
 #, fuzzy, kde-format
 #| msgctxt "@info:progress"
 #| msgid "Loading folder..."
@@ -6870,20 +6870,20 @@ msgctxt "@info:status"
 msgid "0 folders, 0 files"
 msgstr "ಕಡತಕೋಶಗಳು ಮೊದಲು"
 
-#: views/dolphinview.cpp:1073 views/dolphinview.cpp:1082
+#: views/dolphinview.cpp:1075 views/dolphinview.cpp:1084
 #, kde-format
 msgctxt "<filename> copy"
 msgid "%1 copy"
 msgstr ""
 
-#: views/dolphinview.cpp:1300
+#: views/dolphinview.cpp:1302
 #, kde-format
 msgid "Are you sure you want to open 1 item?"
 msgid_plural "Are you sure you want to open %1 items?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/dolphinview.cpp:1305
+#: views/dolphinview.cpp:1307
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Path"
@@ -6893,27 +6893,27 @@ msgid_plural "Open %1 Items"
 msgstr[0] "ಮಾರ್ಗ"
 msgstr[1] "ಮಾರ್ಗ"
 
-#: views/dolphinview.cpp:1446
+#: views/dolphinview.cpp:1448
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Side Padding"
 msgstr ""
 
-#: views/dolphinview.cpp:1450
+#: views/dolphinview.cpp:1452
 #, fuzzy, kde-format
 #| msgid "Column width"
 msgctxt "@action:inmenu"
 msgid "Automatic Column Widths"
 msgstr "ಲಂಬಸಾಲಿನ ಅಗಲ"
 
-#: views/dolphinview.cpp:1455
+#: views/dolphinview.cpp:1457
 #, fuzzy, kde-format
 #| msgid "Column width"
 msgctxt "@action:inmenu"
 msgid "Custom Column Widths"
 msgstr "ಲಂಬಸಾಲಿನ ಅಗಲ"
 
-#: views/dolphinview.cpp:2271
+#: views/dolphinview.cpp:2273
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "Move to trash operation completed."
@@ -6921,48 +6921,48 @@ msgctxt "@info:status"
 msgid "Trash operation completed."
 msgstr "ಕಸಬುಟ್ಟಿಗೆ ಸ್ಥಾನಾಂತರಿಸುವ ಕಾರ್ಯವು ಪೂರ್ಣಗೊಂಡಿದೆ."
 
-#: views/dolphinview.cpp:2281
+#: views/dolphinview.cpp:2283
 #, kde-format
 msgctxt "@info:status"
 msgid "Delete operation completed."
 msgstr "ಅಳಿಸುವ ಕಾರ್ಯವು ಪೂರ್ಣಗೊಂಡಿದೆ."
 
-#: views/dolphinview.cpp:2482
+#: views/dolphinview.cpp:2484
 #, fuzzy, kde-format
 #| msgid "Rename inline"
 msgctxt "@action:button"
 msgid "Rename and Hide"
 msgstr "ಸಾಲಿನ ಒಳಗೆ ಹೆಸರನ್ನು ಬದಲಾಯಿಸು"
 
-#: views/dolphinview.cpp:2486
+#: views/dolphinview.cpp:2488
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this file's name will hide it from view.\n"
 "Do you still want to rename it?"
 msgstr ""
 
-#: views/dolphinview.cpp:2488
+#: views/dolphinview.cpp:2490
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this folder's name will hide it from view.\n"
 "Do you still want to rename it?"
 msgstr ""
 
-#: views/dolphinview.cpp:2490
+#: views/dolphinview.cpp:2492
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu View"
 #| msgid "Show Hidden Files"
 msgid "Hide this File?"
 msgstr "ಅಡಗಿಸಿದ ಕಡತಗಳನ್ನು ತೋರಿಸು"
 
-#: views/dolphinview.cpp:2490
+#: views/dolphinview.cpp:2492
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Home Folder"
 msgid "Hide this Folder?"
 msgstr "ನೆಲೆ (ಹೋಮ್) ಕಡತಕೋಶ"
 
-#: views/dolphinview.cpp:2511
+#: views/dolphinview.cpp:2513
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Rename..."
@@ -6970,7 +6970,7 @@ msgctxt "@action:button"
 msgid "Rename"
 msgstr "ಹೆಸರನ್ನು ಬದಲಾಯಿಸು..."
 
-#: views/dolphinview.cpp:2521
+#: views/dolphinview.cpp:2523
 #, kde-format
 msgid ""
 "This will make the file type unknown.\n"
@@ -6979,7 +6979,7 @@ msgid ""
 "Do you still want to rename it?"
 msgstr ""
 
-#: views/dolphinview.cpp:2525
+#: views/dolphinview.cpp:2527
 #, kde-format
 msgid ""
 "This will change the file type from \"%1\" to \"%2\".\n"
@@ -6988,7 +6988,7 @@ msgid ""
 "Do you still want to rename it?"
 msgstr ""
 
-#: views/dolphinview.cpp:2531
+#: views/dolphinview.cpp:2533
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Type:"
@@ -6996,93 +6996,93 @@ msgctxt "@title:window"
 msgid "Change File Type"
 msgstr "ಬಗೆ:"
 
-#: views/dolphinview.cpp:2582
+#: views/dolphinview.cpp:2584
 #, kde-format
 msgctxt "@info:status"
 msgid "The location is empty."
 msgstr "ಸ್ಥಾನವು ಖಾಲಿ ಇದೆ."
 
-#: views/dolphinview.cpp:2584
+#: views/dolphinview.cpp:2586
 #, kde-format
 msgctxt "@info:status"
 msgid "The location '%1' is invalid."
 msgstr "'%1' ಸ್ಥಾನವು ಅಮಾನ್ಯವಾಗಿದೆ."
 
-#: views/dolphinview.cpp:3055
+#: views/dolphinview.cpp:3060
 #, fuzzy, kde-format
 #| msgid "Select all items matching this pattern:"
 msgid "No items matching the filter"
 msgstr "ಈ ವಿನ್ಯಾಸಕ್ಕೆ ತಾಳೆಯಾಗುವ ಎಲ್ಲಾ ಅಂಶಗಳನ್ನು ಆರಿಸಿ..."
 
-#: views/dolphinview.cpp:3057
+#: views/dolphinview.cpp:3062
 #, fuzzy, kde-format
 #| msgid "Select all items matching this pattern:"
 msgid "No items matching the search"
 msgstr "ಈ ವಿನ್ಯಾಸಕ್ಕೆ ತಾಳೆಯಾಗುವ ಎಲ್ಲಾ ಅಂಶಗಳನ್ನು ಆರಿಸಿ..."
 
-#: views/dolphinview.cpp:3059
+#: views/dolphinview.cpp:3064
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "The location is empty."
 msgid "Trash is empty"
 msgstr "ಸ್ಥಾನವು ಖಾಲಿ ಇದೆ."
 
-#: views/dolphinview.cpp:3062
+#: views/dolphinview.cpp:3067
 #, kde-format
 msgid "No tags"
 msgstr ""
 
-#: views/dolphinview.cpp:3065
+#: views/dolphinview.cpp:3070
 #, kde-format
 msgid "No files tagged with \"%1\""
 msgstr ""
 
-#: views/dolphinview.cpp:3068
+#: views/dolphinview.cpp:3073
 #, fuzzy, kde-format
 #| msgid "Recently Closed Tabs"
 msgid "No recently used items"
 msgstr "ಇತ್ತೀಚಿಗೆ ಮುಚ್ಚಲಾದ ಹಾಳೆಗಳು"
 
-#: views/dolphinview.cpp:3070
+#: views/dolphinview.cpp:3075
 #, kde-format
 msgid "No shared folders found"
 msgstr ""
 
-#: views/dolphinview.cpp:3072
+#: views/dolphinview.cpp:3077
 #, kde-format
 msgid "No relevant network resources found"
 msgstr ""
 
-#: views/dolphinview.cpp:3074
+#: views/dolphinview.cpp:3079
 #, kde-format
 msgid "No MTP-compatible devices found"
 msgstr ""
 
-#: views/dolphinview.cpp:3076
+#: views/dolphinview.cpp:3081
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "No items found."
 msgid "No Apple devices found"
 msgstr "ಯಾವುದೇ ಅಂಶಗಳು ಪತ್ತೆಯಾಗಿಲ್ಲ."
 
-#: views/dolphinview.cpp:3079
+#: views/dolphinview.cpp:3084
 #, fuzzy, kde-format
 #| msgctxt "@info:status"
 #| msgid "No items found."
 msgid "No KDE Connect devices found"
 msgstr "ಯಾವುದೇ ಅಂಶಗಳು ಪತ್ತೆಯಾಗಿಲ್ಲ."
 
-#: views/dolphinview.cpp:3081
+#: views/dolphinview.cpp:3086
 #, kde-format
 msgid "No storage found on this device"
 msgstr ""
 
-#: views/dolphinview.cpp:3084
+#: views/dolphinview.cpp:3089
 #, kde-format
 msgid "No Bluetooth devices found"
 msgstr ""
 
-#: views/dolphinview.cpp:3086
+#: views/dolphinview.cpp:3091
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu Sort"
 #| msgid "Folders First"
