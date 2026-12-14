@@ -178,6 +178,12 @@ private:
     void updateText();
 
     /**
+     * Updates the icon size of the location bar buttons (Empty Trash, etc.).
+     * Follows the toolbar's icon size when in a toolbar, or defaults to the style metric.
+     */
+    void updateButtonIconSizes(const QSize &iconSize);
+
+    /**
      * The defaultWidget() of this QWidgetAction.
      */
     std::unique_ptr<QSplitter> m_splitter;

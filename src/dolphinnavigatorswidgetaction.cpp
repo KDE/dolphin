@@ -29,11 +29,14 @@ namespace
 // A flat QPushButton is taller than the url navigator next to it, so the navigator decides
 // the height of the row. Otherwise showing one of these buttons moves the whole window
 // contents down. See bugs 522650 and 527300
-QPushButton *createNavigatorButton(const QString &iconName, const QString &text, QWidget *parent)
+QPushButton *createNavigatorButton(const QString &iconName, const QString &text, QWidget *parent, QWidget *splitterParent)
 {
     auto button = new QPushButton(QIcon::fromTheme(iconName), text, parent);
     button->setFlat(true);
     button->setSizePolicy(button->sizePolicy().horizontalPolicy(), QSizePolicy::Ignored);
+    if (auto *toolBar = qobject_cast<QToolBar *>(splitterParent)) {
+        button->setIconSize(toolBar->iconSize());
+    }
     return button;
 }
 }
@@ -120,6 +123,9 @@ void DolphinNavigatorsWidgetAction::createSecondaryUrlNavigator()
     Q_ASSERT(m_splitter->count() == 2);
     secondaryUrlNavigator()->setBackgroundEnabled(primaryUrlNavigator()->isBackgroundEnabled());
     updateText();
+    if (auto *toolBar = qobject_cast<QToolBar *>(m_splitter->parentWidget())) {
+        updateButtonIconSizes(toolBar->iconSize());
+    }
 }
 
 void DolphinNavigatorsWidgetAction::followViewContainersGeometry(QWidget *primaryViewContainer, QWidget *secondaryViewContainer)
@@ -195,13 +201,25 @@ QWidget *DolphinNavigatorsWidgetAction::createWidget(QWidget *parent)
             layout->setRowMinimumHeight(0, 0);
         }
     }
+    if (auto *oldToolBar = qobject_cast<QToolBar *>(oldParent)) {
+        disconnect(oldToolBar, &QToolBar::iconSizeChanged, this, &DolphinNavigatorsWidgetAction::updateButtonIconSizes);
+    }
     m_splitter->setParent(parent);
+    if (auto *toolBar = qobject_cast<QToolBar *>(parent)) {
+        updateButtonIconSizes(toolBar->iconSize());
+        connect(toolBar, &QToolBar::iconSizeChanged, this, &DolphinNavigatorsWidgetAction::updateButtonIconSizes, Qt::UniqueConnection);
+    } else {
+        updateButtonIconSizes(QSize());
+    }
     return m_splitter.get();
 }
 
 void DolphinNavigatorsWidgetAction::deleteWidget(QWidget *widget)
 {
     Q_UNUSED(widget)
+    if (auto *toolBar = qobject_cast<QToolBar *>(m_splitter->parentWidget())) {
+        disconnect(toolBar, &QToolBar::iconSizeChanged, this, &DolphinNavigatorsWidgetAction::updateButtonIconSizes);
+    }
     m_splitter->setParent(nullptr);
 }
 
@@ -260,6 +278,9 @@ QWidget *DolphinNavigatorsWidgetAction::createNavigatorWidget(Side side) const
 QPushButton *DolphinNavigatorsWidgetAction::emptyTrashButton(DolphinNavigatorsWidgetAction::Side side)
 {
     int sideIndex = (side == Primary ? 0 : 1);
+    if (sideIndex >= m_splitter->count()) {
+        return nullptr;
+    }
     if (side == Primary) {
         return static_cast<QPushButton *>(m_splitter->widget(sideIndex)->layout()->itemAt(2)->widget());
     }
@@ -268,7 +289,7 @@ QPushButton *DolphinNavigatorsWidgetAction::emptyTrashButton(DolphinNavigatorsWi
 
 QPushButton *DolphinNavigatorsWidgetAction::newEmptyTrashButton(const DolphinUrlNavigator *urlNavigator, QWidget *parent) const
 {
-    auto emptyTrashButton = createNavigatorButton(QStringLiteral("edit-delete"), i18nc("@action:button", "Empty Trash"), parent);
+    auto emptyTrashButton = createNavigatorButton(QStringLiteral("edit-delete"), i18nc("@action:button", "Empty Trash"), parent, m_splitter->parentWidget());
     emptyTrashButton->setToolTip(i18n("Empties Trash to create free space"));
     connect(emptyTrashButton, &QPushButton::clicked, this, [parent, emptyTrashButton]() {
         emptyTrashButton->setDisabled(true);
@@ -289,6 +310,9 @@ QPushButton *DolphinNavigatorsWidgetAction::newEmptyTrashButton(const DolphinUrl
 QPushButton *DolphinNavigatorsWidgetAction::networkFolderButton(DolphinNavigatorsWidgetAction::Side side)
 {
     int sideIndex = (side == Primary ? 0 : 1);
+    if (sideIndex >= m_splitter->count()) {
+        return nullptr;
+    }
     if (side == Primary) {
         return static_cast<QPushButton *>(m_splitter->widget(sideIndex)->layout()->itemAt(3)->widget());
     }
@@ -297,7 +321,8 @@ QPushButton *DolphinNavigatorsWidgetAction::networkFolderButton(DolphinNavigator
 
 QPushButton *DolphinNavigatorsWidgetAction::newNetworkFolderButton(const DolphinUrlNavigator *urlNavigator, QWidget *parent) const
 {
-    auto networkFolderButton = createNavigatorButton(QStringLiteral("folder-add"), i18nc("@action:button", "Add Network Folder"), parent);
+    auto networkFolderButton =
+        createNavigatorButton(QStringLiteral("folder-add"), i18nc("@action:button", "Add Network Folder"), parent, m_splitter->parentWidget());
     connect(networkFolderButton, &QPushButton::clicked, this, [networkFolderButton]() {
         const KService::Ptr service = KService::serviceByDesktopName(QStringLiteral("org.kde.knetattach"));
         auto *job = new KIO::ApplicationLauncherJob(service, networkFolderButton);
@@ -322,12 +347,16 @@ QPushButton *DolphinNavigatorsWidgetAction::newNetworkFolderButton(const Dolphin
 QPushButton *DolphinNavigatorsWidgetAction::kdeConnectButton(DolphinNavigatorsWidgetAction::Side side)
 {
     const int sideIndex = (side == Primary ? 0 : 1);
+    if (sideIndex >= m_splitter->count()) {
+        return nullptr;
+    }
     return m_splitter->widget(sideIndex)->findChild<QPushButton *>(QStringLiteral("KdeConnectButton"));
 }
 
 QPushButton *DolphinNavigatorsWidgetAction::newKdeConnectButton(const DolphinUrlNavigator *urlNavigator, QWidget *parent) const
 {
-    auto kdeConnectButton = createNavigatorButton(QStringLiteral("kdeconnect"), i18nc("@action:button", "Open KDE Connect"), parent);
+    auto kdeConnectButton =
+        createNavigatorButton(QStringLiteral("kdeconnect"), i18nc("@action:button", "Open KDE Connect"), parent, m_splitter->parentWidget());
     kdeConnectButton->setObjectName(QStringLiteral("KdeConnectButton"));
     connect(kdeConnectButton, &QPushButton::clicked, urlNavigator, [urlNavigator]() {
         QStringList args;
@@ -364,6 +393,21 @@ void DolphinNavigatorsWidgetAction::updateText()
 {
     const int urlNavigatorsAmount = m_splitter->count() > 1 && m_splitter->widget(1)->isVisible() ? 2 : 1;
     setText(i18ncp("@action:inmenu", "Location Bar", "Location Bars", urlNavigatorsAmount));
+}
+
+void DolphinNavigatorsWidgetAction::updateButtonIconSizes(const QSize &iconSize)
+{
+    for (const auto side : {Primary, Secondary}) {
+        if (auto *button = emptyTrashButton(side)) {
+            button->setIconSize(iconSize);
+        }
+        if (auto *button = networkFolderButton(side)) {
+            button->setIconSize(iconSize);
+        }
+        if (auto *button = kdeConnectButton(side)) {
+            button->setIconSize(iconSize);
+        }
+    }
 }
 
 DolphinNavigatorsWidgetAction::ViewGeometriesHelper::ViewGeometriesHelper(QWidget *navigatorsWidget, DolphinNavigatorsWidgetAction *navigatorsWidgetAction)
