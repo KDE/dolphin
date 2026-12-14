@@ -109,6 +109,10 @@ private Q_SLOTS:
     void testGroupRoleNotResetBySortRoleChange();
     void testGroupRoleChangedSignal();
     void testResortAfterChangingGroupedSorting();
+    void testSortInsideTimeGroups();
+    void testSortInsideSizeGroups();
+    void testSortInsideNameGroups();
+    void testTimeGroupKey();
     void testInconsistentModel();
     void testChangeRolesForFilteredItems();
     void testChangeSortRoleWhileFiltering();
@@ -3300,6 +3304,111 @@ void KFileItemModelTest::testGroupRoleChangedSignal()
 
     m_model->setSortRole("size");
     QCOMPARE(groupRoleChangedSpy.count(), 1);
+}
+
+void KFileItemModelTest::testSortInsideTimeGroups()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+
+    const QDateTime now = QDateTime::currentDateTime();
+    const QDate monthStart = QDate(now.date().year(), now.date().month(), 1).addMonths(-3);
+    m_testDir->createFile("z", "test", QDateTime(monthStart.addDays(2), QTime(12, 0)));
+    m_testDir->createFile("c", "test", QDateTime(monthStart.addDays(5), QTime(12, 0)));
+    m_testDir->createFile("m", "test", QDateTime(monthStart.addDays(9), QTime(12, 0)));
+    m_testDir->createFile("y", "test", now);
+    m_testDir->createFile("b", "test", now);
+
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("modificationtime");
+    m_model->setSortRole("text");
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+
+    QCOMPARE(itemsInModel(), QStringList({"c", "m", "z", "b", "y"}));
+    const auto groups = m_model->groups();
+    QCOMPARE(groups.count(), 2);
+    QCOMPARE(groups.at(0).first, 0);
+    QCOMPARE(groups.at(1).first, 3);
+}
+
+void KFileItemModelTest::testSortInsideSizeGroups()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+
+    const QByteArray medium(6 * 1024 * 1024, 'x');
+    m_testDir->createFile("a", medium);
+    m_testDir->createFile("b", "small");
+    m_testDir->createFile("c", medium);
+    m_testDir->createFile("d", "small");
+
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("size");
+    m_model->setSortRole("text");
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+
+    QCOMPARE(itemsInModel(), QStringList({"b", "d", "a", "c"}));
+    const auto groups = m_model->groups();
+    QCOMPARE(groups.count(), 2);
+    QCOMPARE(groups.at(0).first, 0);
+    QCOMPARE(groups.at(1).first, 2);
+}
+
+void KFileItemModelTest::testSortInsideNameGroups()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+
+    m_testDir->createFile("ab", QByteArray(10, 'x'));
+    m_testDir->createFile("aa", QByteArray(30, 'x'));
+    m_testDir->createFile("b", QByteArray(20, 'x'));
+
+    m_model->setGroupedSorting(true);
+    m_model->setGroupRole("text");
+    m_model->setSortRole("size");
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+
+    QCOMPARE(itemsInModel(), QStringList({"ab", "aa", "b"}));
+    QList<std::pair<int, QVariant>> expectedGroups;
+    expectedGroups << std::pair<int, QVariant>(0, QLatin1String("A"));
+    expectedGroups << std::pair<int, QVariant>(2, QLatin1String("B"));
+    QCOMPARE(m_model->groups(), expectedGroups);
+}
+
+void KFileItemModelTest::testTimeGroupKey()
+{
+    // timeGroupKey() has to start a new group exactly where timeRoleGroups() does
+    const QDate currentDate = QDate::currentDate();
+    QList<QDate> fileDates;
+    for (int days = 0; days < 400; ++days) {
+        fileDates << currentDate.addDays(-days);
+    }
+    for (const QDate &fileDate : std::as_const(fileDates)) {
+        auto *itemData = new KFileItemModel::ItemData();
+        KIO::UDSEntry entry;
+        entry.fastInsert(KIO::UDSEntry::UDS_NAME, fileDate.toString(Qt::ISODate));
+        itemData->item = KFileItem(entry, QUrl::fromLocalFile(QStringLiteral("/") + fileDate.toString(Qt::ISODate)));
+        itemData->values.insert("date", QDateTime(fileDate, QTime(12, 0)));
+        m_model->m_itemData.append(itemData);
+    }
+
+    const auto groups = m_model->timeRoleGroups([](const KFileItemModel::ItemData *item) {
+        return item->values.value("date").toDateTime();
+    });
+    QList<int> keyGroupStarts{0};
+    for (int i = 1; i < fileDates.count(); ++i) {
+        const qint64 key = KFileItemModel::timeGroupKey(fileDates.at(i), currentDate);
+        const qint64 previousKey = KFileItemModel::timeGroupKey(fileDates.at(i - 1), currentDate);
+        QVERIFY2(key <= previousKey, qPrintable(fileDates.at(i).toString(Qt::ISODate)));
+        if (key != previousKey) {
+            keyGroupStarts << i;
+        }
+    }
+    QList<int> groupStarts;
+    for (const auto &group : groups) {
+        groupStarts << group.first;
+    }
+    QCOMPARE(keyGroupStarts, groupStarts);
 }
 
 void KFileItemModelTest::testResortAfterChangingGroupedSorting()

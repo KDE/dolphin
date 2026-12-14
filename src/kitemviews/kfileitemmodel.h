@@ -418,6 +418,7 @@ private:
      * sort role data is stored in 'values'.
      */
     void prepareItemsForSorting(const QList<ItemData *> &itemDataList);
+    void prepareItemsForSortingByRole(RoleType role, const QList<ItemData *> &itemDataList);
 
     static int expandedParentsCount(const ItemData *data);
 
@@ -466,7 +467,11 @@ private:
      */
     bool lessThan(const ItemData *a, const ItemData *b, const QCollator &collator) const;
 
-    QString groupKeyForItem(const ItemData *item, const QByteArray &role) const;
+    /**
+     * Compares the groups of \a a and \a b for the group role, with the
+     * same group boundaries as the xxxRoleGroups() methods.
+     */
+    int groupRoleCompare(const ItemData *a, const ItemData *b, const QCollator &collator) const;
 
     /**
      * Sorts the items between \a begin and \a end using the comparison
@@ -483,6 +488,20 @@ private:
 
     int stringCompare(const QString &a, const QString &b, const QCollator &collator) const;
 
+    static QChar nameGroupChar(const QString &name);
+    // Group of a first character: the letter A-Z it collates with, '0' for digits, ' ' for others
+    static QChar nameGroupKey(QChar firstChar, const QCollator &collator);
+    static QString nameGroupValue(QChar groupKey);
+    // Size groups, in the order the view shows them
+    enum class SizeGroup {
+        Folders,
+        Small,
+        Medium,
+        Big,
+    };
+    SizeGroup sizeGroup(const ItemData *itemData) const;
+    // Chronological key of the timeRoleGroups() group holding fileDate
+    static qint64 timeGroupKey(const QDate &fileDate, const QDate &currentDate);
     QList<std::pair<int, QVariant>> nameRoleGroups() const;
     QList<std::pair<int, QVariant>> sizeRoleGroups() const;
     QList<std::pair<int, QVariant>> timeRoleGroups(const std::function<QDateTime(const ItemData *)> &fileTimeCb) const;

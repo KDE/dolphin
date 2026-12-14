@@ -37,7 +37,9 @@
 #include <QtCore/qcompare.h>
 #include <algorithm>
 #include <klazylocalizedstring.h>
+#include <limits>
 #include <memory>
+#include <optional>
 
 namespace
 {
@@ -2089,7 +2091,17 @@ QList<KFileItemModel::ItemData *> KFileItemModel::createItemDataList(const QUrl 
 
 void KFileItemModel::prepareItemsForSorting(const QList<ItemData *> &itemDataList)
 {
-    switch (m_sortRole) {
+    prepareItemsForSortingByRole(m_sortRole, itemDataList);
+
+    const RoleType groupRoleType = typeForRole(rawGroupRole());
+    if (!rawGroupRole().isEmpty() && groupRoleType != m_sortRole) {
+        prepareItemsForSortingByRole(groupRoleType, itemDataList);
+    }
+}
+
+void KFileItemModel::prepareItemsForSortingByRole(RoleType role, const QList<ItemData *> &itemDataList)
+{
+    switch (role) {
     case ExtensionRole:
     case PermissionsRole:
     case OwnerRole:
@@ -2127,23 +2139,6 @@ void KFileItemModel::prepareItemsForSorting(const QList<ItemData *> &itemDataLis
         // be retrieved directly from the KFileItem (NameRole, SizeRole for files,
         // DateRole).
         break;
-    }
-
-    if (typeForRole(rawGroupRole()) == TypeRole && m_sortRole != TypeRole) {
-        for (ItemData *itemData : std::as_const(itemDataList)) {
-            if (itemData->values.isEmpty()) {
-                const KFileItem &item = itemData->item;
-                if (item.isDir() || item.isMimeTypeKnown()) {
-                    itemData->values = retrieveData(itemData->item, itemData->parent);
-                }
-            }
-        }
-    } else if (typeForRole(rawGroupRole()) == RatingRole && m_sortRole != RatingRole) {
-        for (ItemData *itemData : std::as_const(itemDataList)) {
-            if (itemData->values.isEmpty()) {
-                itemData->values = retrieveData(itemData->item, itemData->parent);
-            }
-        }
     }
 }
 
@@ -2472,21 +2467,55 @@ SmallHash KFileItemModel::retrieveData(const KFileItem &item, const ItemData *pa
     return data;
 }
 
-QString KFileItemModel::groupKeyForItem(const ItemData *item, const QByteArray &role) const
+int KFileItemModel::groupRoleCompare(const ItemData *a, const ItemData *b, const QCollator &collator) const
 {
-    switch (typeForRole(role)) {
+    const QByteArray role = groupRole();
+    const RoleType type = typeForRole(role);
+    switch (type) {
+    case NameRole: {
+        const QChar charA = nameGroupChar(a->item.text());
+        const QChar charB = nameGroupChar(b->item.text());
+        if (charA == charB || nameGroupKey(charA, collator) == nameGroupKey(charB, collator)) {
+            return 0;
+        }
+        return collator.compare(QString(charA), QString(charB));
+    }
+    case SizeRole:
+        return int(sizeGroup(a)) - int(sizeGroup(b));
     case ModificationTimeRole:
     case CreationTimeRole:
     case AccessTimeRole:
-        return QDateTime::fromSecsSinceEpoch(item->values.value(role).toLongLong()).date().toString(Qt::ISODate);
-    case DeletionTimeRole:
-        return item->values.value("deletiontime").toDateTime().date().toString(Qt::ISODate);
-    case PermissionsRole:
-        return item->item.permissionsString();
+    case DeletionTimeRole: {
+        const auto fileDate = [type](const ItemData *item) {
+            if (type == DeletionTimeRole) {
+                return item->values.value("deletiontime").toDateTime().date();
+            }
+            const uint field = type == ModificationTimeRole ? KIO::UDSEntry::UDS_MODIFICATION_TIME
+                : type == CreationTimeRole                  ? KIO::UDSEntry::UDS_CREATION_TIME
+                                                            : KIO::UDSEntry::UDS_ACCESS_TIME;
+            const long long time = item->item.entry().numberValue(field, -1);
+            return time == -1 ? QDate() : QDateTime::fromSecsSinceEpoch(time).date();
+        };
+        const QDate dateA = fileDate(a);
+        const QDate dateB = fileDate(b);
+        if (dateA == dateB) {
+            return 0;
+        }
+        const QDate currentDate = QDate::currentDate();
+        const qint64 keyA = timeGroupKey(dateA, currentDate);
+        const qint64 keyB = timeGroupKey(dateB, currentDate);
+        return keyA < keyB ? -1 : (keyA > keyB ? 1 : 0);
+    }
+    case PermissionsRole: {
+        // permissionRoleGroups() reads the mode of local files only
+        const int permissionsA = a->item.isLocalFile() ? (a->item.permissions() & 0777) : 0;
+        const int permissionsB = b->item.isLocalFile() ? (b->item.permissions() & 0777) : 0;
+        return permissionsA - permissionsB;
+    }
     case RatingRole:
-        return QString::number(item->values.value(role, 0).toInt());
+        return a->values.value(role, 0).toInt() - b->values.value(role, 0).toInt();
     default:
-        return item->values.value(role).toString();
+        return stringCompare(a->values.value(role).toString(), b->values.value(role).toString(), collator);
     }
 }
 
@@ -2548,21 +2577,10 @@ bool KFileItemModel::lessThan(const ItemData *a, const ItemData *b, const QColla
     }
 
     if (groupedSorting() && !rawGroupRole().isEmpty() && groupRole() != sortRole()) {
-        const QByteArray gRole = groupRole();
-        if (typeForRole(gRole) == RatingRole) {
-            const int ratingA = a->values.value(gRole, 0).toInt();
-            const int ratingB = b->values.value(gRole, 0).toInt();
-            if (ratingA != ratingB) {
-                return ratingA < ratingB;
-            }
-        } else {
-            const QString groupValueA = groupKeyForItem(a, gRole);
-            const QString groupValueB = groupKeyForItem(b, gRole);
-            const int groupResult = stringCompare(groupValueA, groupValueB, collator);
-            if (groupResult != 0) {
-                // Groups are always in ascending order regardless of the sort order setting.
-                return groupResult < 0;
-            }
+        const int groupResult = groupRoleCompare(a, b, collator);
+        if (groupResult != 0) {
+            // Groups are always in ascending order regardless of the sort order setting.
+            return groupResult < 0;
         }
     }
 
@@ -2795,6 +2813,68 @@ int KFileItemModel::stringCompare(const QString &a, const QString &b, const QCol
     return QString::compare(a, b, Qt::CaseSensitive);
 }
 
+QChar KFileItemModel::nameGroupChar(const QString &name)
+{
+    if (name.isEmpty()) {
+        return QChar();
+    }
+    // Use the first character of the name as group indication
+    QChar firstChar = name.at(0).toUpper();
+    if (firstChar == QLatin1Char('~') && name.length() > 1) {
+        firstChar = name.at(1).toUpper();
+    }
+    return firstChar;
+}
+
+QChar KFileItemModel::nameGroupKey(QChar firstChar, const QCollator &collator)
+{
+    if (firstChar.isLetter()) {
+        if (collator.compare(firstChar, QChar(QLatin1Char('A'))) >= 0 && collator.compare(firstChar, QChar(QLatin1Char('Z'))) <= 0) {
+            // WARNING! Symbols based on latin 'Z' like 'Z' with acute are treated wrong as non Latin and put in a new group.
+
+            // Try to find a matching group in the range 'A' to 'Z'.
+            static const std::vector<QChar> lettersAtoZ = [] {
+                std::vector<QChar> letters;
+                for (char c = 'A'; c <= 'Z'; ++c) {
+                    letters.push_back(QLatin1Char(c));
+                }
+                return letters;
+            }();
+
+            auto localeAwareLessThan = [&collator](QChar c1, QChar c2) -> bool {
+                return collator.compare(c1, c2) < 0;
+            };
+
+            auto it = std::lower_bound(lettersAtoZ.begin(), lettersAtoZ.end(), firstChar, localeAwareLessThan);
+            if (it == lettersAtoZ.end()) {
+                return QChar();
+            }
+            if (localeAwareLessThan(firstChar, *it)) {
+                // firstChar belongs to the group preceding *it.
+                // Example: for an umlaut 'A' in the German locale, *it would be 'B' now.
+                --it;
+            }
+            return *it;
+        }
+        // Symbols from non Latin-based scripts
+        return firstChar;
+    } else if (firstChar >= QLatin1Char('0') && firstChar <= QLatin1Char('9')) {
+        return QLatin1Char('0');
+    }
+    return QLatin1Char(' ');
+}
+
+QString KFileItemModel::nameGroupValue(QChar groupKey)
+{
+    if (groupKey == QLatin1Char('0')) {
+        // Apply group '0 - 9' for any name that starts with a digit
+        return i18nc("@title:group Groups that start with a digit", "0 - 9");
+    } else if (groupKey == QLatin1Char(' ')) {
+        return i18nc("@title:group", "Others");
+    }
+    return groupKey.isNull() ? QString() : QString(groupKey);
+}
+
 QList<std::pair<int, QVariant>> KFileItemModel::nameRoleGroups() const
 {
     Q_ASSERT(!m_itemData.isEmpty());
@@ -2809,54 +2889,9 @@ QList<std::pair<int, QVariant>> KFileItemModel::nameRoleGroups() const
             continue;
         }
 
-        const QString name = m_itemData.at(i)->item.text();
-
-        // Use the first character of the name as group indication
-        QChar newFirstChar = name.at(0).toUpper();
-        if (newFirstChar == QLatin1Char('~') && name.length() > 1) {
-            newFirstChar = name.at(1).toUpper();
-        }
-
+        const QChar newFirstChar = nameGroupChar(m_itemData.at(i)->item.text());
         if (firstChar != newFirstChar) {
-            QString newGroupValue;
-            if (newFirstChar.isLetter()) {
-                if (m_collator.compare(newFirstChar, QChar(QLatin1Char('A'))) >= 0 && m_collator.compare(newFirstChar, QChar(QLatin1Char('Z'))) <= 0) {
-                    // WARNING! Symbols based on latin 'Z' like 'Z' with acute are treated wrong as non Latin and put in a new group.
-
-                    // Try to find a matching group in the range 'A' to 'Z'.
-                    static std::vector<QChar> lettersAtoZ;
-                    lettersAtoZ.reserve('Z' - 'A' + 1);
-                    if (lettersAtoZ.empty()) {
-                        for (char c = 'A'; c <= 'Z'; ++c) {
-                            lettersAtoZ.push_back(QLatin1Char(c));
-                        }
-                    }
-
-                    auto localeAwareLessThan = [this](QChar c1, QChar c2) -> bool {
-                        return m_collator.compare(c1, c2) < 0;
-                    };
-
-                    std::vector<QChar>::iterator it = std::lower_bound(lettersAtoZ.begin(), lettersAtoZ.end(), newFirstChar, localeAwareLessThan);
-                    if (it != lettersAtoZ.end()) {
-                        if (localeAwareLessThan(newFirstChar, *it)) {
-                            // newFirstChar belongs to the group preceding *it.
-                            // Example: for an umlaut 'A' in the German locale, *it would be 'B' now.
-                            --it;
-                        }
-                        newGroupValue = *it;
-                    }
-
-                } else {
-                    // Symbols from non Latin-based scripts
-                    newGroupValue = newFirstChar;
-                }
-            } else if (newFirstChar >= QLatin1Char('0') && newFirstChar <= QLatin1Char('9')) {
-                // Apply group '0 - 9' for any name that starts with a digit
-                newGroupValue = i18nc("@title:group Groups that start with a digit", "0 - 9");
-            } else {
-                newGroupValue = i18nc("@title:group", "Others");
-            }
-
+            const QString newGroupValue = nameGroupValue(nameGroupKey(newFirstChar, m_collator));
             if (newGroupValue != groupValue) {
                 groupValue = newGroupValue;
                 groups.append(std::pair<int, QVariant>(i, newGroupValue));
@@ -2868,6 +2903,25 @@ QList<std::pair<int, QVariant>> KFileItemModel::nameRoleGroups() const
     return groups;
 }
 
+KFileItemModel::SizeGroup KFileItemModel::sizeGroup(const ItemData *itemData) const
+{
+    const KFileItem &item = itemData->item;
+    KIO::filesize_t fileSize = !item.isNull() ? item.size() : ~0U;
+    if (!item.isNull() && item.isDir()) {
+        if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || m_sortDirsFirst) {
+            return SizeGroup::Folders;
+        }
+        fileSize = itemData->values.value("size").toULongLong();
+    }
+
+    if (fileSize < 5 * 1024 * 1024) { // < 5 MB
+        return SizeGroup::Small;
+    } else if (fileSize < 10 * 1024 * 1024) { // < 10 MB
+        return SizeGroup::Medium;
+    }
+    return SizeGroup::Big;
+}
+
 QList<std::pair<int, QVariant>> KFileItemModel::sizeRoleGroups() const
 {
     Q_ASSERT(!m_itemData.isEmpty());
@@ -2875,40 +2929,60 @@ QList<std::pair<int, QVariant>> KFileItemModel::sizeRoleGroups() const
     const int maxIndex = count() - 1;
     QList<std::pair<int, QVariant>> groups;
 
-    QString groupValue;
+    std::optional<SizeGroup> group;
     for (int i = 0; i <= maxIndex; ++i) {
         if (isChildItem(i)) {
             continue;
         }
 
-        const KFileItem &item = m_itemData.at(i)->item;
-        KIO::filesize_t fileSize = !item.isNull() ? item.size() : ~0U;
+        const SizeGroup newGroup = sizeGroup(m_itemData.at(i));
+        if (newGroup == group) {
+            continue;
+        }
+        group = newGroup;
+
         QString newGroupValue;
-        if (!item.isNull() && item.isDir()) {
-            if (ContentDisplaySettings::directorySizeMode() == ContentDisplaySettings::EnumDirectorySizeMode::ContentCount || m_sortDirsFirst) {
-                newGroupValue = i18nc("@title:group Size", "Folders");
-            } else {
-                fileSize = m_itemData.at(i)->values.value("size").toULongLong();
-            }
+        switch (newGroup) {
+        case SizeGroup::Folders:
+            newGroupValue = i18nc("@title:group Size", "Folders");
+            break;
+        case SizeGroup::Small:
+            newGroupValue = i18nc("@title:group Size", "Small");
+            break;
+        case SizeGroup::Medium:
+            newGroupValue = i18nc("@title:group Size", "Medium");
+            break;
+        case SizeGroup::Big:
+            newGroupValue = i18nc("@title:group Size", "Big");
+            break;
         }
-
-        if (newGroupValue.isEmpty()) {
-            if (fileSize < 5 * 1024 * 1024) { // < 5 MB
-                newGroupValue = i18nc("@title:group Size", "Small");
-            } else if (fileSize < 10 * 1024 * 1024) { // < 10 MB
-                newGroupValue = i18nc("@title:group Size", "Medium");
-            } else {
-                newGroupValue = i18nc("@title:group Size", "Big");
-            }
-        }
-
-        if (newGroupValue != groupValue) {
-            groupValue = newGroupValue;
-            groups.append(std::pair<int, QVariant>(i, newGroupValue));
-        }
+        groups.append(std::pair<int, QVariant>(i, newGroupValue));
     }
 
     return groups;
+}
+
+qint64 KFileItemModel::timeGroupKey(const QDate &fileDate, const QDate &currentDate)
+{
+    if (!fileDate.isValid()) {
+        return std::numeric_limits<qint64>::min();
+    }
+
+    // Groups within one month: one per day of the last week, then by week
+    const int daysDistance = fileDate.daysTo(currentDate);
+    const qint64 month = qint64(fileDate.year()) * 12 + fileDate.month();
+    int subGroup = 0;
+    const QDate lastMonthDate = currentDate.addMonths(-1);
+    if (currentDate.year() == fileDate.year() && currentDate.month() == fileDate.month()) {
+        subGroup = daysDistance < 7 ? 32 + fileDate.day() : 4 - std::min(daysDistance / 7, 4);
+    } else if (lastMonthDate.year() == fileDate.year() && lastMonthDate.month() == fileDate.month()) {
+        if (daysDistance <= 7) {
+            subGroup = 32 + fileDate.day();
+        } else if (daysDistance <= 7 * 4) {
+            subGroup = 4 - (daysDistance - 1) / 7;
+        }
+    }
+    return month * 64 + subGroup;
 }
 
 QList<std::pair<int, QVariant>> KFileItemModel::timeRoleGroups(const std::function<QDateTime(const ItemData *)> &fileTimeCb) const
