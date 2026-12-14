@@ -2704,7 +2704,7 @@ msgstr "Dün"
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
-msgstr "gggg"
+msgstr "dddd"
 
 #: kitemviews/kfileitemmodel.cpp:2957
 #, kde-format
