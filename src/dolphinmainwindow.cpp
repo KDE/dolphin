@@ -250,6 +250,12 @@ DolphinMainWindow::DolphinMainWindow()
     hamburgerMenu->setShowMenuBarAction(showMenuBarAction);
     connect(hamburgerMenu, &KHamburgerMenu::aboutToShowMenu, this, &DolphinMainWindow::updateHamburgerMenu);
     hamburgerMenu->hideActionsOf(toolBar());
+    // Toolbar actions toggle_search and toggle_filter are coppies that are checkable and without shortcuts.
+    // Declare them equivalent so the menu bar actions so we don't have a duplicate.
+    hamburgerMenu->addEquivalentActions(actionCollection()->action(KStandardAction::name(KStandardAction::Find)),
+                                        actionCollection()->action(QStringLiteral("toggle_search")));
+    hamburgerMenu->addEquivalentActions(actionCollection()->action(QStringLiteral("show_filter_bar")),
+                                        actionCollection()->action(QStringLiteral("toggle_filter")));
     if (GeneralSettings::version() < 201 && !toolBar()->actions().contains(hamburgerMenu)) {
         addHamburgerMenuToToolbar();
     }
