@@ -9,13 +9,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2010, 2012.
 # Rūdofls Mazurs <rudolfs.mazurs@gmail.com>, 2011.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:06+0000\n"
-"PO-Revision-Date: 2026-11-11 11:41+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -41,13 +42,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info label above the view explaining the state"
 msgid "Acting as an Administrator — Be careful!"
-msgstr "Piesardzīgi — jūs darbojieties kā administrators!"
+msgstr "Uzmanīgi — jūs darbojaties kā administrators!"
 
 #: admin/bar.cpp:46
 #, kde-format
 msgctxt "@info label above the view explaining the state, keep short"
 msgid "Acting as Admin"
-msgstr "Darboties kā administratoram"
+msgstr "Darbojas kā administrators"
 
 #: admin/bar.cpp:55
 #, kde-format
@@ -116,9 +117,9 @@ msgid ""
 "numbereditem><numbereditem>After authorization you can manage files as an "
 "administrator.</numbereditem></numberedlist></para>"
 msgstr ""
-"<para>Pārliecinieties, ka jums „Dolphin“ programmā ir administratora "
-"tiesības.<numberedlist><numbereditem>Ejiet uz datni vai mapi, kuru vēlaties "
-"mainīt.</numbereditem><numbereditem>Palaidiet „%1“ darbību zem "
+"<para>Kā izmantot administratora tiesības „Dolphin“ programmā:"
+"<numberedlist><numbereditem>Ejiet uz datni vai mapi, kuru vēlaties mainīt.</"
+"numbereditem><numbereditem>Aktivizējiet darbību „%1“ izvēlnē "
 "<interface>Atvērt izvēlni|Vairāk|Skats</interface> vai <interface>Izvēļņu "
 "josla|Skats</interface>.<nl/>Noklusējuma saīsne: „<shortcut>%2</shortcut>“</"
 "numbereditem><numbereditem>Pēc autorizācijas varēsiet pārvaldīt datnes ar "
@@ -146,7 +147,7 @@ msgid ""
 "emphasis> before proceeding.</para>"
 msgstr ""
 "<para>Jūs grasāties izmantot administratora privilēģijas. Rīkojoties kā "
-"administrators, varat mainīt vai aizvietot jebkuru sistēmas datni vai mapi. "
+"administrators, varat mainīt vai aizstāt jebkuru sistēmas datni vai mapi. "
 "Starp tām var būt arī sistēmai kritiski vienumi.</para><para>Jūs varēsiet "
 "<emphasis>dzēst katra lietotāja datus</emphasis> šajā datorā un "
 "<emphasis>nejauši padarīt šo instalāciju nedarbojošos un nelabojamu.</"
@@ -272,7 +273,7 @@ msgstr "Apstiprinājums"
 #, kde-format
 msgctxt "@action:button 'Quit Dolphin' button"
 msgid "&Quit %1"
-msgstr "&Iziet %1"
+msgstr "&Iziet no „%1“"
 
 #: dolphinmainwindow.cpp:653
 #, kde-format
@@ -302,8 +303,7 @@ msgid ""
 "The program '%1' is still running in the Terminal panel. Are you sure you "
 "want to quit?"
 msgstr ""
-"Termināļa panelī joprojām darbojas programmā „%1“. Vai tiešām vēlaties to "
-"izdzēst?"
+"Termināļa panelī joprojām darbojas programma „%1“. Vai tiešām vēlaties iziet?"
 
 #: dolphinmainwindow.cpp:959
 #, kde-format
@@ -427,7 +427,7 @@ msgstr "Pievienot vietām"
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
-msgstr "Šī darbība izvēlēto mapi pievienos panelī pie iecienītākajām vietām."
+msgstr "Šī darbība atlasīto mapi pievieno panelim „Vietas“."
 
 #: dolphinmainwindow.cpp:1867
 #, kde-format
@@ -467,7 +467,7 @@ msgid ""
 "next to each other on the keyboard: <shortcut>Ctrl+X</shortcut>, "
 "<shortcut>Ctrl+C</shortcut> and <shortcut>Ctrl+V</shortcut>.</para>"
 msgstr ""
-"<para><emphasis>Izgriezt, kopēt </emphasis> un <emphasis>ielīmēt</emphasis> "
+"<para><emphasis>Izgriezt, kopēt</emphasis> un <emphasis>ielīmēt</emphasis> "
 "darbojas starp daudzām programmām un ir starp visbiežāk lietotajām komandām. "
 "Tieši tāpēc to <emphasis>tastatūras saīsnes</emphasis> uz tastatūras ir "
 "uzskatāmi novietotas viena otrai blakus: <shortcut>Ctrl+X</shortcut>, "
@@ -489,9 +489,9 @@ msgid ""
 "their initial location."
 msgstr ""
 "Šī darbība atlasītos vienumus iekopē <emphasis>starpliktuvē</emphasis>.<nl/"
-">Pēc tam izmantojiet <emphasis>Ielīmēt</emphasis> darbību, lai tās no "
-"starpliktuves nokopētu jaunā vietā. Pēc šīs darbības vienums tiks aizvākts "
-"no savas sākotnējās atrašanās vietas."
+">Pēc tam izmantojiet <emphasis>Ielīmēt</emphasis> darbību, lai tos no "
+"starpliktuves nokopētu jaunā vietā. Pēc šīs darbības vienumi tiks noņemti no "
+"savas sākotnējās atrašanās vietas."
 
 #: dolphinmainwindow.cpp:1900
 #, kde-format
@@ -508,7 +508,7 @@ msgid ""
 "them from the clipboard to a new location."
 msgstr ""
 "Šī darbība atlasītos vienumus iekopē <emphasis>starpliktuvē</emphasis>.<nl/"
-">Pēc tam izmantojiet<emphasis>Ielīmēt</emphasis> darbību, lai tās no "
+">Pēc tam izmantojiet <emphasis>Ielīmēt</emphasis> darbību, lai tos no "
 "starpliktuves nokopētu izvēlētajā jaunajā vietā."
 
 #: dolphinmainwindow.cpp:1911
@@ -527,7 +527,7 @@ msgid ""
 msgstr ""
 "Šī darbība vienumus nokopē no <emphasis>starpliktuves</emphasis> uz "
 "attiecīgajā brīdī atvērto mapi.<nl/>Ja vienumi ir iekopēti starpliktuvē ar "
-"<emphasis>Izgriezt</emphasis> darbību, tie tiks dzēsti no savas sākotnējas "
+"<emphasis>Izgriezt</emphasis> darbību, tie tiks dzēsti no savas sākotnējās "
 "atrašanās vietas."
 
 #: dolphinmainwindow.cpp:1920
@@ -550,7 +550,7 @@ msgid ""
 "(Only available while in Split View mode.)"
 msgstr ""
 "Šī darbība kopē atlasītos vienumus no aktīvā skata uz otru skatu. (Pieejams "
-"tikai sadalīta skata režīmā.)"
+"tikai sadalītā skata režīmā.)"
 
 #: dolphinmainwindow.cpp:1927
 #, kde-format
@@ -590,13 +590,13 @@ msgstr "Pārvietot uz otru skatu"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Focus Other View"
-msgstr "Fokuss uz otru skatu"
+msgstr "Fokusēt otru skatu"
 
 #: dolphinmainwindow.cpp:1945
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
-msgstr "Pārvietot tastatūras fokusu uz neaktīvo skatu"
+msgstr "Pārvietot tastatūras fokusu uz neaktīvo skatu."
 
 #: dolphinmainwindow.cpp:1951
 #, kde-format
@@ -655,8 +655,8 @@ msgid ""
 "find the items you are looking for.</para>"
 msgstr ""
 "<para>Šis rīks palīdzēs atrast datnes un mapes, atverot <emphasis>meklēšanas "
-"joslu</emphasis>. Šajā joslā varat ievadīt meklēto pēc teksta un norādīt "
-"meklēšanas nosacījumus.</para>"
+"joslu</emphasis>. Šajā joslā varat ievadīt meklējamo tekstu un norādīt "
+"meklēšanas iestatījumus.</para>"
 
 #: dolphinmainwindow.cpp:1987
 #, kde-format
@@ -713,7 +713,7 @@ msgstr "Šī darbība atlasa visas datnes un mapes pašreizējā atvērtajā vie
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
-msgstr "Invertēt izvēli"
+msgstr "Invertēt atlasi"
 
 #: dolphinmainwindow.cpp:2038
 #, kde-kuit-format
@@ -734,9 +734,9 @@ msgid ""
 "para>Click this button again to close one of the views."
 msgstr ""
 "<para>Šī darbība atver otru skatu blakus pašreizējam, lai jūs varētu redzēt "
-"divu mapju saturu un viegli starp tām pārvietoties.</para><para>Neaktīvais "
-"skats būs tumšāks. </para>Lai aizvērtu vienu no skatiem, spiediet vēlreiz uz "
-"šīs pogas."
+"divu mapju saturu un viegli pārvietot vienumus starp tām.</"
+"para><para>Neaktīvais skats būs tumšāks. </para>Lai aizvērtu vienu no "
+"skatiem, spiediet vēlreiz uz šīs pogas."
 
 #: dolphinmainwindow.cpp:2072
 #, kde-format
@@ -790,9 +790,9 @@ msgid ""
 "the view is split, this refreshes the one that is currently in focus.</para>"
 msgstr ""
 "<para>Šī darbība pārlādē mapes skatu.</para><para>Ja šīs mapes saturs ir "
-"mainījies, pārlādēšanas no jauna noskenēs šo mapi un parādīs aktuālo datņu "
-"un mapju skatu.</para><para>Ja skats ir sadalīts, pārlādēts tiks tikai "
-"aktīvais skats.</para>"
+"mainījies, pārlādēšana no jauna noskenēs šo mapi un parādīs aktuālo datņu un "
+"mapju skatu.</para><para>Ja skats ir sadalīts, pārlādēts tiks tikai aktīvais "
+"skats.</para>"
 
 #: dolphinmainwindow.cpp:2107
 #, kde-format
@@ -829,14 +829,14 @@ msgid ""
 msgstr ""
 "Šī darbība pārslēdz <emphasis>Vietas joslas</emphasis> rediģēšanas režīmu, "
 "kas ļauj tiešā veidā ievadīt ceļu līdz vietai, kur vēlaties iet.<nl/>Tāpat "
-"varat pārslēgties uz rediģēšanu, klikšķinot peles labo pogu uz atrašanās "
-"vietu un pārslēdzoties atpakaļ, apstiprinot rediģēto vietu."
+"varat pārslēgties uz rediģēšanu, klikšķinot pa labi no atrašanās vietas un "
+"pārslēdzoties atpakaļ, apstiprinot rediģēto vietu."
 
 #: dolphinmainwindow.cpp:2124
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
-msgstr "Aizvietot vietu"
+msgstr "Aizstāt vietu"
 
 #: dolphinmainwindow.cpp:2129
 #, kde-kuit-format
@@ -915,7 +915,7 @@ msgstr "Salīdzināt datnes"
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
-msgstr "Pārvaldiet vietas diskā lietojumu"
+msgstr "Pārvaldīt diska vietas lietojumu"
 
 #: dolphinmainwindow.cpp:2228
 #, kde-kuit-format
@@ -945,7 +945,7 @@ msgid ""
 msgstr ""
 "<para>Šī darbība apskatāmajā vietā atver <emphasis>termināļa</emphasis> "
 "programmu.</para><para>Lai uzzinātu vairāk par termināļu lietošanu, "
-"iepazīstieties palīdzības sadaļu termināļa programmā.</para>"
+"iepazīstieties ar palīdzības sadaļu termināļa programmā.</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
 #: dolphinmainwindow.cpp:2252
@@ -987,14 +987,14 @@ msgstr ""
 "<interface>%1</interface> pogu. Abas iespējas satur gandrīz vienādas "
 "darbības un konfigurācijas iespējas.</para><para>Izvēļņu josla aizņem vairāk "
 "vietas, bet sniedz ātru un sakārtotu pieeju pie visām programmas darbībām.</"
-"para><para>Savukārt <interface>%1</interface> poga ir vienkārša un maza,bet "
+"para><para>Savukārt <interface>%1</interface> poga ir vienkārša un maza, bet "
 "var paildzināt dažādu retāk izmantotu darbību atrašanu un piekļuvi.</para>"
 
 #: dolphinmainwindow.cpp:2297
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
-msgstr "Iet uz cilni „%1“"
+msgstr "Iet uz %1. cilni"
 
 #: dolphinmainwindow.cpp:2310
 #, kde-format
@@ -1092,7 +1092,7 @@ msgid ""
 msgstr ""
 "Šī iespēja pārslēdzas starp <emphasis>slēgtiem</emphasis> un "
 "<emphasis>atslēgtiem</emphasis> paneļiem.<nl/>Atslēgtus paneļus iespējams "
-"vilkt uz logu otru pusi un tiem ir aizvēršanas poga.<nl/>Slēgti paneļi daudz "
+"vilkt uz loga otru pusi un tiem ir aizvēršanas poga.<nl/>Slēgti paneļi daudz "
 "vienmērīgāk iegulstas logā."
 
 #: dolphinmainwindow.cpp:2392
@@ -1142,7 +1142,7 @@ msgstr ""
 "<para>Šajā panelī ir sniegta paplašināta informācija par vienumiem, kam "
 "virsū ir peles kursors, vai par atlasītajiem vienumiem. Pretējā gadījumā tas "
 "satur informāciju par pašreiz apskatīto mapi.<nl/>Ja ir atlasīts atsevišķs "
-"vienums, šis panelis sniedz tās satura priekšskatījumu.</para><para>Varat "
+"vienums, šis panelis sniedz tā satura priekšskatījumu.</para><para>Varat "
 "pielāgot, kāda informācija un kādā veidā tiek sniegta, ar peles labo klikšķi."
 "</para>"
 
@@ -1230,7 +1230,7 @@ msgstr "Padarīt aktīvu termināļa paneli"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
-msgstr "Pārvietojiet tastatūras fokusu uz vai no termināļa paneļa."
+msgstr "Pārvietot tastatūras fokusu uz termināļa paneli vai no tā."
 
 #: dolphinmainwindow.cpp:2526
 #, kde-format
@@ -1268,7 +1268,7 @@ msgid ""
 "will appear semi-transparent and allow you to uncheck their \"Hide\" "
 "property."
 msgstr ""
-"Šī iespēja panelī parāda visas slēptās vietas. Tās būs parādīts "
+"Šī iespēja panelī parāda visas slēptās vietas. Tās būs parādītas "
 "puscaurspīdīgas un ļaus noņemt to paslēpšanas īpašību."
 
 #: dolphinmainwindow.cpp:2588
@@ -1307,10 +1307,10 @@ msgstr ""
 "datnes vai noteikta tipa datnes.</para><para>Spiediet uz ieraksta, lai to "
 "apmeklētu. Spiediet ar peles labo pogu, lai ierakstu atvērtu jaunā cilnē vai "
 "jaunā logā.</para><para>Jaunus ierakstus ir iespējams pievienot, ievelkot "
-"mapes šajā panelī. Spiediet labo peles pogu uz jebkuras atlases vai "
+"mapes šajā panelī. Spiediet labo peles pogu uz jebkuras sadaļas vai "
 "ieraksta, lai to paslēptu. Spiediet labo peles klikšķi tukšā vietā šajā "
-"panelī un atlasiet <interface>Parādīt paslēptas vietas</interface>, lai to "
-"atkal parādītu.</para>"
+"panelī un atlasiet <interface>Rādīt slēptās vietas</interface>, lai to atkal "
+"parādītu.</para>"
 
 #: dolphinmainwindow.cpp:2609 dolphinmainwindow.cpp:3227
 #, kde-format
@@ -1335,7 +1335,7 @@ msgstr "Rādīt paneļus"
 msgctxt "@info"
 msgid ""
 "Cannot rename: You do not have permission to rename items in this folder."
-msgstr "Nevar pārdēvēt — jums nav atļaujas šī mapes vienuma pārdēvēšanai."
+msgstr "Nevar pārdēvēt — jums nav atļaujas šīs mapes vienuma pārdēvēšanai."
 
 #: dolphinmainwindow.cpp:2710 dolphinmainwindow.cpp:2727
 #, kde-format
@@ -1348,7 +1348,7 @@ msgstr "Nevar dzēst — jums nav atļaujas šīs mapes vienuma noņemšanai."
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
-msgstr "Nevar izgriezt — jums nav atļaujas šī mapes vienuma pārvietošanai."
+msgstr "Nevar izgriezt — jums nav atļaujas šīs mapes vienuma pārvietošanai."
 
 #: dolphinmainwindow.cpp:2717
 #, kde-format
@@ -1368,7 +1368,7 @@ msgstr "Nevar kopēt uz otru skatu — nav atlasīta neviena datne."
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
-msgstr "Nevar pārkopēt uz otru skatu — nav atlasīta neviena datne."
+msgstr "Nevar pārvietot uz otru skatu — nav atlasīta neviena datne."
 
 #: dolphinmainwindow.cpp:2760
 #, kde-format
@@ -1380,7 +1380,7 @@ msgstr "Nevar kopēt uz otru skatu — otrs skats jau satur šos vienumus."
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
-msgstr "Nevar pārvietot uz otru skatu: otrs skats jau satur šos vienumus."
+msgstr "Nevar pārvietot uz otru skatu — otrs skats jau satur šos vienumus."
 
 #: dolphinmainwindow.cpp:2768
 #, kde-format
@@ -1388,7 +1388,7 @@ msgctxt "@info"
 msgid ""
 "Cannot copy to other view: You do not have permission to write into the "
 "destination folder."
-msgstr "Nevar kopēt uz otru skatu — jums nav atļaujas rakstīt mērķa mapē."
+msgstr "Nevar kopēt uz otru skatu — jums nav atļaujas rakstīt galamērķa mapē."
 
 #: dolphinmainwindow.cpp:2772
 #, kde-format
@@ -1396,7 +1396,8 @@ msgctxt "@info"
 msgid ""
 "Cannot move to other view: You do not have permission to write into the "
 "destination folder."
-msgstr "Nevar pārvietot uz otru skatu — jums nav atļaujas rakstīt mērķa mapē."
+msgstr ""
+"Nevar pārvietot uz otru skatu — jums nav atļaujas rakstīt galamērķa mapē."
 
 #: dolphinmainwindow.cpp:2778
 #, kde-format
@@ -1445,7 +1446,7 @@ msgstr "Aizvērt kreiso pusi"
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Left View"
-msgstr "Aizvērt kreiso [iso"
+msgstr "Aizvērt kreiso pusi"
 
 #: dolphinmainwindow.cpp:2912 dolphinmainwindow.cpp:2933
 #, kde-format
@@ -1499,7 +1500,7 @@ msgstr "Atdalīt labo pusi"
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
-msgstr "Pārvietot labu pusi uz jaunu logu"
+msgstr "Pārvietot labo pusi uz jaunu logu"
 
 #: dolphinmainwindow.cpp:2969
 #, kde-format
@@ -1558,9 +1559,9 @@ msgid ""
 msgstr ""
 "<para>Šī ir <emphasis>Rīkjosla</emphasis>. Tā sniedz ātru pieeju biežāk "
 "lietotajām darbībām.</para><para>To varat pielāgot, kā vēlaties. Visus "
-"vienumi, ko redzat <interface>Izvēlnē</interface> vai <interface>Izvēļņu "
+"vienumus, ko redzat <interface>Izvēlnē</interface> vai <interface>Izvēļņu "
 "joslā</interface>, varat novietot arī rīkjoslā. Lai to izdarītu, spiediet "
-"labo peles taustiņu un atlasiet <interface>Pielāgot rīkjoslas…</interface> "
+"labo peles taustiņu un atlasiet <interface>Konfigurēt rīkjoslas…</interface> "
 "vai atrodiet šo darbību <interface>izvēlnē</interface>.</para><para>Šīs "
 "joslas atrašanās vieta un pogu stils ir maināms izvēlnē, kas atveras, "
 "spiežot peles labo pogu. Tāpat spiediet peles labo pogu, ja vēlaties parādīt "
@@ -1591,7 +1592,7 @@ msgstr ""
 "iepazīstinošu rakstu no <emphasis>KDE Lietotāju vikilapas</emphasis>.</"
 "para><para>Tomēr īsiem visu šī <emphasis>skata</emphasis> iespēju "
 "skaidrojumiem <link url='help:/dolphin/dolphin-view.html'>klikšķiniet te</"
-"link> . Tas atvērs <emphasis>Rokasgrāmatu</emphasis>, kur ir aprakstīti "
+"link>. Tas atvērs <emphasis>Rokasgrāmatu</emphasis>, kur ir aprakstīti "
 "programmas lietošanas pamati.</para>"
 
 #: dolphinmainwindow.cpp:3070
@@ -1651,7 +1652,7 @@ msgid ""
 msgstr ""
 "<para>Šī darbība atver programmas rokasgrāmatu. Tā sniedz skaidrojumus visām "
 "<emphasis>„Dolphin“</emphasis> daļām.</para><para>Ja vēlaties sīkākus "
-"skaidrojumos par dažādām <emphasis>„Dolphin“</emphasis> iespējām <link "
+"skaidrojumus par dažādām <emphasis>„Dolphin“</emphasis> iespējām <link "
 "url='https://userbase.kde.org/Dolphin/File_Management'>spiediet te</link>. "
 "Atvērsies atsevišķa lapa KDE Lietotāju vikilapā.</para>"
 
@@ -1690,7 +1691,7 @@ msgstr ""
 "<para>Šī darbība atver logu, kas jūs izvadīs cauri šīs programmas vai citu "
 "KDE programmu kļūdu un nepilnību ziņošanas procesam.</"
 "para><para>Izstrādātāji ir ļoti pateicīgi par augstvērtīgiem kļūdu "
-"ziņojumiem. Lai uzzinātu, kā iesniegt labus kļūdu ziņojumus, spiediet<link "
+"ziņojumiem. Lai uzzinātu, kā iesniegt labus kļūdu ziņojumus, spiediet <link "
 "url='https://community.kde.org/Get_Involved/Bug_Reporting'>te</link>.</para>"
 
 #: dolphinmainwindow.cpp:3125
@@ -1747,9 +1748,9 @@ msgid ""
 "a look!"
 msgstr ""
 "Spiežot te, atvērsies logs ar informāciju par <emphasis>KDE</emphasis>. KDE "
-"kopiena ir visi cilvēki zem šī brīvās programmatūras projekta.<nl/>Ja ar "
-"prieku lietojat šo programmu, bet nezināt, kas ir KDE, vai vēlaties redzēt "
-"jauko pūķi, tad apskatieties!"
+"kopiena ir cilvēki, kas veido šo brīvo programmatūru.<nl/>Ja ar prieku "
+"lietojat šo programmu, bet nezināt, kas ir KDE, vai vēlaties redzēt jauko "
+"pūķi, tad apskatieties!"
 
 #: dolphinmainwindow.cpp:3203 dolphinmainwindow.cpp:3214
 #, kde-format
@@ -1816,7 +1817,7 @@ msgstr "Nevarēja atrast pakotni „%1“."
 #, kde-format
 msgctxt "@info %1 is error code"
 msgid "Installation exited without reporting success. (%1)"
-msgstr "Instalācijas izslēdzās, neziņojot, ka tā izdevās. (%1)"
+msgstr "Instalēšana beidzās, neziņojot par veiksmīgu izpildi. (%1)"
 
 #: dolphinpackageinstaller.cpp:108
 #, kde-kuit-format
@@ -1827,7 +1828,7 @@ msgid ""
 "Installing <application>%1</application> failed: %2 (%3)<nl/>Please try "
 "installing <application>%1</application> manually instead."
 msgstr ""
-"„<application>%1</application>“ instalācijas neizdevās: %2 (%3)<nl/>Mēģiniet "
+"„<application>%1</application>“ instalēšana neizdevās: %2 (%3)<nl/>Mēģiniet "
 "„<application>%1</application>“ instalēt manuāli."
 
 #: dolphinpart.cpp:160
@@ -1846,13 +1847,13 @@ msgstr "Atlasīt vienumus, kas atbilst…"
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Unselect Items Matching…"
-msgstr "Noņemt vienumus visam, kas atbilst…"
+msgstr "Noņemt atlasi vienumiem, kas atbilst…"
 
 #: dolphinpart.cpp:175
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Unselect All"
-msgstr "Noņemt atlasi visam"
+msgstr "Noņemt visu atlasi"
 
 #: dolphinpart.cpp:190
 #, kde-format
@@ -1882,7 +1883,7 @@ msgstr "Autopalaišana"
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Find File…"
-msgstr "Atrast datni…"
+msgstr "Meklēt datni…"
 
 #: dolphinpart.cpp:207
 #, kde-format
@@ -1899,7 +1900,7 @@ msgstr "Atlasīt"
 #: dolphinpart.cpp:459
 #, kde-format
 msgid "Select all items matching this pattern:"
-msgstr "Izvēlēties visus vienumus, kas atbilst šim paraugam:"
+msgstr "Atlasīt visus vienumus, kas atbilst šim šablonam:"
 
 #: dolphinpart.cpp:464
 #, kde-format
@@ -1910,7 +1911,7 @@ msgstr "Noņemt atlasi"
 #: dolphinpart.cpp:464
 #, kde-format
 msgid "Unselect all items matching this pattern:"
-msgstr "Noņemt atlasi visam, kas atbilst šim paraugam:"
+msgstr "Noņemt atlasi visiem vienumiem, kas atbilst šim šablonam:"
 
 #. i18n: ectx: Menu (edit)
 #: dolphinpart.rc:5
@@ -2090,15 +2091,15 @@ msgstr ""
 "Pa kreisi no tā ir redzama mape, kurā tā atrodas. Visa šī rinda tiek dēvēta "
 "par <emphasis>ceļu</emphasis> līdz pašreizējai vietai, jo, sekojot mapēm no "
 "kreisās puses uz labo, nonāksiet šajā vietā.</para><para>Šis interaktīvais "
-"ceļš ir daudz jaudīgāks nekā varbūt domājat. Lai par to uzzinātu vairāk un "
-"iemācītos vietas joslas papildu funkcijām <link url='help:/dolphin/location-"
-"bar.html'>spiediet te</link>. Atvērsies atsevišķa lapa Rokasgrāmatā.</para>"
+"ceļš ir daudz jaudīgāks nekā varbūt domājat. Lai uzzinātu vairāk par vietas "
+"joslas pamata un papildu funkcijām, <link url='help:/dolphin/location-bar."
+"html'>spiediet te</link>. Atvērsies atsevišķa lapa Rokasgrāmatā.</para>"
 
 #: dolphinurlnavigator.cpp:57
 #, kde-format
 msgctxt "@info:tooltip of a 'locked' symbol in url navigator"
 msgid "This folder is not writable for you."
-msgstr "Jums nav tiesību rakstīt šajā datnē."
+msgstr "Jums nav tiesību rakstīt šajā mapē."
 
 #: dolphinviewcontainer.cpp:111
 #, kde-format
@@ -2116,7 +2117,7 @@ msgstr "Ielādē mapi…"
 #, kde-format
 msgctxt "@info:progress"
 msgid "Sorting…"
-msgstr "Kārtošana…"
+msgstr "Kārto…"
 
 #: dolphinviewcontainer.cpp:810
 #, kde-format
@@ -2203,7 +2204,7 @@ msgstr "Atvērt ar „%1“"
 msgid ""
 "Current location changed, <filename>%1</filename> is no longer accessible."
 msgstr ""
-"Ir mainīta pašreizējā atrašanās vieta, „<filename>%1</filename>“ vairs nav "
+"Ir mainīta pašreizējā atrašanās vieta, <filename>%1</filename> vairs nav "
 "pieejama."
 
 #: filterbar/filterbar.cpp:36
@@ -2382,13 +2383,13 @@ msgstr "Mūzika"
 #, kde-format
 msgctxt "@label as in default folder color"
 msgid "Print"
-msgstr "Drukāt"
+msgstr "Drukāšana"
 
 #: itemactions/setfoldericonitemaction.cpp:221
 #, kde-format
 msgctxt "@label as in default folder color"
 msgid "Compressed"
-msgstr "Saspiests"
+msgstr "Saspiesta"
 
 #: itemactions/setfoldericonitemaction.cpp:222
 #, kde-format
@@ -2400,13 +2401,13 @@ msgstr "Pagaidu"
 #, kde-format
 msgctxt "@label as in default folder color"
 msgid "Important"
-msgstr "Svarīgi"
+msgstr "Svarīga"
 
 #: itemactions/setfoldericonitemaction.cpp:250
 #, kde-format
 msgctxt "@label %1 is a folder icon name (Red, Music...) etc"
 msgid "Set folder icon to %1"
-msgstr "Iestatīt ikonu uz „%1“"
+msgstr "Iestatīt mapes ikonu „%1“"
 
 #: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:142
 #, kde-format
@@ -2481,7 +2482,7 @@ msgstr[2] "%1 atlasītu vienumu režģa izkārtojumā vietā „%2“"
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in selection mode in location %1"
-msgstr "atlases režīms vietā „%1“"
+msgstr "atlases režīmā vietā „%1“"
 
 #: kitemviews/accessibility/kitemlistviewaccessible.cpp:309
 #, kde-format
@@ -2582,7 +2583,7 @@ msgctxt ""
 "folders."
 msgid "One Selected Item"
 msgid_plural "%1 Selected Items"
-msgstr[0] "Atlasīta %1 vienums"
+msgstr[0] "Atlasīts %1 vienums"
 msgstr[1] "Atlasīti %1 vienumi"
 msgstr[2] "Atlasīti %1 vienumi"
 
@@ -2636,7 +2637,7 @@ msgid ""
 "File Search is disabled. Enable it in System Settings to see this "
 "information."
 msgstr ""
-"Datņu meklēšana ir izslēgta. Lai redzētu šo informāciju, ieslēdzot to "
+"Datņu meklēšana ir izslēgta. Lai redzētu šo informāciju, ieslēdziet to "
 "sistēmas iestatījumos."
 
 #: kitemviews/kfileitemmodel.cpp:1323
@@ -2646,14 +2647,14 @@ msgid ""
 "File Search indexes only file names. Enable indexing of file content in "
 "System Settings to see this information."
 msgstr ""
-"Datņu meklēšanā indeksē tikai datņu nosaukumus. Lai redzētu šo informāciju, "
-"ļaujiet indeksēt datņu saturu."
+"Datņu meklēšana indeksē tikai datņu nosaukumus. Lai redzētu šo informāciju, "
+"sistēmas iestatījumos ieslēdziet datņu satura indeksēšanu."
 
 #: kitemviews/kfileitemmodel.cpp:1326
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
-msgstr "Datņu meklētājs nav indeksējis šo mapi."
+msgstr "Datņu meklēšana nav indeksējusi šo mapi."
 
 #: kitemviews/kfileitemmodel.cpp:1331
 #, kde-format
@@ -2662,8 +2663,8 @@ msgid ""
 "This information comes from File Search, which this version of Dolphin was "
 "built without."
 msgstr ""
-"Šīs informācijas avots ir datņu meklētājs, bet šī „Dolphin“ versija ir "
-"būvēta bez tā."
+"Šīs informācijas avots ir datņu meklēšana, bet šī „Dolphin“ versija ir "
+"būvēta bez tās."
 
 #: kitemviews/kfileitemmodel.cpp:2855
 #, kde-format
@@ -2930,12 +2931,12 @@ msgstr "Datuma formātu varat izvēlēties iestatījumos."
 #: kitemviews/kfileitemmodel.cpp:3278
 msgctxt "@label"
 msgid "Created"
-msgstr "Izveidot"
+msgstr "Izveidots"
 
 #: kitemviews/kfileitemmodel.cpp:3279
 msgctxt "@label"
 msgid "Accessed"
-msgstr "Piekļūts"
+msgstr "Pēdējā piekļuve"
 
 #: kitemviews/kfileitemmodel.cpp:3280
 msgctxt "@label"
@@ -3203,8 +3204,8 @@ msgid ""
 "Running <application>Dolphin</application> with <command>sudo</command> is "
 "discouraged. Please run <icode>%1</icode> instead."
 msgstr ""
-"„<application>Dolphin</application>“ lietošana ar„<command>sudo</command>“ "
-"komandu nav ieteicama. Lūdzam tā vietā palaist „<icode>%1</icode>“."
+"„<application>Dolphin</application>“ lietošana ar „<command>sudo</command>“ "
+"komandu nav ieteicama. Lūdzam tā vietā palaist <icode>%1</icode>."
 
 #: main.cpp:137
 #, kde-format
@@ -3245,7 +3246,7 @@ msgstr "Méven Car"
 #, kde-format
 msgctxt "@info:credit"
 msgid "Maintainer (since 2021) and developer (since 2019)"
-msgstr "Uzturētājs (kopš 2021 gada) un izstrādātājs (kopš 2019. gada)"
+msgstr "Uzturētājs (kopš 2021. gada) un izstrādātājs (kopš 2019. gada)"
 
 #: main.cpp:149
 #, kde-format
@@ -3372,7 +3373,7 @@ msgstr "Atlasītas tiks datnes un mapes, kas ir norādītas kā argumenti."
 #, kde-format
 msgctxt "@info:shell"
 msgid "Dolphin will get started with a split view."
-msgstr "„Dolphin“ ieslēgsies sadalītā skatā."
+msgstr "„Dolphin“ tiks palaists sadalītā skatā."
 
 #: main.cpp:183
 #, kde-format
@@ -3535,9 +3536,9 @@ msgstr "Izvēlieties parādāmos datus:"
 msgctxt "@label"
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
-msgstr[0] "Izvēlēts %1 vienums"
-msgstr[1] "Izvēlēti %1 vienumi"
-msgstr[2] "Izvēlēti %1 vienumi"
+msgstr[0] "Atlasīts %1 vienums"
+msgstr[1] "Atlasīti %1 vienumi"
+msgstr[2] "Atlasīti %1 vienumi"
 
 #: panels/information/mediawidget.cpp:269
 #, kde-format
@@ -3631,8 +3632,7 @@ msgstr "Meklēt datņu saturā…"
 #, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Limit the search to <filename>%1</filename> and its subfolders."
-msgstr ""
-"Ierobežot meklēšanu līdz <filename>%1</filename> un šīs mapes apakšmapēm"
+msgstr "Ierobežot meklēšanu ar <filename>%1</filename> un tās apakšmapēm."
 
 #. i18n call is in a single row or the i18n comment above will not be extracted.
 #. See https://commits.kde.org/kxmlgui/a31135046e1b3335b5d7bbbe6aa9a883ce3284c1
@@ -3689,7 +3689,7 @@ msgctxt ""
 "@title of a search results page. %1 is the search term a user entered, %2 is "
 "a folder name"
 msgid "Search results for “%1” in %2"
-msgstr "Meklēt „%1“ mapē „%2“"
+msgstr "„%1“ meklēšanas rezultāti mapē „%2“"
 
 #: search/dolphinquery.cpp:368
 #, kde-format
@@ -3705,7 +3705,7 @@ msgctxt ""
 "@title of a search results page. %1 is a tag e.g. 'important'. %2 is a "
 "folder name"
 msgid "Search items tagged “%1” in %2"
-msgstr "Meklēt vienumus mapē „%2“, kas satur birku „%1“"
+msgstr "Vienumi ar birku „%1“ mapē „%2“"
 
 #: search/dolphinquery.cpp:380
 #, kde-format
@@ -3713,7 +3713,7 @@ msgctxt ""
 "@title of a search results page. %1 and %2 are tags e.g. 'important'. %3 is "
 "a folder name"
 msgid "Search items tagged “%1” and “%2” in %3"
-msgstr "Meklēt vienumus mapē „%3“, kas satur birku „%1“ un „%2“"
+msgstr "Vienumi ar birkām „%1“ un „%2“ mapē „%3“"
 
 #: search/dolphinquery.cpp:387
 #, kde-format
@@ -3753,7 +3753,7 @@ msgstr "Atrastie vienumi ar birku „%1“"
 #, kde-format
 msgctxt "@title of a search results page. %1 and %2 are tags e.g. 'important'"
 msgid "Search items tagged “%1” and “%2”"
-msgstr "Atrastie vienumi ar birku „%1“ un „%2“"
+msgstr "Atrastie vienumi ar birkām „%1“ un „%2“"
 
 #. i18n: Results page for items of a specified type. %1 is a file type e.g. 'Audio', 'Document', 'Folder', 'Archive'. 'Presentation'.
 #. If putting such a file type at the start does not work in your language in this context, you might want to translate this liberally with
@@ -3781,7 +3781,7 @@ msgstr "Vienkārša meklēšana"
 #: search/popup.cpp:53
 #, kde-format
 msgid "File Indexing"
-msgstr "Datņu indeksētājs"
+msgstr "Datņu indeksēšana"
 
 #: search/popup.cpp:73
 #, kde-format
@@ -3824,10 +3824,10 @@ msgstr ""
 "application>, ja šīs programmas ir instalētas. Programma "
 "<application>ripgrep-all</application> ļauj veikt meklēšanu dažādākos datņu "
 "tipos (piemēram, pdf, docx, sqlite, jpg, filmu subtitros (mkv, mp4)).</"
-"para><para>Veidu, kādā varat izsaukt šos meklēšanas rīkus, varat konfigurēt, "
+"para><para>To, kā šie meklēšanas rīki tiek izsaukti, varat konfigurēt, "
 "rediģējot skripta datni. Pirms izmaiņu veikšanas nokopējiet <filename>%2</"
 "filename> uz <filename>%3</filename>. Ja saskaraties ar problēmām, izdzēsiet "
-"savu <filename>%3</filename> kopiju, as atjaunos noklusējuma iestatījumus.</"
+"savu <filename>%3</filename> kopiju, tas atjaunos noklusējuma iestatījumus.</"
 "para>"
 
 #: search/popup.cpp:165
@@ -3864,7 +3864,7 @@ msgstr "Birkas:"
 #, kde-format
 msgctxt "@label above 'Install KFind'/'Open KFind' button"
 msgid "For more advanced searches:"
-msgstr "Paplašinātai meklēšanai:"
+msgstr "Sarežģītākiem meklējumiem:"
 
 #: search/popup.cpp:276
 #, kde-kuit-format
@@ -3874,7 +3874,7 @@ msgid ""
 "application> is currently not possible because <application>%2</application> "
 "is configured to never create a search index of that location.</para>"
 msgstr ""
-"<para>Šobrīd nav iespējams meklēt datnē <filename>%1</filename>, izmantojot "
+"<para>Šobrīd nav iespējams meklēt vietā <filename>%1</filename>, izmantojot "
 "<application>%2</application>, jo programma <application>%2</application> ir "
 "konfigurēta, lai šajā vietā neveidotu indeksu.</para>"
 
@@ -3886,7 +3886,7 @@ msgid ""
 "currently not possible because <application>%1</application> is configured "
 "to never create a search index for file contents.</para>"
 msgstr ""
-"<para>Meklēšana datņu saturā. izmantojot <application>%1</application>, "
+"<para>Meklēšana datņu saturā, izmantojot <application>%1</application>, "
 "šobrīd nav iespējama, jo programmas <application>%1</application> "
 "konfigurācijā ir norādīts, lai tā datņu saturu neindeksētu.</para>"
 
@@ -3982,25 +3982,25 @@ msgstr "Jebkāds vērtējums"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "1 or more"
-msgstr "1 vai labāks"
+msgstr "1 vai vairāk"
 
 #: search/selectors/minimumratingselector.cpp:25
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "2 or more"
-msgstr "2 vai labāks"
+msgstr "2 vai vairāk"
 
 #: search/selectors/minimumratingselector.cpp:26
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "3 or more"
-msgstr "3 vai labāks"
+msgstr "3 vai vairāk"
 
 #: search/selectors/minimumratingselector.cpp:27
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "4 or more"
-msgstr "4 vai labāks"
+msgstr "4 vai vairāk"
 
 #: search/selectors/minimumratingselector.cpp:28
 #, kde-format
@@ -4048,7 +4048,7 @@ msgstr "Atlasiet vienu datni vai mapi, kuras atrašanās vietu kopēt."
 #, kde-format
 msgctxt "@info explaining the next step in a process"
 msgid "Select the files and folders that should be copied over."
-msgstr "Atlasiet datnes un mapes, ko pārkopēt"
+msgstr "Atlasiet datnes un mapes, ko pārkopēt."
 
 #: selectionmode/bottombarcontentscontainer.cpp:246
 #, kde-format
@@ -4061,7 +4061,7 @@ msgstr "Atlasiet datnes un mapes, kas jāizgriež."
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Cutting"
-msgstr "Atcelt izgriežanu"
+msgstr "Atcelt izgriešanu"
 
 #: selectionmode/bottombarcontentscontainer.cpp:282
 #, kde-format
@@ -4082,7 +4082,7 @@ msgstr "Atcelt"
 #, kde-format
 msgctxt "@info explaining the next step in a process"
 msgid "Select the files and folders that should be duplicated here."
-msgstr "Atlasiet datnes un mapes, kuras vēlaties dublēt"
+msgstr "Atlasiet datnes un mapes, kuras vēlaties dublēt šeit."
 
 #. i18n: Aborts the current step-by-step process to duplicate files by leaving the selection mode.
 #: selectionmode/bottombarcontentscontainer.cpp:309
@@ -4128,11 +4128,10 @@ msgid ""
 "applications by using their respective <emphasis>Paste</emphasis> actions.</"
 "para>"
 msgstr ""
-"<para>Atlasītās datnes un mapes tika pievienotas starpliktuvei. Tagad "
-"<emphasis>Ielīmēšanas</emphasis> darbība var tikt izmantota, lai tās "
-"nosūtīto no starpliktuves uz citām vietām. Tās varat par nosūtīt uz citām "
-"programmām, izmantojot šo programmu attiecīgās <emphasis>Ielīmēšanas</"
-"emphasis> darbības.</para>"
+"<para>Atlasītās datnes un mapes ir pievienotas starpliktuvei. Tagad ar "
+"darbību <emphasis>Ielīmēt</emphasis> tās varat pārnest no starpliktuves uz "
+"jebkuru citu vietu. Tās var pārnest pat uz citām programmām, izmantojot to "
+"<emphasis>Ielīmēt</emphasis> darbības.</para>"
 
 #: selectionmode/bottombarcontentscontainer.cpp:435
 #, kde-format
@@ -4168,7 +4167,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Renaming"
-msgstr "Atcelt pārdēvēšanu."
+msgstr "Atcelt pārdēvēšanu"
 
 #. i18n: A more elaborate and clearly worded version of the Copy action
 #. %2 is a textual representation of the currently selected files or folders. This can be the name of
@@ -4302,13 +4301,13 @@ msgstr ""
 "pārvaldītu vai izmainītu.<list><item>Spiediet uz datnes vai mapes, lai to "
 "atlasītu.</item><item>Spiediet uz jau atlasītas datnes vai mapes, lai "
 "noņemtu atlasi.</item><item>Spiežot tukšā vietā, atlase <emphasis>nenotīrās</"
-"emphasis>.</item><item>Atlases četrstūri (izveido velkot no tukšas zonas) "
-"apgriež atlases statusu ietvertajiem vienumiem.</item> <item>Pārvietojoties "
-"ar <shortcut>bultiņu taustiņiem</shortcut>, atlase <emphasis>nemainās</"
-"emphasis>.</item><item> <shortcut>%1</shortcut>, <shortcut>%2</shortcut> vai "
-"<shortcut>%3</shortcut> spiešana atlasi pārslēdz.</item></list></"
-"para><para>Pieejamās darbības pogas skata apakšā mainās atkarībā no atlases."
-"</para>"
+"emphasis>.</item><item>Atlases taisnstūri (tos izveido, velkot no tukšas "
+"vietas) apgriež atlases statusu ietvertajiem vienumiem.</"
+"item><item>Pārvietojoties ar <shortcut>bultiņu taustiņiem</shortcut>, atlase "
+"<emphasis>nemainās</emphasis>.</item><item><shortcut>%1</shortcut>, "
+"<shortcut>%2</shortcut> vai <shortcut>%3</shortcut> spiešana atlasi pārslēdz."
+"</item></list></para><para>Pieejamās darbības pogas skata apakšā mainās "
+"atkarībā no atlases.</para>"
 
 #: selectionmode/topbar.cpp:53
 #, kde-format
@@ -4412,7 +4411,7 @@ msgstr "Minimālais kolonnas platums pikseļos"
 #: settings/dolphin_columnsmodesettings.kcfg:31
 #, kde-format
 msgid "Minimum width in pixels of a column adjusted to its content"
-msgstr "Minimālais kolonnas platums pikseļos koriģēts pēc tās satura"
+msgstr "Minimālais kolonnas platums pikseļos, ja kolonnu pielāgo tās saturam"
 
 #. i18n: ectx: label, entry (MaxVisibleColumns), group (ColumnsMode)
 #: settings/dolphin_columnsmodesettings.kcfg:35
@@ -4466,13 +4465,13 @@ msgstr "Rekursīvs mapes izmēra ierobežojums"
 #: settings/dolphin_contentdisplaysettings.kcfg:29
 #, kde-format
 msgid "if true we use short relative dates, if not short dates"
-msgstr "Ja patiess, izmantojam īsus relatīvos datumus, ja nav īsie datumi"
+msgstr "Ja patiess, izmantot īsus relatīvos datumus, citādi — īsus datumus"
 
 #. i18n: ectx: label, entry (UsePermissionsFormat), group (ContentDisplay)
 #: settings/dolphin_contentdisplaysettings.kcfg:33
 #, kde-format
 msgid "Permissions style format"
-msgstr "Atļauju stila fomāts"
+msgstr "Atļauju stila formāts"
 
 #. i18n: ectx: label, entry (ElidingMode), group (ContentDisplay)
 #: settings/dolphin_contentdisplaysettings.kcfg:42
@@ -4539,19 +4538,19 @@ msgstr "Konteksta izvēlnē rādīt „Dublēt te“."
 #: settings/dolphin_contextmenusettings.kcfg:46
 #, kde-format
 msgid "Show 'Open Terminal' in context menu."
-msgstr "Konteksta izvēlnē rādīt „Atvērt terminālī“."
+msgstr "Konteksta izvēlnē rādīt „Atvērt termināli“."
 
 #. i18n: ectx: label, entry (ShowCopyToOtherSplitView), group (ContextMenu)
 #: settings/dolphin_contextmenusettings.kcfg:50
 #, kde-format
 msgid "Show 'Copy to other split view' in context menu."
-msgstr "Konteksta izvēlnē rādīt „Kopēt vietu“."
+msgstr "Konteksta izvēlnē rādīt „Kopēt uz otru skatu“."
 
 #. i18n: ectx: label, entry (ShowMoveToOtherSplitView), group (ContextMenu)
 #: settings/dolphin_contextmenusettings.kcfg:54
 #, kde-format
 msgid "Show 'Move to other split view' in context menu."
-msgstr "Konteksta izvēlnē rādīt Pārvietot uz otru sadalīto skatu“."
+msgstr "Konteksta izvēlnē rādīt „Pārvietot uz otru skatu“."
 
 #. i18n: ectx: label, entry (ColumnPositions), group (DetailsMode)
 #: settings/dolphin_detailsmodesettings.kcfg:27
@@ -4645,7 +4644,7 @@ msgstr "Tālummaiņas līmenis"
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid "Zoom level of the folder."
-msgstr "Mapes tālummaiņas līmenis"
+msgstr "Mapes tālummaiņas līmenis."
 
 #. i18n: ectx: label, entry (PreviewsShown), group (Dolphin)
 #: settings/dolphin_directoryviewpropertysettings.kcfg:37
@@ -4716,7 +4715,7 @@ msgid ""
 "sorting is enabled. An empty value means the grouping criterion follows the "
 "sort criterion."
 msgstr ""
-"Šī opcija nosaka, pēc kur vienumu atribūta tie tiks grupēti, ja ir ieslēgta "
+"Šī opcija nosaka, pēc kura atribūta vienumi tiks grupēti, ja ir ieslēgta "
 "kārtošana ar grupēšanu. Tukša vērtība nozīmē, ka grupēšanas kritērijs ir "
 "pakļauts kārtošanas kritērijam."
 
@@ -4732,7 +4731,7 @@ msgstr "Datņu kārtošanas secība"
 #, kde-format
 msgctxt "@label"
 msgid "Show folders first when sorting files and folders"
-msgstr "Kārtojos datnes un mapes, mapes rādīt pirmās"
+msgstr "Kārtojot datnes un mapes, mapes rādīt pirmās"
 
 #. i18n: ectx: label, entry (SortHiddenLast), group (Dolphin)
 #: settings/dolphin_directoryviewpropertysettings.kcfg:73
@@ -4774,7 +4773,7 @@ msgstr "Laiks, kad lietotājs pēdējoreiz mainīja šīs īpašības."
 #, kde-format
 msgctxt "@label"
 msgid "View mode changed once by dynamic view"
-msgstr "Skatīt režīmu, kas ir izmanīts ar dinamisko skatu"
+msgstr "Skata režīms vienreiz mainīts ar dinamisko skatu"
 
 #. i18n: ectx: label, entry (AdditionalInfo), group (Dolphin)
 #: settings/dolphin_directoryviewpropertysettings.kcfg:99
@@ -4825,8 +4824,7 @@ msgstr "Vai nosaukuma joslā rādīt pilnu ceļu"
 msgid ""
 "Should an externally called folder open in a new tab in an existing Dolphin "
 "instance"
-msgstr ""
-"Vai ārēji izsauktu mapi atvērta eksistējoša „Dolphin“ loga jaunā cilnē."
+msgstr "Vai ārēji izsauktu mapi atvērt esošā „Dolphin“ loga jaunā cilnē"
 
 #. i18n: ectx: label, entry (AlwaysShowTabBar), group (General)
 #: settings/dolphin_generalsettings.kcfg:46
@@ -4919,20 +4917,20 @@ msgid ""
 "Ask for confirmation when closing windows with a program that is still "
 "running in the Terminal panel."
 msgstr ""
-"Vaicāt apstiprinājumu aizverot logus, ja to termināļa panelī joprojām "
-"darbojas kāda programma."
+"Vaicāt apstiprinājumu, aizverot logus, kuru termināļa panelī joprojām "
+"darbojas programma."
 
 #. i18n: ectx: label, entry (RenameInline), group (General)
 #: settings/dolphin_generalsettings.kcfg:107
 #, kde-format
 msgid "Rename single items inline"
-msgstr "Atsevišķus vienumus pārdēvēt esošajā logā"
+msgstr "Atsevišķus vienumus pārdēvēt tieši sarakstā"
 
 #. i18n: ectx: label, entry (ShowSelectionToggle), group (General)
 #: settings/dolphin_generalsettings.kcfg:111
 #, kde-format
 msgid "Show selection toggle"
-msgstr "Rādīt izvēles pārslēdzēju"
+msgstr "Rādīt atlases pārslēdzēju"
 
 #. i18n: ectx: label, entry (ShowPasteBarAfterCopying), group (General)
 #: settings/dolphin_generalsettings.kcfg:115
@@ -4941,8 +4939,8 @@ msgid ""
 "Show a bar for easy pasting after a cut or copy was done using the selection "
 "mode bottom bar."
 msgstr ""
-"Rādīt joslu vieglai ielīmēšanai pēc griešanas vai kopēšanas atlases režīmā, "
-"izmantojot apakšējo joslu."
+"Rādīt joslu vieglai ielīmēšanai pēc izgriešanas vai kopēšanas atlases "
+"režīmā, izmantojot apakšējo joslu."
 
 #. i18n: ectx: label, entry (CloseSplitViewChoice), group (General)
 #: settings/dolphin_generalsettings.kcfg:124
@@ -5048,7 +5046,7 @@ msgstr "Teksta platuma indekss"
 #: settings/dolphin_iconsmodesettings.kcfg:31
 #, kde-format
 msgid "Place the items closer together"
-msgstr "Novietojiet vienumus tuvāk vienu otram"
+msgstr "Novietot vienumus tuvāk vienu otram"
 
 #. i18n: ectx: label, entry (MaximumTextLines), group (IconsMode)
 #: settings/dolphin_iconsmodesettings.kcfg:35
@@ -5102,8 +5100,7 @@ msgstr "Lietotāja atgriezeniskā saite"
 #, kde-format
 msgid ""
 "You have unsaved changes. Do you want to apply the changes or discard them?"
-msgstr ""
-"Jums ir nesaglabātas izmaiņas. Vai vēlaties tās apstiprināt vai noraidīt?"
+msgstr "Jums ir nesaglabātas izmaiņas. Vai vēlaties tās lietot vai atmest?"
 
 #: settings/dolphinsettingsdialog.cpp:169
 #, kde-format
@@ -5180,7 +5177,7 @@ msgstr "Vairāku termināļu vienlaicīga atvēršana"
 #, kde-format
 msgctxt "@option:check Ask for confirmation in Dolphin when"
 msgid "Switching to act as an administrator"
-msgstr "Pārslēgties, lai rīkotos kā administratoram"
+msgstr "Pārslēdzas uz darbošanos kā administrators"
 
 #: settings/interface/confirmationssettingspage.cpp:79
 #, kde-format
@@ -5213,14 +5210,14 @@ msgstr "Mapju, ciļņu un logu stāvokli no iepriekšējās reizes"
 #, kde-format
 msgctxt "@option:radio"
 msgid "Show home location on startup"
-msgstr "Ieslēdzot, rādīt māju vietu"
+msgstr "Palaižot rādīt mājas vietu"
 
 #. i18n: For entering the absolute path to a user-specified home folder. Default: /home/userName/
 #: settings/interface/folderstabssettingspage.cpp:66
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter home location path"
-msgstr "Ievadiet māju atrašanās ceļu"
+msgstr "Ievadiet mājas vietas ceļu"
 
 #: settings/interface/folderstabssettingspage.cpp:74
 #, kde-format
@@ -5244,7 +5241,7 @@ msgstr "Izmantot noklusējuma atrašanās vietu"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Show on startup:"
-msgstr "Ieslēdzot rādīt:"
+msgstr "Palaižot rādīt:"
 
 #: settings/interface/folderstabssettingspage.cpp:109
 #, kde-format
@@ -5256,7 +5253,7 @@ msgstr "Mapju atvēršana:"
 #, kde-format
 msgctxt "@option:check Opening Folders"
 msgid "Keep a single Dolphin window, opening new folders in tabs"
-msgstr "Paturēt vienu „Dolphin“ logu, atverot jaunas mapes un cilnes"
+msgstr "Paturēt vienu „Dolphin“ logu, jaunas mapes atverot cilnēs"
 
 #: settings/interface/folderstabssettingspage.cpp:114
 #, kde-format
@@ -5458,7 +5455,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "Start the folder tree of the Folders panel at your home folder while you are "
 "inside it."
-msgstr "Sākt mapju paneļa mapju koka skatu mājas mapei, kad tajā atrodaties."
+msgstr "Mapju paneļa mapju koku sākt no mājas mapes, kad atrodaties tajā."
 
 #: settings/interface/panelsettingspage.cpp:67
 #, kde-kuit-format
@@ -5472,8 +5469,8 @@ msgid ""
 msgstr ""
 "<para>Kad šis ir ieslēgts un pašreizējā mape atrodas mājas mapē, mapju "
 "panelis rāda tikai jūsu mājas mapi un mapes tajā iekšā. Saknes mape un citi "
-"diski netiek rādītas panelī.</para><para>Ārpus mājas mapes panelis rāda "
-"visas mapes, sākot no saknes mapes.</para>"
+"diski netiek rādīti panelī.</para><para>Ārpus mājas mapes panelis rāda visas "
+"mapes, sākot no saknes mapes.</para>"
 
 #: settings/interface/panelsettingspage.cpp:72
 #, kde-format
@@ -5533,7 +5530,7 @@ msgstr "jebkura izmēra datnēm"
 #, kde-format
 msgctxt "e.g. 'Show previews for [no file]'"
 msgid "no file"
-msgstr "ne datnēm"
+msgstr "nevienai datnei"
 
 #: settings/interface/previewssettingspage.cpp:92
 #, kde-format
@@ -5552,7 +5549,7 @@ msgid ""
 msgstr ""
 "<para><emphasis>Priekšskatījumu</emphasis> izveidošana attālinātām mapēm "
 "prasa ļoti daudz tīkla resursu.</para><para>Izslēdziet šo iespēju, ja "
-"navigācija ar„Dolphin“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
+"navigācija ar „Dolphin“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
 "interneta savienojumu ar ierobežotiem datiem.</para>"
 
 #: settings/interface/previewssettingspage.cpp:113
@@ -5601,7 +5598,7 @@ msgstr "Statusa josla:"
 #, kde-format
 msgctxt "@option:check Startup Settings"
 msgid "Make location bar editable"
-msgstr "Rediģējama atrašanās vietas josla"
+msgstr "Padarīt vietas joslu rediģējamu"
 
 #: settings/interface/statusandlocationbarssettingspage.cpp:70
 #, kde-format
@@ -5612,7 +5609,7 @@ msgstr "Vietas josla:"
 #, kde-format
 msgctxt "@option:check Startup Settings"
 msgid "Show full path inside location bar"
-msgstr "Rādīt pilnu ceļu atrašanās vietas joslā"
+msgstr "Rādīt pilnu ceļu vietas joslā"
 
 #: settings/kcm/kcmdolphingeneral.cpp:39
 #, kde-format
@@ -5687,9 +5684,9 @@ msgstr "Nerādīt izmēru"
 #, kde-format
 msgid " level deep"
 msgid_plural " levels deep"
-msgstr[0] " līmeni dziļš"
-msgstr[1] " līmeņus dziļš"
-msgstr[2] " līmeņu dziļš"
+msgstr[0] " līmeņa dziļumam"
+msgstr[1] " līmeņu dziļumam"
+msgstr[2] " līmeņu dziļumam"
 
 #: settings/viewmodes/contentdisplaytab.cpp:73
 #, kde-format
@@ -5719,7 +5716,7 @@ msgstr "Datumu stils:"
 #, kde-format
 msgctxt "option:radio as symbolic style "
 msgid "Symbolic (e.g. 'drwxr-xr-x')"
-msgstr "Simbolisks (piemēram „drwxr-xr-x“)"
+msgstr "Simbolisks (piemēram, „drwxr-xr-x“)"
 
 #: settings/viewmodes/contentdisplaytab.cpp:95
 #, kde-format
@@ -5743,13 +5740,13 @@ msgstr "Atļauju stils:"
 #, kde-format
 msgctxt "@option:radio Long file names"
 msgid "Elide in the middle (e.g. ’Some very… name.txt')"
-msgstr "Apgriezt no vidus (piemēram, „Ļoti garš… nosaukums..txt“)"
+msgstr "Apgriezt no vidus (piemēram, „Ļoti garš… nosaukums.txt“)"
 
 #: settings/viewmodes/contentdisplaytab.cpp:108
 #, kde-format
 msgctxt "@option:radio Long file names"
 msgid "Elide at the end (e.g. ’Some very long….txt')"
-msgstr "Apgriezt no beigām (piemēram, „Ļoti garš datnes….txt“"
+msgstr "Apgriezt no beigām (piemēram, „Ļoti garš datnes….txt“)"
 
 #: settings/viewmodes/contentdisplaytab.cpp:110
 #, kde-format
@@ -5806,16 +5803,16 @@ msgid ""
 "Dolphin will add file system metadata to folders you change view properties "
 "for. If that is not possible, a hidden .directory file is created instead."
 msgstr ""
-"„Dolphin“ pievienos sistēmas metadatus mapēm, kurām mainījāt skata "
-"rekvizītus. Ja tas nav iespējams, tā vietā programma mapē izveidos slēptu „."
-"directory“ datni."
+"„Dolphin“ pievienos datņu sistēmas metadatus mapēm, kurām mainījāt skata "
+"īpašības. Ja tas nav iespējams, tā vietā mapē tiks izveidota slēpta „."
+"directory“ datne."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:51
 #, kde-format
 msgctxt "option:check"
 msgid "Use icons view mode for locations which mostly contain media files"
 msgstr ""
-"Lietot ikonu skata režīmu vietām, kas lielākoties satur multivides datnes-"
+"Lietot ikonu skata režīmu vietām, kas lielākoties satur multivides datnes"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:56
 #, kde-format
@@ -5875,7 +5872,7 @@ msgstr "Vairāku vienumu pārdēvēšana vienmēr notiek atsevišķā lodziņā.
 #, kde-format
 msgctxt "option:check"
 msgid "Also hide backup files while hiding hidden files"
-msgstr "Slēpjot slēptas datnes, paslēpt arī rezerves datnes"
+msgstr "Slēpjot slēptās datnes, paslēpt arī dublējuma datnes"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:95
 #, kde-format
@@ -5885,8 +5882,8 @@ msgid ""
 "Backup files are the files whose mime-type is application/x-trash, patterns: "
 "%1"
 msgstr ""
-"Rezerves datnes ir datnes, kuru MIME tips ir „application/x-trash“ vai "
-"atbilst paraugam: %1"
+"Dublējuma datnes ir datnes, kuru MIME tips ir „application/x-trash“, "
+"šabloni: %1"
 
 #: settings/viewmodes/generalviewsettingspage.cpp:130
 #, kde-format
@@ -5894,7 +5891,7 @@ msgctxt ""
 "Accessible description for combobox with actions of double click view "
 "background setting"
 msgid "Action to trigger when double clicking view background"
-msgstr "Darbība, kas ieslēdzas, dubultklikšķinot uz skata fona"
+msgstr "Darbība, kas tiek izpildīta, dubultklikšķinot uz skata fona"
 
 #. i18n: Completes the sentence "Double-click triggers [Nothing]".
 #: settings/viewmodes/generalviewsettingspage.cpp:132
@@ -5923,7 +5920,7 @@ msgstr "Dubultklikšķa darbības"
 #, kde-format
 msgctxt "@title:group"
 msgid "Background: "
-msgstr "Fons:"
+msgstr "Fons: "
 
 #: settings/viewmodes/generalviewsettingspage.cpp:172
 #, kde-format
@@ -5947,8 +5944,8 @@ msgctxt "@label"
 msgid ""
 "Use {path} to get the path of the current folder. Example: dolphin {path}"
 msgstr ""
-"Izmantojiet {ceļs}, lai iegūtu pašreizējās mapes ceļu. Piemērs: (dolphin "
-"{path}“"
+"Izmantojiet {path}, lai iegūtu pašreizējās mapes ceļu. Piemērs: dolphin "
+"{path}"
 
 #: settings/viewmodes/viewsettingspage.cpp:31
 #, kde-format
@@ -5960,7 +5957,7 @@ msgstr "Vispārīgi"
 #, kde-format
 msgctxt "@title:tab how file items columns are displayed"
 msgid "Content Display"
-msgstr "Satur parādīšana"
+msgstr "Satura parādīšana"
 
 #: settings/viewmodes/viewsettingspage.cpp:58
 #, kde-format
@@ -5991,7 +5988,7 @@ msgstr "Datnes/mapes nosaukuma fonts:"
 msgctxt "@info"
 msgid "Some font styles are reserved by Dolphin and may be overridden."
 msgstr ""
-"Atsevišķus fontu stilus „Dolphin“ ir rezervējis — tos nevar pārrakstīt."
+"Atsevišķus fontu stilus „Dolphin“ ir rezervējis, un tie var tikt aizstāti."
 
 #: settings/viewmodes/viewsettingstab.cpp:84
 #, kde-format
@@ -6176,7 +6173,7 @@ msgstr[2] "Izmērs: %1 pikseļu"
 #, kde-format
 msgctxt "@title:window"
 msgid "View Display Style"
-msgstr "Skatīt displeja stilu"
+msgstr "Skata attēlošanas stils"
 
 #: settings/viewpropertiesdialog.cpp:68
 #, kde-format
@@ -6224,7 +6221,7 @@ msgstr "Mapes rādīt pirmās"
 #, kde-format
 msgctxt "@option:check"
 msgid "Show hidden files last"
-msgstr "Slēptās mapes rādīt pēdējās"
+msgstr "Slēptās datnes rādīt pēdējās"
 
 #: settings/viewpropertiesdialog.cpp:85
 #, kde-format
@@ -6253,7 +6250,7 @@ msgstr "Papildu informācija"
 #: settings/viewpropertiesdialog.cpp:125
 #, kde-format
 msgid "Choose what to see on each file or folder:"
-msgstr "Izvēlieties, ko vēlaties redzēt uz katras datnes un mapes:"
+msgstr "Izvēlieties, ko vēlaties redzēt par katru datni vai mapi:"
 
 #: settings/viewpropertiesdialog.cpp:135
 #, kde-format
@@ -6294,7 +6291,7 @@ msgstr "Visām mapēm"
 #, kde-format
 msgctxt "@title:group"
 msgid "Apply to:"
-msgstr "Pielietot:"
+msgstr "Attiecināt uz:"
 
 #: settings/viewpropertiesdialog.cpp:176
 #, kde-format
@@ -6321,7 +6318,7 @@ msgstr "Visu mapju skata īpašības tiks mainītas. Vai vēlaties turpināt?"
 #, kde-format
 msgctxt "@title:window"
 msgid "Applying View Properties"
-msgstr "Pielieto skata īpašības"
+msgstr "Skata īpašību lietošana"
 
 #: settings/viewpropsprogressinfo.cpp:45 settings/viewpropsprogressinfo.cpp:107
 #, kde-format
@@ -6486,7 +6483,7 @@ msgstr "Vietas"
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "Count of available Network Shares"
-msgstr "Pieejamo kopīgoto tīkla resursu skaits"
+msgstr "Pieejamo koplietoto tīkla resursu skaits"
 
 #: userfeedback/settingsdatasource.cpp:24
 #, kde-format
@@ -6498,7 +6495,7 @@ msgstr "Iestatījumi"
 #, kde-format
 msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "A subset of Dolphin settings."
-msgstr "„Dolphin“ iestatījumu apakškopā"
+msgstr "„Dolphin“ iestatījumu apakškopa."
 
 #: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3023
 #, kde-format
@@ -6513,7 +6510,7 @@ msgstr "Ielāde atcelta"
 #: views/dolphinremoteencoding.cpp:40
 #, kde-format
 msgid "Select Remote Charset"
-msgstr "Izvēlieties attālināto rakstzīmju kopu"
+msgstr "Izvēlēties attālināto rakstzīmju kopu"
 
 #: views/dolphinremoteencoding.cpp:90
 #, kde-format
@@ -6530,18 +6527,18 @@ msgstr "Pārlādēt"
 msgctxt "@info:status"
 msgid "1 folder selected"
 msgid_plural "%1 folders selected"
-msgstr[0] "Izvēlēta %1 mape"
-msgstr[1] "Izvēlētas %1 mapes"
-msgstr[2] "Izvēlētas %1 mapes"
+msgstr[0] "Atlasīta %1 mape"
+msgstr[1] "Atlasītas %1 mapes"
+msgstr[2] "Atlasītas %1 mapes"
 
 #: views/dolphinview.cpp:792
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file selected"
 msgid_plural "%1 files selected"
-msgstr[0] "Izvēlēta %1 datne"
-msgstr[1] "Izvēlētas %1 datnes"
-msgstr[2] "Izvēlētas %1 datnes"
+msgstr[0] "Atlasīta %1 datne"
+msgstr[1] "Atlasītas %1 datnes"
+msgstr[2] "Atlasītas %1 datnes"
 
 #: views/dolphinview.cpp:794
 #, kde-format
@@ -6757,7 +6754,7 @@ msgstr "Nav atbilstošu tīkla resursu"
 #: views/dolphinview.cpp:3079
 #, kde-format
 msgid "No MTP-compatible devices found"
-msgstr "Nav MTP savietojamu iekārtu"
+msgstr "Nav atrastas ar MTP saderīgas ierīces"
 
 #: views/dolphinview.cpp:3081
 #, kde-format
@@ -6777,7 +6774,7 @@ msgstr "Šajā ierīcē nav atrasta krātuve"
 #: views/dolphinview.cpp:3089
 #, kde-format
 msgid "No Bluetooth devices found"
-msgstr "Nav „Bluetooth“ iekārtu"
+msgstr "Nav atrastas „Bluetooth“ ierīces"
 
 #: views/dolphinview.cpp:3091
 #, kde-format
@@ -6838,7 +6835,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action \"Move to Trash\" for non-local files, etc."
 msgid "Delete (using shortcut for Trash)"
-msgstr "Dzēst (izmantojot īsceļu uz atkritni)"
+msgstr "Dzēst (izmantojot atkritnes saīsni)"
 
 #: views/dolphinviewactionhandler.cpp:151
 #, kde-format
@@ -6863,8 +6860,8 @@ msgid ""
 msgstr ""
 "Šī darbība jaunā logā parāda pilnu atlasītu vienumu īpašību sarakstu.<nl/>Ja "
 "nekas nav atlasīts, tad šajā logā parādīsies informācija par attiecīgo "
-"atvērto mapi.<nl/>Varat arī pielāgot papildu iestatījumus šim logam, "
-"piemēram, lasīšanas un rakstīšanas tiesību mainīšanu."
+"atvērto mapi.<nl/>Tajā varat pielāgot arī papildu iestatījumus, piemēram, "
+"lasīšanas un rakstīšanas tiesības."
 
 #: views/dolphinviewactionhandler.cpp:171
 #, kde-format
@@ -6943,12 +6940,12 @@ msgid ""
 "contents of multiple folders in the same list.</para>"
 msgstr ""
 "<para>Pārslēdzas uz saraksta režīmu, kurā uzmanības centrā ir mapju un datņu "
-"informācija.</para><para>Spiediet uz kolonnas galvenes, lai vienumus šķirotu "
-"pēc attiecīgās īpašības. Spiediet vēlreiz, lai šķirotu tāpat, bet pretējā "
-"virzienā. Lai atlasītu, kādu informāciju rādīt, spiediet ar peles labo "
-"klikšķi uz galvenes.</para><para>Mapes saturu varat redzēt, neatstājot "
-"pašreizējo vietu, klikšķinot laukumā pa kreisi no tās. Tas var ārkārtīgi "
-"atvieglot vairāku mapju vienā sarakstā pārskatīšanu.</para>"
+"informācija.</para><para>Spiediet uz kolonnas galvenes, lai vienumus kārtotu "
+"pēc attiecīgās īpašības. Spiediet vēlreiz, lai kārtotu pretējā virzienā. Lai "
+"atlasītu, kādu informāciju rādīt, spiediet ar peles labo klikšķi uz galvenes."
+"</para><para>Mapes saturu varat redzēt, neatstājot pašreizējo vietu, "
+"klikšķinot laukumā pa kreisi no tās. Tas var ārkārtīgi atvieglot vairāku "
+"mapju vienā sarakstā pārskatīšanu.</para>"
 
 #: views/dolphinviewactionhandler.cpp:233
 #, kde-kuit-format
@@ -6959,10 +6956,10 @@ msgid ""
 "</para><para>Selecting a folder opens its contents in the next column to the "
 "right.</para>"
 msgstr ""
-"<para>Šis pārslēdz uz kolonnas skata režīmu (kaskādes sarakstu). Katrs mapes "
-"līmenis tiek parādīts savā kolonnā, izkārtojoties hierarhiski no kreisās "
-"puses uz labo.</para><para>Mapes atlasīšana atver tās saturu nākamajā "
-"kolonnā pa labi.</para>"
+"<para>Šī darbība pārslēdz uz kolonnu skata režīmu (kaskādes sarakstu). Katrs "
+"mapes līmenis tiek parādīts savā kolonnā, izkārtojoties hierarhiski no "
+"kreisās puses uz labo.</para><para>Mapes atlasīšana atver tās saturu "
+"nākamajā kolonnā pa labi.</para>"
 
 #: views/dolphinviewactionhandler.cpp:239
 #, kde-format
@@ -6974,7 +6971,7 @@ msgstr "Mainīt skata režīmu"
 #, kde-kuit-format
 msgctxt "@info:whatsthis View Mode Toolbutton"
 msgid "This cycles through all view modes."
-msgstr "Iziet cauri visiem aktīvajiem režīmiem."
+msgstr "Pārslēdz pa kārtai visus skata režīmus."
 
 #: views/dolphinviewactionhandler.cpp:258
 #, kde-format
@@ -6991,7 +6988,7 @@ msgstr "Atiestatīt tālummaiņu"
 #: views/dolphinviewactionhandler.cpp:262
 #, kde-format
 msgid "Zoom To Default"
-msgstr "Tuvināt līdz noklusējumam"
+msgstr "Noklusējuma tālummaiņa"
 
 #: views/dolphinviewactionhandler.cpp:263
 #, kde-format
@@ -7044,7 +7041,7 @@ msgstr "Mapes vispirms"
 #, kde-format
 msgctxt "@action:inmenu Sort"
 msgid "Hidden Files Last"
-msgstr "Rādīt slēptās datnes"
+msgstr "Slēptās datnes pēdējās"
 
 #: views/dolphinviewactionhandler.cpp:301
 #, kde-format
@@ -7119,12 +7116,12 @@ msgid ""
 msgstr ""
 "<para>Ieslēdzot šo iespēju, kļūst redzamas <emphasis>slēptās</emphasis> "
 "datnes un mapes. Tās parādīsies puscaurspīdīgas.</para><para>Slēptie vienumi "
-"no citiem atšķiras ar to, ka to nosaukumu sākas ar punktu (.). Parasti "
+"no citiem atšķiras ar to, ka to nosaukums sākas ar punktu (.). Parasti "
 "lietotājam nav nepieciešamības tiem piekļūt, tāpēc šādi vienumi tiek "
 "paslēpti.</para><para>Vienumus var paslēpt arī tad, ja to nosaukumus "
 "uzskaitāt teksta datnē ar nosaukumu „.hidden“. Datnes ar „application/x-"
 "trash“ MIME tipu, piemēram, dublējumkopijas, arī varat paslēpt, ieslēdzot šo "
-"iestatījumu „Konfigurēt „Dolphin““ > „Skaits“ > „Pamata“.</para>"
+"iestatījumu „Konfigurēt „Dolphin““ > „Skats“ > „Vispārīgi“.</para>"
 
 #: views/dolphinviewactionhandler.cpp:404
 #, kde-format
@@ -7172,7 +7169,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu View Mode"
 msgid "Icons"
-msgstr "Ikonu"
+msgstr "Ikonas"
 
 #: views/dolphinviewactionhandler.cpp:809
 #, kde-format
@@ -7184,7 +7181,7 @@ msgstr "Ikonu skata režīms"
 #, kde-format
 msgctxt "@action:inmenu View Mode"
 msgid "Compact"
-msgstr "Kompaktais"
+msgstr "Kompakts"
 
 #: views/dolphinviewactionhandler.cpp:820
 #, kde-format
@@ -7196,13 +7193,13 @@ msgstr "Kompaktā skata režīms"
 #, kde-format
 msgctxt "@action:inmenu View Mode"
 msgid "Details"
-msgstr "Izvērstais"
+msgstr "Izvērsta informācija"
 
 #: views/dolphinviewactionhandler.cpp:831
 #, kde-format
 msgctxt "@info"
 msgid "Details view mode"
-msgstr "Izvērstais skata režīms"
+msgstr "Izvērstās informācijas skata režīms"
 
 #: views/dolphinviewactionhandler.cpp:841
 #, kde-format
