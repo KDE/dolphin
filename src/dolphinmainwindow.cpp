@@ -256,6 +256,10 @@ DolphinMainWindow::DolphinMainWindow()
                                         actionCollection()->action(QStringLiteral("toggle_search")));
     hamburgerMenu->addEquivalentActions(actionCollection()->action(QStringLiteral("show_filter_bar")),
                                         actionCollection()->action(QStringLiteral("toggle_filter")));
+    hamburgerMenu->addEquivalentActions(actionCollection()->action(QStringLiteral("toggle_selection_mode")),
+                                        actionCollection()->action(QStringLiteral("toggle_selection_mode_tool_bar")));
+    hamburgerMenu->addEquivalentActions(actionCollection()->action(QStringLiteral("split_view")),
+                                        actionCollection()->action(QStringLiteral("split_view_menu")));
     if (GeneralSettings::version() < 201 && !toolBar()->actions().contains(hamburgerMenu)) {
         addHamburgerMenuToToolbar();
     }
