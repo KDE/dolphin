@@ -1654,6 +1654,8 @@ void DolphinMainWindow::updateHamburgerMenu()
     configureMenu->addAction(ac->action(KStandardAction::name(KStandardAction::ConfigureToolbars)));
     configureMenu->addAction(ac->action(KStandardAction::name(KStandardAction::Preferences)));
     hamburgerMenu->hideActionsOf(configureMenu);
+
+    hamburgerMenu->hideActionsOf(ac->action(QStringLiteral("view_settings"))->menu());
 }
 
 void DolphinMainWindow::slotPlaceActivated(const QUrl &url)
