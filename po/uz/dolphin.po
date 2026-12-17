@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:06+0000\n"
+"POT-Creation-Date: 2026-12-17 01:03+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -193,7 +193,7 @@ msgid_plural "Restore to Former Locations"
 msgstr[0] "Avvalgi joyiga tiklaş"
 msgstr[1] "Avvalgi joylariga tiklaş"
 
-#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1829
+#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1831
 #, kde-format
 msgctxt "@title:menu Create new folder, file, link, etc."
 msgid "Create New"
@@ -317,7 +317,7 @@ msgctxt "@action:inmenu Tools"
 msgid "Open %1"
 msgstr "%1 ni oçiş"
 
-#: dolphinmainwindow.cpp:1392 dolphinmainwindow.cpp:2226
+#: dolphinmainwindow.cpp:1392 dolphinmainwindow.cpp:2228
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Preferred Search Tool"
@@ -370,19 +370,19 @@ msgctxt "@action:inmenu menu for configure actions"
 msgid "Configure"
 msgstr "Sozlaş"
 
-#: dolphinmainwindow.cpp:1838
+#: dolphinmainwindow.cpp:1840
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New &Window"
 msgstr "&Yangi oyna"
 
-#: dolphinmainwindow.cpp:1839
+#: dolphinmainwindow.cpp:1841
 #, kde-format
 msgctxt "@info"
 msgid "Open a new Dolphin window"
 msgstr "Yangi Dolphin oynasini oçiş"
 
-#: dolphinmainwindow.cpp:1841
+#: dolphinmainwindow.cpp:1843
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -392,13 +392,13 @@ msgstr ""
 "Bu joriy manzilga ega xuddi şunday yangi oynani oçadi.<nl/>Elementlarni "
 "oynalar orasida sudrab taşişingiz mumkin."
 
-#: dolphinmainwindow.cpp:1848
+#: dolphinmainwindow.cpp:1850
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New Tab"
 msgstr "Yangi tab"
 
-#: dolphinmainwindow.cpp:1850
+#: dolphinmainwindow.cpp:1852
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -410,31 +410,31 @@ msgstr ""
 "uşbu oyna içida bir neçta manzillar va körinişlar orasida tez almaşiş "
 "imkonini beradi. Elementlarni tablar orasida sudrab taşişingiz mumkin."
 
-#: dolphinmainwindow.cpp:1859
+#: dolphinmainwindow.cpp:1861
 #, kde-format
 msgctxt "@action:inmenu Add current folder to places"
 msgid "Add to Places"
 msgstr "Joylarga qöşiş"
 
-#: dolphinmainwindow.cpp:1861
+#: dolphinmainwindow.cpp:1863
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
 msgstr "Bu tanlangan jildni Joylar paneliga qöşadi."
 
-#: dolphinmainwindow.cpp:1867
+#: dolphinmainwindow.cpp:1869
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Close Tab"
 msgstr "Tabni yopiş"
 
-#: dolphinmainwindow.cpp:1868
+#: dolphinmainwindow.cpp:1870
 #, kde-format
 msgctxt "@info"
 msgid "Close Tab"
 msgstr "Tabni yopiş"
 
-#: dolphinmainwindow.cpp:1870
+#: dolphinmainwindow.cpp:1872
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -444,13 +444,13 @@ msgstr ""
 "Bu joriy körilayotgan tabni yopadi. Agar boşqa tablar qolmagan bölsa, butun "
 "oynani yopadi."
 
-#: dolphinmainwindow.cpp:1875
+#: dolphinmainwindow.cpp:1877
 #, kde-format
 msgctxt "@info:whatsthis quit"
 msgid "This closes this window."
 msgstr "Bu uşbu oynani yopadi."
 
-#: dolphinmainwindow.cpp:1884
+#: dolphinmainwindow.cpp:1886
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -466,13 +466,13 @@ msgstr ""
 "emphasis> klaviaturada yonma-yon joylaşgan: <shortcut>Ctrl+X</shortcut>, "
 "<shortcut>Ctrl+C</shortcut> va <shortcut>Ctrl+V</shortcut>.</para>"
 
-#: dolphinmainwindow.cpp:1891
+#: dolphinmainwindow.cpp:1893
 #, kde-format
 msgctxt "@action"
 msgid "Cut…"
 msgstr "Kesiş…"
 
-#: dolphinmainwindow.cpp:1893
+#: dolphinmainwindow.cpp:1895
 #, kde-kuit-format
 msgctxt "@info:whatsthis cut"
 msgid ""
@@ -486,13 +486,13 @@ msgstr ""
 "<emphasis>Qöyiş</emphasis> amalidan foydalaning. Elementlar dastlabki "
 "joyidan olib taşlanadi."
 
-#: dolphinmainwindow.cpp:1900
+#: dolphinmainwindow.cpp:1902
 #, kde-format
 msgctxt "@action"
 msgid "Copy…"
 msgstr "Nusxa oliş…"
 
-#: dolphinmainwindow.cpp:1902
+#: dolphinmainwindow.cpp:1904
 #, kde-kuit-format
 msgctxt "@info:whatsthis copy"
 msgid ""
@@ -504,13 +504,13 @@ msgstr ""
 "nusxalaydi.<nl/>Ularni vaqtinçalik xotiradan yangi joyga nusxalaş uçun keyin "
 "<emphasis>Qöyiş</emphasis> amalidan foydalaning."
 
-#: dolphinmainwindow.cpp:1911
+#: dolphinmainwindow.cpp:1913
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Paste"
 msgstr "Qöyiş"
 
-#: dolphinmainwindow.cpp:1913
+#: dolphinmainwindow.cpp:1915
 #, kde-kuit-format
 msgctxt "@info:whatsthis paste"
 msgid ""
@@ -523,19 +523,19 @@ msgstr ""
 "<emphasis>Kesiş</emphasis> amali orqali qöşilgan bölsa, ular eski joyidan "
 "olib taşlanadi."
 
-#: dolphinmainwindow.cpp:1920
+#: dolphinmainwindow.cpp:1922
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View"
 msgstr "Boşqa körinişga nusxalaş"
 
-#: dolphinmainwindow.cpp:1921
+#: dolphinmainwindow.cpp:1923
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View…"
 msgstr "Boşqa körinişga nusxalaş…"
 
-#: dolphinmainwindow.cpp:1923
+#: dolphinmainwindow.cpp:1925
 #, kde-kuit-format
 msgctxt "@info:whatsthis Copy"
 msgid ""
@@ -545,25 +545,25 @@ msgstr ""
 "Bu tanlangan elementlarni fokusdagi körinişdan boşqa körinişga nusxalaydi. "
 "(Faqat Oynani böliş rejimida mavjud.)"
 
-#: dolphinmainwindow.cpp:1927
+#: dolphinmainwindow.cpp:1929
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Copy to Other View"
 msgstr "Boşqa körinişga nusxalaş"
 
-#: dolphinmainwindow.cpp:1932
+#: dolphinmainwindow.cpp:1934
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View"
 msgstr "Boşqa körinişga köçiriş"
 
-#: dolphinmainwindow.cpp:1933
+#: dolphinmainwindow.cpp:1935
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View…"
 msgstr "Boşqa körinişga köçiriş…"
 
-#: dolphinmainwindow.cpp:1935
+#: dolphinmainwindow.cpp:1937
 #, kde-kuit-format
 msgctxt "@info:whatsthis Move"
 msgid ""
@@ -573,37 +573,37 @@ msgstr ""
 "Bu tanlangan elementlarni fokusdagi körinişdan boşqa körinişga köçiradi. "
 "(Faqat Oynani böliş rejimida mavjud.)"
 
-#: dolphinmainwindow.cpp:1939
+#: dolphinmainwindow.cpp:1941
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Move to Other View"
 msgstr "Boşqa körinişga köçiriş"
 
-#: dolphinmainwindow.cpp:1944
+#: dolphinmainwindow.cpp:1946
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Focus Other View"
 msgstr "Boşqa körinişga fokus beriş"
 
-#: dolphinmainwindow.cpp:1945
+#: dolphinmainwindow.cpp:1947
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
 msgstr "Klaviatura fokusini faol bölmagan körinişga ötkaziş."
 
-#: dolphinmainwindow.cpp:1951
+#: dolphinmainwindow.cpp:1953
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Filter…"
 msgstr "Filtrlaş…"
 
-#: dolphinmainwindow.cpp:1952
+#: dolphinmainwindow.cpp:1954
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show Filter Bar"
 msgstr "Filtr panelini körsatiş"
 
-#: dolphinmainwindow.cpp:1954
+#: dolphinmainwindow.cpp:1956
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -617,30 +617,30 @@ msgstr ""
 "kiritişingiz mumkin. Faqat nomida uşbu matn mavjud bölganlari körinişda "
 "qoladi."
 
-#: dolphinmainwindow.cpp:1966
+#: dolphinmainwindow.cpp:1968
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Filter Bar"
 msgstr "Filtr panelini yoqiş/öçiriş"
 
-#: dolphinmainwindow.cpp:1967
+#: dolphinmainwindow.cpp:1969
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Filter"
 msgstr "Filtr"
 
-#: dolphinmainwindow.cpp:1975 search/bar.cpp:218
+#: dolphinmainwindow.cpp:1977 search/bar.cpp:218
 #, kde-format
 msgid "Search…"
 msgstr "Qidiriş…"
 
-#: dolphinmainwindow.cpp:1976
+#: dolphinmainwindow.cpp:1978
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "Fayl va jildlarni qidiriş"
 
-#: dolphinmainwindow.cpp:1978
+#: dolphinmainwindow.cpp:1980
 #, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
@@ -653,20 +653,20 @@ msgstr ""
 "qidirayotgan elementlaringizni topiş uçun sozlamalarni belgilaşingiz mumkin."
 "</para>"
 
-#: dolphinmainwindow.cpp:1987
+#: dolphinmainwindow.cpp:1989
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Search Bar"
 msgstr "Qidiruv panelini yoqiş/öçiriş"
 
-#: dolphinmainwindow.cpp:1988
+#: dolphinmainwindow.cpp:1990
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "Qidiriş"
 
 #. i18n: This action toggles a selection mode.
-#: dolphinmainwindow.cpp:2003
+#: dolphinmainwindow.cpp:2005
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select Files and Folders"
@@ -674,13 +674,13 @@ msgstr "Fayl va jildlarni tanlaş"
 
 #. i18n: Opens a selection mode for selecting files/folders.
 #. The text is kept so unspecific because it will be shown on the toolbar where space is at a premium.
-#: dolphinmainwindow.cpp:2006
+#: dolphinmainwindow.cpp:2008
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Select"
 msgstr "Tanlang"
 
-#: dolphinmainwindow.cpp:2009
+#: dolphinmainwindow.cpp:2011
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -698,19 +698,19 @@ msgstr ""
 "para><para>Uşbu rejimda pastki qismdagi tezkor kiriş paneli joriy tanlangan "
 "elementlar uçun mavjud amallarni körsatadi.</para>"
 
-#: dolphinmainwindow.cpp:2032
+#: dolphinmainwindow.cpp:2034
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This selects all files and folders in the current location."
 msgstr "Bu joriy manzildagi barça fayl va jildlarni tanlaydi."
 
-#: dolphinmainwindow.cpp:2036 dolphinpart.cpp:179
+#: dolphinmainwindow.cpp:2038 dolphinpart.cpp:179
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
 msgstr "Tanlovni teskari qiliş"
 
-#: dolphinmainwindow.cpp:2038
+#: dolphinmainwindow.cpp:2040
 #, kde-kuit-format
 msgctxt "@info:whatsthis invert"
 msgid ""
@@ -719,7 +719,7 @@ msgid ""
 msgstr ""
 "Bu hozirda siz <emphasis>tanlamagan</emphasis> barça elementlarni tanlaydi."
 
-#: dolphinmainwindow.cpp:2058
+#: dolphinmainwindow.cpp:2060
 #, kde-kuit-format
 msgctxt "@info:whatsthis split"
 msgid ""
@@ -734,13 +734,13 @@ msgstr ""
 "\"Fokusda\" bölmagan köriniş xiralaştiriladi. </para>Körinişlardan birini "
 "yopiş uçun uşbu tugmani yana bosing."
 
-#: dolphinmainwindow.cpp:2072
+#: dolphinmainwindow.cpp:2074
 #, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
 msgstr "Bölingan körinişni tablarga ötkaziş"
 
-#: dolphinmainwindow.cpp:2073
+#: dolphinmainwindow.cpp:2075
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -750,7 +750,7 @@ msgstr ""
 "Agar köriniş bölingan bölsa, bu ikkala körinişni ham tablarga köçiradi va "
 "bölingan körinişni yopadi."
 
-#: dolphinmainwindow.cpp:2080
+#: dolphinmainwindow.cpp:2082
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -759,25 +759,25 @@ msgid ""
 msgstr ""
 "Agar köriniş bölingan bölsa, bu fokusdagi körinişni yangi oynaga çiqaradi."
 
-#: dolphinmainwindow.cpp:2088
+#: dolphinmainwindow.cpp:2090
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
 msgstr "Vaqtinça joylaş (Stash)"
 
-#: dolphinmainwindow.cpp:2089
+#: dolphinmainwindow.cpp:2091
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
 msgstr "Vaqtinça joylaş (stash) virtual jildini bölingan oynada oçadi"
 
-#: dolphinmainwindow.cpp:2098
+#: dolphinmainwindow.cpp:2100
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
 msgstr "Körinişni yangilaş"
 
-#: dolphinmainwindow.cpp:2100
+#: dolphinmainwindow.cpp:2102
 #, kde-kuit-format
 msgctxt "@info:whatsthis refresh"
 msgid ""
@@ -791,31 +791,31 @@ msgstr ""
 "fayl hamda jildlarning yangilangan körinişini körsatadi.</para><para>Agar "
 "köriniş bölingan bölsa, bu hozirda fokusda bölganini yangilaydi.</para>"
 
-#: dolphinmainwindow.cpp:2107
+#: dolphinmainwindow.cpp:2109
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Stop"
 msgstr "Töxtatiş"
 
-#: dolphinmainwindow.cpp:2108
+#: dolphinmainwindow.cpp:2110
 #, kde-format
 msgctxt "@info"
 msgid "Stop loading"
 msgstr "Yuklaşni töxtatiş"
 
-#: dolphinmainwindow.cpp:2109
+#: dolphinmainwindow.cpp:2111
 #, kde-format
 msgctxt "@info"
 msgid "This stops the loading of the contents of the current folder."
 msgstr "Bu joriy jild tarkibini yuklaşni töxtatadi."
 
-#: dolphinmainwindow.cpp:2114
+#: dolphinmainwindow.cpp:2116
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Editable Location"
 msgstr "Tahrirlanadigan manzil"
 
-#: dolphinmainwindow.cpp:2116
+#: dolphinmainwindow.cpp:2118
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -829,13 +829,13 @@ msgstr ""
 "manzilning öng tomoniga bosiş orqali tahrirlaşga ötişingiz va tahrirlangan "
 "manzilni tasdiqlaş orqali orqaga qaytişingiz mumkin."
 
-#: dolphinmainwindow.cpp:2124
+#: dolphinmainwindow.cpp:2126
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
 msgstr "Manzilni almaştiriş"
 
-#: dolphinmainwindow.cpp:2129
+#: dolphinmainwindow.cpp:2131
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -845,19 +845,19 @@ msgstr ""
 "Bu manzilni tahrirlaşga ötadi va boşqa manzilni tezda kiritişingiz uçun uni "
 "tanlaydi."
 
-#: dolphinmainwindow.cpp:2159
+#: dolphinmainwindow.cpp:2161
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Undo close tab"
 msgstr "Yopilgan tabni tiklaş"
 
-#: dolphinmainwindow.cpp:2160
+#: dolphinmainwindow.cpp:2162
 #, kde-format
 msgctxt "@info:whatsthis undo close tab"
 msgid "This returns you to the previously closed tab."
 msgstr "Bu sizni oldin yopilgan tabga qaytaradi."
 
-#: dolphinmainwindow.cpp:2168
+#: dolphinmainwindow.cpp:2170
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -874,7 +874,7 @@ msgstr ""
 "kiradi. <nl/>Bekor qilib bölmaydigan har qanday özgartirişlar oldindan "
 "tasdiqlaşingizni söraydi."
 
-#: dolphinmainwindow.cpp:2178
+#: dolphinmainwindow.cpp:2180
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -891,7 +891,7 @@ msgstr ""
 "kiradi.<nl/>Bekor qilib bölmaydigan har qanday özgartirişlar oldindan "
 "tasdiqlaşingizni söraydi."
 
-#: dolphinmainwindow.cpp:2207
+#: dolphinmainwindow.cpp:2209
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -903,19 +903,19 @@ msgstr ""
 "şaxsiy fayllari hamda dasturlarining maʼlumotlari va sozlama fayllari uçun "
 "yaşirin jildlarni öz içiga olgan öz <filename>Uy</filename> jildiga ega."
 
-#: dolphinmainwindow.cpp:2214
+#: dolphinmainwindow.cpp:2216
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Compare Files"
 msgstr "Fayllarni soliştiriş"
 
-#: dolphinmainwindow.cpp:2220
+#: dolphinmainwindow.cpp:2222
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
 msgstr "Disk maydonidan foydalanişni boşqariş"
 
-#: dolphinmainwindow.cpp:2228
+#: dolphinmainwindow.cpp:2230
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -927,13 +927,13 @@ msgstr ""
 "para><para>Uni sozlaş uçun <emphasis>Boşqa qidiruv vositalari</emphasis> "
 "menyusidan foydalaning.</para>"
 
-#: dolphinmainwindow.cpp:2242
+#: dolphinmainwindow.cpp:2244
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal"
 msgstr "Terminalni oçiş"
 
-#: dolphinmainwindow.cpp:2244
+#: dolphinmainwindow.cpp:2246
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -946,13 +946,13 @@ msgstr ""
 "dasturidagi yordam imkoniyatlaridan foydalaning.</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
-#: dolphinmainwindow.cpp:2252
+#: dolphinmainwindow.cpp:2254
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal Here"
 msgstr "Terminalni şu yerda oçiş"
 
-#: dolphinmainwindow.cpp:2254
+#: dolphinmainwindow.cpp:2256
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -964,13 +964,13 @@ msgstr ""
 "emphasis> dasturlarini oçadi.</para><para>Terminallar haqida köproq maʼlumot "
 "oliş uçun terminal dasturidagi yordam imkoniyatlaridan foydalaning.</para>"
 
-#: dolphinmainwindow.cpp:2262
+#: dolphinmainwindow.cpp:2264
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Bookmarks"
 msgstr "&Xatçöplar"
 
-#: dolphinmainwindow.cpp:2272
+#: dolphinmainwindow.cpp:2274
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -988,73 +988,73 @@ msgstr ""
 "imkonini beradi.</para><para>%1 tugmasi soddaroq va kiçikroq bölib, bu "
 "qöşimça amallarni işga tuşirişga köproq vaqt ketişiga olib keladi.</para>"
 
-#: dolphinmainwindow.cpp:2297
+#: dolphinmainwindow.cpp:2299
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
 msgstr "%1-tabga ötiş"
 
-#: dolphinmainwindow.cpp:2310
+#: dolphinmainwindow.cpp:2312
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Last Tab"
 msgstr "Oxirgi tab"
 
-#: dolphinmainwindow.cpp:2311
+#: dolphinmainwindow.cpp:2313
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Last Tab"
 msgstr "Oxirgi tabga ötiş"
 
-#: dolphinmainwindow.cpp:2317
+#: dolphinmainwindow.cpp:2319
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Next Tab"
 msgstr "Keyingi tab"
 
-#: dolphinmainwindow.cpp:2318
+#: dolphinmainwindow.cpp:2320
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Next Tab"
 msgstr "Keyingi tabga ötiş"
 
-#: dolphinmainwindow.cpp:2324
+#: dolphinmainwindow.cpp:2326
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Previous Tab"
 msgstr "Oldingi tab"
 
-#: dolphinmainwindow.cpp:2325
+#: dolphinmainwindow.cpp:2327
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Previous Tab"
 msgstr "Oldingi tabga ötiş"
 
-#: dolphinmainwindow.cpp:2332
+#: dolphinmainwindow.cpp:2334
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Target"
 msgstr "Nişonni körsatiş"
 
-#: dolphinmainwindow.cpp:2338
+#: dolphinmainwindow.cpp:2340
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tab"
 msgstr "Yangi varaqda oçiş"
 
-#: dolphinmainwindow.cpp:2343
+#: dolphinmainwindow.cpp:2345
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tabs"
 msgstr "Yangi tablarda oçiş"
 
-#: dolphinmainwindow.cpp:2348
+#: dolphinmainwindow.cpp:2350
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Window"
 msgstr "Yangi oynada oçiş"
 
-#: dolphinmainwindow.cpp:2353 panels/places/placespanel.cpp:45
+#: dolphinmainwindow.cpp:2355 panels/places/placespanel.cpp:45
 #: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
 #: tests/placespaneltest.cpp:167
 #, kde-format
@@ -1062,24 +1062,24 @@ msgctxt "@action:inmenu"
 msgid "Open in Split View"
 msgstr "Bölingan körinişda oçiş"
 
-#: dolphinmainwindow.cpp:2365
+#: dolphinmainwindow.cpp:2367
 #, kde-format
 msgid "&Window Color Scheme"
 msgstr "&Oyna rang sxemasi"
 
-#: dolphinmainwindow.cpp:2378
+#: dolphinmainwindow.cpp:2380
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Unlock Panels"
 msgstr "Panellarni qulfdan çiqariş"
 
-#: dolphinmainwindow.cpp:2380
+#: dolphinmainwindow.cpp:2382
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Lock Panels"
 msgstr "Panellarni qulflaş"
 
-#: dolphinmainwindow.cpp:2383
+#: dolphinmainwindow.cpp:2385
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1093,13 +1093,13 @@ msgstr ""
 "oynaning boşqa tomoniga sudrab ötkaziş mumkin va ularda yopiş tugmasi böladi."
 "<nl/>Qulflangan panellar esa tartibliroq joylaştiriladi."
 
-#: dolphinmainwindow.cpp:2392
+#: dolphinmainwindow.cpp:2394
 #, kde-format
 msgctxt "@title:window"
 msgid "Information"
 msgstr "Maʼlumot"
 
-#: dolphinmainwindow.cpp:2415
+#: dolphinmainwindow.cpp:2417
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1110,7 +1110,7 @@ msgstr ""
 "Panellar</interface> yoki <interface>Köriniş|Panellar</interface> bölimiga "
 "öting.</para>"
 
-#: dolphinmainwindow.cpp:2422
+#: dolphinmainwindow.cpp:2424
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1127,7 +1127,7 @@ msgstr ""
 "elementlar uçun ularning tarkibini oldindan köriş imkoniyati taqdim etiladi."
 "</para>"
 
-#: dolphinmainwindow.cpp:2430
+#: dolphinmainwindow.cpp:2432
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1144,13 +1144,13 @@ msgstr ""
 "yerda qaysi tafsilotlar va qanday körsatilişini siçqonçaning öng tugmasini "
 "bosiş orqali sozlaşingiz mumkin.</para>"
 
-#: dolphinmainwindow.cpp:2439
+#: dolphinmainwindow.cpp:2441
 #, kde-format
 msgctxt "@title:window"
 msgid "Folders"
 msgstr "Jildlar"
 
-#: dolphinmainwindow.cpp:2460
+#: dolphinmainwindow.cpp:2462
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1162,7 +1162,7 @@ msgstr ""
 "öçiradi.<nl/><nl/>U <emphasis>fayl tizimi</emphasis> jildlarini "
 "<emphasis>daraxtsimon körinişda</emphasis> körsatadi."
 
-#: dolphinmainwindow.cpp:2465
+#: dolphinmainwindow.cpp:2467
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1177,13 +1177,13 @@ msgstr ""
 "tomonidagi körsatkiçni bosing. Bu istalgan jildlar orasida tez almaşiş "
 "imkonini beradi.</para>"
 
-#: dolphinmainwindow.cpp:2475
+#: dolphinmainwindow.cpp:2477
 #, kde-format
 msgctxt "@title:window Shell terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: dolphinmainwindow.cpp:2501
+#: dolphinmainwindow.cpp:2503
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1202,7 +1202,7 @@ msgstr ""
 "köproq maʼlumot oliş uçun Konsole kabi alohida terminal dasturidagi yordam "
 "imkoniyatlaridan foydalaning.</para>"
 
-#: dolphinmainwindow.cpp:2509
+#: dolphinmainwindow.cpp:2511
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1220,25 +1220,25 @@ msgstr ""
 "foydali bölişi mumkin. Terminallar haqida köproq maʼlumot oliş uçun Konsole "
 "kabi alohida terminal dasturidagi yordam imkoniyatlaridan foydalaning.</para>"
 
-#: dolphinmainwindow.cpp:2519 dolphinmainwindow.cpp:3209
+#: dolphinmainwindow.cpp:2521 dolphinmainwindow.cpp:3211
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
 msgstr "Terminal paneliga fokus beriş"
 
-#: dolphinmainwindow.cpp:2520
+#: dolphinmainwindow.cpp:2522
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
 msgstr "Klaviatura fokusini Terminal paneliga va undan boşqa joyga ötkaziş."
 
-#: dolphinmainwindow.cpp:2526
+#: dolphinmainwindow.cpp:2528
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Follow Directory Switch"
 msgstr "Jild almaşişini kuzatiş"
 
-#: dolphinmainwindow.cpp:2528
+#: dolphinmainwindow.cpp:2530
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1248,19 +1248,19 @@ msgstr ""
 "Jild har safar özgarganda joriy işçi jild terminal bilan sinxronlaştirilişi "
 "kerakligini belgilaydi."
 
-#: dolphinmainwindow.cpp:2544
+#: dolphinmainwindow.cpp:2546
 #, kde-format
 msgctxt "@title:window"
 msgid "Places"
 msgstr "Joylar"
 
-#: dolphinmainwindow.cpp:2572
+#: dolphinmainwindow.cpp:2574
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Show Hidden Places"
 msgstr "Yaşirin joylarni körsatiş"
 
-#: dolphinmainwindow.cpp:2576
+#: dolphinmainwindow.cpp:2578
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1272,7 +1272,7 @@ msgstr ""
 "körinadi va ularning \"Yaşiriş\" xossasidan belgini olib taşlaş imkonini "
 "beradi."
 
-#: dolphinmainwindow.cpp:2588
+#: dolphinmainwindow.cpp:2590
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1288,7 +1288,7 @@ msgstr ""
 "imkonini beradi. Şuningdek, u yaqinda saqlangan fayllarni yoki maʼlum "
 "turdagi fayllarni topiş bölimlarini öz içiga oladi.</para>"
 
-#: dolphinmainwindow.cpp:2595
+#: dolphinmainwindow.cpp:2597
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1313,25 +1313,25 @@ msgstr ""
 "körsatiş uçun uşbu paneldagi böş joyga öng tugmani bosing va "
 "<interface>Yaşirin joylarni körsatiş</interface> bandini tanlang.</para>"
 
-#: dolphinmainwindow.cpp:2609 dolphinmainwindow.cpp:3227
+#: dolphinmainwindow.cpp:2611 dolphinmainwindow.cpp:3229
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
 msgstr "Joylar paneliga fokus beriş"
 
-#: dolphinmainwindow.cpp:2610
+#: dolphinmainwindow.cpp:2612
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
 msgstr "Klaviatura fokusini Joylar paneliga va undan boşqa joyga ötkaziş."
 
-#: dolphinmainwindow.cpp:2616
+#: dolphinmainwindow.cpp:2618
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Show Panels"
 msgstr "Panellarni körsatiş"
 
-#: dolphinmainwindow.cpp:2707
+#: dolphinmainwindow.cpp:2709
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1340,7 +1340,7 @@ msgstr ""
 "Nomini özgartirib bölmadi: Sizda uşbu jilddagi elementlarning nomini "
 "özgartiriş huquqi yöq."
 
-#: dolphinmainwindow.cpp:2710 dolphinmainwindow.cpp:2727
+#: dolphinmainwindow.cpp:2712 dolphinmainwindow.cpp:2729
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1348,13 +1348,13 @@ msgid ""
 msgstr ""
 "Öçirib bölmadi: Sizda uşbu jilddan elementlarni olib taşlaş huquqi yöq."
 
-#: dolphinmainwindow.cpp:2712
+#: dolphinmainwindow.cpp:2714
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
 msgstr "Kesib bölmadi: Sizda uşbu jilddan elementlarni köçiriş huquqi yöq."
 
-#: dolphinmainwindow.cpp:2717
+#: dolphinmainwindow.cpp:2719
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1364,19 +1364,19 @@ msgstr ""
 "Bu yerda nusxa yaratib bölmadi: Sizda uşbu jildda elementlar yaratiş huquqi "
 "yöq."
 
-#: dolphinmainwindow.cpp:2739
+#: dolphinmainwindow.cpp:2741
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: No files selected."
 msgstr "Boşqa körinişga nusxalab bölmadi: Heç qanday fayl tanlanmagan."
 
-#: dolphinmainwindow.cpp:2741
+#: dolphinmainwindow.cpp:2743
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
 msgstr "Boşqa körinişga köçirib bölmadi: Heç qanday fayl tanlanmagan."
 
-#: dolphinmainwindow.cpp:2760
+#: dolphinmainwindow.cpp:2762
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: The other view already contains these items."
@@ -1384,7 +1384,7 @@ msgstr ""
 "Boşqa körinişga nusxalab bölmadi: Boşqa körinişda uşbu elementlar allaqaçon "
 "mavjud."
 
-#: dolphinmainwindow.cpp:2763
+#: dolphinmainwindow.cpp:2765
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
@@ -1392,7 +1392,7 @@ msgstr ""
 "Boşqa körinişga köçirib bölmadi: Boşqa körinişda uşbu elementlar allaqaçon "
 "mavjud."
 
-#: dolphinmainwindow.cpp:2768
+#: dolphinmainwindow.cpp:2770
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1401,7 +1401,7 @@ msgid ""
 msgstr ""
 "Boşqa körinişga nusxalab bölmadi: Sizda maqsadli jildga yoziş huquqi yöq."
 
-#: dolphinmainwindow.cpp:2772
+#: dolphinmainwindow.cpp:2774
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1410,7 +1410,7 @@ msgid ""
 msgstr ""
 "Boşqa körinişga köçirib bölmadi: Sizda maqsadli jildga yoziş huquqi yöq."
 
-#: dolphinmainwindow.cpp:2778
+#: dolphinmainwindow.cpp:2780
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1420,7 +1420,7 @@ msgstr ""
 "Boşqa körinişga köçirib bölmadi: Sizda uşbu jilddan elementlarni köçiriş "
 "huquqi yöq."
 
-#: dolphinmainwindow.cpp:2805
+#: dolphinmainwindow.cpp:2807
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1436,109 +1436,109 @@ msgstr ""
 "kompyuterga ulangan barça maʼlumotlarni öz içiga oluvçi katalog — "
 "<emphasis>ildiz katalogi (root)</emphasis> joylaşgan.</para>"
 
-#: dolphinmainwindow.cpp:2906 dolphinmainwindow.cpp:2927
+#: dolphinmainwindow.cpp:2908 dolphinmainwindow.cpp:2929
 #, kde-format
 msgctxt "@action:intoolbar Close left view"
 msgid "Close"
 msgstr "Yopiş"
 
-#: dolphinmainwindow.cpp:2907 dolphinmainwindow.cpp:2928
+#: dolphinmainwindow.cpp:2909 dolphinmainwindow.cpp:2930
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Left Pane"
 msgstr "Bölingan köriniş: Çap panelni yopiş"
 
-#: dolphinmainwindow.cpp:2908 dolphinmainwindow.cpp:2929
-#, kde-format
-msgctxt "@info View refer here to split view"
-msgid "Close Left View"
-msgstr "Çap körinişni yopiş"
-
 #: dolphinmainwindow.cpp:2910 dolphinmainwindow.cpp:2931
 #, kde-format
-msgctxt "@action:inmenu View refer here to split view"
+msgctxt "@info View refer here to split view"
 msgid "Close Left View"
 msgstr "Çap körinişni yopiş"
 
 #: dolphinmainwindow.cpp:2912 dolphinmainwindow.cpp:2933
 #, kde-format
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Left View"
+msgstr "Çap körinişni yopiş"
+
+#: dolphinmainwindow.cpp:2914 dolphinmainwindow.cpp:2935
+#, kde-format
 msgctxt "@action:intoolbar Move left split view to a new window"
 msgid "Pop out Left View"
 msgstr "Çap körinişni yangi oynaga çiqariş"
 
-#: dolphinmainwindow.cpp:2913 dolphinmainwindow.cpp:2934
+#: dolphinmainwindow.cpp:2915 dolphinmainwindow.cpp:2936
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move left split view to a new window"
 msgstr "Çap bölingan körinişni yangi oynaga köçiriş"
 
-#: dolphinmainwindow.cpp:2915 dolphinmainwindow.cpp:2936
-#: dolphinmainwindow.cpp:2947
+#: dolphinmainwindow.cpp:2917 dolphinmainwindow.cpp:2938
+#: dolphinmainwindow.cpp:2949
 #, kde-format
 msgctxt "@action:intoolbar Close right view"
 msgid "Close"
 msgstr "Yopiş"
 
-#: dolphinmainwindow.cpp:2916 dolphinmainwindow.cpp:2937
-#: dolphinmainwindow.cpp:2948
+#: dolphinmainwindow.cpp:2918 dolphinmainwindow.cpp:2939
+#: dolphinmainwindow.cpp:2950
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Right Pane"
 msgstr "Bölingan köriniş: Öng panelni yopiş"
 
-#: dolphinmainwindow.cpp:2917 dolphinmainwindow.cpp:2938
-#: dolphinmainwindow.cpp:2949
-#, kde-format
-msgctxt "@info View refer here to split view"
-msgid "Close Right View"
-msgstr "Öng körinişni yopiş"
-
 #: dolphinmainwindow.cpp:2919 dolphinmainwindow.cpp:2940
 #: dolphinmainwindow.cpp:2951
 #, kde-format
-msgctxt "@action:inmenu View refer here to split view"
+msgctxt "@info View refer here to split view"
 msgid "Close Right View"
 msgstr "Öng körinişni yopiş"
 
 #: dolphinmainwindow.cpp:2921 dolphinmainwindow.cpp:2942
 #: dolphinmainwindow.cpp:2953
 #, kde-format
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Right View"
+msgstr "Öng körinişni yopiş"
+
+#: dolphinmainwindow.cpp:2923 dolphinmainwindow.cpp:2944
+#: dolphinmainwindow.cpp:2955
+#, kde-format
 msgctxt "@action:intoolbar Move right split view to a new window"
 msgid "Pop out Right View"
 msgstr "Öng körinişni yangi oynaga çiqariş"
 
-#: dolphinmainwindow.cpp:2922 dolphinmainwindow.cpp:2943
-#: dolphinmainwindow.cpp:2954
+#: dolphinmainwindow.cpp:2924 dolphinmainwindow.cpp:2945
+#: dolphinmainwindow.cpp:2956
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "Öng bölingan körinişni yangi oynaga köçiriş"
 
-#: dolphinmainwindow.cpp:2969
+#: dolphinmainwindow.cpp:2971
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "Böliş"
 
-#: dolphinmainwindow.cpp:2970
+#: dolphinmainwindow.cpp:2972
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "Oynani böliş"
 
-#: dolphinmainwindow.cpp:2972
+#: dolphinmainwindow.cpp:2974
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "Bölingan köriniş"
 
-#: dolphinmainwindow.cpp:2974
+#: dolphinmainwindow.cpp:2976
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "Yangi oynaga çiqariş"
 
-#: dolphinmainwindow.cpp:3035
+#: dolphinmainwindow.cpp:3037
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1557,7 +1557,7 @@ msgstr ""
 "tarkibining katta qismi <emphasis>Asboblar panelidagi</emphasis> "
 "<interface>Menyu</interface> tugmasi orqali mavjud böladi.</para>"
 
-#: dolphinmainwindow.cpp:3042
+#: dolphinmainwindow.cpp:3044
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1581,7 +1581,7 @@ msgstr ""
 "menyusida özgartiriş mumkin. Agar tugma matnini körsatiş yoki yaşirişni "
 "xohlasangiz, tugma ustiga öng tugmani bosing.</para>"
 
-#: dolphinmainwindow.cpp:3054
+#: dolphinmainwindow.cpp:3056
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1609,7 +1609,7 @@ msgstr ""
 "html'>bu yerga bosing</link>. Bu <emphasis>Qöllanmadan</emphasis> asosiy "
 "maʼlumotlarni qamrab olgan sahifani oçadi.</para>"
 
-#: dolphinmainwindow.cpp:3070
+#: dolphinmainwindow.cpp:3072
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1623,7 +1623,7 @@ msgstr ""
 "işga tuşiradigan tugmalar birikmalarini sozlaşingiz mumkin. Uşbu dasturdagi "
 "barça buyruqlarni şu tarzda işga tuşiriş mumkin.</para>"
 
-#: dolphinmainwindow.cpp:3076
+#: dolphinmainwindow.cpp:3078
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1636,7 +1636,7 @@ msgstr ""
 "para><para><interface>Menyuda</interface> körgan barça elementlaringizni "
 "Asboblar paneliga ham joylaştiriş mumkin.</para>"
 
-#: dolphinmainwindow.cpp:3080
+#: dolphinmainwindow.cpp:3082
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1655,7 +1655,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3100
+#: dolphinmainwindow.cpp:3102
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1672,7 +1672,7 @@ msgstr ""
 "Dolphin/File_Management'>bu yerga bosing</link>. U KDE UserBase Wiki-dagi "
 "maxsus sahifani oçadi.</para>"
 
-#: dolphinmainwindow.cpp:3105
+#: dolphinmainwindow.cpp:3107
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1695,7 +1695,7 @@ msgstr ""
 "aksariyat boşqa oynalarda mavjud emas, şuning uçun bunga juda örganib "
 "qolmang.</para>"
 
-#: dolphinmainwindow.cpp:3116
+#: dolphinmainwindow.cpp:3118
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1712,7 +1712,7 @@ msgstr ""
 "uçun <link url='https://community.kde.org/Get_Involved/Bug_Reporting'>bu "
 "yerga bosing</link>.</para>"
 
-#: dolphinmainwindow.cpp:3125
+#: dolphinmainwindow.cpp:3127
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1735,7 +1735,7 @@ msgstr ""
 "para><para><emphasis>KDE e.V.</emphasis> — KDE hamjamiyati ortidagi "
 "notijorat taşkilotdir.</para>"
 
-#: dolphinmainwindow.cpp:3138
+#: dolphinmainwindow.cpp:3140
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1747,7 +1747,7 @@ msgstr ""
 ">Hatto afzal körgan tilingizda matnlar mavjud bölmaganda işlatiladigan "
 "ikkilamçi tillarni ham belgilaşingiz mumkin."
 
-#: dolphinmainwindow.cpp:3143
+#: dolphinmainwindow.cpp:3145
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1757,7 +1757,7 @@ msgstr ""
 "Bu sizga uşbu dasturning versiyasi, litsenziyasi, işlatilgan kutubxonalari "
 "va taʼminotçilari haqida maʼlumot beruvçi oynani oçadi."
 
-#: dolphinmainwindow.cpp:3148
+#: dolphinmainwindow.cpp:3150
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1771,19 +1771,19 @@ msgstr ""
 ">Agar uşbu dasturdan foydalaniş sizga yoqsa, lekin KDE haqida bilmasangiz "
 "yoki yoqimtoy ajdarhoni körişni xohlasangiz, bir nazar taşlang!"
 
-#: dolphinmainwindow.cpp:3203 dolphinmainwindow.cpp:3214
+#: dolphinmainwindow.cpp:3205 dolphinmainwindow.cpp:3216
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "Terminal panelidan fokusni oliş"
 
-#: dolphinmainwindow.cpp:3221
+#: dolphinmainwindow.cpp:3223
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "Terminal panelidan fokusni oliş"
 
-#: dolphinmainwindow.cpp:3232
+#: dolphinmainwindow.cpp:3234
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
