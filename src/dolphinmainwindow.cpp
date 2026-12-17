@@ -2966,6 +2966,8 @@ void DolphinMainWindow::updateSplitActions()
             m_splitViewAction->setMenu(new QMenu(this));
             m_splitViewAction->addAction(moveToTabsAction);
             m_splitViewAction->addAction(popoutSplitAction);
+            auto hamburgerMenu = static_cast<KHamburgerMenu *>(actionCollection()->action(KStandardAction::name(KStandardAction::HamburgerMenu)));
+            hamburgerMenu->hideActionsOf(m_splitViewAction->menu());
         }
     } else {
         m_splitViewAction->setIconText(i18nc("@action:intoolbar Split view", "Split"));
