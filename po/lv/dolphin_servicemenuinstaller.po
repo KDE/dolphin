@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-24 16:41+0000\n"
-"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -23,7 +23,7 @@ msgstr ""
 #: servicemenuinstaller.cpp:46
 #, kde-format
 msgid "Dolphin service menu installation failed"
-msgstr "Neizdevās instalēt „Dolphin“ servisu izvēlni"
+msgstr "Neizdevās instalēt „Dolphin“ pakalpojumu izvēlni"
 
 #: servicemenuinstaller.cpp:73
 #, kde-format

@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 01:03+0000\n"
-"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"PO-Revision-Date: 2026-12-16 10:15+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -778,7 +778,7 @@ msgstr "Atver virtuālu krātuves mapi sadalītā skatā."
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
-msgstr "Pārlādēt skatu"
+msgstr "Atsvaidzināt skatu"
 
 #: dolphinmainwindow.cpp:2102
 #, kde-kuit-format
@@ -789,10 +789,10 @@ msgid ""
 "newly-updated view of the files and folders contained here.</para><para>If "
 "the view is split, this refreshes the one that is currently in focus.</para>"
 msgstr ""
-"<para>Šī darbība pārlādē mapes skatu.</para><para>Ja šīs mapes saturs ir "
-"mainījies, pārlādēšana no jauna noskenēs šo mapi un parādīs aktuālo datņu un "
-"mapju skatu.</para><para>Ja skats ir sadalīts, pārlādēts tiks tikai aktīvais "
-"skats.</para>"
+"<para>Šī darbība atsvaidzina mapes skatu.</para><para>Ja šīs mapes saturs ir "
+"mainījies, atsvaidzināšana no jauna noskenēs šo mapi un parādīs aktuālo "
+"datņu un mapju skatu.</para><para>Ja skats ir sadalīts, atsvaidzināts tiks "
+"tikai aktīvais skats.</para>"
 
 #: dolphinmainwindow.cpp:2109
 #, kde-format
@@ -2920,7 +2920,7 @@ msgstr "Izmērs"
 #: kitemviews/kfileitemmodel.cpp:3277
 msgctxt "@label"
 msgid "Modified"
-msgstr "Modificēts"
+msgstr "Mainīts"
 
 #: kitemviews/kfileitemmodel.cpp:3277 kitemviews/kfileitemmodel.cpp:3278
 #: kitemviews/kfileitemmodel.cpp:3279
@@ -3846,7 +3846,7 @@ msgstr "Datnes tips:"
 #, kde-format
 msgctxt "@title:group for filtering files by modified date"
 msgid "Modified since:"
-msgstr "Modificēta kopš:"
+msgstr "Mainīta kopš:"
 
 #: search/popup.cpp:225
 #, kde-format
@@ -4331,7 +4331,7 @@ msgstr "Meklēt…"
 #, kde-format
 msgctxt "@action:button"
 msgid "Download Services…"
-msgstr "Lejupielādēt servisus…"
+msgstr "Lejupielādēt pakalpojumus…"
 
 #: settings/contextmenu/contextmenusettingspage.cpp:80
 #, kde-format
@@ -4865,8 +4865,8 @@ msgid ""
 "Have the startup settings been modified (internal setting not shown in the "
 "UI)"
 msgstr ""
-"Vai palaišanas iestatījumi ir modificēti (iekšējie iestatījumi saskarnē "
-"netiek parādīti)"
+"Vai palaišanas iestatījumi ir mainīti (iekšējie iestatījumi saskarnē netiek "
+"parādīti)"
 
 #. i18n: ectx: label, entry (HomeUrl), group (General)
 #: settings/dolphin_generalsettings.kcfg:74
