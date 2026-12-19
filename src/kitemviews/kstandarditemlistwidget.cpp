@@ -984,6 +984,11 @@ void KStandardItemListWidget::finishRoleEditing()
     }
 }
 
+bool KStandardItemListWidget::roleEditorHasFocus() const
+{
+    return m_roleEditor && m_roleEditor->hasFocus();
+}
+
 void KStandardItemListWidget::cancelRoleEditing()
 {
     if (!editedRole().isEmpty() && m_roleEditor) {

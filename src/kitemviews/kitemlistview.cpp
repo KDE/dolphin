@@ -1349,10 +1349,12 @@ bool KItemListView::event(QEvent *event)
     case QEvent::GraphicsSceneMousePress:
     case QEvent::GraphicsSceneMouseDoubleClick:
     case QEvent::GraphicsSceneContextMenu:
+        // A click outside an editor that has lost the keyboard focus ends the edit: the editor is
+        // scrolled out of view, or the focus moved while another window was active.
         if (m_editingRole) {
             for (KItemListWidget *widget : std::as_const(m_visibleItems)) {
                 auto *standardWidget = qobject_cast<KStandardItemListWidget *>(widget);
-                if (standardWidget && !standardWidget->isVisible() && !standardWidget->editedRole().isEmpty()) {
+                if (standardWidget && !standardWidget->editedRole().isEmpty() && !standardWidget->roleEditorHasFocus()) {
                     standardWidget->finishRoleEditing();
                     break;
                 }
