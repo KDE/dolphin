@@ -357,6 +357,12 @@ void DolphinColumnPane::setZoomLevel(int level)
     m_view->setZoomLevel(level);
 }
 
+void DolphinColumnPane::setSelectionModeEnabled(bool enabled, QStyle *style)
+{
+    m_view->setStyle(style);
+    m_controller->setSelectionModeEnabled(enabled);
+}
+
 QUrl DolphinColumnPane::folderUrlFor(const KFileItem &item)
 {
     if (item.isNull()) {

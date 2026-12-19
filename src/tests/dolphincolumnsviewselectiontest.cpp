@@ -28,6 +28,8 @@
 #include <QDir>
 #include <QGraphicsView>
 #include <QPointer>
+#include <QProxyStyle>
+#include <QSignalSpy>
 #include <QTest>
 #include <QWindow>
 
@@ -53,6 +55,7 @@ private Q_SLOTS:
     void testAColumnShowsItsOpenFolder_data();
     void testAColumnShowsItsOpenFolder();
     void testAClickedItemTakesTheHighlightFromTheActiveOne();
+    void testAClickInSelectionModeOnlySelects();
 };
 
 void DolphinColumnsViewSelectionTest::testSelectionMatchesActiveColumn()
@@ -404,6 +407,67 @@ void DolphinColumnsViewSelectionTest::testAClickedItemTakesTheHighlightFromTheAc
     QVERIFY(rootPane->controller()->selectionManager()->isSelected(indexOfName(rootPane, QStringLiteral("alpha"))));
     QVERIFY(alphaPane->controller()->selectionManager()->isSelected(indexOfName(alphaPane, QStringLiteral("alpha-child"))));
     QCOMPARE(m_view->columnCount(), 3);
+}
+
+void DolphinColumnsViewSelectionTest::testAClickInSelectionModeOnlySelects()
+{
+    // The style of a desktop that opens items with a single click.
+    class SingleClickStyle : public QProxyStyle
+    {
+    public:
+        int styleHint(StyleHint hint, const QStyleOption *option, const QWidget *widget, QStyleHintReturn *returnData) const override
+        {
+            if (hint == QStyle::SH_ItemView_ActivateItemOnSingleClick) {
+                return 1;
+            }
+            return QProxyStyle::styleHint(hint, option, widget, returnData);
+        }
+    } singleClickStyle;
+
+    selectItemInColumn(0, QStringLiteral("alpha"));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnCount(), 2, 5000);
+    auto *rootPane = m_view->columnAt(0);
+    auto *alphaPane = m_view->columnAt(1);
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(alphaPane, QStringLiteral("file2.txt")) >= 0, 5000);
+    alphaPane->itemListView()->setStyle(&singleClickStyle);
+    m_view->setSelectionModeEnabled(true);
+
+    QSignalSpy activatedSpy(m_view, &DolphinView::itemActivated);
+    auto mouseClick = [](DolphinColumnPane *pane, const QString &name) {
+        auto *graphicsView = qobject_cast<QGraphicsView *>(pane->container()->viewport());
+        const QPoint pos = graphicsView->mapFromScene(pane->itemListView()->itemRect(indexOfName(pane, name)).center());
+        QTest::mouseClick(graphicsView->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
+    };
+
+    // Clicked files are added to the selection, and none of them opens.
+    mouseClick(alphaPane, QStringLiteral("file1.txt"));
+    mouseClick(alphaPane, QStringLiteral("file2.txt"));
+    auto *alphaSelection = alphaPane->controller()->selectionManager();
+    QVERIFY(alphaSelection->isSelected(indexOfName(alphaPane, QStringLiteral("file1.txt"))));
+    QVERIFY(alphaSelection->isSelected(indexOfName(alphaPane, QStringLiteral("file2.txt"))));
+    QCOMPARE(activatedSpy.count(), 0);
+
+    // Clicked folders are added to the selection, and no column opens for them.
+    m_view->setActiveColumn(0);
+    mouseClick(rootPane, QStringLiteral("beta"));
+    mouseClick(rootPane, QStringLiteral("gamma"));
+    QTest::qWait(100); // UNAVOIDABLE: proving that no column opens needs time for it to happen
+    for (int i = 0; i < m_view->columnCount(); ++i) {
+        QVERIFY(m_view->columnAt(i)->dirUrl() != urlOf(QStringLiteral("beta")));
+        QVERIFY(m_view->columnAt(i)->dirUrl() != urlOf(QStringLiteral("gamma")));
+    }
+    auto *rootSelection = rootPane->controller()->selectionManager();
+    QVERIFY(rootSelection->isSelected(indexOfName(rootPane, QStringLiteral("beta"))));
+    QVERIFY(rootSelection->isSelected(indexOfName(rootPane, QStringLiteral("gamma"))));
+
+    // A column opened in selection mode is in selection mode too.
+    m_view->setUrl(urlOf(QStringLiteral("beta")));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->columnAt(m_view->columnCount() - 1)->dirUrl(), urlOf(QStringLiteral("beta")), 5000);
+    auto *betaPane = m_view->columnAt(m_view->columnCount() - 1);
+    QTRY_VERIFY_WITH_TIMEOUT(indexOfName(betaPane, QStringLiteral("beta-file.txt")) >= 0, 5000);
+    QVERIFY(betaPane->controller()->selectionMode());
+
+    m_view->setSelectionModeEnabled(false);
 }
 
 QTEST_MAIN(DolphinColumnsViewSelectionTest)

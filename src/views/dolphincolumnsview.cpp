@@ -292,6 +292,14 @@ void DolphinColumnsView::setFilterCaseSensitive(bool caseSensitive)
     DolphinView::setFilterCaseSensitive(caseSensitive);
 }
 
+void DolphinColumnsView::setSelectionModeEnabled(bool enabled)
+{
+    DolphinView::setSelectionModeEnabled(enabled);
+    for (DolphinColumnPane *pane : std::as_const(m_columns)) {
+        pane->setSelectionModeEnabled(enabled, selectionModeStyle());
+    }
+}
+
 void DolphinColumnsView::readSettings()
 {
     DolphinView::readSettings();
@@ -845,6 +853,7 @@ DolphinColumnPane *DolphinColumnsView::insertPane(int index, const QUrl &dirUrl)
     }
     pane->setPreviewsShown(previewsShown());
     pane->setZoomLevel(zoomLevel());
+    pane->setSelectionModeEnabled(selectionMode(), selectionModeStyle());
 
     // The status bar and the Stop action follow the listing of the folder that the view shows.
     auto showsTheViewUrl = [this, pane]() {
@@ -1238,7 +1247,8 @@ void DolphinColumnsView::handleMouseButtonPressed(DolphinColumnPane *pane, int i
     }
 
     // onPress() applies a Ctrl or Shift selection after this, which openChild() would clear.
-    if (QGuiApplication::keyboardModifiers() & (Qt::ControlModifier | Qt::ShiftModifier)) {
+    // A click in selection mode selects like Ctrl.
+    if ((QGuiApplication::keyboardModifiers() & (Qt::ControlModifier | Qt::ShiftModifier)) || pane->controller()->selectionMode()) {
         return;
     }
 
