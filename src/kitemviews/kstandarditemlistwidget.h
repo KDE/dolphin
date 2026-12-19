@@ -122,6 +122,9 @@ public:
     /** @see KItemListWidget::startActivateSoonAnimation() */
     void startActivateSoonAnimation(int timeUntilActivation) override;
 
+    /** Returns whether the editor of the edited role has the keyboard focus. */
+    bool roleEditorHasFocus() const;
+
     static KItemListWidgetInformant *createInformant();
 
 protected:
