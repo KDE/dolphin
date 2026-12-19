@@ -376,6 +376,11 @@ bool DolphinView::selectionMode() const
     return m_container->controller()->selectionMode();
 }
 
+QStyle *DolphinView::selectionModeStyle() const
+{
+    return selectionMode() ? m_proxyStyle.get() : nullptr;
+}
+
 KItemListController *DolphinView::draggingController() const
 {
     KItemListController *controller = m_container->controller();

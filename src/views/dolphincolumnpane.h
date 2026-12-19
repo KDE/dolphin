@@ -76,6 +76,9 @@ public:
 
     void setZoomLevel(int level);
 
+    /** In selection mode a click selects the item, and @p style is the style of the item view. */
+    void setSelectionModeEnabled(bool enabled, QStyle *style);
+
     void reloadSettings();
 
 Q_SIGNALS:

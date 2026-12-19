@@ -50,6 +50,8 @@ public:
     void setNameFilter(const QString &nameFilter) override;
     void setFilterMode(KFileItemModelFilter::FilterMode mode) override;
     void setFilterCaseSensitive(bool caseSensitive) override;
+    /// Every column gets the selection mode, new ones included.
+    void setSelectionModeEnabled(bool enabled) override;
     KFileItem rootItem() const override;
 
     int horizontalScrollBarHeight() const override;

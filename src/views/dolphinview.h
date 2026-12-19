@@ -121,7 +121,7 @@ public:
     /**
      * Enables or disables a mode for quick and easy selection of items.
      */
-    void setSelectionModeEnabled(bool enabled);
+    virtual void setSelectionModeEnabled(bool enabled);
     bool selectionMode() const;
 
     /**
@@ -802,6 +802,8 @@ protected:
 
     /** @internal Accessors for subclasses (e.g. DolphinColumnsView). */
     QVBoxLayout *topLayout() const;
+    /** The style of an item view in selection mode, or nullptr when selection mode is off. */
+    QStyle *selectionModeStyle() const;
     KItemListContainer *itemListContainer() const;
     /** Connects the signals of @p controller that every item view of this view forwards. */
     QList<QMetaObject::Connection> connectItemController(KItemListController *controller);
