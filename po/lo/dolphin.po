@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:03+0000\n"
+"POT-Creation-Date: 2026-12-19 01:03+0000\n"
 "PO-Revision-Date: 2025-12-12 17:27+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -1182,7 +1182,7 @@ msgstr ""
 "ເພື່ອຮຽນຮູ້ເພີ່ມເຕີມ ກ່ຽວກັບ terminals ໃຫ້ໃຊ້ຄຸນສົມບັດຊ່ວຍເຫຼືອໃນແອັບພລິເຄຊັນ terminal "
 "ແບບແຍກຕ່າງຫາກ ເຊັ່ນ Konsole.</para>"
 
-#: dolphinmainwindow.cpp:2521 dolphinmainwindow.cpp:3211
+#: dolphinmainwindow.cpp:2521 dolphinmainwindow.cpp:3213
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
@@ -1267,7 +1267,7 @@ msgstr ""
 "ລາຍການໃດກໍໄດ້ເພື່ອເຊື່ອງມັນ. ຄລິກຂວາໃສ່ ພື້ນທີ່ວ່າງໃນແຖບນີ້ ແລະ ເລືອກ <interface>Show Hidden "
 "Places</interface> ເພື່ອສະແດງມັນອີກຄັ້ງ.</para>"
 
-#: dolphinmainwindow.cpp:2611 dolphinmainwindow.cpp:3229
+#: dolphinmainwindow.cpp:2611 dolphinmainwindow.cpp:3231
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
@@ -1453,13 +1453,13 @@ msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "ຍ້າຍມຸມມອງແບ່ງດ້ານຂວາໄປຍັງປ່ອງຢ້ຽມໃຫມ່"
 
-#: dolphinmainwindow.cpp:2971
+#: dolphinmainwindow.cpp:2973
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "ແບ່ງ"
 
-#: dolphinmainwindow.cpp:2972
+#: dolphinmainwindow.cpp:2974
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Split view"
@@ -1467,19 +1467,19 @@ msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "ແບ່ງມຸມມອງ"
 
-#: dolphinmainwindow.cpp:2974
+#: dolphinmainwindow.cpp:2976
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "ແບ່ງມຸມມອງ"
 
-#: dolphinmainwindow.cpp:2976
+#: dolphinmainwindow.cpp:2978
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "ແຍກອອກ"
 
-#: dolphinmainwindow.cpp:3037
+#: dolphinmainwindow.cpp:3039
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1496,7 +1496,7 @@ msgstr ""
 "interface>. ຈາກນັ້ນເນື້ອຫາສ່ວນໃຫຍ່ຂອງມັນ ຈະມີໃຫ້ຜ່ານປຸ່ມ <interface>Menu</interface> ໃນ "
 "<emphasis>Toolbar</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:3044
+#: dolphinmainwindow.cpp:3046
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1517,7 +1517,7 @@ msgstr ""
 "para><para>ຕຳແໜ່ງຂອງແຖບ ແລະ ຮູບແບບຂອງປຸ່ມຍັງສາມາດປ່ຽນແປງໄດ້ໃນເມນູຄລິກຂວາ. ຄລິກຂວາ "
 "ໃສ່ປຸ່ມຖ້າທ່ານຕ້ອງການສະແດງ ຫຼື ເຊື່ອງຂໍ້ຄວາມຂອງມັນ.</para>"
 
-#: dolphinmainwindow.cpp:3056
+#: dolphinmainwindow.cpp:3058
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1543,7 +1543,7 @@ msgstr ""
 "<link url='help:/dolphin/dolphin-view.html'>ຄລິກ ທີ່ນີ້</link> ແທນ. ນີ້ຈະເປີດໜ້າຈາກ "
 "<emphasis>Handbook</emphasis> ທີ່ກວມເອົາພື້ນຖານ.</para>"
 
-#: dolphinmainwindow.cpp:3072
+#: dolphinmainwindow.cpp:3074
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1556,7 +1556,7 @@ msgstr ""
 ">ທີ່ນັ້ນທ່ານສາມາດຕັ້ງຄ່າການປະສົມປຸ່ມເພື່ອກະຕຸ້ນການກະທຳ ເມື່ອພວກມັນຖືກກົດພ້ອມກັນ. "
 "ຄຳສັ່ງທັງໝົດໃນແອັບພລິເຄຊັນນີ້ສາມາດ ຖືກກະຕຸ້ນດ້ວຍວິທີນີ້.</para>"
 
-#: dolphinmainwindow.cpp:3078
+#: dolphinmainwindow.cpp:3080
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1568,7 +1568,7 @@ msgstr ""
 "para><para>ລາຍການທັງໝົດທີ່ທ່ານເຫັນໃນ <interface>Menu</interface> ຍັງສາມາດວາງໄວ້ໃນ "
 "Toolbar ໄດ້.</para>"
 
-#: dolphinmainwindow.cpp:3082
+#: dolphinmainwindow.cpp:3084
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1586,7 +1586,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3102
+#: dolphinmainwindow.cpp:3104
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1602,7 +1602,7 @@ msgstr ""
 "url='https://userbase.kde.org/Dolphin/File_Management'>ຄລິກ ທີ່ນີ້</link>. "
 "ມັນຈະເປີດໜ້າສະເພາະໃນ KDE UserBase Wiki.</para>"
 
-#: dolphinmainwindow.cpp:3107
+#: dolphinmainwindow.cpp:3109
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1623,7 +1623,7 @@ msgstr ""
 "Dolphin/File_Management'>KDE UserBase Wiki</link>.</para><para>ການຊ່ວຍເຫຼືອ "
 "\"ນີ້ແມ່ນຫຍັງ?\" ແມ່ນຫາຍໄປໃນ ປ່ອງຢ້ຽມອື່ນໆສ່ວນໃຫຍ່ ດັ່ງນັ້ນຢ່າຄຸ້ນເຄີຍກັບສິ່ງນີ້ເກີນໄປ.</para>"
 
-#: dolphinmainwindow.cpp:3118
+#: dolphinmainwindow.cpp:3120
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1638,7 +1638,7 @@ msgstr ""
 "ເພື່ອຮຽນຮູ້ວິທີເຮັດໃຫ້ລາຍງານຂໍ້ບົກຜ່ອງຂອງທ່ານ ມີປະສິດທິພາບທີ່ສຸດ <link url='https://community."
 "kde.org/Get_Involved/Bug_Reporting'>ຄລິກທີ່ນີ້</link>.</para>"
 
-#: dolphinmainwindow.cpp:3127
+#: dolphinmainwindow.cpp:3129
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1659,7 +1659,7 @@ msgstr ""
 "ແລະອື່ນໆ.</para><para><emphasis>KDE e.V.</emphasis> ແມ່ນອົງການຈັດຕັ້ງທີ່ບໍ່ຫວັງຜົນກຳໄລ "
 "ທີ່ຢູ່ເບື້ອງຫຼັງຊຸມຊົນ KDE.</para>"
 
-#: dolphinmainwindow.cpp:3140
+#: dolphinmainwindow.cpp:3142
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1670,7 +1670,7 @@ msgstr ""
 "ດ້ວຍສິ່ງນີ້ ທ່ານສາມາດປ່ຽນພາສາທີ່ແອັບພລິເຄຊັນນີ້ໃຊ້.<nl/>ທ່ານສາມາດ "
 "ຕັ້ງພາສາຮອງທີ່ຈະຖືກໃຊ້ຖ້າຂໍ້ຄວາມບໍ່ມີໃນ ພາສາທີ່ທ່ານຕ້ອງການ."
 
-#: dolphinmainwindow.cpp:3145
+#: dolphinmainwindow.cpp:3147
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1679,7 +1679,7 @@ msgid ""
 msgstr ""
 "ນີ້ຈະເປີດປ່ອງຢ້ຽມທີ່ແຈ້ງໃຫ້ທ່ານຮູ້ກ່ຽວກັບເວີຊັນ, ໃບອະນຸຍາດ, ໄລບຣາຣີທີ່ໃຊ້ ແລະ ຜູ້ບຳລຸງຮັກສາແອັບພລິເຄຊັນນີ້."
 
-#: dolphinmainwindow.cpp:3150
+#: dolphinmainwindow.cpp:3152
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1692,19 +1692,19 @@ msgstr ""
 "ແມ່ນຄົນທີ່ຢູ່ເບື້ອງຫຼັງຊອບແວຟຣີນີ້.<nl/>ຖ້າທ່ານມັກໃຊ້ ແອັບພລິເຄຊັນນີ້ແຕ່ບໍ່ຮູ້ກ່ຽວກັບ KDE ຫຼື "
 "ຕ້ອງການເບິ່ງມັງກອນທີ່ໜ້າຮັກ ລອງ ເຂົ້າໄປເບິ່ງ!"
 
-#: dolphinmainwindow.cpp:3205 dolphinmainwindow.cpp:3216
+#: dolphinmainwindow.cpp:3207 dolphinmainwindow.cpp:3218
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "ຍົກເລີກໂຟກັສແຖບ Terminal"
 
-#: dolphinmainwindow.cpp:3223
+#: dolphinmainwindow.cpp:3225
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "ຍົກເລີກໂຟກັສແຖບ Terminal"
 
-#: dolphinmainwindow.cpp:3234
+#: dolphinmainwindow.cpp:3236
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
