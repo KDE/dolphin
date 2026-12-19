@@ -43,6 +43,7 @@
 #include <QApplication>
 #include <QDomDocument>
 #include <QFileSystemWatcher>
+#include <QGraphicsView>
 #include <QKeySequence>
 #include <QPixmap>
 #include <QScopeGuard>
@@ -104,6 +105,7 @@ private Q_SLOTS:
     void testOlderSessionStillRestoresItsUrls();
     void testInlineRename();
     void testInlineRenameAltTab();
+    void testClickAfterReturningFromAnotherWindowEndsRename();
     void testScrollToRenamedItem();
     void testRenameWithoutResortDoesNotScroll();
     void testRenameThatHidesItemDoesNotScroll();
@@ -1839,6 +1841,54 @@ void DolphinMainWindowTest::testInlineRenameAltTab()
 }
 
 // Renaming an item that re-sorts to an off-screen position must scroll it back into view. BUG: 354330
+// A click that brings Dolphin back gives the view the keyboard focus while the window is still
+// inactive, so the name editor gets no second FocusOut. The click must end the edit and select
+// the clicked item. BUG: 530298
+void DolphinMainWindowTest::testClickAfterReturningFromAnotherWindowEndsRename()
+{
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    testDir->createFiles({"file1", "file2"});
+    m_mainWindow->openDirectories({testDir->url()}, false);
+    DolphinView *view = m_mainWindow->activeViewContainer()->view();
+    QSignalSpy viewDirectoryLoadingCompletedSpy(view, &DolphinView::directoryLoadingCompleted);
+
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+    m_mainWindow->windowHandle()->requestActivate();
+    QVERIFY(QTest::qWaitForWindowActive(m_mainWindow.data()));
+
+    QVERIFY(viewDirectoryLoadingCompletedSpy.count() > 0 || viewDirectoryLoadingCompletedSpy.wait());
+    QTRY_COMPARE(view->m_view->m_visibleItems.count(), view->m_model->count());
+
+    view->markUrlsAsSelected({QUrl(testDir->url().toString() + "/file1")});
+    view->updateViewState();
+    view->renameSelectedItems();
+    QVERIFY(view->m_view->m_editingRole);
+
+    QMainWindow otherWindow;
+    otherWindow.show();
+    otherWindow.windowHandle()->requestActivate();
+    QVERIFY(QTest::qWaitForWindowActive(&otherWindow));
+    QVERIFY(view->m_view->m_editingRole);
+
+    view->m_container->setFocus(Qt::MouseFocusReason);
+    m_mainWindow->windowHandle()->requestActivate();
+    QVERIFY(QTest::qWaitForWindowActive(m_mainWindow.data()));
+
+    const int file2Index = view->m_model->index(QUrl(testDir->url().toString() + "/file2"));
+    QVERIFY(file2Index >= 0);
+    auto *graphicsView = qobject_cast<QGraphicsView *>(view->m_container->viewport());
+    QVERIFY(graphicsView);
+    const QPoint file2Pos = graphicsView->mapFromScene(view->m_view->itemRect(file2Index).center());
+    QTest::mouseClick(graphicsView->viewport(), Qt::LeftButton, Qt::NoModifier, file2Pos);
+
+    QVERIFY(!view->m_view->m_editingRole);
+    KItemListSelectionManager *selectionManager = view->m_container->controller()->selectionManager();
+    QCOMPARE(selectionManager->currentItem(), file2Index);
+    QVERIFY(selectionManager->isSelected(file2Index));
+    QVERIFY(QFile::exists(testDir->path() + "/file1"));
+}
+
 void DolphinMainWindowTest::testScrollToRenamedItem()
 {
     // Avoid a modal dialog blocking the test when the rename changes the guessed file type.
