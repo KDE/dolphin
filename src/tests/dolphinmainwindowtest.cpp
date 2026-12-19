@@ -79,6 +79,7 @@ private Q_SLOTS:
     void testHandleUrlOpensAFolderInTheView();
     void testNewFileMenuEnabled_data();
     void testNewFileMenuEnabled();
+    void testNewFileMenuEnabledAfterTheTrashInColumns();
     void testCreateDirectoryFocus_data();
     void testCreateDirectoryFocus();
     void testCreateSubdirectory();
@@ -593,6 +594,47 @@ void DolphinMainWindowTest::testNewFileMenuEnabled()
 
     QFETCH(bool, expectedEnabled);
     QTRY_COMPARE(newFileMenu->isEnabled(), expectedEnabled);
+}
+
+/**
+ * "Create New" is enabled again in a writable folder after the Trash, when both show in the
+ * columns view.
+ */
+void DolphinMainWindowTest::testNewFileMenuEnabledAfterTheTrashInColumns()
+{
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    const QUrl trashUrl = QUrl::fromUserInput(QStringLiteral("trash:/"));
+    // The folder takes the global view mode, which the later tests open their folders in.
+    const DolphinView::Mode folderMode = ViewProperties(testDir->url()).viewMode();
+    const DolphinView::Mode trashMode = ViewProperties(trashUrl).viewMode();
+    const auto restoreViewModes = qScopeGuard([&]() {
+        for (const auto &[url, mode] : {std::pair{testDir->url(), folderMode}, std::pair{trashUrl, trashMode}}) {
+            ViewProperties props(url);
+            props.setViewMode(mode);
+            props.save();
+        }
+    });
+
+    m_mainWindow->openDirectories({testDir->url()}, false);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+    DolphinViewContainer *container = m_mainWindow->activeViewContainer();
+    container->setViewMode(DolphinView::ColumnsView);
+    auto newFileMenu = m_mainWindow->findChild<DolphinNewFileMenu *>("new_menu");
+    QVERIFY(newFileMenu);
+    QTRY_VERIFY(newFileMenu->isEnabled());
+
+    m_mainWindow->changeUrl(trashUrl);
+    QTRY_COMPARE(container->url(), trashUrl);
+    container->setViewMode(DolphinView::ColumnsView);
+    QTRY_VERIFY(!newFileMenu->isEnabled());
+    const DolphinView *columnsView = container->view();
+
+    m_mainWindow->changeUrl(testDir->url());
+    QTRY_COMPARE(container->url(), testDir->url());
+    // The same view shows both folders, as with a folder set to the columns view.
+    QCOMPARE(container->view(), columnsView);
+    QTRY_VERIFY(newFileMenu->isEnabled());
 }
 
 bool DolphinMainWindowTest::createDirectory(QAction *action, const QString &name)
