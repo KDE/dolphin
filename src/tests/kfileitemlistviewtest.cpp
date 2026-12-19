@@ -6,6 +6,9 @@
 
 #include "kitemviews/kfileitemlistview.h"
 #include "kitemviews/kfileitemmodel.h"
+#include "kitemviews/kitemlistcontainer.h"
+#include "kitemviews/kitemlistcontroller.h"
+#include "kitemviews/kitemlistgroupheader.h"
 #include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
 #include "testenvironment.h"
@@ -32,6 +35,7 @@ private Q_SLOTS:
     void init();
     void cleanup();
     void testGroupedItemChanges();
+    void testEmptiedFolderShowsNoGroupHeader();
     void testInstantAnimationDuration();
 
 private:
@@ -113,6 +117,38 @@ void KFileItemListViewTest::testGroupedItemChanges()
     m_model->m_dirLister->updateDirectory(m_testDir->url());
     QVERIFY(itemsRemovedSpy.wait());
     QCOMPARE(m_model->count(), 2);
+}
+
+void KFileItemListViewTest::testEmptiedFolderShowsNoGroupHeader()
+{
+    auto *model = new KFileItemModel();
+    model->m_dirLister->setAutoUpdate(false);
+    model->setGroupedSorting(true);
+    auto *view = new KFileItemListView();
+    std::unique_ptr<KItemListContainer> container(new KItemListContainer(new KItemListController(model, view)));
+    container->resize(500, 500);
+    container->show();
+    QVERIFY(QTest::qWaitForWindowExposed(container.get()));
+
+    const auto visibleGroupHeaderCount = [view]() {
+        const QList<QGraphicsItem *> children = view->childItems();
+        return std::count_if(children.cbegin(), children.cend(), [](QGraphicsItem *item) {
+            return item->isVisible() && dynamic_cast<KItemListGroupHeader *>(item);
+        });
+    };
+
+    QSignalSpy itemsInsertedSpy(model, &KFileItemModel::itemsInserted);
+    QSignalSpy itemsRemovedSpy(model, &KFileItemModel::itemsRemoved);
+    m_testDir->createFiles({"a", "b", "c"});
+    model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QTRY_COMPARE(visibleGroupHeaderCount(), 3);
+
+    m_testDir->removeFiles({"a", "b", "c"});
+    model->m_dirLister->updateDirectory(m_testDir->url());
+    QVERIFY(itemsRemovedSpy.wait());
+    QCOMPARE(model->count(), 0);
+    QTRY_COMPARE(visibleGroupHeaderCount(), 0);
 }
 
 namespace
