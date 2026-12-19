@@ -315,7 +315,7 @@ ViewProperties::ViewProperties(const QUrl &url)
     GeneralSettings *settings = GeneralSettings::self();
     const bool useGlobalViewProps = settings->globalViewProps() || url.isEmpty();
 
-    if (url.isLocalFile() && url.toLocalFile() == QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)) {
+    if (!useGlobalViewProps && url.isLocalFile() && url.toLocalFile() == QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)) {
         m_ownDefaultStyle = OwnDefaultStyle::Downloads;
     }
 
@@ -416,7 +416,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         // use default values instead.
         (propsOpt && m_hasStoredProperties && (!useGlobalViewProps || m_hasOwnDefaultStyle) && propsOpt->timestamp() < settings->viewPropsTimestamp())
         // When global view props is on and this is a special folder (search, trash,
-        // recents/timeline, downloads), only apply defaults on the first visit.
+        // recents/timeline), only apply defaults on the first visit.
         // On subsequent visits the user's saved properties should be preserved.
         || (useGlobalViewProps && !m_hasOwnDefaultStyle);
 
