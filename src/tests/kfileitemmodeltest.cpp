@@ -161,6 +161,7 @@ private Q_SLOTS:
     void testIndexForKeyboardSearch();
     void testNameFilter();
     void testEmptyPath();
+    void testPathOfANameWithASlash();
     void testRefreshExpandedItem();
     void testAddItemToFilteredExpandedFolder();
     void testDeleteItemsWithExpandedFolderWithFilter();
@@ -1822,6 +1823,23 @@ void KFileItemModelTest::testEmptyPath()
     items << KFileItem(emptyUrl, QString(), KFileItem::Unknown) << KFileItem(url, QString(), KFileItem::Unknown);
     m_model->slotItemsAdded(emptyUrl, items);
     m_model->slotCompleted();
+}
+
+void KFileItemModelTest::testPathOfANameWithASlash()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+    m_model->setRoles({"text", "path"});
+    // A slash typed in a name is stored as a fraction slash.
+    m_testDir->createFile(QStringLiteral("a") + QChar(0x2044) + QStringLiteral("b"));
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QCOMPARE(m_model->count(), 1);
+
+    QString expectedPath = m_testDir->url().toLocalFile();
+    if (expectedPath.startsWith(QDir::homePath())) {
+        expectedPath.replace(0, QDir::homePath().length(), QLatin1Char('~'));
+    }
+    QCOMPARE(m_model->data(0).value("path").toString(), expectedPath);
 }
 
 /**

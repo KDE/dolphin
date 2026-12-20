@@ -2435,7 +2435,7 @@ void DolphinView::slotRoleEditingFinished(int index, const QByteArray &role, con
         const KFileItem &oldItem = items.first();
         const EditResult retVal = value.value<EditResult>();
         const QString newName = retVal.newName;
-        if (!newName.isEmpty() && newName != oldItem.text() && newName != QLatin1Char('.') && newName != QLatin1String("..")) {
+        if (!newName.isEmpty() && newName != KIO::encodeFileName(oldItem.text()) && newName != QLatin1Char('.') && newName != QLatin1String("..")) {
             const QUrl oldUrl = oldItem.url();
 
             QUrl newUrl = oldUrl.adjusted(QUrl::RemoveFilename);

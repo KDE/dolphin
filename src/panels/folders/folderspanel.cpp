@@ -271,7 +271,7 @@ void FoldersPanel::slotRoleEditingFinished(int index, const QByteArray &role, co
         const KFileItem item = m_model->fileItem(index);
         const EditResult retVal = value.value<EditResult>();
         const QString newName = retVal.newName;
-        if (!newName.isEmpty() && newName != item.text() && newName != QLatin1Char('.') && newName != QLatin1String("..")) {
+        if (!newName.isEmpty() && newName != KIO::encodeFileName(item.text()) && newName != QLatin1Char('.') && newName != QLatin1String("..")) {
             const QUrl oldUrl = item.url();
             QUrl newUrl = oldUrl.adjusted(QUrl::RemoveFilename);
             newUrl.setPath(newUrl.path() + KIO::encodeFileName(newName));

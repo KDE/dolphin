@@ -2431,7 +2431,8 @@ SmallHash KFileItemModel::retrieveData(const KFileItem &item, const ItemData *pa
             }
         }
 
-        const int index = path.lastIndexOf(item.text());
+        // The path holds the name as stored, which text() can show differently.
+        const int index = path.lastIndexOf(item.name());
         path = path.mid(0, index - 1);
         data.insert(sharedValue("path"), path);
     }
