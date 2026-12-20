@@ -64,3 +64,5 @@ void DateSelector::updateState(const std::shared_ptr<const DolphinQuery> &dolphi
     KFormat formatter(local);
     setText(formatter.formatRelativeDate(dolphinQuery->modifiedSinceDate(), QLocale::ShortFormat));
 }
+
+#include "moc_dateselector.cpp"

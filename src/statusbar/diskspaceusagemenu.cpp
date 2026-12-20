@@ -187,3 +187,5 @@ void DiskSpaceUsageMenu::initialiseInstallFilelightWidgetAction()
     m_installFilelightWidgetAction = new QWidgetAction{this};
     m_installFilelightWidgetAction->setDefaultWidget(containerWidget); // transfers ownership of containerWidget
 }
+
+#include "moc_diskspaceusagemenu.cpp"

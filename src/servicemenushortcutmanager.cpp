@@ -108,3 +108,4 @@ void ServiceMenuShortcutManager::cleanupStaleShortcuts(KXMLGUIClient *client)
         KXMLGUIFactory::saveConfigFile(doc, file, client->componentName());
     }
 }
+#include "moc_servicemenushortcutmanager.cpp"

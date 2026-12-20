@@ -201,3 +201,5 @@ void TagsSelector::updateState(const std::shared_ptr<const DolphinQuery> &dolphi
         updateMenu(dolphinQuery);
     }
 }
+
+#include "moc_tagsselector.cpp"

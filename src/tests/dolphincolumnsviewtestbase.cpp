@@ -188,3 +188,5 @@ void DolphinColumnsViewTestBase::sendKeyToActivePane(Qt::Key key, Qt::KeyboardMo
     QCoreApplication::sendEvent(pane->container()->viewport(), &press);
     QCoreApplication::processEvents();
 }
+
+#include "moc_dolphincolumnsviewtestbase.cpp"

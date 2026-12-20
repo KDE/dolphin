@@ -446,3 +446,5 @@ void DolphinColumnPane::reloadSettings()
     view->setHighlightEntireRow(true);
     m_controller->setAutoActivationEnabled(GeneralSettings::autoExpandFolders());
 }
+
+#include "moc_dolphincolumnpane.cpp"

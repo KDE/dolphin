@@ -147,3 +147,5 @@ QLayoutItem *BarSecondRowFlowLayout::takeAt(int index)
         return itemList.takeAt(index);
     return nullptr;
 }
+
+#include "moc_barsecondrowflowlayout.cpp"

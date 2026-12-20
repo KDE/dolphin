@@ -52,3 +52,5 @@ void MinimumRatingSelector::updateState(const std::shared_ptr<const DolphinQuery
 {
     setCurrentIndex(findData(dolphinQuery->minimumRating()));
 }
+
+#include "moc_minimumratingselector.cpp"

@@ -82,3 +82,5 @@ void FileTypeSelector::updateState(const std::shared_ptr<const DolphinQuery> &do
 {
     setCurrentIndex(findData(dolphinQuery->fileType()));
 }
+
+#include "moc_filetypeselector.cpp"

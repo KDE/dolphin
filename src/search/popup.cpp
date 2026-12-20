@@ -379,3 +379,5 @@ void Popup::slotKFindButtonClicked()
     packageInstaller->start();
 #endif
 }
+
+#include "moc_popup.cpp"
