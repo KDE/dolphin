@@ -379,6 +379,8 @@ void DolphinMainWindow::changeUrl(const QUrl &url)
     }
 
     m_activeViewContainer->setUrl(url);
+    // The menu depends on the URL too, and a view that keeps its writable state emits no change.
+    slotWriteStateChanged(m_activeViewContainer->view()->isFolderWritable());
     updateFileAndEditActions();
     updatePasteAction();
     updateViewActions();
