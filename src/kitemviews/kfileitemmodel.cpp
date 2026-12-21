@@ -514,13 +514,7 @@ bool KFileItemModel::setData(int index, const SmallHash &values)
 
     // Determine which roles have been changed
     QSet<QByteArray> changedRoles;
-    for (const auto &[key, value] : values) {
-        const QByteArray role = sharedValue(key);
-        if (currentValues[role] != value) {
-            currentValues[role] = value;
-            changedRoles.insert(role);
-        }
-    }
+    mergeRoleValues(currentValues, values, changedRoles);
 
     if (changedRoles.isEmpty()) {
         return false;
@@ -533,6 +527,12 @@ bool KFileItemModel::setData(int index, const SmallHash &values)
         url.setPath(url.path() + currentValues["text"].toString());
         m_itemData[index]->item.setUrl(url);
         m_items.insert(url, index);
+
+        ItemData *const itemData = m_itemData.at(index);
+        if (itemData->item.isLocalFile() || itemData->item.localPath().isEmpty()) {
+            itemData->item.refreshMimeType();
+            mergeRoleValues(currentValues, retrieveData(itemData->item, itemData->parent), changedRoles);
+        }
 
         if (!changedRoles.contains("url")) {
             changedRoles.insert("url");
@@ -1772,13 +1772,7 @@ void KFileItemModel::slotRefreshItems(const QList<std::pair<KFileItem, KFileItem
 
             // Keep old values as long as possible if they could not retrieved synchronously yet.
             // The update of the values will be done asynchronously by KFileItemModelRolesUpdater.
-            const SmallHash newData = retrieveData(newItem, itemData->parent);
-            for (const auto &[role, value] : newData) {
-                if (itemData->values.value(role) != value) {
-                    itemData->values.insert(role, value);
-                    changedRoles.insert(role);
-                }
-            }
+            mergeRoleValues(itemData->values, retrieveData(newItem, itemData->parent), changedRoles);
 
             m_items.remove(oldItem.url());
             // We must maintain m_items consistent with m_itemData for now, this very loop is using it.
@@ -2342,6 +2336,18 @@ QByteArray KFileItemModel::roleForType(RoleType roleType) const
     };
 
     return roles.value(roleType);
+}
+
+void KFileItemModel::mergeRoleValues(SmallHash &currentValues, const SmallHash &newValues, QSet<QByteArray> &changedRoles)
+{
+    for (const auto &[key, value] : newValues) {
+        if (currentValues.value(key) == value) {
+            continue;
+        }
+        const QByteArray role = sharedValue(key);
+        currentValues.insert(role, value);
+        changedRoles.insert(role);
+    }
 }
 
 SmallHash KFileItemModel::retrieveData(const KFileItem &item, const ItemData *parent) const

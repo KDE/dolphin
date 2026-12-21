@@ -145,6 +145,10 @@ private Q_SLOTS:
     void testChangeSortRole();
     void testResortAfterChangingName();
     void testRefreshAfterSetDataRename();
+    void testDerivedRolesAfterRename_data();
+    void testDerivedRolesAfterRename();
+    void testRenameWithLocalPath();
+    void testResortAfterChangingExtension();
     void testModelConsistencyWhenInsertingItems();
     void testItemRangeConsistencyWhenInsertingItems();
     void testExpandItems();
@@ -672,16 +676,138 @@ void KFileItemModelTest::testRefreshAfterSetDataRename()
     data.insert("text", "test.py");
     m_model->setData(0, data);
     QCOMPARE(itemsInModel(), QStringList() << "test.py");
-    QCOMPARE(m_model->fileItem(0).mimetype(), QStringLiteral("text/plain"));
+    QVERIFY(!m_model->fileItem(0).isMimeTypeKnown());
+    QCOMPARE(m_model->fileItem(0).mimetype(), KFileItem(QUrl::fromLocalFile(newPath)).mimetype());
 
     itemsChangedSpy.clear();
-    const KFileItem newItem(QUrl::fromLocalFile(newPath));
+    // Use a MIME type that the model could not determine from the renamed file itself.
+    const KFileItem newItem(QUrl::fromLocalFile(newPath), QStringLiteral("image/png"));
     m_model->slotRefreshItems({std::make_pair(oldItem, newItem)});
 
     QCOMPARE(itemsInModel(), QStringList() << "test.py");
-    QVERIFY(newItem.mimetype() != QLatin1String("text/plain"));
-    QCOMPARE(m_model->fileItem(0).mimetype(), newItem.mimetype());
+    QCOMPARE(m_model->fileItem(0).mimetype(), QStringLiteral("image/png"));
     QVERIFY(!itemsChangedSpy.isEmpty());
+}
+
+void KFileItemModelTest::testDerivedRolesAfterRename_data()
+{
+    QTest::addColumn<QString>("oldName");
+    QTest::addColumn<QString>("newName");
+    QTest::addColumn<QString>("mimeType");
+    QTest::addColumn<bool>("expectedHidden");
+
+    QTest::newRow("hide") << "a" << ".a" << QString() << true;
+    QTest::newRow("unhide") << ".a" << "a" << QString() << false;
+    QTest::newRow("backup-name-without-known-mime-type") << "a" << "a~" << QString() << true;
+    QTest::newRow("remove-backup-name-without-known-mime-type") << "a~" << "a" << QString() << false;
+    QTest::newRow("backup-name-with-known-mime-type") << "a.txt" << "a~" << "text/plain" << true;
+    QTest::newRow("remove-backup-name-with-known-mime-type") << "foo~" << "foo" << "application/x-trash" << false;
+    QTest::newRow("hide-folder") << "folder" << ".folder" << "inode/directory" << true;
+    QTest::newRow("folder-with-backup-name") << "folder" << "folder~" << "inode/directory" << false;
+}
+
+void KFileItemModelTest::testDerivedRolesAfterRename()
+{
+    QFETCH(QString, oldName);
+    QFETCH(QString, newName);
+    QFETCH(QString, mimeType);
+    QFETCH(bool, expectedHidden);
+
+    const QUrl parentUrl(QStringLiteral("sftp://example.invalid/items/"));
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, oldName);
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, mimeType == QLatin1String("inode/directory") ? S_IFDIR : S_IFREG);
+    if (!mimeType.isEmpty()) {
+        entry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, mimeType);
+    }
+    m_model->setShowHiddenFiles(true);
+    m_model->setRoles({"text", "isHidden"});
+    m_model->slotItemsAdded(parentUrl, {KFileItem(entry, parentUrl, true, true)});
+    m_model->slotCompleted();
+    QCOMPARE(m_model->count(), 1);
+    QCOMPARE(m_model->fileItem(0).isMimeTypeKnown(), !mimeType.isEmpty());
+    const bool wasHidden = m_model->data(0).value("isHidden").toBool();
+
+    // Roles not provided by retrieveData() must be kept.
+    const QStringList overlays{QStringLiteral("emblem-favorite")};
+    SmallHash cachedData;
+    cachedData.insert("iconOverlays", overlays);
+    QVERIFY(m_model->setData(0, cachedData));
+
+    SmallHash renamedData;
+    renamedData.insert("text", newName);
+    QSignalSpy itemsChangedSpy(m_model, &KFileItemModel::itemsChanged);
+    QVERIFY(m_model->setData(0, renamedData));
+    QCOMPARE(m_model->data(0).value("isHidden").toBool(), expectedHidden);
+    QVERIFY(!m_model->fileItem(0).isMimeTypeKnown());
+    QCOMPARE(m_model->data(0).value("text").toString(), newName);
+    QCOMPARE(m_model->data(0).value("iconOverlays").toStringList(), overlays);
+    QVERIFY(!itemsChangedSpy.isEmpty());
+    const auto changedRoles = itemsChangedSpy.first().at(1).value<QSet<QByteArray>>();
+    QCOMPARE(changedRoles.contains("isHidden"), wasHidden != expectedHidden);
+}
+
+void KFileItemModelTest::testRenameWithLocalPath()
+{
+    const QString oldName = QStringLiteral("report.txt");
+    const QString newName = QStringLiteral("renamed.md");
+    m_testDir->createFile(oldName);
+    const QString oldPath = m_testDir->filePath(oldName);
+    const QString newPath = m_testDir->filePath(newName);
+    const QUrl parentUrl(QStringLiteral("recentlyused:/files/"));
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, oldName);
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
+    entry.fastInsert(KIO::UDSEntry::UDS_LOCAL_PATH, oldPath);
+    entry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QStringLiteral("text/plain"));
+    const KFileItem oldItem(entry, parentUrl, true, true);
+    QVERIFY(!oldItem.isLocalFile());
+    QCOMPARE(oldItem.localPath(), oldPath);
+
+    m_model->setRoles({"text", "extension", "path", "type"});
+    m_model->slotItemsAdded(parentUrl, {oldItem});
+    m_model->slotCompleted();
+    QCOMPARE(m_model->count(), 1);
+    // The home folder is shown as "~".
+    const QString path = m_model->data(0).value("path").toString();
+    QVERIFY(path.endsWith(QFileInfo(m_testDir->path()).fileName()));
+
+    // The new local path is unknown until the dir lister refreshes the item.
+    QVERIFY(QFile::rename(oldPath, newPath));
+    SmallHash renamedData;
+    renamedData.insert("text", newName);
+    QVERIFY(m_model->setData(0, renamedData));
+    QCOMPARE(m_model->data(0).value("text").toString(), newName);
+    QCOMPARE(m_model->data(0).value("path").toString(), path);
+
+    entry.replace(KIO::UDSEntry::UDS_NAME, newName);
+    entry.replace(KIO::UDSEntry::UDS_LOCAL_PATH, newPath);
+    entry.replace(KIO::UDSEntry::UDS_MIME_TYPE, QStringLiteral("text/markdown"));
+    const KFileItem newItem(entry, parentUrl, true, true);
+    m_model->slotRefreshItems({std::make_pair(oldItem, newItem)});
+    QCOMPARE(m_model->fileItem(0).localPath(), newPath);
+    QCOMPARE(m_model->data(0).value("path").toString(), path);
+    QCOMPARE(m_model->data(0).value("extension").toString(), QStringLiteral("md"));
+    QCOMPARE(m_model->data(0).value("type").toString(), newItem.mimeComment());
+}
+
+void KFileItemModelTest::testResortAfterChangingExtension()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+    QSignalSpy itemsMovedSpy(m_model, &KFileItemModel::itemsMoved);
+
+    m_model->setSortRole("extension");
+    m_testDir->createFiles({"a.md", "b.pdf", "c.txt"});
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QCOMPARE(itemsInModel(), QStringList({"a.md", "b.pdf", "c.txt"}));
+
+    SmallHash data;
+    data.insert("text", "a.zip");
+    QVERIFY(m_model->setData(0, data));
+
+    QVERIFY(itemsMovedSpy.wait());
+    QCOMPARE(itemsInModel(), QStringList({"b.pdf", "c.txt", "a.zip"}));
 }
 
 void KFileItemModelTest::testModelConsistencyWhenInsertingItems()

@@ -453,6 +453,11 @@ private:
     SmallHash retrieveData(const KFileItem &item, const ItemData *parent) const;
 
     /**
+     * Copies \a newValues into \a currentValues and adds the roles that changed to \a changedRoles.
+     */
+    static void mergeRoleValues(SmallHash &currentValues, const SmallHash &newValues, QSet<QByteArray> &changedRoles);
+
+    /**
      * @return True if role values benefit from natural or case insensitive sorting.
      */
     static bool isRoleValueNatural(const RoleType roleType);
