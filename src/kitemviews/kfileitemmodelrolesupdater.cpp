@@ -34,7 +34,6 @@
 
 #include <QApplication>
 #include <QElapsedTimer>
-#include <QFileInfo>
 #include <QImage>
 #include <QPainter>
 #include <QPluginLoader>
@@ -1426,11 +1425,6 @@ SmallHash KFileItemModelRolesUpdater::rolesData(const KFileItem &item, int index
 
     if ((getSizeRole || getIsExpandableRole) && item.isDir()) {
         startDirectorySizeCounting(item, index);
-    }
-
-    if (m_roles.contains("extension")) {
-        // TODO KF6 use KFileItem::suffix 464722
-        data.insert("extension", QFileInfo(item.name()).suffix());
     }
 
     if (m_roles.contains("type")) {

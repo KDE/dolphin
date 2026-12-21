@@ -33,9 +33,12 @@
 
 #include <KFileMetaData/UserMetaData>
 
+#include <memory>
+
 #include "config-dolphin.h"
 #include "dolphinconfigsync.h"
 #include "kitemviews/kfileitemmodel.h"
+#include "kitemviews/kfileitemmodelrolesupdater.h"
 #include "testdir.h"
 #include "testenvironment.h"
 
@@ -158,6 +161,11 @@ private Q_SLOTS:
     void testRemoveFilteredExpandedItems();
     void testSorting();
     void testNaturalSorting();
+    void testExtensionUsesKio_data();
+    void testExtensionUsesKio();
+    void testExtensionAfterRename_data();
+    void testExtensionAfterRename();
+    void testExtensionAfterFileBecomesFolder();
     void testNaturalSortingOfNamesWithDots_data();
     void testNaturalSortingOfNamesWithDots();
     void testStringCompare_data();
@@ -1708,18 +1716,20 @@ void KFileItemModelTest::testNaturalSorting()
     // Sort by Extension
     m_model->setSortRole("extension");
     QCOMPARE(m_model->sortRole(), QByteArray("extension"));
+    // ".a" has no extension and is sorted last.
+    QCOMPARE(m_model->data(m_model->index(QUrl::fromLocalFile(m_testDir->filePath(QStringLiteral(".a"))))).value("extension").toString(), QString());
     QCOMPARE(itemsInModel(),
-             QStringList() << ".a"
-                           << "a.tar"
+             QStringList() << "a.tar"
                            << "b.tar"
                            << "a.txt"
                            << "a 1.txt"
                            << "a 2.txt"
                            << "a 10.txt"
-                           << "b.txt");
+                           << "b.txt"
+                           << ".a");
     QCOMPARE(itemsMovedSpy.count(), 1);
-    QCOMPARE(itemsMovedSpy.first().at(0).value<KItemRange>(), KItemRange(2, 5));
-    QCOMPARE(itemsMovedSpy.takeFirst().at(1).value<QList<int>>(), QList<int>() << 3 << 4 << 5 << 6 << 2);
+    QCOMPARE(itemsMovedSpy.first().at(0).value<KItemRange>(), KItemRange(0, 8));
+    QCOMPARE(itemsMovedSpy.takeFirst().at(1).value<QList<int>>(), QList<int>() << 7 << 0 << 2 << 3 << 4 << 5 << 1 << 6);
 
     // Disable natural sorting, refresh directory for the change to take effect
     m_model->m_naturalSorting = false;
@@ -1729,14 +1739,14 @@ void KFileItemModelTest::testNaturalSorting()
     // Sort by Extension, ascending, natural sorting disabled
     QCOMPARE(m_model->sortRole(), QByteArray("extension"));
     QCOMPARE(itemsInModel(),
-             QStringList() << ".a"
-                           << "a.tar"
+             QStringList() << "a.tar"
                            << "b.tar"
                            << "a 1.txt"
                            << "a 10.txt"
                            << "a 2.txt"
                            << "a.txt"
-                           << "b.txt");
+                           << "b.txt"
+                           << ".a");
 
     // Sort by Name
     m_model->setSortRole("text");
@@ -1751,8 +1761,127 @@ void KFileItemModelTest::testNaturalSorting()
                            << "b.tar"
                            << "b.txt");
     QCOMPARE(itemsMovedSpy.count(), 1);
-    QCOMPARE(itemsMovedSpy.first().at(0).value<KItemRange>(), KItemRange(1, 6));
-    QCOMPARE(itemsMovedSpy.takeFirst().at(1).value<QList<int>>(), QList<int>() << 4 << 6 << 1 << 2 << 3 << 5);
+    QCOMPARE(itemsMovedSpy.first().at(0).value<KItemRange>(), KItemRange(0, 8));
+    QCOMPARE(itemsMovedSpy.takeFirst().at(1).value<QList<int>>(), QList<int>() << 4 << 6 << 1 << 2 << 3 << 5 << 7 << 0);
+}
+
+void KFileItemModelTest::testExtensionUsesKio_data()
+{
+    QTest::addColumn<bool>("resolveWithUpdater");
+    QTest::newRow("model") << false;
+    QTest::newRow("roles-updater") << true;
+}
+
+void KFileItemModelTest::testExtensionUsesKio()
+{
+    QFETCH(bool, resolveWithUpdater);
+
+    const QUrl parentUrl(QStringLiteral("sftp://example.invalid/items/"));
+    KIO::UDSEntry fileEntry;
+    fileEntry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("internal.bin"));
+    fileEntry.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, QStringLiteral("Report.pdf"));
+    fileEntry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
+    fileEntry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QStringLiteral("application/pdf"));
+    const KFileItem file(fileEntry, parentUrl, true, true);
+
+    KIO::UDSEntry directoryEntry;
+    directoryEntry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("folder.ext"));
+    directoryEntry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
+    directoryEntry.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, QStringLiteral("inode/directory"));
+    const KFileItem directory(directoryEntry, parentUrl, true, true);
+
+    m_model->setRoles({"text", "extension"});
+    m_model->slotItemsAdded(parentUrl, {file, directory});
+    m_model->slotCompleted();
+    QCOMPARE(m_model->count(), 2);
+
+    const int fileIndex = m_model->index(file);
+    const int directoryIndex = m_model->index(directory);
+    QVERIFY(fileIndex >= 0);
+    QVERIFY(directoryIndex >= 0);
+
+    std::unique_ptr<KFileItemModelRolesUpdater> updater;
+    if (resolveWithUpdater) {
+        updater = std::make_unique<KFileItemModelRolesUpdater>(m_model);
+        updater->setRoles({"text", "extension", "type"});
+        updater->setVisibleIndexRange(0, m_model->count());
+        // "type" is only set once the updater has run.
+        QTRY_VERIFY(m_model->data(fileIndex).contains("type"));
+        QTRY_VERIFY(m_model->data(directoryIndex).contains("type"));
+    }
+
+    QCOMPARE(m_model->data(fileIndex).value("extension").toString(), QStringLiteral("pdf"));
+    // Bug 464722: folders have no extension.
+    QCOMPARE(m_model->data(directoryIndex).value("extension").toString(), QString());
+}
+
+void KFileItemModelTest::testExtensionAfterRename_data()
+{
+    QTest::addColumn<QString>("oldName");
+    QTest::addColumn<QString>("oldDisplayName");
+    QTest::addColumn<bool>("isDir");
+    QTest::addColumn<QString>("newName");
+    QTest::addColumn<QString>("oldExtension");
+    QTest::addColumn<QString>("newExtension");
+
+    QTest::newRow("change") << "a.txt" << QString() << false << "a.md" << "txt" << "md";
+    QTest::newRow("remove") << "a.txt" << QString() << false << "a" << "txt" << "";
+    QTest::newRow("keep") << "a.txt" << QString() << false << "b.txt" << "txt" << "txt";
+    QTest::newRow("dotfile") << "a.txt" << QString() << false << ".txt" << "txt" << "";
+    QTest::newRow("display-name") << "internal.bin" << "Report.pdf" << false << "Renamed.md" << "pdf" << "md";
+    QTest::newRow("folder") << "folder" << QString() << true << "folder.ext" << "" << "";
+}
+
+void KFileItemModelTest::testExtensionAfterRename()
+{
+    QFETCH(QString, oldName);
+    QFETCH(QString, oldDisplayName);
+    QFETCH(bool, isDir);
+    QFETCH(QString, newName);
+    QFETCH(QString, oldExtension);
+    QFETCH(QString, newExtension);
+
+    const QUrl parentUrl(QStringLiteral("sftp://example.invalid/items/"));
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, oldName);
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, isDir ? S_IFDIR : S_IFREG);
+    if (!oldDisplayName.isEmpty()) {
+        entry.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, oldDisplayName);
+    }
+
+    m_model->setRoles({"text", "extension"});
+    m_model->slotItemsAdded(parentUrl, {KFileItem(entry, parentUrl, true, true)});
+    m_model->slotCompleted();
+    QCOMPARE(m_model->count(), 1);
+    QCOMPARE(m_model->data(0).value("extension").toString(), oldExtension);
+
+    SmallHash data;
+    data.insert("text", newName);
+    QSignalSpy itemsChangedSpy(m_model, &KFileItemModel::itemsChanged);
+    QVERIFY(m_model->setData(0, data));
+
+    QCOMPARE(m_model->data(0).value("extension").toString(), newExtension);
+    QCOMPARE(itemsChangedSpy.count(), 1);
+    QCOMPARE(itemsChangedSpy.first().at(1).value<QSet<QByteArray>>().contains("extension"), oldExtension != newExtension);
+}
+
+void KFileItemModelTest::testExtensionAfterFileBecomesFolder()
+{
+    const QUrl parentUrl(QStringLiteral("sftp://example.invalid/items/"));
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("item.ext"));
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
+    const KFileItem file(entry, parentUrl, true, true);
+    entry.replace(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
+    const KFileItem folder(entry, parentUrl, true, true);
+
+    m_model->setRoles({"text", "extension"});
+    m_model->slotItemsAdded(parentUrl, {file});
+    m_model->slotCompleted();
+    QCOMPARE(m_model->data(0).value("extension").toString(), QStringLiteral("ext"));
+
+    m_model->slotRefreshItems({std::make_pair(file, folder)});
+    QCOMPARE(m_model->data(0).value("extension").toString(), QString());
 }
 
 void KFileItemModelTest::testNaturalSortingOfNamesWithDots_data()

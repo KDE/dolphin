@@ -2377,9 +2377,8 @@ SmallHash KFileItemModel::retrieveData(const KFileItem &item, const ItemData *pa
         data.insert(sharedValue("text"), item.text());
     }
 
-    if (m_requestRole[ExtensionRole] && !isDir) {
-        // TODO KF6 use KFileItem::suffix 464722
-        data.insert(sharedValue("extension"), QFileInfo(item.name()).suffix());
+    if (m_requestRole[ExtensionRole]) {
+        data.insert(sharedValue("extension"), item.suffix());
     }
 
     if (m_requestRole[SizeRole] && !isDir) {
