@@ -99,6 +99,7 @@ KFileItemModelRolesUpdater::KFileItemModelRolesUpdater(KFileItemModel *model, QO
     , m_hoverSequenceNumSuccessiveFailures(0)
     , m_recentlyChangedItemsTimer(nullptr)
     , m_recentlyChangedItems()
+    , m_changedItemQuietTime(ChangedItemQuietTime)
     , m_changedItems()
     , m_directoryContentsCounter(nullptr)
 #if HAVE_BALOO
@@ -528,7 +529,7 @@ void KFileItemModelRolesUpdater::slotItemsChanged(const KItemRangeList &itemRang
     }
 
     const qint64 now = m_changeClock.elapsed();
-    const qint64 quietTime = std::chrono::milliseconds(ChangedItemQuietTime).count();
+    const qint64 quietTime = m_changedItemQuietTime.count();
     bool resolveNow = false;
     for (const KItemRange &itemRange : itemRanges) {
         int index = itemRange.index;
@@ -548,7 +549,7 @@ void KFileItemModelRolesUpdater::slotItemsChanged(const KItemRangeList &itemRang
     }
 
     if (!m_recentlyChangedItems.isEmpty() && !m_recentlyChangedItemsTimer->isActive()) {
-        m_recentlyChangedItemsTimer->start(ChangedItemQuietTime);
+        m_recentlyChangedItemsTimer->start(m_changedItemQuietTime);
     }
     if (resolveNow) {
         updateChangedItems();
@@ -844,7 +845,7 @@ void KFileItemModelRolesUpdater::resolveNextPendingRoles()
 void KFileItemModelRolesUpdater::resolveRecentlyChangedItems()
 {
     const qint64 now = m_changeClock.elapsed();
-    const qint64 quietTime = std::chrono::milliseconds(ChangedItemQuietTime).count();
+    const qint64 quietTime = m_changedItemQuietTime.count();
     qint64 nextCheck = quietTime;
     for (auto it = m_recentlyChangedItems.begin(); it != m_recentlyChangedItems.end();) {
         const qint64 quietFor = now - m_lastChangeTimes.value(it->url());

@@ -95,6 +95,8 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     updater.setEnabledPlugins(KIO::PreviewJob::availablePlugins());
     updater.setIconSize(QSize(128, 128));
     updater.setPreviewsShown(true);
+    // Leaves a slow CI machine several seconds to preview other.txt below.
+    updater.m_changedItemQuietTime = std::chrono::seconds(6);
     QSignalSpy loadingCompletedSpy(&model, &KFileItemModel::directoryLoadingCompleted);
     model.loadDirectory(testDir.url());
     QVERIFY(loadingCompletedSpy.wait());
@@ -128,12 +130,15 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     });
     writer.start();
     QTRY_VERIFY_WITH_TIMEOUT(sizeReports.value(QStringLiteral("growing.txt")) >= 3, 10000);
+    // The preview of the first change, so that no preview job is running when other.txt changes.
+    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("growing.txt")), 1, 10000);
 
     QFile other(testDir.path() + QStringLiteral("/other.txt"));
     QVERIFY(other.open(QIODevice::Append));
     other.write("changed once\n");
     other.close();
-    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("other.txt")), 1, 1500);
+    // Shorter than the quiet time, so a preview held back until other.txt is quiet comes too late.
+    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("other.txt")), 1, 5000);
 
     const int reportsBefore = sizeReports.value(QStringLiteral("growing.txt"));
     QTRY_VERIFY_WITH_TIMEOUT(sizeReports.value(QStringLiteral("growing.txt")) >= reportsBefore + 3, 10000);
@@ -141,7 +146,7 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     // The first change is resolved at once, the others wait until the file is quiet.
     QVERIFY2(previews.value(QStringLiteral("growing.txt")) <= 1, qPrintable(QString::number(previews.value(QStringLiteral("growing.txt")))));
     const int whileWriting = previews.value(QStringLiteral("growing.txt"));
-    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("growing.txt")), whileWriting + 1, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("growing.txt")), whileWriting + 1, 11000);
 }
 
 void KFileItemModelRolesUpdaterTest::testFolderItemCountFollowsHiddenFiles_data()

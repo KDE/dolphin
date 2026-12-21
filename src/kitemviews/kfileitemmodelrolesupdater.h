@@ -10,6 +10,7 @@
 #include "dolphin_export.h"
 #include "kitemviews/kitemmodelbase.h"
 
+#include <chrono>
 #include <list>
 
 #include "config-dolphin.h"
@@ -439,6 +440,7 @@ private:
     // The time of the last change of each file that changed recently, on m_changeClock.
     QHash<QUrl, qint64> m_lastChangeTimes;
     QElapsedTimer m_changeClock;
+    std::chrono::milliseconds m_changedItemQuietTime;
 
     // Items which have not been changed repeatedly recently.
     QSet<KFileItem> m_changedItems;
@@ -454,6 +456,8 @@ private:
     Baloo::FileMonitor *m_balooFileMonitor;
     Baloo::IndexerConfig m_balooConfig;
 #endif
+
+    friend class KFileItemModelRolesUpdaterTest; // For unit testing
 };
 
 #endif
