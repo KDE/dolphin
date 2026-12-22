@@ -17,6 +17,7 @@
 #include "testenvironment.h"
 #include "views/zoomlevelinfo.h"
 
+#include <QAccessible>
 #include <QGuiApplication>
 #include <QScopeGuard>
 #include <QSignalSpy>
@@ -73,6 +74,11 @@ private Q_SLOTS:
     void testTheViewKeepsUpWithChangesBetweenResizes_data();
     void testTheViewKeepsUpWithChangesBetweenResizes();
 
+#ifndef QT_NO_ACCESSIBILITY
+    void testAccessibleItemAfterModelChange_data();
+    void testAccessibleItemAfterModelChange();
+#endif
+
 private:
     /** The configured icon or preview size of @p layout, i.e. the size a view falls back to. */
     static int configuredSize(KStandardItemListView::ItemLayout layout, bool previewsShown);
@@ -85,6 +91,10 @@ private:
 
     /** @return Whether the container got resized to @p size. */
     bool resizeContainer(const QSize &size);
+
+#ifndef QT_NO_ACCESSIBILITY
+    QAccessibleInterface *loadAccessibleItems();
+#endif
 
     int iconSize() const
     {
@@ -206,6 +216,59 @@ void DolphinItemListViewTest::testCompactSpacingFitsTheItemsCloser()
     QVERIFY(m_view->styleOption().horizontalMargin < normalOption.horizontalMargin);
     QVERIFY(m_view->styleOption().verticalMargin < normalOption.verticalMargin);
 }
+
+#ifndef QT_NO_ACCESSIBILITY
+QAccessibleInterface *DolphinItemListViewTest::loadAccessibleItems()
+{
+    m_container = std::make_unique<KItemListContainer>(m_controller);
+    m_controller = nullptr;
+    m_view->setAccessibleParentsObject(m_container.get());
+
+    m_testDir = std::make_unique<TestDir>();
+    m_testDir->createFiles({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c"), QStringLiteral("d")});
+    m_model->loadDirectory(m_testDir->url());
+    if (!QTest::qWaitFor([this] {
+            return m_model->count() == 4;
+        })) {
+        return nullptr;
+    }
+    return QAccessible::queryAccessibleInterface(m_view);
+}
+
+void DolphinItemListViewTest::testAccessibleItemAfterModelChange_data()
+{
+    QTest::addColumn<bool>("sort");
+    QTest::newRow("sort") << true;
+    QTest::newRow("filter") << false;
+}
+
+void DolphinItemListViewTest::testAccessibleItemAfterModelChange()
+{
+    QFETCH(bool, sort);
+    auto *view = loadAccessibleItems();
+    QVERIFY(view);
+    QVERIFY(view->child(0));
+    auto *item = view->child(1);
+    QVERIFY(item);
+    QCOMPARE(item->text(QAccessible::Name), QStringLiteral("b"));
+    const auto id = QAccessible::uniqueId(item);
+
+    // Both changes put c at the old index of b.
+    if (sort) {
+        m_model->setSortOrder(Qt::DescendingOrder);
+    } else {
+        m_model->setNameFilter(QStringLiteral("[ac]"));
+    }
+    QCOMPARE(m_model->url(1).fileName(), QStringLiteral("c"));
+    auto *oldItem = QAccessible::accessibleInterface(id);
+    QVERIFY(!oldItem || !oldItem->isValid());
+
+    auto *replacement = view->child(1);
+    QVERIFY(replacement && replacement->isValid());
+    QCOMPARE(replacement->text(QAccessible::Name), QStringLiteral("c"));
+    QVERIFY(QAccessible::uniqueId(replacement) != id);
+}
+#endif
 
 static void addLayoutRows()
 {

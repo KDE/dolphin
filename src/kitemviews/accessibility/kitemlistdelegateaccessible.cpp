@@ -21,6 +21,7 @@
 KItemListDelegateAccessible::KItemListDelegateAccessible(KItemListView *view, int index)
     : m_view(view)
     , m_index(index)
+    , m_url(view->model()->url(index))
 {
     Q_ASSERT(index >= 0 && index < view->model()->count());
 }
@@ -205,7 +206,8 @@ QAccessibleInterface *KItemListDelegateAccessible::child(int) const
 
 bool KItemListDelegateAccessible::isValid() const
 {
-    return m_view && (m_index >= 0) && (m_index < m_view->model()->count());
+    // A sort or filter can leave the index in range but pointing at another item.
+    return m_view && m_view->model() && m_index >= 0 && m_index < m_view->model()->count() && m_view->model()->url(m_index) == m_url;
 }
 
 QAccessibleInterface *KItemListDelegateAccessible::childAt(int, int) const

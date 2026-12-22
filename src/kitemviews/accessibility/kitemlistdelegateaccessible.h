@@ -13,6 +13,7 @@
 #include <QAccessibleInterface>
 #include <QAccessibleTableCellInterface>
 #include <QPointer>
+#include <QUrl>
 
 class KItemListView;
 
@@ -56,6 +57,7 @@ public:
 private:
     QPointer<KItemListView> m_view;
     int m_index;
+    const QUrl m_url;
 };
 
 #endif // KITEMLISTDELEGATEACCESSIBLE_H

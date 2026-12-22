@@ -79,12 +79,19 @@ QAccessibleInterface *KItemListViewAccessible::accessibleDelegate(int index) con
     Q_ASSERT(index < m_accessibleDelegates.size());
 
     AccessibleIdWrapper idWrapper = m_accessibleDelegates.at(index);
-    if (!idWrapper.isValid) {
-        idWrapper.id = QAccessible::registerAccessibleInterface(new KItemListDelegateAccessible(view(), index));
+    if (idWrapper.isValid) {
+        auto *delegate = QAccessible::accessibleInterface(idWrapper.id);
+        if (delegate && delegate->isValid()) {
+            return delegate;
+        }
+        QAccessible::deleteAccessibleInterface(idWrapper.id);
+    } else {
         idWrapper.isValid = true;
         m_accessibleDelegates.insert(index, idWrapper);
     }
-    return QAccessible::accessibleInterface(idWrapper.id);
+    auto *delegate = new KItemListDelegateAccessible(view(), index);
+    m_accessibleDelegates[index].id = QAccessible::registerAccessibleInterface(delegate);
+    return delegate;
 }
 
 QAccessibleInterface *KItemListViewAccessible::cellAt(int row, int column) const
