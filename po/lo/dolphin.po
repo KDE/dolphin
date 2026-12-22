@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"POT-Creation-Date: 2026-12-22 01:05+0000\n"
 "PO-Revision-Date: 2025-12-12 17:27+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -186,7 +186,7 @@ msgid "Restore to Former Location"
 msgid_plural "Restore to Former Locations"
 msgstr[0] "ກູ້ຄືນໄປຍັງບ່ອນເດີມ"
 
-#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1831
+#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1833
 #, kde-format
 msgctxt "@title:menu Create new folder, file, link, etc."
 msgid "Create New"
@@ -225,109 +225,109 @@ msgctxt ""
 msgid "Shift+Middle Click"
 msgstr "Shift+ຄລິກກາງ"
 
-#: dolphinmainwindow.cpp:443
+#: dolphinmainwindow.cpp:445
 #, kde-format
 msgctxt "@info"
 msgid "Go back"
 msgstr "ກັບຄືນ"
 
-#: dolphinmainwindow.cpp:444
+#: dolphinmainwindow.cpp:446
 #, kde-format
 msgctxt "@info:whatsthis go back"
 msgid "Return to the previously viewed folder."
 msgstr "ກັບຄືນໄປຍັງໂຟນເດີທີ່ເບິ່ງກ່ອນໜ້ານີ້."
 
-#: dolphinmainwindow.cpp:450
+#: dolphinmainwindow.cpp:452
 #, kde-format
 msgctxt "@info"
 msgid "Go forward"
 msgstr "ໄປໜ້າ"
 
-#: dolphinmainwindow.cpp:451
+#: dolphinmainwindow.cpp:453
 #, kde-kuit-format
 msgctxt "@info:whatsthis go forward"
 msgid "This undoes a <interface>Go|Back</interface> action."
 msgstr "ນີ້ເປັນການຍົກເລີກການກະທຳ <interface>ໄປ|ກັບຄືນ</interface>."
 
-#: dolphinmainwindow.cpp:647 dolphinmainwindow.cpp:693
+#: dolphinmainwindow.cpp:649 dolphinmainwindow.cpp:695
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation"
 msgstr "ການຢືນຢັນ"
 
-#: dolphinmainwindow.cpp:651
+#: dolphinmainwindow.cpp:653
 #, kde-format
 msgctxt "@action:button 'Quit Dolphin' button"
 msgid "&Quit %1"
 msgstr "&ອອກຈາກ %1"
 
-#: dolphinmainwindow.cpp:653
+#: dolphinmainwindow.cpp:655
 #, kde-format
 msgid "C&lose Current Tab"
 msgstr "&ປິດແຖບປັດຈຸບັນ"
 
-#: dolphinmainwindow.cpp:662
+#: dolphinmainwindow.cpp:664
 #, kde-format
 msgid ""
 "You have multiple tabs open in this window, are you sure you want to quit?"
 msgstr "ທ່ານມີຫຼາຍແຖບເປີດຢູ່ໃນປ່ອງຢ້ຽມນີ້, ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການອອກ?"
 
-#: dolphinmainwindow.cpp:664 dolphinmainwindow.cpp:714
+#: dolphinmainwindow.cpp:666 dolphinmainwindow.cpp:716
 #: views/dolphinview.cpp:2536
 #, kde-format
 msgid "Do not ask again"
 msgstr "ບໍ່ຕ້ອງຖາມອີກ"
 
-#: dolphinmainwindow.cpp:702
+#: dolphinmainwindow.cpp:704
 #, kde-format
 msgid "Show &Terminal Panel"
 msgstr "ສະແດງແຖບ &Terminal"
 
-#: dolphinmainwindow.cpp:712
+#: dolphinmainwindow.cpp:714
 #, kde-format
 msgid ""
 "The program '%1' is still running in the Terminal panel. Are you sure you "
 "want to quit?"
 msgstr "ໂປຣແກຣມ '%1' ຍັງເຮັດວຽກຢູ່ໃນແຖບ Terminal. ທ່ານແນ່ໃຈບໍ່ວ່າ ຕ້ອງການອອກ?"
 
-#: dolphinmainwindow.cpp:959
+#: dolphinmainwindow.cpp:961
 #, kde-format
 msgctxt "@info"
 msgid "Cannot paste: The clipboard is empty."
 msgstr "ບໍ່ສາມາດວາງໄດ້: ຄລິບບອດວ່າງເປົ່າ."
 
-#: dolphinmainwindow.cpp:960
+#: dolphinmainwindow.cpp:962
 #, kde-format
 msgctxt "@info"
 msgid "Cannot paste: You do not have permission to write into this folder."
 msgstr "ບໍ່ສາມາດວາງໄດ້: ທ່ານບໍ່ມີສິດຂຽນລົງໃນໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:1383
+#: dolphinmainwindow.cpp:1385
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open %1"
 msgstr "ເປີດ %1"
 
-#: dolphinmainwindow.cpp:1392 dolphinmainwindow.cpp:2228
+#: dolphinmainwindow.cpp:1394 dolphinmainwindow.cpp:2230
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Preferred Search Tool"
 msgstr "ເປີດເຄື່ອງມືຄົ້ນຫາທີ່ຕ້ອງການ"
 
-#: dolphinmainwindow.cpp:1432
+#: dolphinmainwindow.cpp:1434
 #, kde-format
 msgid "Are you sure you want to open 1 terminal window?"
 msgid_plural "Are you sure you want to open %1 terminal windows?"
 msgstr[0] "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການເປີດປ່ອງຢ້ຽມ terminal %1 ປ່ອງ?"
 
-#: dolphinmainwindow.cpp:1437
+#: dolphinmainwindow.cpp:1439
 #, kde-format
 msgctxt "@action:button"
 msgid "Open %1 Terminal"
 msgid_plural "Open %1 Terminals"
 msgstr[0] "ເປີດ %1 Terminal"
 
-#: dolphinmainwindow.cpp:1534
+#: dolphinmainwindow.cpp:1536
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -335,7 +335,7 @@ msgid ""
 "folder."
 msgstr "ບໍ່ສາມາດສ້າງໄຟລ໌ໃຫມ່: ທ່ານບໍ່ມີສິດສ້າງລາຍການໃນ ໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:1536
+#: dolphinmainwindow.cpp:1538
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -343,7 +343,7 @@ msgid ""
 "folder."
 msgstr "ບໍ່ສາມາດສ້າງໂຟນເດີໃຫມ່: ທ່ານບໍ່ມີສິດສ້າງລາຍການໃນ ໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:1538
+#: dolphinmainwindow.cpp:1540
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""
@@ -353,25 +353,25 @@ msgctxt "@info"
 msgid "Cannot create new subfolder: Select a single folder you can write to."
 msgstr "ບໍ່ສາມາດສ້າງໂຟນເດີໃຫມ່: ທ່ານບໍ່ມີສິດສ້າງລາຍການໃນ ໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:1649
+#: dolphinmainwindow.cpp:1651
 #, kde-format
 msgctxt "@action:inmenu menu for configure actions"
 msgid "Configure"
 msgstr "ຕັ້ງຄ່າ"
 
-#: dolphinmainwindow.cpp:1840
+#: dolphinmainwindow.cpp:1842
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New &Window"
 msgstr "&ປ່ອງຢ້ຽມໃຫມ່"
 
-#: dolphinmainwindow.cpp:1841
+#: dolphinmainwindow.cpp:1843
 #, kde-format
 msgctxt "@info"
 msgid "Open a new Dolphin window"
 msgstr "ເປີດປ່ອງຢ້ຽມ Dolphin ໃຫມ່"
 
-#: dolphinmainwindow.cpp:1843
+#: dolphinmainwindow.cpp:1845
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -381,13 +381,13 @@ msgstr ""
 "ນີ້ຈະເປີດປ່ອງຢ້ຽມໃຫມ່ຄືກັບປ່ອງຢ້ຽມນີ້ດ້ວຍທີ່ຢູ່ປັດຈຸບັນ.<nl/>ທ່ານສາມາດລາກ ແລະ "
 "ວາງລາຍການລະຫວ່າງປ່ອງຢ້ຽມໄດ້."
 
-#: dolphinmainwindow.cpp:1850
+#: dolphinmainwindow.cpp:1852
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New Tab"
 msgstr "ແຖບໃຫມ່"
 
-#: dolphinmainwindow.cpp:1852
+#: dolphinmainwindow.cpp:1854
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -399,31 +399,31 @@ msgstr ""
 ">ແຖບຊ່ວຍໃຫ້ທ່ານສະຫຼັບລະຫວ່າງຫຼາຍທີ່ຢູ່ ແລະ ມຸມມອງ ພາຍໃນປ່ອງຢ້ຽມນີ້ໄດ້ຢ່າງໄວວາ. ທ່ານສາມາດລາກ ແລະ "
 "ວາງລາຍການລະຫວ່າງແຖບໄດ້."
 
-#: dolphinmainwindow.cpp:1861
+#: dolphinmainwindow.cpp:1863
 #, kde-format
 msgctxt "@action:inmenu Add current folder to places"
 msgid "Add to Places"
 msgstr "ເພີ່ມໄປຍັງ Places"
 
-#: dolphinmainwindow.cpp:1863
+#: dolphinmainwindow.cpp:1865
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
 msgstr "ນີ້ຈະເພີ່ມໂຟນເດີທີ່ເລືອກໄປຍັງແຖບ Places."
 
-#: dolphinmainwindow.cpp:1869
+#: dolphinmainwindow.cpp:1871
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Close Tab"
 msgstr "ປິດແຖບ"
 
-#: dolphinmainwindow.cpp:1870
+#: dolphinmainwindow.cpp:1872
 #, kde-format
 msgctxt "@info"
 msgid "Close Tab"
 msgstr "ປິດແຖບ"
 
-#: dolphinmainwindow.cpp:1872
+#: dolphinmainwindow.cpp:1874
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -431,13 +431,13 @@ msgid ""
 "the whole window instead."
 msgstr "ນີ້ຈະປິດແຖບທີ່ເບິ່ງຢູ່ປັດຈຸບັນ. ຖ້າບໍ່ມີແຖບເຫຼືອຢູ່, ມັນຈະປິດ ປ່ອງຢ້ຽມທັງໝົດແທນ."
 
-#: dolphinmainwindow.cpp:1877
+#: dolphinmainwindow.cpp:1879
 #, kde-format
 msgctxt "@info:whatsthis quit"
 msgid "This closes this window."
 msgstr "ນີ້ຈະປິດປ່ອງຢ້ຽມນີ້."
 
-#: dolphinmainwindow.cpp:1886
+#: dolphinmainwindow.cpp:1888
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -453,13 +453,13 @@ msgstr ""
 "shortcut>, <shortcut>Ctrl+C</shortcut> ແລະ <shortcut>Ctrl+V</shortcut>.</"
 "para>"
 
-#: dolphinmainwindow.cpp:1893
+#: dolphinmainwindow.cpp:1895
 #, kde-format
 msgctxt "@action"
 msgid "Cut…"
 msgstr "ຕັດ…"
 
-#: dolphinmainwindow.cpp:1895
+#: dolphinmainwindow.cpp:1897
 #, kde-kuit-format
 msgctxt "@info:whatsthis cut"
 msgid ""
@@ -472,13 +472,13 @@ msgstr ""
 ">ໃຊ້ການກະທຳ <emphasis>ວາງ</emphasis> ຫຼັງຈາກນັ້ນເພື່ອສຳເນົາ "
 "ພວກມັນຈາກຄລິບບອດໄປຍັງບ່ອນໃຫມ່. ລາຍການຈະຖືກລຶບອອກຈາກ ບ່ອນເດີມຂອງພວກມັນ."
 
-#: dolphinmainwindow.cpp:1902
+#: dolphinmainwindow.cpp:1904
 #, kde-format
 msgctxt "@action"
 msgid "Copy…"
 msgstr "ສຳເນົາ…"
 
-#: dolphinmainwindow.cpp:1904
+#: dolphinmainwindow.cpp:1906
 #, kde-kuit-format
 msgctxt "@info:whatsthis copy"
 msgid ""
@@ -489,13 +489,13 @@ msgstr ""
 "ນີ້ຈະສຳເນົາລາຍການໃນການເລືອກປັດຈຸບັນຂອງທ່ານໄປຍັງ <emphasis>ຄລິບບອດ</emphasis>.<nl/"
 ">ໃຊ້ການກະທຳ <emphasis>ວາງ</emphasis> ຫຼັງຈາກນັ້ນເພື່ອສຳເນົາ ພວກມັນຈາກຄລິບບອດໄປຍັງບ່ອນໃຫມ່."
 
-#: dolphinmainwindow.cpp:1913
+#: dolphinmainwindow.cpp:1915
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Paste"
 msgstr "ວາງ"
 
-#: dolphinmainwindow.cpp:1915
+#: dolphinmainwindow.cpp:1917
 #, kde-kuit-format
 msgctxt "@info:whatsthis paste"
 msgid ""
@@ -507,19 +507,19 @@ msgstr ""
 ">ຖ້າລາຍການຖືກເພີ່ມໃສ່ຄລິບບອດໂດຍການກະທຳ <emphasis>ຕັດ</emphasis> "
 "ພວກມັນຈະຖືກລຶບອອກຈາກບ່ອນເກົ່າຂອງພວກມັນ."
 
-#: dolphinmainwindow.cpp:1922
+#: dolphinmainwindow.cpp:1924
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View"
 msgstr "ສຳເນົາໄປຍັງມຸມມອງອື່ນ"
 
-#: dolphinmainwindow.cpp:1923
+#: dolphinmainwindow.cpp:1925
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View…"
 msgstr "ສຳເນົາໄປຍັງມຸມມອງອື່ນ…"
 
-#: dolphinmainwindow.cpp:1925
+#: dolphinmainwindow.cpp:1927
 #, kde-kuit-format
 msgctxt "@info:whatsthis Copy"
 msgid ""
@@ -528,25 +528,25 @@ msgid ""
 msgstr ""
 "ນີ້ຈະສຳເນົາລາຍການທີ່ເລືອກຈາກມຸມມອງທີ່ໂຟກັສໄປຍັງມຸມມອງອື່ນ. (ມີໃຫ້ໃຊ້ສະເພາະໃນໂໝດ Split View.)"
 
-#: dolphinmainwindow.cpp:1929
+#: dolphinmainwindow.cpp:1931
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Copy to Other View"
 msgstr "ສຳເນົາໄປຍັງມຸມມອງອື່ນ"
 
-#: dolphinmainwindow.cpp:1934
+#: dolphinmainwindow.cpp:1936
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View"
 msgstr "ຍ້າຍໄປຍັງມຸມມອງອື່ນ"
 
-#: dolphinmainwindow.cpp:1935
+#: dolphinmainwindow.cpp:1937
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View…"
 msgstr "ຍ້າຍໄປຍັງມຸມມອງອື່ນ…"
 
-#: dolphinmainwindow.cpp:1937
+#: dolphinmainwindow.cpp:1939
 #, kde-kuit-format
 msgctxt "@info:whatsthis Move"
 msgid ""
@@ -555,13 +555,13 @@ msgid ""
 msgstr ""
 "ນີ້ຈະຍ້າຍລາຍການທີ່ເລືອກຈາກມຸມມອງທີ່ໂຟກັສໄປຍັງມຸມມອງອື່ນ. (ມີໃຫ້ໃຊ້ສະເພາະໃນໂໝດ Split View.)"
 
-#: dolphinmainwindow.cpp:1941
+#: dolphinmainwindow.cpp:1943
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Move to Other View"
 msgstr "ຍ້າຍໄປຍັງມຸມມອງອື່ນ"
 
-#: dolphinmainwindow.cpp:1946
+#: dolphinmainwindow.cpp:1948
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Copy to Other View"
@@ -569,7 +569,7 @@ msgctxt "@action:inmenu"
 msgid "Focus Other View"
 msgstr "ສຳເນົາໄປຍັງມຸມມອງອື່ນ"
 
-#: dolphinmainwindow.cpp:1947
+#: dolphinmainwindow.cpp:1949
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip"
 #| msgid "Move keyboard focus to and from the Places panel."
@@ -577,19 +577,19 @@ msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
 msgstr "ຍ້າຍໂຟກັສແປ້ນພິມໄປ ແລະ ກັບຈາກແຖບ Places."
 
-#: dolphinmainwindow.cpp:1953
+#: dolphinmainwindow.cpp:1955
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Filter…"
 msgstr "ກັ່ນຕອງ…"
 
-#: dolphinmainwindow.cpp:1954
+#: dolphinmainwindow.cpp:1956
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show Filter Bar"
 msgstr "ສະແດງແຖບກັ່ນຕອງ"
 
-#: dolphinmainwindow.cpp:1956
+#: dolphinmainwindow.cpp:1958
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -602,30 +602,30 @@ msgstr ""
 "ທີ່ນັ້ນທ່ານສາມາດປ້ອນຂໍ້ຄວາມເພື່ອກັ່ນຕອງໄຟລ໌ ແລະ ໂຟນເດີທີ່ສະແດງຢູ່ປັດຈຸບັນ. "
 "ສະເພາະຕົວທີ່ມີຂໍ້ຄວາມໃນຊື່ຂອງພວກມັນເທົ່ານັ້ນທີ່ຈະຖືກສະແດງ."
 
-#: dolphinmainwindow.cpp:1968
+#: dolphinmainwindow.cpp:1970
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Filter Bar"
 msgstr "ເປີດ/ປິດ ແຖບກັ່ນຕອງ"
 
-#: dolphinmainwindow.cpp:1969
+#: dolphinmainwindow.cpp:1971
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Filter"
 msgstr "ກັ່ນຕອງ"
 
-#: dolphinmainwindow.cpp:1977 search/bar.cpp:218
+#: dolphinmainwindow.cpp:1979 search/bar.cpp:218
 #, kde-format
 msgid "Search…"
 msgstr "ຄົ້ນຫາ…"
 
-#: dolphinmainwindow.cpp:1978
+#: dolphinmainwindow.cpp:1980
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "ຄົ້ນຫາໄຟລ໌ ແລະ ໂຟນເດີ"
 
-#: dolphinmainwindow.cpp:1980
+#: dolphinmainwindow.cpp:1982
 #, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
@@ -636,20 +636,20 @@ msgstr ""
 "<para>ນີ້ຊ່ວຍໃຫ້ທ່ານຄົ້ນຫາໄຟລ໌ ແລະ ໂຟນເດີໂດຍການເປີດ <emphasis>ແຖບຄົ້ນຫາ</emphasis>. "
 "ທີ່ນັ້ນທ່ານສາມາດປ້ອນຄຳຄົ້ນຫາ ແລະ ກຳນົດການຕັ້ງຄ່າເພື່ອ ຊອກຫາລາຍການທີ່ທ່ານກຳລັງຊອກຫາ.</para>"
 
-#: dolphinmainwindow.cpp:1989
+#: dolphinmainwindow.cpp:1991
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Search Bar"
 msgstr "ເປີດ/ປິດ ແຖບຄົ້ນຫາ"
 
-#: dolphinmainwindow.cpp:1990
+#: dolphinmainwindow.cpp:1992
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "ຄົ້ນຫາ"
 
 #. i18n: This action toggles a selection mode.
-#: dolphinmainwindow.cpp:2005
+#: dolphinmainwindow.cpp:2007
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select Files and Folders"
@@ -657,13 +657,13 @@ msgstr "ເລືອກໄຟລ໌ ແລະ ໂຟນເດີ"
 
 #. i18n: Opens a selection mode for selecting files/folders.
 #. The text is kept so unspecific because it will be shown on the toolbar where space is at a premium.
-#: dolphinmainwindow.cpp:2008
+#: dolphinmainwindow.cpp:2010
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Select"
 msgstr "ເລືອກ"
 
-#: dolphinmainwindow.cpp:2011
+#: dolphinmainwindow.cpp:2013
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -680,19 +680,19 @@ msgstr ""
 "para><para>ໃນຂະນະທີ່ຢູ່ໃນໂໝດນີ້, "
 "ແຖບເຂົ້າເຖິງດ່ວນຢູ່ທາງລຸ່ມຈະສະແດງການກະທຳທີ່ມີໃຫ້ສຳລັບລາຍການທີ່ເລືອກ ໃນປັດຈຸບັນ.</para>"
 
-#: dolphinmainwindow.cpp:2034
+#: dolphinmainwindow.cpp:2036
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This selects all files and folders in the current location."
 msgstr "ນີ້ຈະເລືອກໄຟລ໌ ແລະ ໂຟນເດີທັງໝົດໃນທີ່ຢູ່ປັດຈຸບັນ."
 
-#: dolphinmainwindow.cpp:2038 dolphinpart.cpp:179
+#: dolphinmainwindow.cpp:2040 dolphinpart.cpp:179
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
 msgstr "ກັບຄ່າການເລືອກ"
 
-#: dolphinmainwindow.cpp:2040
+#: dolphinmainwindow.cpp:2042
 #, kde-kuit-format
 msgctxt "@info:whatsthis invert"
 msgid ""
@@ -700,7 +700,7 @@ msgid ""
 "selected instead."
 msgstr "ນີ້ຈະເລືອກລາຍການທັງໝົດທີ່ທ່ານ <emphasis>ບໍ່ໄດ້</emphasis> ເລືອກໃນປັດຈຸບັນແທນ."
 
-#: dolphinmainwindow.cpp:2060
+#: dolphinmainwindow.cpp:2062
 #, kde-kuit-format
 msgctxt "@info:whatsthis split"
 msgid ""
@@ -713,7 +713,7 @@ msgstr ""
 "ສາມາດເບິ່ງເນື້ອຫາຂອງສອງໂຟນເດີພ້ອມກັນ ແລະ ຍ້າຍລາຍການລະຫວ່າງ ພວກມັນໄດ້ຢ່າງງ່າຍດາຍ.</"
 "para><para>ມຸມມອງທີ່ບໍ່ໄດ້ \"ຢູ່ໃນໂຟກັສ\" ຈະມືດລົງ. </para>ຄລິກປຸ່ມນີ້ອີກຄັ້ງເພື່ອປິດໜຶ່ງໃນມຸມມອງ."
 
-#: dolphinmainwindow.cpp:2074
+#: dolphinmainwindow.cpp:2076
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Split view"
@@ -721,7 +721,7 @@ msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
 msgstr "ແບ່ງມຸມມອງ"
 
-#: dolphinmainwindow.cpp:2075
+#: dolphinmainwindow.cpp:2077
 #, fuzzy, kde-kuit-format
 #| msgctxt "@info:whatsthis"
 #| msgid ""
@@ -733,7 +733,7 @@ msgid ""
 "split view."
 msgstr "ຖ້າມຸມມອງຖືກແບ່ງອອກ, ນີ້ຈະແຍກມຸມມອງທີ່ຢູ່ໃນໂຟກັສອອກເປັນ ປ່ອງຢ້ຽມໃຫມ່."
 
-#: dolphinmainwindow.cpp:2082
+#: dolphinmainwindow.cpp:2084
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -741,25 +741,25 @@ msgid ""
 "window."
 msgstr "ຖ້າມຸມມອງຖືກແບ່ງອອກ, ນີ້ຈະແຍກມຸມມອງທີ່ຢູ່ໃນໂຟກັສອອກເປັນ ປ່ອງຢ້ຽມໃຫມ່."
 
-#: dolphinmainwindow.cpp:2090
+#: dolphinmainwindow.cpp:2092
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
 msgstr "Stash"
 
-#: dolphinmainwindow.cpp:2091
+#: dolphinmainwindow.cpp:2093
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
 msgstr "ເປີດໄດເລກະທໍລີສະເໝືອນ stash ໃນປ່ອງຢ້ຽມທີ່ແບ່ງເຄິ່ງ"
 
-#: dolphinmainwindow.cpp:2100
+#: dolphinmainwindow.cpp:2102
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
 msgstr "ໂຫຼດມຸມມອງຄືນໃໝ່"
 
-#: dolphinmainwindow.cpp:2102
+#: dolphinmainwindow.cpp:2104
 #, kde-kuit-format
 msgctxt "@info:whatsthis refresh"
 msgid ""
@@ -772,31 +772,31 @@ msgstr ""
 "ການໂຫຼດຄືນໃໝ່ຈະສະແກນໂຟນເດີນີ້ອີກຄັ້ງ ແລະ ສະແດງ ມຸມມອງທີ່ອັບເດດໃໝ່ຂອງໄຟລ໌ ແລະ ໂຟນເດີທີ່ມີຢູ່ທີ່ນີ້.</"
 "para><para>ຖ້າ ມຸມມອງຖືກແບ່ງອອກ, ນີ້ຈະໂຫຼດຄືນໃໝ່ສະເພາະມຸມມອງທີ່ຢູ່ໃນໂຟກັສ.</para>"
 
-#: dolphinmainwindow.cpp:2109
+#: dolphinmainwindow.cpp:2111
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Stop"
 msgstr "ຢຸດ"
 
-#: dolphinmainwindow.cpp:2110
+#: dolphinmainwindow.cpp:2112
 #, kde-format
 msgctxt "@info"
 msgid "Stop loading"
 msgstr "ຢຸດການໂຫຼດ"
 
-#: dolphinmainwindow.cpp:2111
+#: dolphinmainwindow.cpp:2113
 #, kde-format
 msgctxt "@info"
 msgid "This stops the loading of the contents of the current folder."
 msgstr "ນີ້ຈະຢຸດການໂຫຼດເນື້ອຫາຂອງໂຟນເດີປັດຈຸບັນ."
 
-#: dolphinmainwindow.cpp:2116
+#: dolphinmainwindow.cpp:2118
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Editable Location"
 msgstr "ທີ່ຢູ່ທີ່ແກ້ໄຂໄດ້"
 
-#: dolphinmainwindow.cpp:2118
+#: dolphinmainwindow.cpp:2120
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -809,13 +809,13 @@ msgstr ""
 "ປ້ອນທີ່ຢູ່ທີ່ທ່ານຕ້ອງການໄປຫາໄດ້ໂດຍກົງ.<nl/>ທ່ານຍັງສາມາດປ່ຽນໄປ ແກ້ໄຂໄດ້ໂດຍການຄລິກທາງຂວາຂອງທີ່ຢູ່ "
 "ແລະ ປ່ຽນກັບຄືນໂດຍການ ຢືນຢັນທີ່ຢູ່ທີ່ແກ້ໄຂແລ້ວ."
 
-#: dolphinmainwindow.cpp:2126
+#: dolphinmainwindow.cpp:2128
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
 msgstr "ແທນທີ່ທີ່ຢູ່"
 
-#: dolphinmainwindow.cpp:2131
+#: dolphinmainwindow.cpp:2133
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -823,19 +823,19 @@ msgid ""
 "enter a different location."
 msgstr "ນີ້ຈະປ່ຽນໄປແກ້ໄຂທີ່ຢູ່ ແລະ ເລືອກມັນ ເພື່ອໃຫ້ທ່ານສາມາດ ປ້ອນທີ່ຢູ່ອື່ນໄດ້ຢ່າງໄວວາ."
 
-#: dolphinmainwindow.cpp:2161
+#: dolphinmainwindow.cpp:2163
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Undo close tab"
 msgstr "ຍົກເລີກການປິດແຖບ"
 
-#: dolphinmainwindow.cpp:2162
+#: dolphinmainwindow.cpp:2164
 #, kde-format
 msgctxt "@info:whatsthis undo close tab"
 msgid "This returns you to the previously closed tab."
 msgstr "ນີ້ຈະພາທ່ານກັບຄືນໄປຍັງແຖບທີ່ປິດກ່ອນໜ້ານີ້."
 
-#: dolphinmainwindow.cpp:2170
+#: dolphinmainwindow.cpp:2172
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -850,7 +850,7 @@ msgstr ""
 "<interface>ການຍ້າຍ</interface> ພວກມັນໄປຍັງບ່ອນອື່ນ ຫຼື ໄປຍັງ <filename>ຖັງຂີ້ເຫຍື້ອ</"
 "filename>. <nl/>ການປ່ຽນແປງໃດໆທີ່ບໍ່ສາມາດຍົກເລີກໄດ້ ຈະຂໍ ການຢືນຢັນຈາກທ່ານກ່ອນ."
 
-#: dolphinmainwindow.cpp:2180
+#: dolphinmainwindow.cpp:2182
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -865,7 +865,7 @@ msgstr ""
 "<interface>ການຍ້າຍ</interface> ໄຟລ໌ ຫຼື ໂຟນເດີໄປຍັງບ່ອນອື່ນ ຫຼື ໄປຍັງ <filename>ຖັງຂີ້ເຫຍື້ອ</"
 "filename>.<nl/>ການປ່ຽນແປງໃດໆທີ່ບໍ່ສາມາດຍົກເລີກໄດ້ ຈະຂໍການຢືນຢັນຈາກທ່ານກ່ອນ."
 
-#: dolphinmainwindow.cpp:2209
+#: dolphinmainwindow.cpp:2211
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -877,19 +877,19 @@ msgstr ""
 "filename> ຂອງຕົນເອງ ເຊິ່ງບັນຈຸໄຟລ໌ສ່ວນຕົວຂອງເຂົາເຈົ້າ, "
 "ເຊັ່ນດຽວກັນກັບໂຟນເດີທີ່ເຊື່ອງໄວ້ສຳລັບຂໍ້ມູນແອັບພລິເຄຊັນ ແລະ ໄຟລ໌ການຕັ້ງຄ່າ."
 
-#: dolphinmainwindow.cpp:2216
+#: dolphinmainwindow.cpp:2218
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Compare Files"
 msgstr "ປຽບທຽບໄຟລ໌"
 
-#: dolphinmainwindow.cpp:2222
+#: dolphinmainwindow.cpp:2224
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
 msgstr "ຈັດການການໃຊ້ພື້ນທີ່ດິດ"
 
-#: dolphinmainwindow.cpp:2230
+#: dolphinmainwindow.cpp:2232
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -900,13 +900,13 @@ msgstr ""
 "<para>ນີ້ຈະເປີດເຄື່ອງມືຄົ້ນຫາທີ່ຕ້ອງການສຳລັບທີ່ຢູ່ທີ່ເບິ່ງຢູ່.</para><para>ໃຊ້ເມນູ "
 "<emphasis>ເຄື່ອງມືຄົ້ນຫາເພີ່ມເຕີມ</emphasis> ເພື່ອຕັ້ງຄ່າມັນ.</para>"
 
-#: dolphinmainwindow.cpp:2244
+#: dolphinmainwindow.cpp:2246
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal"
 msgstr "ເປີດ Terminal"
 
-#: dolphinmainwindow.cpp:2246
+#: dolphinmainwindow.cpp:2248
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -919,13 +919,13 @@ msgstr ""
 "terminal.</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
-#: dolphinmainwindow.cpp:2254
+#: dolphinmainwindow.cpp:2256
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal Here"
 msgstr "ເປີດ Terminal ທີ່ນີ້"
 
-#: dolphinmainwindow.cpp:2256
+#: dolphinmainwindow.cpp:2258
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -937,13 +937,13 @@ msgstr ""
 "para><para>ເພື່ອຮຽນຮູ້ເພີ່ມເຕີມກ່ຽວກັບ terminals ໃຫ້ໃຊ້ຄຸນສົມບັດຊ່ວຍເຫຼືອໃນ ແອັບພລິເຄຊັນ "
 "terminal.</para>"
 
-#: dolphinmainwindow.cpp:2264
+#: dolphinmainwindow.cpp:2266
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Bookmarks"
 msgstr "&ບຸກມາກ"
 
-#: dolphinmainwindow.cpp:2274
+#: dolphinmainwindow.cpp:2276
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -960,73 +960,73 @@ msgstr ""
 "ໄດ້ຢ່າງໄວວາ ແລະ ເປັນລະບຽບ.</para><para>ປຸ່ມ %1 ນັ້ນງ່າຍກວ່າ ແລະ ນ້ອຍກວ່າ "
 "ເຊິ່ງເຮັດໃຫ້ການເປີດໃຊ້ ການກະທຳຂັ້ນສູງໃຊ້ເວລາຫຼາຍກວ່າ.</para>"
 
-#: dolphinmainwindow.cpp:2299
+#: dolphinmainwindow.cpp:2301
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
 msgstr "ໄປທີ່ແຖບ %1"
 
-#: dolphinmainwindow.cpp:2312
+#: dolphinmainwindow.cpp:2314
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Last Tab"
 msgstr "ແຖບສຸດທ້າຍ"
 
-#: dolphinmainwindow.cpp:2313
+#: dolphinmainwindow.cpp:2315
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Last Tab"
 msgstr "ໄປທີ່ແຖບສຸດທ້າຍ"
 
-#: dolphinmainwindow.cpp:2319
+#: dolphinmainwindow.cpp:2321
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Next Tab"
 msgstr "ແຖບຖັດໄປ"
 
-#: dolphinmainwindow.cpp:2320
+#: dolphinmainwindow.cpp:2322
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Next Tab"
 msgstr "ໄປທີ່ແຖບຖັດໄປ"
 
-#: dolphinmainwindow.cpp:2326
+#: dolphinmainwindow.cpp:2328
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Previous Tab"
 msgstr "ແຖບກ່ອນໜ້າ"
 
-#: dolphinmainwindow.cpp:2327
+#: dolphinmainwindow.cpp:2329
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Previous Tab"
 msgstr "ໄປທີ່ແຖບກ່ອນໜ້າ"
 
-#: dolphinmainwindow.cpp:2334
+#: dolphinmainwindow.cpp:2336
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Target"
 msgstr "ສະແດງເປົ້າໝາຍ"
 
-#: dolphinmainwindow.cpp:2340
+#: dolphinmainwindow.cpp:2342
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tab"
 msgstr "ເປີດໃນແຖບໃຫມ່"
 
-#: dolphinmainwindow.cpp:2345
+#: dolphinmainwindow.cpp:2347
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tabs"
 msgstr "ເປີດໃນແຖບໃຫມ່"
 
-#: dolphinmainwindow.cpp:2350
+#: dolphinmainwindow.cpp:2352
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Window"
 msgstr "ເປີດໃນປ່ອງຢ້ຽມໃຫມ່"
 
-#: dolphinmainwindow.cpp:2355 panels/places/placespanel.cpp:45
+#: dolphinmainwindow.cpp:2357 panels/places/placespanel.cpp:45
 #: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
 #: tests/placespaneltest.cpp:167
 #, kde-format
@@ -1034,24 +1034,24 @@ msgctxt "@action:inmenu"
 msgid "Open in Split View"
 msgstr "ເປີດໃນມຸມມອງແບ່ງເຄິ່ງ"
 
-#: dolphinmainwindow.cpp:2367
+#: dolphinmainwindow.cpp:2369
 #, kde-format
 msgid "&Window Color Scheme"
 msgstr "&ໂທນສີປ່ອງຢ້ຽມ"
 
-#: dolphinmainwindow.cpp:2380
+#: dolphinmainwindow.cpp:2382
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Unlock Panels"
 msgstr "ປົດລັອກແຖບເຄື່ອງມື"
 
-#: dolphinmainwindow.cpp:2382
+#: dolphinmainwindow.cpp:2384
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Lock Panels"
 msgstr "ລັອກແຖບເຄື່ອງມື"
 
-#: dolphinmainwindow.cpp:2385
+#: dolphinmainwindow.cpp:2387
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1064,13 +1064,13 @@ msgstr ""
 "emphasis>.<nl/>ແຖບເຄື່ອງມືທີ່ປົດລັອກສາມາດລາກໄປຍັງ ອີກດ້ານຫນຶ່ງຂອງປ່ອງຢ້ຽມໄດ້ ແລະ ມີປຸ່ມປິດ.<nl/"
 ">ແຖບເຄື່ອງມືທີ່ລັອກຈະ ຖືກຝັງໄວ້ຢ່າງສວຍງາມກວ່າ."
 
-#: dolphinmainwindow.cpp:2394
+#: dolphinmainwindow.cpp:2396
 #, kde-format
 msgctxt "@title:window"
 msgid "Information"
 msgstr "ຂໍ້ມູນ"
 
-#: dolphinmainwindow.cpp:2417
+#: dolphinmainwindow.cpp:2419
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1080,7 +1080,7 @@ msgstr ""
 "<para>ເພື່ອສະແດງ ຫຼື ເຊື່ອງແຖບເຄື່ອງມືແບບນີ້ ໃຫ້ໄປທີ່ <interface>Menu|Panels</interface> ຫຼື "
 "<interface>View|Panels</interface>.</para>"
 
-#: dolphinmainwindow.cpp:2424
+#: dolphinmainwindow.cpp:2426
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1095,7 +1095,7 @@ msgstr ""
 "ຖ້າບໍ່ດັ່ງນັ້ນ ມັນຈະແຈ້ງໃຫ້ທ່ານຮູ້ກ່ຽວກັບໂຟນເດີທີ່ເບິ່ງຢູ່ປັດຈຸບັນ.<nl/>ສຳລັບລາຍການ ດຽວ "
 "ຈະມີການສະແດງຕົວຢ່າງເນື້ອຫາຂອງມັນ.</para>"
 
-#: dolphinmainwindow.cpp:2432
+#: dolphinmainwindow.cpp:2434
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1110,13 +1110,13 @@ msgstr ""
 "ເນື້ອຫາຂອງມັນ.</para><para>ທ່ານສາມາດຕັ້ງຄ່າວ່າລາຍລະອຽດໃດ ແລະ ວິທີການ "
 "ສະແດງໄດ້ທີ່ນີ້ໂດຍການຄລິກຂວາ.</para>"
 
-#: dolphinmainwindow.cpp:2441
+#: dolphinmainwindow.cpp:2443
 #, kde-format
 msgctxt "@title:window"
 msgid "Folders"
 msgstr "ໂຟນເດີ"
 
-#: dolphinmainwindow.cpp:2462
+#: dolphinmainwindow.cpp:2464
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1128,7 +1128,7 @@ msgstr ""
 ">ມັນສະແດງໂຟນເດີຂອງ <emphasis>ລະບົບໄຟລ໌</emphasis> ໃນ <emphasis>ມຸມມອງໂຄງສ້າງຕົ້ນໄມ້</"
 "emphasis>."
 
-#: dolphinmainwindow.cpp:2467
+#: dolphinmainwindow.cpp:2469
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1142,13 +1142,13 @@ msgstr ""
 "ຄລິກລູກສອນທາງຊ້າຍຂອງໂຟນເດີເພື່ອເບິ່ງໂຟນເດີຍ່ອຍຂອງມັນ. ນີ້ຊ່ວຍໃຫ້ "
 "ສາມາດສະຫຼັບລະຫວ່າງໂຟນເດີໃດກໍໄດ້ຢ່າງໄວວາ.</para>"
 
-#: dolphinmainwindow.cpp:2477
+#: dolphinmainwindow.cpp:2479
 #, kde-format
 msgctxt "@title:window Shell terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: dolphinmainwindow.cpp:2503
+#: dolphinmainwindow.cpp:2505
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1165,7 +1165,7 @@ msgstr ""
 "ແຕ່ສາມາດເປັນປະໂຫຍດສຳລັບວຽກຂັ້ນສູງ. ເພື່ອ ຮຽນຮູ້ເພີ່ມເຕີມກ່ຽວກັບ terminals "
 "ໃຫ້ໃຊ້ຄຸນສົມບັດຊ່ວຍເຫຼືອໃນແອັບພລິເຄຊັນ terminal ແບບແຍກຕ່າງຫາກ ເຊັ່ນ Konsole.</para>"
 
-#: dolphinmainwindow.cpp:2511
+#: dolphinmainwindow.cpp:2513
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1182,25 +1182,25 @@ msgstr ""
 "ເພື່ອຮຽນຮູ້ເພີ່ມເຕີມ ກ່ຽວກັບ terminals ໃຫ້ໃຊ້ຄຸນສົມບັດຊ່ວຍເຫຼືອໃນແອັບພລິເຄຊັນ terminal "
 "ແບບແຍກຕ່າງຫາກ ເຊັ່ນ Konsole.</para>"
 
-#: dolphinmainwindow.cpp:2521 dolphinmainwindow.cpp:3213
+#: dolphinmainwindow.cpp:2523 dolphinmainwindow.cpp:3215
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
 msgstr "ໂຟກັສແຖບ Terminal"
 
-#: dolphinmainwindow.cpp:2522
+#: dolphinmainwindow.cpp:2524
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
 msgstr "ຍ້າຍໂຟກັສແປ້ນພິມໄປ ແລະ ກັບຈາກແຖບ Terminal."
 
-#: dolphinmainwindow.cpp:2528
+#: dolphinmainwindow.cpp:2530
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Follow Directory Switch"
 msgstr ""
 
-#: dolphinmainwindow.cpp:2530
+#: dolphinmainwindow.cpp:2532
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1208,19 +1208,19 @@ msgid ""
 "whenever directory is changed."
 msgstr ""
 
-#: dolphinmainwindow.cpp:2546
+#: dolphinmainwindow.cpp:2548
 #, kde-format
 msgctxt "@title:window"
 msgid "Places"
 msgstr "Places"
 
-#: dolphinmainwindow.cpp:2574
+#: dolphinmainwindow.cpp:2576
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Show Hidden Places"
 msgstr "ສະແດງ Places ທີ່ເຊື່ອງໄວ້"
 
-#: dolphinmainwindow.cpp:2578
+#: dolphinmainwindow.cpp:2580
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1231,7 +1231,7 @@ msgstr ""
 "ນີ້ສະແດງສະຖານທີ່ທັງໝົດໃນແຖບ Places ທີ່ຖືກເຊື່ອງໄວ້. ພວກມັນ ຈະປະກົດເປັນແບບເຄິ່ງໂປ່ງໃສ ແລະ "
 "ອະນຸຍາດໃຫ້ທ່ານຍົກເລີກການກວດສອບຄຸນສົມບັດ \"ເຊື່ອງ\" ຂອງພວກມັນ."
 
-#: dolphinmainwindow.cpp:2590
+#: dolphinmainwindow.cpp:2592
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1245,7 +1245,7 @@ msgstr ""
 "para><para>ມັນຊ່ວຍໃຫ້ທ່ານໄປທີ່ທີ່ຢູ່ທີ່ທ່ານໄດ້ບຸກມາກໄວ້ ແລະ ເຂົ້າເຖິງດິດ ຫຼື ສື່ທີ່ເຊື່ອມຕໍ່ກັບຄອມພິວເຕີ ຫຼື "
 "ເຄືອຂ່າຍ. ມັນ ຍັງມີພາກສ່ວນເພື່ອຊອກຫາໄຟລ໌ທີ່ບັນທຶກໄວ້ຫຼ້າສຸດ ຫຼື ໄຟລ໌ປະເພດສະເພາະ.</para>"
 
-#: dolphinmainwindow.cpp:2597
+#: dolphinmainwindow.cpp:2599
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1267,45 +1267,45 @@ msgstr ""
 "ລາຍການໃດກໍໄດ້ເພື່ອເຊື່ອງມັນ. ຄລິກຂວາໃສ່ ພື້ນທີ່ວ່າງໃນແຖບນີ້ ແລະ ເລືອກ <interface>Show Hidden "
 "Places</interface> ເພື່ອສະແດງມັນອີກຄັ້ງ.</para>"
 
-#: dolphinmainwindow.cpp:2611 dolphinmainwindow.cpp:3231
+#: dolphinmainwindow.cpp:2613 dolphinmainwindow.cpp:3233
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
 msgstr "ໂຟກັສແຖບ Places"
 
-#: dolphinmainwindow.cpp:2612
+#: dolphinmainwindow.cpp:2614
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
 msgstr "ຍ້າຍໂຟກັສແປ້ນພິມໄປ ແລະ ກັບຈາກແຖບ Places."
 
-#: dolphinmainwindow.cpp:2618
+#: dolphinmainwindow.cpp:2620
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Show Panels"
 msgstr "ສະແດງແຖບເຄື່ອງມື"
 
-#: dolphinmainwindow.cpp:2709
+#: dolphinmainwindow.cpp:2711
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot rename: You do not have permission to rename items in this folder."
 msgstr "ບໍ່ສາມາດປ່ຽນຊື່: ທ່ານບໍ່ມີສິດປ່ຽນຊື່ລາຍການໃນໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:2712 dolphinmainwindow.cpp:2729
+#: dolphinmainwindow.cpp:2714 dolphinmainwindow.cpp:2731
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot delete: You do not have permission to remove items from this folder."
 msgstr "ບໍ່ສາມາດລຶບ: ທ່ານບໍ່ມີສິດລຶບລາຍການອອກຈາກໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:2714
+#: dolphinmainwindow.cpp:2716
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
 msgstr "ບໍ່ສາມາດຕັດ: ທ່ານບໍ່ມີສິດຍ້າຍລາຍການອອກຈາກໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:2719
+#: dolphinmainwindow.cpp:2721
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1313,31 +1313,31 @@ msgid ""
 "folder."
 msgstr "ບໍ່ສາມາດສ້າງຊ້ຳທີ່ນີ້: ທ່ານບໍ່ມີສິດສ້າງລາຍການໃນ ໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:2741
+#: dolphinmainwindow.cpp:2743
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: No files selected."
 msgstr "ບໍ່ສາມາດສຳເນົາໄປຍັງມຸມມອງອື່ນ: ບໍ່ມີໄຟລ໌ຖືກເລືອກ."
 
-#: dolphinmainwindow.cpp:2743
+#: dolphinmainwindow.cpp:2745
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
 msgstr "ບໍ່ສາມາດຍ້າຍໄປຍັງມຸມມອງອື່ນ: ບໍ່ມີໄຟລ໌ຖືກເລືອກ."
 
-#: dolphinmainwindow.cpp:2762
+#: dolphinmainwindow.cpp:2764
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: The other view already contains these items."
 msgstr "ບໍ່ສາມາດສຳເນົາໄປຍັງມຸມມອງອື່ນ: ມຸມມອງອື່ນມີລາຍການເຫຼົ່ານີ້ແລ້ວ."
 
-#: dolphinmainwindow.cpp:2765
+#: dolphinmainwindow.cpp:2767
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
 msgstr "ບໍ່ສາມາດຍ້າຍໄປຍັງມຸມມອງອື່ນ: ມຸມມອງອື່ນມີລາຍການເຫຼົ່ານີ້ແລ້ວ."
 
-#: dolphinmainwindow.cpp:2770
+#: dolphinmainwindow.cpp:2772
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1345,7 +1345,7 @@ msgid ""
 "destination folder."
 msgstr "ບໍ່ສາມາດສຳເນົາໄປຍັງມຸມມອງອື່ນ: ທ່ານບໍ່ມີສິດຂຽນລົງໃນ ໂຟນເດີປາຍທາງ."
 
-#: dolphinmainwindow.cpp:2774
+#: dolphinmainwindow.cpp:2776
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1353,7 +1353,7 @@ msgid ""
 "destination folder."
 msgstr "ບໍ່ສາມາດຍ້າຍໄປຍັງມຸມມອງອື່ນ: ທ່ານບໍ່ມີສິດຂຽນລົງໃນ ໂຟນເດີປາຍທາງ."
 
-#: dolphinmainwindow.cpp:2780
+#: dolphinmainwindow.cpp:2782
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1361,7 +1361,7 @@ msgid ""
 "this folder."
 msgstr "ບໍ່ສາມາດຍ້າຍໄປຍັງມຸມມອງອື່ນ: ທ່ານບໍ່ມີສິດຍ້າຍລາຍການອອກຈາກ ໂຟນເດີນີ້."
 
-#: dolphinmainwindow.cpp:2807
+#: dolphinmainwindow.cpp:2809
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1375,91 +1375,91 @@ msgstr ""
 "<emphasis>ລະບົບໄຟລ໌</emphasis> ແບບລຳດັບຊັ້ນ. ຢູ່ເທິງສຸດຂອງລຳດັບຊັ້ນນີ້ແມ່ນໄດເລກະທໍລີ "
 "ທີ່ບັນຈຸຂໍ້ມູນທັງໝົດທີ່ເຊື່ອມຕໍ່ກັບຄອມພິວເຕີນີ້—<emphasis>root directory</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:2908 dolphinmainwindow.cpp:2929
+#: dolphinmainwindow.cpp:2910 dolphinmainwindow.cpp:2931
 #, kde-format
 msgctxt "@action:intoolbar Close left view"
 msgid "Close"
 msgstr "ປິດ"
 
-#: dolphinmainwindow.cpp:2909 dolphinmainwindow.cpp:2930
+#: dolphinmainwindow.cpp:2911 dolphinmainwindow.cpp:2932
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Left Pane"
 msgstr ""
 
-#: dolphinmainwindow.cpp:2910 dolphinmainwindow.cpp:2931
-#, kde-format
-msgctxt "@info View refer here to split view"
-msgid "Close Left View"
-msgstr "ປິດມຸມມອງດ້ານຊ້າຍ"
-
 #: dolphinmainwindow.cpp:2912 dolphinmainwindow.cpp:2933
 #, kde-format
-msgctxt "@action:inmenu View refer here to split view"
+msgctxt "@info View refer here to split view"
 msgid "Close Left View"
 msgstr "ປິດມຸມມອງດ້ານຊ້າຍ"
 
 #: dolphinmainwindow.cpp:2914 dolphinmainwindow.cpp:2935
 #, kde-format
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Left View"
+msgstr "ປິດມຸມມອງດ້ານຊ້າຍ"
+
+#: dolphinmainwindow.cpp:2916 dolphinmainwindow.cpp:2937
+#, kde-format
 msgctxt "@action:intoolbar Move left split view to a new window"
 msgid "Pop out Left View"
 msgstr "ແຍກມຸມມອງດ້ານຊ້າຍອອກ"
 
-#: dolphinmainwindow.cpp:2915 dolphinmainwindow.cpp:2936
+#: dolphinmainwindow.cpp:2917 dolphinmainwindow.cpp:2938
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move left split view to a new window"
 msgstr "ຍ້າຍມຸມມອງແບ່ງດ້ານຊ້າຍໄປຍັງປ່ອງຢ້ຽມໃຫມ່"
 
-#: dolphinmainwindow.cpp:2917 dolphinmainwindow.cpp:2938
-#: dolphinmainwindow.cpp:2949
+#: dolphinmainwindow.cpp:2919 dolphinmainwindow.cpp:2940
+#: dolphinmainwindow.cpp:2951
 #, kde-format
 msgctxt "@action:intoolbar Close right view"
 msgid "Close"
 msgstr "ປິດ"
 
-#: dolphinmainwindow.cpp:2918 dolphinmainwindow.cpp:2939
-#: dolphinmainwindow.cpp:2950
+#: dolphinmainwindow.cpp:2920 dolphinmainwindow.cpp:2941
+#: dolphinmainwindow.cpp:2952
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Right Pane"
 msgstr ""
 
-#: dolphinmainwindow.cpp:2919 dolphinmainwindow.cpp:2940
-#: dolphinmainwindow.cpp:2951
-#, kde-format
-msgctxt "@info View refer here to split view"
-msgid "Close Right View"
-msgstr "ປິດມຸມມອງດ້ານຂວາ"
-
 #: dolphinmainwindow.cpp:2921 dolphinmainwindow.cpp:2942
 #: dolphinmainwindow.cpp:2953
 #, kde-format
-msgctxt "@action:inmenu View refer here to split view"
+msgctxt "@info View refer here to split view"
 msgid "Close Right View"
 msgstr "ປິດມຸມມອງດ້ານຂວາ"
 
 #: dolphinmainwindow.cpp:2923 dolphinmainwindow.cpp:2944
 #: dolphinmainwindow.cpp:2955
 #, kde-format
+msgctxt "@action:inmenu View refer here to split view"
+msgid "Close Right View"
+msgstr "ປິດມຸມມອງດ້ານຂວາ"
+
+#: dolphinmainwindow.cpp:2925 dolphinmainwindow.cpp:2946
+#: dolphinmainwindow.cpp:2957
+#, kde-format
 msgctxt "@action:intoolbar Move right split view to a new window"
 msgid "Pop out Right View"
 msgstr "ແຍກມຸມມອງດ້ານຂວາອອກ"
 
-#: dolphinmainwindow.cpp:2924 dolphinmainwindow.cpp:2945
-#: dolphinmainwindow.cpp:2956
+#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
+#: dolphinmainwindow.cpp:2958
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "ຍ້າຍມຸມມອງແບ່ງດ້ານຂວາໄປຍັງປ່ອງຢ້ຽມໃຫມ່"
 
-#: dolphinmainwindow.cpp:2973
+#: dolphinmainwindow.cpp:2975
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "ແບ່ງ"
 
-#: dolphinmainwindow.cpp:2974
+#: dolphinmainwindow.cpp:2976
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Split view"
@@ -1467,19 +1467,19 @@ msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "ແບ່ງມຸມມອງ"
 
-#: dolphinmainwindow.cpp:2976
+#: dolphinmainwindow.cpp:2978
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "ແບ່ງມຸມມອງ"
 
-#: dolphinmainwindow.cpp:2978
+#: dolphinmainwindow.cpp:2980
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "ແຍກອອກ"
 
-#: dolphinmainwindow.cpp:3039
+#: dolphinmainwindow.cpp:3041
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1496,7 +1496,7 @@ msgstr ""
 "interface>. ຈາກນັ້ນເນື້ອຫາສ່ວນໃຫຍ່ຂອງມັນ ຈະມີໃຫ້ຜ່ານປຸ່ມ <interface>Menu</interface> ໃນ "
 "<emphasis>Toolbar</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:3046
+#: dolphinmainwindow.cpp:3048
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1517,7 +1517,7 @@ msgstr ""
 "para><para>ຕຳແໜ່ງຂອງແຖບ ແລະ ຮູບແບບຂອງປຸ່ມຍັງສາມາດປ່ຽນແປງໄດ້ໃນເມນູຄລິກຂວາ. ຄລິກຂວາ "
 "ໃສ່ປຸ່ມຖ້າທ່ານຕ້ອງການສະແດງ ຫຼື ເຊື່ອງຂໍ້ຄວາມຂອງມັນ.</para>"
 
-#: dolphinmainwindow.cpp:3058
+#: dolphinmainwindow.cpp:3060
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1543,7 +1543,7 @@ msgstr ""
 "<link url='help:/dolphin/dolphin-view.html'>ຄລິກ ທີ່ນີ້</link> ແທນ. ນີ້ຈະເປີດໜ້າຈາກ "
 "<emphasis>Handbook</emphasis> ທີ່ກວມເອົາພື້ນຖານ.</para>"
 
-#: dolphinmainwindow.cpp:3074
+#: dolphinmainwindow.cpp:3076
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1556,7 +1556,7 @@ msgstr ""
 ">ທີ່ນັ້ນທ່ານສາມາດຕັ້ງຄ່າການປະສົມປຸ່ມເພື່ອກະຕຸ້ນການກະທຳ ເມື່ອພວກມັນຖືກກົດພ້ອມກັນ. "
 "ຄຳສັ່ງທັງໝົດໃນແອັບພລິເຄຊັນນີ້ສາມາດ ຖືກກະຕຸ້ນດ້ວຍວິທີນີ້.</para>"
 
-#: dolphinmainwindow.cpp:3080
+#: dolphinmainwindow.cpp:3082
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1568,7 +1568,7 @@ msgstr ""
 "para><para>ລາຍການທັງໝົດທີ່ທ່ານເຫັນໃນ <interface>Menu</interface> ຍັງສາມາດວາງໄວ້ໃນ "
 "Toolbar ໄດ້.</para>"
 
-#: dolphinmainwindow.cpp:3084
+#: dolphinmainwindow.cpp:3086
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1586,7 +1586,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3104
+#: dolphinmainwindow.cpp:3106
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1602,7 +1602,7 @@ msgstr ""
 "url='https://userbase.kde.org/Dolphin/File_Management'>ຄລິກ ທີ່ນີ້</link>. "
 "ມັນຈະເປີດໜ້າສະເພາະໃນ KDE UserBase Wiki.</para>"
 
-#: dolphinmainwindow.cpp:3109
+#: dolphinmainwindow.cpp:3111
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1623,7 +1623,7 @@ msgstr ""
 "Dolphin/File_Management'>KDE UserBase Wiki</link>.</para><para>ການຊ່ວຍເຫຼືອ "
 "\"ນີ້ແມ່ນຫຍັງ?\" ແມ່ນຫາຍໄປໃນ ປ່ອງຢ້ຽມອື່ນໆສ່ວນໃຫຍ່ ດັ່ງນັ້ນຢ່າຄຸ້ນເຄີຍກັບສິ່ງນີ້ເກີນໄປ.</para>"
 
-#: dolphinmainwindow.cpp:3120
+#: dolphinmainwindow.cpp:3122
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1638,7 +1638,7 @@ msgstr ""
 "ເພື່ອຮຽນຮູ້ວິທີເຮັດໃຫ້ລາຍງານຂໍ້ບົກຜ່ອງຂອງທ່ານ ມີປະສິດທິພາບທີ່ສຸດ <link url='https://community."
 "kde.org/Get_Involved/Bug_Reporting'>ຄລິກທີ່ນີ້</link>.</para>"
 
-#: dolphinmainwindow.cpp:3129
+#: dolphinmainwindow.cpp:3131
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1659,7 +1659,7 @@ msgstr ""
 "ແລະອື່ນໆ.</para><para><emphasis>KDE e.V.</emphasis> ແມ່ນອົງການຈັດຕັ້ງທີ່ບໍ່ຫວັງຜົນກຳໄລ "
 "ທີ່ຢູ່ເບື້ອງຫຼັງຊຸມຊົນ KDE.</para>"
 
-#: dolphinmainwindow.cpp:3142
+#: dolphinmainwindow.cpp:3144
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1670,7 +1670,7 @@ msgstr ""
 "ດ້ວຍສິ່ງນີ້ ທ່ານສາມາດປ່ຽນພາສາທີ່ແອັບພລິເຄຊັນນີ້ໃຊ້.<nl/>ທ່ານສາມາດ "
 "ຕັ້ງພາສາຮອງທີ່ຈະຖືກໃຊ້ຖ້າຂໍ້ຄວາມບໍ່ມີໃນ ພາສາທີ່ທ່ານຕ້ອງການ."
 
-#: dolphinmainwindow.cpp:3147
+#: dolphinmainwindow.cpp:3149
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1679,7 +1679,7 @@ msgid ""
 msgstr ""
 "ນີ້ຈະເປີດປ່ອງຢ້ຽມທີ່ແຈ້ງໃຫ້ທ່ານຮູ້ກ່ຽວກັບເວີຊັນ, ໃບອະນຸຍາດ, ໄລບຣາຣີທີ່ໃຊ້ ແລະ ຜູ້ບຳລຸງຮັກສາແອັບພລິເຄຊັນນີ້."
 
-#: dolphinmainwindow.cpp:3152
+#: dolphinmainwindow.cpp:3154
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1692,19 +1692,19 @@ msgstr ""
 "ແມ່ນຄົນທີ່ຢູ່ເບື້ອງຫຼັງຊອບແວຟຣີນີ້.<nl/>ຖ້າທ່ານມັກໃຊ້ ແອັບພລິເຄຊັນນີ້ແຕ່ບໍ່ຮູ້ກ່ຽວກັບ KDE ຫຼື "
 "ຕ້ອງການເບິ່ງມັງກອນທີ່ໜ້າຮັກ ລອງ ເຂົ້າໄປເບິ່ງ!"
 
-#: dolphinmainwindow.cpp:3207 dolphinmainwindow.cpp:3218
+#: dolphinmainwindow.cpp:3209 dolphinmainwindow.cpp:3220
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "ຍົກເລີກໂຟກັສແຖບ Terminal"
 
-#: dolphinmainwindow.cpp:3225
+#: dolphinmainwindow.cpp:3227
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "ຍົກເລີກໂຟກັສແຖບ Terminal"
 
-#: dolphinmainwindow.cpp:3236
+#: dolphinmainwindow.cpp:3238
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
@@ -1900,25 +1900,25 @@ msgstr "ແຖບທີ່ປິດຫຼ້າສຸດ"
 msgid "Empty Recently Closed Tabs"
 msgstr "ລ້າງແຖບທີ່ປິດຫຼ້າສຸດ"
 
-#: dolphintabbar.cpp:362
+#: dolphintabbar.cpp:364
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "New Tab"
 msgstr "ແຖບໃຫມ່"
 
-#: dolphintabbar.cpp:363
+#: dolphintabbar.cpp:365
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Detach Tab"
 msgstr "ແຍກແຖບອອກ"
 
-#: dolphintabbar.cpp:367
+#: dolphintabbar.cpp:369
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Unpin Tab"
 msgstr ""
 
-#: dolphintabbar.cpp:369
+#: dolphintabbar.cpp:371
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Previous Tab"
@@ -1926,49 +1926,49 @@ msgctxt "@action:inmenu"
 msgid "Pin Tab"
 msgstr "ແຖບກ່ອນໜ້າ"
 
-#: dolphintabbar.cpp:372
+#: dolphintabbar.cpp:374
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Rename Tab"
 msgstr "ປ່ຽນຊື່ແຖບ"
 
-#: dolphintabbar.cpp:374
+#: dolphintabbar.cpp:376
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close Other Tabs"
 msgstr "ປິດແຖບອື່ນ"
 
-#: dolphintabbar.cpp:375
+#: dolphintabbar.cpp:377
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close Tabs to the Left"
 msgstr ""
 
-#: dolphintabbar.cpp:377
+#: dolphintabbar.cpp:379
 #, fuzzy, kde-format
 #| msgid "Close the right pane"
 msgctxt "@action:inmenu"
 msgid "Close Tabs to the Right"
 msgstr "ປິດ pane ດ້ານຂວາ"
 
-#: dolphintabbar.cpp:379
+#: dolphintabbar.cpp:381
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close Tab"
 msgstr "ປິດແຖບ"
 
-#: dolphintabbar.cpp:408
+#: dolphintabbar.cpp:410
 #, kde-format
 msgctxt "@title:window for text input"
 msgid "Rename Tab"
 msgstr "ປ່ຽນຊື່ແຖບ"
 
-#: dolphintabbar.cpp:409
+#: dolphintabbar.cpp:411
 #, kde-format
 msgid "New tab name:"
 msgstr "ຊື່ແຖບໃຫມ່:"
 
-#: dolphintabbar.cpp:472
+#: dolphintabbar.cpp:474
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "Open new tabs: "
@@ -2553,7 +2553,7 @@ msgctxt "width × height"
 msgid "%1 × %2"
 msgstr "%1 × %2"
 
-#: kitemviews/kfileitemmodel.cpp:1320
+#: kitemviews/kfileitemmodel.cpp:1321
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2561,7 +2561,7 @@ msgid ""
 "information."
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:1323
+#: kitemviews/kfileitemmodel.cpp:1324
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2569,7 +2569,7 @@ msgid ""
 "System Settings to see this information."
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:1326
+#: kitemviews/kfileitemmodel.cpp:1327
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip of a 'locked' symbol in url navigator"
 #| msgid "This folder is not writable for you."
@@ -2577,7 +2577,7 @@ msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
 msgstr "ໂຟນເດີນີ້ບໍ່ສາມາດຂຽນໄດ້ສຳລັບທ່ານ."
 
-#: kitemviews/kfileitemmodel.cpp:1331
+#: kitemviews/kfileitemmodel.cpp:1332
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2585,92 +2585,92 @@ msgid ""
 "built without."
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:2855
+#: kitemviews/kfileitemmodel.cpp:2856
 #, kde-format
 msgctxt "@title:group Groups that start with a digit"
 msgid "0 - 9"
 msgstr "0 - 9"
 
-#: kitemviews/kfileitemmodel.cpp:2857
+#: kitemviews/kfileitemmodel.cpp:2858
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "ອື່ນໆ"
 
-#: kitemviews/kfileitemmodel.cpp:2889
+#: kitemviews/kfileitemmodel.cpp:2890
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "ໂຟນເດີ"
 
-#: kitemviews/kfileitemmodel.cpp:2897
+#: kitemviews/kfileitemmodel.cpp:2898
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "ນ້ອຍ"
 
-#: kitemviews/kfileitemmodel.cpp:2899
+#: kitemviews/kfileitemmodel.cpp:2900
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "ກາງ"
 
-#: kitemviews/kfileitemmodel.cpp:2901
+#: kitemviews/kfileitemmodel.cpp:2902
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "ໃຫຍ່"
 
-#: kitemviews/kfileitemmodel.cpp:2947
+#: kitemviews/kfileitemmodel.cpp:2948
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "ມື້ນີ້"
 
-#: kitemviews/kfileitemmodel.cpp:2950
+#: kitemviews/kfileitemmodel.cpp:2951
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "ມື້ວານນີ້"
 
-#: kitemviews/kfileitemmodel.cpp:2953
+#: kitemviews/kfileitemmodel.cpp:2954
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "dddd"
 
-#: kitemviews/kfileitemmodel.cpp:2957
+#: kitemviews/kfileitemmodel.cpp:2958
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2962
+#: kitemviews/kfileitemmodel.cpp:2963
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "ໜຶ່ງອາທິດກ່ອນ"
 
-#: kitemviews/kfileitemmodel.cpp:2965
+#: kitemviews/kfileitemmodel.cpp:2966
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "ສອງອາທິດກ່ອນ"
 
-#: kitemviews/kfileitemmodel.cpp:2968
+#: kitemviews/kfileitemmodel.cpp:2969
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "ສາມອາທິດກ່ອນ"
 
-#: kitemviews/kfileitemmodel.cpp:2972
+#: kitemviews/kfileitemmodel.cpp:2973
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "ຕົ້ນເດືອນນີ້"
 
-#: kitemviews/kfileitemmodel.cpp:2986
+#: kitemviews/kfileitemmodel.cpp:2987
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2680,7 +2680,7 @@ msgctxt ""
 msgid "'Yesterday' (MMMM, yyyy)"
 msgstr "'ມື້ວານນີ້' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2993
+#: kitemviews/kfileitemmodel.cpp:2994
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2688,7 +2688,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3006
+#: kitemviews/kfileitemmodel.cpp:3007
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
@@ -2696,7 +2696,7 @@ msgctxt ""
 msgid "dddd (MMMM, yyyy)"
 msgstr "dddd (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3010
+#: kitemviews/kfileitemmodel.cpp:3011
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2704,7 +2704,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3018
+#: kitemviews/kfileitemmodel.cpp:3019
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2714,7 +2714,7 @@ msgctxt ""
 msgid "'One Week Ago' (MMMM, yyyy)"
 msgstr "'ໜຶ່ງອາທິດກ່ອນ' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3025
+#: kitemviews/kfileitemmodel.cpp:3026
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2722,7 +2722,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3039
+#: kitemviews/kfileitemmodel.cpp:3040
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2732,7 +2732,7 @@ msgctxt ""
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
 msgstr "'ສອງອາທິດກ່ອນ' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3046
+#: kitemviews/kfileitemmodel.cpp:3047
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2740,7 +2740,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3060
+#: kitemviews/kfileitemmodel.cpp:3061
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2750,7 +2750,7 @@ msgctxt ""
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
 msgstr "'ສາມອາທິດກ່ອນ' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3067
+#: kitemviews/kfileitemmodel.cpp:3068
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2758,7 +2758,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3081
+#: kitemviews/kfileitemmodel.cpp:3082
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2768,7 +2768,7 @@ msgctxt ""
 msgid "'Earlier on' MMMM, yyyy"
 msgstr "'ກ່ອນໜ້ານີ້ໃນ' MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3088
+#: kitemviews/kfileitemmodel.cpp:3089
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2776,7 +2776,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3102
+#: kitemviews/kfileitemmodel.cpp:3103
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
@@ -2784,7 +2784,7 @@ msgctxt ""
 msgid "MMMM, yyyy"
 msgstr "MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3106
+#: kitemviews/kfileitemmodel.cpp:3107
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2792,179 +2792,179 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3146 kitemviews/kfileitemmodel.cpp:3159
-#: kitemviews/kfileitemmodel.cpp:3172
+#: kitemviews/kfileitemmodel.cpp:3147 kitemviews/kfileitemmodel.cpp:3160
+#: kitemviews/kfileitemmodel.cpp:3173
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "ອ່ານ, "
 
-#: kitemviews/kfileitemmodel.cpp:3149 kitemviews/kfileitemmodel.cpp:3162
-#: kitemviews/kfileitemmodel.cpp:3175
+#: kitemviews/kfileitemmodel.cpp:3150 kitemviews/kfileitemmodel.cpp:3163
+#: kitemviews/kfileitemmodel.cpp:3176
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "ຂຽນ, "
 
-#: kitemviews/kfileitemmodel.cpp:3152 kitemviews/kfileitemmodel.cpp:3165
-#: kitemviews/kfileitemmodel.cpp:3178
+#: kitemviews/kfileitemmodel.cpp:3153 kitemviews/kfileitemmodel.cpp:3166
+#: kitemviews/kfileitemmodel.cpp:3179
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "ປະຕິບັດການ, "
 
-#: kitemviews/kfileitemmodel.cpp:3154 kitemviews/kfileitemmodel.cpp:3167
-#: kitemviews/kfileitemmodel.cpp:3180
+#: kitemviews/kfileitemmodel.cpp:3155 kitemviews/kfileitemmodel.cpp:3168
+#: kitemviews/kfileitemmodel.cpp:3181
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "ຖືກຫ້າມ"
 
-#: kitemviews/kfileitemmodel.cpp:3182
+#: kitemviews/kfileitemmodel.cpp:3183
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "ຜູ້ໃຊ້: %1 | ກຸ່ມ: %2 | ອື່ນໆ: %3"
 
-#: kitemviews/kfileitemmodel.cpp:3275
+#: kitemviews/kfileitemmodel.cpp:3276
 msgctxt "@label"
 msgid "Name"
 msgstr "ຊື່"
 
-#: kitemviews/kfileitemmodel.cpp:3276
+#: kitemviews/kfileitemmodel.cpp:3277
 msgctxt "@label"
 msgid "Size"
 msgstr "ຂະໜາດ"
 
-#: kitemviews/kfileitemmodel.cpp:3277
+#: kitemviews/kfileitemmodel.cpp:3278
 msgctxt "@label"
 msgid "Modified"
 msgstr "ດັດແກ້"
 
-#: kitemviews/kfileitemmodel.cpp:3277 kitemviews/kfileitemmodel.cpp:3278
-#: kitemviews/kfileitemmodel.cpp:3279
+#: kitemviews/kfileitemmodel.cpp:3278 kitemviews/kfileitemmodel.cpp:3279
+#: kitemviews/kfileitemmodel.cpp:3280
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "ຮູບແບບວັນທີສາມາດເລືອກໄດ້ໃນການຕັ້ງຄ່າ."
 
-#: kitemviews/kfileitemmodel.cpp:3278
+#: kitemviews/kfileitemmodel.cpp:3279
 msgctxt "@label"
 msgid "Created"
 msgstr "ສ້າງ"
 
-#: kitemviews/kfileitemmodel.cpp:3279
+#: kitemviews/kfileitemmodel.cpp:3280
 msgctxt "@label"
 msgid "Accessed"
 msgstr "ເຂົ້າເຖິງ"
 
-#: kitemviews/kfileitemmodel.cpp:3280
+#: kitemviews/kfileitemmodel.cpp:3281
 msgctxt "@label"
 msgid "Type"
 msgstr "ປະເພດ"
 
-#: kitemviews/kfileitemmodel.cpp:3281
+#: kitemviews/kfileitemmodel.cpp:3282
 msgctxt "@label"
 msgid "Rating"
 msgstr "ການຈັດອັນດັບ"
 
-#: kitemviews/kfileitemmodel.cpp:3282
+#: kitemviews/kfileitemmodel.cpp:3283
 msgctxt "@label"
 msgid "Tags"
 msgstr "ແທັກ"
 
-#: kitemviews/kfileitemmodel.cpp:3283
+#: kitemviews/kfileitemmodel.cpp:3284
 msgctxt "@label"
 msgid "Comment"
 msgstr "ຄວາມຄິດເຫັນ"
 
-#: kitemviews/kfileitemmodel.cpp:3284
+#: kitemviews/kfileitemmodel.cpp:3285
 msgctxt "@label"
 msgid "Title"
 msgstr "ຫົວຂໍ້"
 
-#: kitemviews/kfileitemmodel.cpp:3284 kitemviews/kfileitemmodel.cpp:3285
-#: kitemviews/kfileitemmodel.cpp:3286 kitemviews/kfileitemmodel.cpp:3287
-#: kitemviews/kfileitemmodel.cpp:3288 kitemviews/kfileitemmodel.cpp:3289
+#: kitemviews/kfileitemmodel.cpp:3285 kitemviews/kfileitemmodel.cpp:3286
+#: kitemviews/kfileitemmodel.cpp:3287 kitemviews/kfileitemmodel.cpp:3288
+#: kitemviews/kfileitemmodel.cpp:3289 kitemviews/kfileitemmodel.cpp:3290
 msgctxt "@label"
 msgid "Document"
 msgstr "ເອກະສານ"
 
-#: kitemviews/kfileitemmodel.cpp:3285
+#: kitemviews/kfileitemmodel.cpp:3286
 msgctxt "@label"
 msgid "Author"
 msgstr "ຜູ້ແຕ່ງ"
 
-#: kitemviews/kfileitemmodel.cpp:3286
+#: kitemviews/kfileitemmodel.cpp:3287
 msgctxt "@label"
 msgid "Publisher"
 msgstr "ຜູ້ເຜີຍແຜ່"
 
-#: kitemviews/kfileitemmodel.cpp:3287
+#: kitemviews/kfileitemmodel.cpp:3288
 msgctxt "@label"
 msgid "Page Count"
 msgstr "ຈຳນວນໜ້າ"
 
-#: kitemviews/kfileitemmodel.cpp:3288
+#: kitemviews/kfileitemmodel.cpp:3289
 msgctxt "@label"
 msgid "Word Count"
 msgstr "ຈຳນວນຄຳ"
 
-#: kitemviews/kfileitemmodel.cpp:3289
+#: kitemviews/kfileitemmodel.cpp:3290
 msgctxt "@label"
 msgid "Line Count"
 msgstr "ຈຳນວນແຖວ"
 
-#: kitemviews/kfileitemmodel.cpp:3290
+#: kitemviews/kfileitemmodel.cpp:3291
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr "ວັນທີຖ່າຍ"
 
-#: kitemviews/kfileitemmodel.cpp:3290 kitemviews/kfileitemmodel.cpp:3291
-#: kitemviews/kfileitemmodel.cpp:3292 kitemviews/kfileitemmodel.cpp:3293
-#: kitemviews/kfileitemmodel.cpp:3294
+#: kitemviews/kfileitemmodel.cpp:3291 kitemviews/kfileitemmodel.cpp:3292
+#: kitemviews/kfileitemmodel.cpp:3293 kitemviews/kfileitemmodel.cpp:3294
+#: kitemviews/kfileitemmodel.cpp:3295
 msgctxt "@label"
 msgid "Image"
 msgstr "ຮູບພາບ"
 
-#: kitemviews/kfileitemmodel.cpp:3291 kitemviews/kfileitemmodel.cpp:3307
+#: kitemviews/kfileitemmodel.cpp:3292 kitemviews/kfileitemmodel.cpp:3308
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "ຂະໜາດ"
 
-#: kitemviews/kfileitemmodel.cpp:3292 kitemviews/kfileitemmodel.cpp:3310
+#: kitemviews/kfileitemmodel.cpp:3293 kitemviews/kfileitemmodel.cpp:3311
 msgctxt "@label"
 msgid "Height"
 msgstr "ຄວາມສູງ"
 
-#: kitemviews/kfileitemmodel.cpp:3293
+#: kitemviews/kfileitemmodel.cpp:3294
 msgctxt "@label"
 msgid "Orientation"
 msgstr "ແນວຕັ້ງ/ນອນ"
 
-#: kitemviews/kfileitemmodel.cpp:3294 kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3295 kitemviews/kfileitemmodel.cpp:3314
 msgctxt "@label"
 msgid "Width"
 msgstr "ຄວາມກວ້າງ"
 
-#: kitemviews/kfileitemmodel.cpp:3295
+#: kitemviews/kfileitemmodel.cpp:3296
 msgctxt "@label"
 msgid "Album"
 msgstr "ອັນບັ້ມ"
 
-#: kitemviews/kfileitemmodel.cpp:3295 kitemviews/kfileitemmodel.cpp:3296
-#: kitemviews/kfileitemmodel.cpp:3297 kitemviews/kfileitemmodel.cpp:3298
-#: kitemviews/kfileitemmodel.cpp:3299 kitemviews/kfileitemmodel.cpp:3300
-#: kitemviews/kfileitemmodel.cpp:3301 kitemviews/kfileitemmodel.cpp:3302
+#: kitemviews/kfileitemmodel.cpp:3296 kitemviews/kfileitemmodel.cpp:3297
+#: kitemviews/kfileitemmodel.cpp:3298 kitemviews/kfileitemmodel.cpp:3299
+#: kitemviews/kfileitemmodel.cpp:3300 kitemviews/kfileitemmodel.cpp:3301
+#: kitemviews/kfileitemmodel.cpp:3302 kitemviews/kfileitemmodel.cpp:3303
 msgctxt "@label"
 msgid "Audio"
 msgstr "ສຽງ"
 
-#: kitemviews/kfileitemmodel.cpp:3296
+#: kitemviews/kfileitemmodel.cpp:3297
 msgctxt "@label"
 msgid "Artist"
 msgstr "ສິລະປິນ"
 
-#: kitemviews/kfileitemmodel.cpp:3297 kitemviews/kfileitemmodel.cpp:3304
+#: kitemviews/kfileitemmodel.cpp:3298 kitemviews/kfileitemmodel.cpp:3305
 #, fuzzy
 #| msgctxt "@label"
 #| msgid "Audio"
@@ -2972,62 +2972,62 @@ msgctxt "@label"
 msgid "Audio Codec"
 msgstr "ສຽງ"
 
-#: kitemviews/kfileitemmodel.cpp:3298 kitemviews/kfileitemmodel.cpp:3305
+#: kitemviews/kfileitemmodel.cpp:3299 kitemviews/kfileitemmodel.cpp:3306
 msgctxt "@label"
 msgid "Bitrate"
 msgstr "ບິດເຣດ"
 
-#: kitemviews/kfileitemmodel.cpp:3299 kitemviews/kfileitemmodel.cpp:3308
+#: kitemviews/kfileitemmodel.cpp:3300 kitemviews/kfileitemmodel.cpp:3309
 msgctxt "@label"
 msgid "Duration"
 msgstr "ໄລຍະເວລາ"
 
-#: kitemviews/kfileitemmodel.cpp:3300
+#: kitemviews/kfileitemmodel.cpp:3301
 msgctxt "@label"
 msgid "Genre"
 msgstr "ປະເພດ"
 
-#: kitemviews/kfileitemmodel.cpp:3301
+#: kitemviews/kfileitemmodel.cpp:3302
 msgctxt "@label"
 msgid "Release Year"
 msgstr "ປີທີ່ປ່ອຍ"
 
-#: kitemviews/kfileitemmodel.cpp:3302
+#: kitemviews/kfileitemmodel.cpp:3303
 msgctxt "@label"
 msgid "Track"
 msgstr "ແທຣັກ"
 
-#: kitemviews/kfileitemmodel.cpp:3303
+#: kitemviews/kfileitemmodel.cpp:3304
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "ອັດຕາສ່ວນ"
 
-#: kitemviews/kfileitemmodel.cpp:3303 kitemviews/kfileitemmodel.cpp:3304
-#: kitemviews/kfileitemmodel.cpp:3305 kitemviews/kfileitemmodel.cpp:3306
-#: kitemviews/kfileitemmodel.cpp:3307 kitemviews/kfileitemmodel.cpp:3308
-#: kitemviews/kfileitemmodel.cpp:3309 kitemviews/kfileitemmodel.cpp:3310
-#: kitemviews/kfileitemmodel.cpp:3311 kitemviews/kfileitemmodel.cpp:3312
-#: kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3304 kitemviews/kfileitemmodel.cpp:3305
+#: kitemviews/kfileitemmodel.cpp:3306 kitemviews/kfileitemmodel.cpp:3307
+#: kitemviews/kfileitemmodel.cpp:3308 kitemviews/kfileitemmodel.cpp:3309
+#: kitemviews/kfileitemmodel.cpp:3310 kitemviews/kfileitemmodel.cpp:3311
+#: kitemviews/kfileitemmodel.cpp:3312 kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3314
 msgctxt "@label"
 msgid "Video"
 msgstr "ວິດີໂອ"
 
-#: kitemviews/kfileitemmodel.cpp:3306
+#: kitemviews/kfileitemmodel.cpp:3307
 msgctxt "@label"
 msgid "Color Space"
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:3309
+#: kitemviews/kfileitemmodel.cpp:3310
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "ເຟຣມເຣດ"
 
-#: kitemviews/kfileitemmodel.cpp:3311
+#: kitemviews/kfileitemmodel.cpp:3312
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:3312
+#: kitemviews/kfileitemmodel.cpp:3313
 #, fuzzy
 #| msgctxt "@label"
 #| msgid "Video"
@@ -3035,21 +3035,21 @@ msgctxt "@label"
 msgid "Video Codec"
 msgstr "ວິດີໂອ"
 
-#: kitemviews/kfileitemmodel.cpp:3314
+#: kitemviews/kfileitemmodel.cpp:3315
 msgctxt "@label"
 msgid "Path"
 msgstr "ທີ່ຢູ່"
 
-#: kitemviews/kfileitemmodel.cpp:3314 kitemviews/kfileitemmodel.cpp:3315
-#: kitemviews/kfileitemmodel.cpp:3316 kitemviews/kfileitemmodel.cpp:3317
-#: kitemviews/kfileitemmodel.cpp:3318 kitemviews/kfileitemmodel.cpp:3319
-#: kitemviews/kfileitemmodel.cpp:3320 kitemviews/kfileitemmodel.cpp:3321
-#: kitemviews/kfileitemmodel.cpp:3322
+#: kitemviews/kfileitemmodel.cpp:3315 kitemviews/kfileitemmodel.cpp:3316
+#: kitemviews/kfileitemmodel.cpp:3317 kitemviews/kfileitemmodel.cpp:3318
+#: kitemviews/kfileitemmodel.cpp:3319 kitemviews/kfileitemmodel.cpp:3320
+#: kitemviews/kfileitemmodel.cpp:3321 kitemviews/kfileitemmodel.cpp:3322
+#: kitemviews/kfileitemmodel.cpp:3323
 msgctxt "@label"
 msgid "Other"
 msgstr "ອື່ນໆ"
 
-#: kitemviews/kfileitemmodel.cpp:3315
+#: kitemviews/kfileitemmodel.cpp:3316
 #, fuzzy
 #| msgctxt "@title:group"
 #| msgid "Folder size:"
@@ -3057,32 +3057,32 @@ msgctxt "@label"
 msgid "Folder Name"
 msgstr "ຂະໜາດໂຟນເດີ:"
 
-#: kitemviews/kfileitemmodel.cpp:3316
+#: kitemviews/kfileitemmodel.cpp:3317
 msgctxt "@label"
 msgid "File Extension"
 msgstr "ນາມສະກຸນໄຟລ໌"
 
-#: kitemviews/kfileitemmodel.cpp:3317
+#: kitemviews/kfileitemmodel.cpp:3318
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr "ເວລາລຶບ"
 
-#: kitemviews/kfileitemmodel.cpp:3318
+#: kitemviews/kfileitemmodel.cpp:3319
 msgctxt "@label"
 msgid "Link Destination"
 msgstr "ປາຍທາງລິ້ງ"
 
-#: kitemviews/kfileitemmodel.cpp:3319
+#: kitemviews/kfileitemmodel.cpp:3320
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr "ດາວໂຫຼດຈາກ"
 
-#: kitemviews/kfileitemmodel.cpp:3320
+#: kitemviews/kfileitemmodel.cpp:3321
 msgctxt "@label"
 msgid "Permissions"
 msgstr "ສິດ"
 
-#: kitemviews/kfileitemmodel.cpp:3320
+#: kitemviews/kfileitemmodel.cpp:3321
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
@@ -3090,17 +3090,17 @@ msgid ""
 msgstr ""
 "ຮູບແບບສິດອະນຸຍາດສາມາດປ່ຽນໄດ້ໃນການຕັ້ງຄ່າ. ຕົວເລືອກຄື ສັນຍາລັກ, ຕົວເລກ (Octal) ຫຼື ຮູບແບບລວມ"
 
-#: kitemviews/kfileitemmodel.cpp:3321
+#: kitemviews/kfileitemmodel.cpp:3322
 msgctxt "@label"
 msgid "Owner"
 msgstr "ເຈົ້າຂອງ"
 
-#: kitemviews/kfileitemmodel.cpp:3322
+#: kitemviews/kfileitemmodel.cpp:3323
 msgctxt "@label"
 msgid "User Group"
 msgstr "ກຸ່ມຜູ້ໃຊ້"
 
-#: kitemviews/kfileitemmodel.cpp:3423
+#: kitemviews/kfileitemmodel.cpp:3424
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -3603,7 +3603,7 @@ msgstr "ສິ່ງທີ່"
 msgid "SearchTool"
 msgstr "ເຄື່ອງມືຄົ້ນຫາ"
 
-#: search/dolphinquery.cpp:362
+#: search/dolphinquery.cpp:364
 #, kde-format
 msgctxt ""
 "@title of a search results page. %1 is the search term a user entered, %2 is "
@@ -3611,7 +3611,7 @@ msgctxt ""
 msgid "Search results for “%1” in %2"
 msgstr "ຜົນການຄົ້ນຫາສຳລັບ “%1” ໃນ %2"
 
-#: search/dolphinquery.cpp:368
+#: search/dolphinquery.cpp:370
 #, kde-format
 msgctxt ""
 "@title of a search results page. %1 is the search term a user entered, %2 is "
@@ -3619,7 +3619,7 @@ msgctxt ""
 msgid "Files containing “%1” in %2"
 msgstr "ໄຟລ໌ທີ່ມີ “%1” ໃນ %2"
 
-#: search/dolphinquery.cpp:375
+#: search/dolphinquery.cpp:377
 #, kde-format
 msgctxt ""
 "@title of a search results page. %1 is a tag e.g. 'important'. %2 is a "
@@ -3627,7 +3627,7 @@ msgctxt ""
 msgid "Search items tagged “%1” in %2"
 msgstr "ຄົ້ນຫາລາຍການທີ່ແທັກ “%1” ໃນ %2"
 
-#: search/dolphinquery.cpp:380
+#: search/dolphinquery.cpp:382
 #, kde-format
 msgctxt ""
 "@title of a search results page. %1 and %2 are tags e.g. 'important'. %3 is "
@@ -3635,7 +3635,7 @@ msgctxt ""
 msgid "Search items tagged “%1” and “%2” in %3"
 msgstr "ຊອກຫາລາຍການທີ່ແທັກ “%1” ແລະ “%2” ໃນ %3"
 
-#: search/dolphinquery.cpp:387
+#: search/dolphinquery.cpp:389
 #, kde-format
 msgctxt ""
 "@title of a search results page for items of a specified type. %1 is a file "
@@ -3643,7 +3643,7 @@ msgctxt ""
 msgid "%1 search results in %2"
 msgstr "ຜົນການຊອກຫາ %1 ໃນ %2"
 
-#: search/dolphinquery.cpp:393
+#: search/dolphinquery.cpp:395
 #, kde-format
 msgctxt ""
 "@title of a search results page with items matching pre-defined conditions. "
@@ -3651,25 +3651,25 @@ msgctxt ""
 msgid "Search results in %1"
 msgstr "ຜົນການຊອກຫາໃນ %1"
 
-#: search/dolphinquery.cpp:403
+#: search/dolphinquery.cpp:405
 #, kde-format
 msgctxt "@title of a search results page. %1 is the search term a user entered"
 msgid "Search results for “%1”"
 msgstr "ຜົນການຊອກຫາສຳລັບ “%1”"
 
-#: search/dolphinquery.cpp:406
+#: search/dolphinquery.cpp:408
 #, kde-format
 msgctxt "@title of a search results page. %1 is the search term a user entered"
 msgid "Files containing “%1”"
 msgstr "ໄຟລ໌ທີ່ມີ “%1”"
 
-#: search/dolphinquery.cpp:410
+#: search/dolphinquery.cpp:412
 #, kde-format
 msgctxt "@title of a search results page. %1 is a tag e.g. 'important'"
 msgid "Search items tagged “%1”"
 msgstr "ຊອກຫາລາຍການທີ່ແທັກ “%1”"
 
-#: search/dolphinquery.cpp:413
+#: search/dolphinquery.cpp:415
 #, kde-format
 msgctxt "@title of a search results page. %1 and %2 are tags e.g. 'important'"
 msgid "Search items tagged “%1” and “%2”"
@@ -3678,13 +3678,13 @@ msgstr "ຊອກຫາລາຍການທີ່ແທັກ “%1” ແລ�
 #. i18n: Results page for items of a specified type. %1 is a file type e.g. 'Audio', 'Document', 'Folder', 'Archive'. 'Presentation'.
 #. If putting such a file type at the start does not work in your language in this context, you might want to translate this liberally with
 #. something along the lines of 'Search items of type “%1”'.
-#: search/dolphinquery.cpp:421
+#: search/dolphinquery.cpp:423
 #, kde-format
 msgctxt "@title of a search. %1 is file type"
 msgid "%1 search results"
 msgstr "ຜົນການຊອກຫາ %1"
 
-#: search/dolphinquery.cpp:424
+#: search/dolphinquery.cpp:426
 #, kde-format
 msgctxt ""
 "@title of a search results page with items matching pre-defined conditions"
@@ -6145,59 +6145,59 @@ msgctxt "@title:group"
 msgid "Additional Information"
 msgstr "ຂໍ້ມູນເພີ່ມເຕີມ"
 
-#: settings/viewpropertiesdialog.cpp:125
+#: settings/viewpropertiesdialog.cpp:124
 #, kde-format
 msgid "Choose what to see on each file or folder:"
 msgstr "ເລືອກສິ່ງທີ່ຈະເຫັນໃນແຕ່ລະໄຟລ໌ ຫຼື ໂຟນເດີ:"
 
-#: settings/viewpropertiesdialog.cpp:135
+#: settings/viewpropertiesdialog.cpp:134
 #, kde-format
 msgctxt "@label:listbox"
 msgid "View mode:"
 msgstr "ມຸມມອງ:"
 
-#: settings/viewpropertiesdialog.cpp:136
+#: settings/viewpropertiesdialog.cpp:135
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Sorting:"
 msgstr "ການລຽງລຳດັບ:"
 
-#: settings/viewpropertiesdialog.cpp:140
+#: settings/viewpropertiesdialog.cpp:139
 #, kde-format
 msgid "View options:"
 msgstr "ຕົວເລືອກມຸມມອງ:"
 
-#: settings/viewpropertiesdialog.cpp:159
+#: settings/viewpropertiesdialog.cpp:158
 #, kde-format
 msgctxt "@option:radio Apply View Properties To"
 msgid "Current folder"
 msgstr "ໂຟນເດີປັດຈຸບັນ"
 
-#: settings/viewpropertiesdialog.cpp:161
+#: settings/viewpropertiesdialog.cpp:160
 #, kde-format
 msgctxt "@option:radio Apply View Properties To"
 msgid "Current folder and sub-folders"
 msgstr "ໂຟນເດີປັດຈຸບັນ ແລະ ໂຟນເດີຍ່ອຍ"
 
-#: settings/viewpropertiesdialog.cpp:162
+#: settings/viewpropertiesdialog.cpp:161
 #, kde-format
 msgctxt "@option:radio Apply View Properties To"
 msgid "All folders"
 msgstr "ທຸກໂຟນເດີ"
 
-#: settings/viewpropertiesdialog.cpp:171
+#: settings/viewpropertiesdialog.cpp:170
 #, kde-format
 msgctxt "@title:group"
 msgid "Apply to:"
 msgstr "ນຳໃຊ້ກັບ:"
 
-#: settings/viewpropertiesdialog.cpp:176
+#: settings/viewpropertiesdialog.cpp:175
 #, kde-format
 msgctxt "@option:check"
 msgid "Use as default view settings"
 msgstr "ໃຊ້ເປັນການຕັ້ງຄ່າມຸມມອງເລີ່ມຕົ້ນ"
 
-#: settings/viewpropertiesdialog.cpp:335
+#: settings/viewpropertiesdialog.cpp:334
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6205,7 +6205,7 @@ msgid ""
 "continue?"
 msgstr "ຄຸນສົມບັດມຸມມອງຂອງທຸກໂຟນເດີຍ່ອຍຈະຖືກປ່ຽນ. ທ່ານຕ້ອງການສືບຕໍ່ບໍ່?"
 
-#: settings/viewpropertiesdialog.cpp:361
+#: settings/viewpropertiesdialog.cpp:360
 #, kde-format
 msgctxt "@info"
 msgid ""
