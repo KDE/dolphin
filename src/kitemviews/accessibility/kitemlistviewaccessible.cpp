@@ -87,7 +87,7 @@ QAccessibleInterface *KItemListViewAccessible::accessibleDelegate(int index) con
         QAccessible::deleteAccessibleInterface(idWrapper.id);
     } else {
         idWrapper.isValid = true;
-        m_accessibleDelegates.insert(index, idWrapper);
+        m_accessibleDelegates[index] = idWrapper;
     }
     auto *delegate = new KItemListDelegateAccessible(view(), index);
     m_accessibleDelegates[index].id = QAccessible::registerAccessibleInterface(delegate);

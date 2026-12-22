@@ -58,6 +58,10 @@ private Q_SLOTS:
 
     void testCompactSpacingFitsTheItemsCloser();
 
+#ifndef QT_NO_ACCESSIBILITY
+    void testAccessibleChildrenOutOfOrder();
+#endif
+
     void testTheFilesOnScreenStayOnScreenWhenTheViewGetsNarrower();
     void testTheViewComesBackToWhereItWasWhenTheWidthDoes();
     void testTheLastRowStaysClearOfTheStatusBarWhenTheViewGetsWider();
@@ -834,6 +838,35 @@ void DolphinItemListViewTest::testTheViewKeepsUpWithChangesBetweenResizes()
                      QStringLiteral("item %1 spans %2 to %3 in a view %4 high").arg(selected).arg(rect.top()).arg(rect.bottom()).arg(m_view->size().height())));
     }
 }
+
+#ifndef QT_NO_ACCESSIBILITY
+void DolphinItemListViewTest::testAccessibleChildrenOutOfOrder()
+{
+    m_container = std::make_unique<KItemListContainer>(m_controller);
+    m_controller = nullptr;
+    m_view->setAccessibleParentsObject(m_container.get());
+    m_testDir = std::make_unique<TestDir>();
+    m_testDir->createFiles({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")});
+    m_model->loadDirectory(m_testDir->url());
+    QTRY_COMPARE(m_model->count(), 3);
+
+    auto *view = QAccessible::queryAccessibleInterface(m_view);
+    QVERIFY(view);
+    auto *second = view->child(1);
+    QVERIFY(second);
+    QVERIFY(view->child(0));
+    auto *third = view->child(2);
+    QVERIFY(third);
+    QCOMPARE(view->indexOfChild(third), 2);
+    QCOMPARE(view->child(1), second);
+
+    auto *selection = view->selectionInterface();
+    QVERIFY(selection);
+    QVERIFY(selection->select(third));
+    QVERIFY(m_view->controller()->selectionManager()->isSelected(2));
+    QCOMPARE(selection->selectedItem(0), third);
+}
+#endif
 
 QTEST_MAIN(DolphinItemListViewTest)
 
