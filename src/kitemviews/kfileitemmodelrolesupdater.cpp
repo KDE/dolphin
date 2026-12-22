@@ -772,9 +772,10 @@ void KFileItemModelRolesUpdater::resolveNextSortRole()
         const KFileItem item = *it;
         const int index = m_model->index(item);
 
-        // Continue if the sort role has already been determined for the
-        // item, and the item has not been changed recently.
-        if (!m_changedItems.contains(item) && m_model->data(index).contains(m_model->sortRole())) {
+        // Offscreen items may never reach the preview or icon pass. Consume
+        // the change here so it cannot keep restarting the sort.
+        const bool changed = m_changedItems.remove(item);
+        if (index < 0 || (!changed && m_model->data(index).contains(m_model->sortRole()))) {
             it = m_pendingSortRoleItems.erase(it);
             continue;
         }

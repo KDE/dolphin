@@ -146,6 +146,7 @@ private Q_SLOTS:
     void testSetDataWithModifiedSortRole_data();
     void testSetDataWithModifiedSortRole();
     void testChangeSortRole();
+    void testOffscreenChangeWhileSortingByType();
     void testResortAfterChangingName();
     void testRefreshAfterSetDataRename();
     void testDerivedRolesAfterRename_data();
@@ -613,6 +614,38 @@ void KFileItemModelTest::testChangeSortRole()
     const bool ok2 = (itemsInModel() == version2);
 
     QVERIFY(ok1 || ok2);
+}
+
+void KFileItemModelTest::testOffscreenChangeWhileSortingByType()
+{
+    KFileItemList items;
+    for (int i = 0; i < 1000; ++i) {
+        items.append(KFileItem(subDir(m_testDir->url(), QStringLiteral("%1.txt").arg(i)), QStringLiteral("text/plain")));
+    }
+    m_model->slotItemsAdded(m_testDir->url(), items);
+    m_model->slotCompleted();
+    m_model->setSortRole("type");
+
+    KFileItemModelRolesUpdater updater(m_model);
+    updater.setRoles({"iconName"});
+    const QString iconName = m_model->fileItem(750).iconName();
+    QVERIFY(!iconName.isEmpty());
+    updater.setVisibleIndexRange(750, 10);
+    QTRY_COMPARE(m_model->data(750).value("iconName").toString(), iconName);
+
+    // Move the item outside the range loaded for icons and previews.
+    updater.setVisibleIndexRange(0, 10);
+    QSignalSpy progress(m_model, &KFileItemModel::directorySortingProgress);
+    SmallHash data;
+    data.insert("type", QStringLiteral("stale"));
+    data.insert("iconName", QStringLiteral("stale"));
+    QVERIFY(m_model->setData(750, data));
+    QVERIFY(progress.wait());
+    QCOMPARE(m_model->data(750).value("type").toString(), m_model->fileItem(750).mimeComment());
+    QVERIFY(!progress.wait(250));
+
+    updater.setVisibleIndexRange(750, 10);
+    QTRY_COMPARE(m_model->data(750).value("iconName").toString(), iconName);
 }
 
 void KFileItemModelTest::testResortAfterChangingName()
