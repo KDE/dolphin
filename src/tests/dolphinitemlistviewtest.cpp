@@ -77,6 +77,7 @@ private Q_SLOTS:
 #ifndef QT_NO_ACCESSIBILITY
     void testAccessibleItemAfterModelChange_data();
     void testAccessibleItemAfterModelChange();
+    void testAccessibleItemActivation();
 #endif
 
 private:
@@ -261,12 +262,82 @@ void DolphinItemListViewTest::testAccessibleItemAfterModelChange()
     }
     QCOMPARE(m_model->url(1).fileName(), QStringLiteral("c"));
     auto *oldItem = QAccessible::accessibleInterface(id);
-    QVERIFY(!oldItem || !oldItem->isValid());
+    QSignalSpy single(m_view->controller(), &KItemListController::itemActivated);
+    QSignalSpy multiple(m_view->controller(), &KItemListController::itemsActivated);
+    if (oldItem) {
+        if (auto *action = oldItem->actionInterface()) {
+            action->doAction(QAccessibleActionInterface::pressAction());
+        }
+        QVERIFY(single.isEmpty());
+        QVERIFY(multiple.isEmpty());
+        QVERIFY(!oldItem->isValid());
+    }
 
     auto *replacement = view->child(1);
     QVERIFY(replacement && replacement->isValid());
     QCOMPARE(replacement->text(QAccessible::Name), QStringLiteral("c"));
     QVERIFY(QAccessible::uniqueId(replacement) != id);
+    QVERIFY(replacement->actionInterface());
+    replacement->actionInterface()->doAction(QAccessibleActionInterface::pressAction());
+    QCOMPARE(single.count(), 1);
+    QCOMPARE(single.constFirst().at(0).toInt(), 1);
+    QVERIFY(multiple.isEmpty());
+}
+
+void DolphinItemListViewTest::testAccessibleItemActivation()
+{
+    auto *view = loadAccessibleItems();
+    QVERIFY(view);
+    auto *controller = m_view->controller();
+    controller->setSelectionBehavior(KItemListController::MultiSelection);
+    auto *selection = controller->selectionManager();
+    selection->setCurrentItem(0);
+    selection->replaceSelection(0);
+
+    QVERIFY(view->child(0));
+    auto *item = view->child(1);
+    QVERIFY(item);
+    QCOMPARE(item->text(QAccessible::Name), QStringLiteral("b"));
+    auto *action = item->actionInterface();
+    QVERIFY(action);
+    const auto press = QAccessibleActionInterface::pressAction();
+    QVERIFY(action->actionNames().contains(press));
+
+    QSignalSpy single(controller, &KItemListController::itemActivated);
+    QSignalSpy multiple(controller, &KItemListController::itemsActivated);
+    action->doAction(QStringLiteral("unknown"));
+    QVERIFY(single.isEmpty());
+    QVERIFY(multiple.isEmpty());
+
+    m_view->setEnabled(false);
+    QVERIFY(!action->actionNames().contains(press));
+    action->doAction(press);
+    QVERIFY(single.isEmpty());
+    QVERIFY(multiple.isEmpty());
+    m_view->setEnabled(true);
+
+    // Activate b while a is current, first with a selected, then with a and c selected.
+    action->doAction(press);
+    QCOMPARE(single.count(), 1);
+    QCOMPARE(single.takeFirst().at(0).toInt(), 1);
+    QVERIFY(multiple.isEmpty());
+
+    selection->setSelected(2);
+    QCOMPARE(selection->selectedItems().count(), 2);
+    QVERIFY(!selection->isSelected(1));
+    action->doAction(press);
+    QCOMPARE(single.count(), 1);
+    QCOMPARE(single.takeFirst().at(0).toInt(), 1);
+    QVERIFY(multiple.isEmpty());
+
+    const auto id = QAccessible::uniqueId(item);
+    m_model->clear();
+    if (auto *removed = QAccessible::accessibleInterface(id)) {
+        QVERIFY(removed->actionInterface());
+        removed->actionInterface()->doAction(press);
+    }
+    QVERIFY(single.isEmpty());
+    QVERIFY(multiple.isEmpty());
 }
 #endif
 

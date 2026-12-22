@@ -10,6 +10,7 @@
 
 #include "dolphin_export.h"
 
+#include <QAccessibleActionInterface>
 #include <QAccessibleInterface>
 #include <QAccessibleTableCellInterface>
 #include <QPointer>
@@ -20,7 +21,7 @@ class KItemListView;
 /**
  * The accessibility class that represents singular files or folders in the main view.
  */
-class DOLPHIN_EXPORT KItemListDelegateAccessible : public QAccessibleInterface, public QAccessibleTableCellInterface
+class DOLPHIN_EXPORT KItemListDelegateAccessible : public QAccessibleInterface, public QAccessibleTableCellInterface, public QAccessibleActionInterface
 {
 public:
     KItemListDelegateAccessible(KItemListView *view, int m_index);
@@ -52,9 +53,16 @@ public:
     bool isSelected() const override;
     QAccessibleInterface *table() const override;
 
+    // Action interface
+    QStringList actionNames() const override;
+    void doAction(const QString &actionName) override;
+    QStringList keyBindingsForAction(const QString &actionName) const override;
+
     int index() const;
 
 private:
+    bool canActivate() const;
+
     QPointer<KItemListView> m_view;
     int m_index;
     const QUrl m_url;

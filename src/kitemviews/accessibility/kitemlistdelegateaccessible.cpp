@@ -31,7 +31,33 @@ void *KItemListDelegateAccessible::interface_cast(QAccessible::InterfaceType typ
     if (type == QAccessible::TableCellInterface) {
         return static_cast<QAccessibleTableCellInterface *>(this);
     }
+    if (type == QAccessible::ActionInterface) {
+        return static_cast<QAccessibleActionInterface *>(this);
+    }
     return nullptr;
+}
+
+bool KItemListDelegateAccessible::canActivate() const
+{
+    return isValid() && !m_url.isEmpty() && m_view->isEnabled() && m_view->controller();
+}
+
+QStringList KItemListDelegateAccessible::actionNames() const
+{
+    return canActivate() ? QStringList{pressAction()} : QStringList{};
+}
+
+void KItemListDelegateAccessible::doAction(const QString &actionName)
+{
+    if (actionName == pressAction() && canActivate()) {
+        // Activate this item, even when other items are selected.
+        Q_EMIT m_view->controller()->itemActivated(m_index);
+    }
+}
+
+QStringList KItemListDelegateAccessible::keyBindingsForAction(const QString &) const
+{
+    return {};
 }
 
 int KItemListDelegateAccessible::columnExtent() const
