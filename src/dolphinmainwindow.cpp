@@ -1662,6 +1662,9 @@ void DolphinMainWindow::updateHamburgerMenu()
     // a good reason for users to put it on their toolbar.
     auto configureMenu = menu->addMenu(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:inmenu menu for configure actions", "Configure"));
     configureMenu->addAction(actionCollection()->action(QStringLiteral("window_color_sheme")));
+    if (toolBar()->isVisible()) {
+        configureMenu->addAction(toolBarMenuAction());
+    }
     configureMenu->addSeparator();
     configureMenu->addAction(ac->action(KStandardAction::name(KStandardAction::SwitchApplicationLanguage)));
     configureMenu->addAction(ac->action(KStandardAction::name(KStandardAction::KeyBindings)));
