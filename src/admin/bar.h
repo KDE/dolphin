@@ -77,7 +77,7 @@ private:
 
     /**
      * A proxy action for the real actAsAdminAction.
-     * This proxy action can be used to reenable admin mode for the view belonging to this bar object specifically.
+     * This proxy action can be used to re-enable admin mode for the view belonging to this bar object specifically.
      */
     QAction *m_reenableActAsAdminAction = nullptr;
 

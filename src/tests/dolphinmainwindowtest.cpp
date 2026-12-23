@@ -679,7 +679,7 @@ void DolphinMainWindowTest::testCreateDirectoryFocus()
     QScopedPointer<TestDir> testDir{new TestDir()};
     testDir->createFile("selected-file");
     const QUrl selectedFileUrl = QUrl::fromLocalFile(testDir->url().toLocalFile() + "/selected-file");
-    // sorts before "selected-file", so inserting it shifts the index of the pre-selected item
+    // sorts before "selected-file", so inserting it shifts the index of the preselected item
     const QUrl newDirectoryUrl = QUrl::fromLocalFile(testDir->url().toLocalFile() + "/new-directory");
 
     // this setting is global and persisted, so restore it even when the test aborts early

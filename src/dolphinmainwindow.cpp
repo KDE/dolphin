@@ -251,7 +251,7 @@ DolphinMainWindow::DolphinMainWindow()
     connect(hamburgerMenu, &KHamburgerMenu::aboutToShowMenu, this, &DolphinMainWindow::updateHamburgerMenu);
     hamburgerMenu->hideActionsOf(toolBar());
 #if KCONFIGWIDGETS_VERSION >= QT_VERSION_CHECK(6, 34, 0)
-    // Toolbar actions toggle_search and toggle_filter are coppies that are checkable and without shortcuts.
+    // Toolbar actions toggle_search and toggle_filter are copies that are checkable and without shortcuts.
     // Declare them equivalent so the menu bar actions so we don't have a duplicate.
     hamburgerMenu->declareEquivalentActions(
         {actionCollection()->action(KStandardAction::name(KStandardAction::Find)), actionCollection()->action(QStringLiteral("toggle_search"))});

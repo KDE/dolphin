@@ -142,8 +142,8 @@ void PlacesPanel::dragMoveEvent(QDragMoveEvent *event)
     if (index.isValid()) {
         auto *placesModel = static_cast<KFilePlacesModel *>(model());
 
-        // Reject drag ontop of a non-writable protocol
-        // We don't know whether we're dropping inbetween or ontop of a place
+        // Reject drag on top of a non-writable protocol
+        // We don't know whether we're dropping in between or on top of a place
         // so still allow internal drag events so that re-arranging still works.
         if (!isInternalDrag(event->mimeData())) {
             const QUrl url = placesModel->url(index);

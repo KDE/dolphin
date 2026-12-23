@@ -90,7 +90,7 @@ private:
     QComboBox *m_filterModeComboBox;
     QAction *m_invalidPatternAction;
 
-    /** Enable or disable the alterative view for when a pattern is invalid */
+    /** Enable or disable the alternative view for when a pattern is invalid */
     void updateInvalidPatternView();
 };
 

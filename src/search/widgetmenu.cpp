@@ -47,11 +47,11 @@ void WidgetMenu::resizeToFitContents()
         focusedChildWidget = nullptr;
     }
 
-    // Removing and readding the widget triggers the resize.
+    // Removing and re-adding the widget triggers the resize.
     removeAction(widgetAction);
     addAction(widgetAction);
 
-    // The previous removing and readding removed the focus from any child widgets. We return the focus to where it was.
+    // The previous removing and re-adding removed the focus from any child widgets. We return the focus to where it was.
     if (focusedChildWidget) {
         focusedChildWidget->setFocus();
     }

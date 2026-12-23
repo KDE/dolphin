@@ -142,7 +142,7 @@ DolphinPart::DolphinPart(QWidget *parentWidget, QObject *parent, const KPluginMe
     qApp->installEventFilter(this);
 
     // TODO there was a "always open a new window" (when clicking on a directory) setting in konqueror
-    // (sort of spacial navigation)
+    // (sort of spatial navigation)
 }
 
 DolphinPart::~DolphinPart() = default;

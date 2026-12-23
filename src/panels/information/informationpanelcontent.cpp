@@ -81,7 +81,7 @@ InformationPanelContent::InformationPanelContent(QWidget *parent)
     m_nameLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     m_nameLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     m_nameLabel->setFrameShape(QFrame::NoFrame);
-    // dont't paint any background behind the label
+    // don't paint any background behind the label
     m_nameLabel->viewport()->setAutoFillBackground(false);
     m_nameLabel->setContentsMargins(0, 0, 0, 0);
     m_nameLabel->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

@@ -1184,7 +1184,7 @@ void DolphinViewContainer::redirect(const QUrl &oldUrl, const QUrl &newUrl)
     if (blockActivation) {
         connect(m_urlNavigatorConnected, &DolphinUrlNavigator::activated, this, &DolphinViewContainer::activate);
 
-        // Force inactivate `DolphinUrlNavigator`.
+        // Force deactivate `DolphinUrlNavigator`.
         m_urlNavigatorConnected->setActive(false);
     }
 }

@@ -34,7 +34,7 @@
  * The object will not be deleted immediately if the reference count reaches
  * zero. The object will only be destroyed when the next periodic update of
  * the free space information happens, and the reference count is still zero.
- * This approach makes it possible to re-use the object if a new user requests
+ * This approach makes it possible to reuse the object if a new user requests
  * the free space for the same mount point before the next update.
  */
 class MountPointObserver : public QObject
