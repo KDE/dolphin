@@ -988,7 +988,7 @@ void KFileItemModelTest::testRemoveFilteredExpandedItems()
              QStringList() << "folder"
                            << "file");
 
-    m_model->setNameFilter("fo");
+    m_model->setNameFilter("folder");
     QCOMPARE(itemsInModel(), QStringList() << "folder");
 
     // Remove all expanded items by changing the roles
