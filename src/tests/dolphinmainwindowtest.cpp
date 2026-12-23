@@ -736,6 +736,7 @@ void DolphinMainWindowTest::testCreateSubdirectory()
     testDir->createFile("a-file");
     const QUrl parentUrl = QUrl::fromLocalFile(testDir->url().toLocalFile() + "/parent");
     const QUrl fileUrl = QUrl::fromLocalFile(testDir->url().toLocalFile() + "/a-file");
+    const QUrl noSelectionUrl = QUrl::fromLocalFile(testDir->url().toLocalFile() + "/no-selection");
 
     m_mainWindow->openDirectories({QDir::cleanPath(testDir->url().toString())}, false);
     m_mainWindow->show();
@@ -760,7 +761,8 @@ void DolphinMainWindowTest::testCreateSubdirectory()
     // With nothing selected there is no subfolder to create in, so this acts like create_dir.
     QTRY_VERIFY(createSubdir->isEnabled());
     QVERIFY(createDirectory(createSubdir, QStringLiteral("no-selection")));
-    QTRY_VERIFY(QFileInfo::exists(testDir->url().toLocalFile() + QStringLiteral("/no-selection")));
+    QTRY_VERIFY(QFileInfo::exists(noSelectionUrl.toLocalFile()));
+    QTRY_COMPARE(view->selectedItems().urlList(), QList<QUrl>{noSelectionUrl});
 
     view->forceUrlsSelection(fileUrl, {fileUrl});
     view->updateViewState();
