@@ -197,15 +197,15 @@ int countNumericChainSegments(QStringView text, int start, int *chainEnd)
 Qt::strong_ordering compareNumericChains(QStringView a, int startA, int endA, int segmentCountA, QStringView b, int startB, int endB, int segmentCountB)
 {
     if (segmentCountA == 2 && segmentCountB == 2) {
-        const int dotA = findDigitRunEnd(a, startA);
-        const int dotB = findDigitRunEnd(b, startB);
+        const int dotIndexA = findDigitRunEnd(a, startA);
+        const int dotIndexB = findDigitRunEnd(b, startB);
 
-        const Qt::strong_ordering integerResult = compareDigitStrings(a.mid(startA, dotA - startA), b.mid(startB, dotB - startB));
+        const Qt::strong_ordering integerResult = compareDigitStrings(a.mid(startA, dotIndexA - startA), b.mid(startB, dotIndexB - startB));
         if (is_neq(integerResult)) {
             return integerResult;
         }
 
-        return compareFractionalDigitStrings(a.mid(dotA + 1, endA - dotA - 1), b.mid(dotB + 1, endB - dotB - 1));
+        return compareFractionalDigitStrings(a.mid(dotIndexA + 1, endA - dotIndexA - 1), b.mid(dotIndexB + 1, endB - dotIndexB - 1));
     }
 
     int segmentStartA = startA;
