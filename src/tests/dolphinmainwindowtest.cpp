@@ -1790,11 +1790,13 @@ void DolphinMainWindowTest::testInlineRename()
     view->markUrlsAsSelected({QUrl(testDir->url().toString() + "/aaaa")});
     view->updateViewState();
     view->renameSelectedItems();
+    QTRY_VERIFY(QApplication::focusWidget() != nullptr);
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_Left);
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_E);
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_Down);
 
     QVERIFY(itemsReorderedSpy.wait());
+    QTRY_VERIFY(QApplication::focusWidget() != nullptr);
     QVERIFY(view->m_view->m_editingRole);
     KItemListWidget *widget = view->m_view->m_visibleItems.value(view->m_view->firstVisibleIndex());
     QVERIFY(!widget->editedRole().isEmpty());
@@ -1808,6 +1810,7 @@ void DolphinMainWindowTest::testInlineRename()
     QTest::keyClick(QApplication::focusWidget(), Qt::Key_Down);
 
     QVERIFY(itemsReorderedSpy.wait());
+    QTRY_VERIFY(QApplication::focusWidget() != nullptr);
     QVERIFY(view->m_view->m_editingRole);
     widget = view->m_view->m_visibleItems.value(view->m_view->lastVisibleIndex());
     QVERIFY(!widget->editedRole().isEmpty());
