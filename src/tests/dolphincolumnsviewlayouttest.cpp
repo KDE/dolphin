@@ -1272,6 +1272,7 @@ void DolphinColumnsViewLayoutTest::testANewItemKeepsAColumnCutOnTheLeft()
     m_view->openChild(2, urlOf(QStringLiteral("boot/efi/EFI")));
     QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(3) > 0, 5000);
     m_view->setActiveColumn(2);
+    QCoreApplication::processEvents();
 
     QWidget *viewport = m_view->m_scrollArea->viewport();
     DolphinColumnPane *first = m_view->columnAt(0);
