@@ -9,7 +9,7 @@
 
 // Required includes for countDirectoryContents():
 #if defined(Q_OS_WIN) || defined(Q_OS_HAIKU)
-#include <QDir>
+#include <QDirListing>
 #else
 #include <QElapsedTimer>
 #include <QFile>
@@ -225,13 +225,16 @@ void KDirectoryContentsCounterWorker::countDirectoryContents(const QString &path
     const bool countHiddenFiles = options & CountHiddenFiles;
 
 #if defined(Q_OS_WIN) || defined(Q_OS_HAIKU)
-    QDir dir(path);
-    QDir::Filters filters = QDir::NoDotAndDotDot | QDir::System | QDir::AllEntries;
+    QDirListing::IteratorFlags flags = QDirListing::IteratorFlag::Default;
     if (countHiddenFiles) {
-        filters |= QDir::Hidden;
+        flags |= QDirListing::IteratorFlag::IncludeHidden;
     }
 
-    Q_EMIT result(path, static_cast<int>(dir.entryList(filters).count()), 0);
+    int count = 0;
+    for ([[maybe_unused]] const auto &entry : QDirListing(path, flags)) {
+        ++count;
+    }
+    Q_EMIT result(path, count, 0);
 #else
 
     m_scannedPath = path;
