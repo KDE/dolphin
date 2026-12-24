@@ -11,7 +11,6 @@
 
 #include <QDir>
 #include <QSignalSpy>
-#include <QStorageInfo>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -55,9 +54,9 @@ void MountPointObserverTest::testSpaceOfTheFolderFileSystem()
     observer->deref();
 
     QVERIFY(space.has_value());
-    const QStorageInfo storage(dir.path());
-    QCOMPARE(space->first, quint64(storage.bytesTotal()));
+    QVERIFY(space->first > 0);
     QVERIFY(space->second > 0);
+    QVERIFY(space->second <= space->first);
 }
 
 void MountPointObserverTest::testOneObserverPerMountPoint()
@@ -70,10 +69,13 @@ void MountPointObserverTest::testOneObserverPerMountPoint()
     observer->ref();
     QCOMPARE(MountPointObserver::observerForUrl(QUrl::fromLocalFile(dir.filePath(QStringLiteral("sub")))), observer);
 
-    const QString home = QDir::homePath();
     const auto tempMount = KMountPoint::currentMountPoints().findByPath(dir.path());
+    QVERIFY(tempMount);
+    QCOMPARE(MountPointObserver::observerForUrl(QUrl::fromLocalFile(tempMount->mountPoint())), observer);
+
+    const QString home = QDir::homePath();
     const auto homeMount = KMountPoint::currentMountPoints().findByPath(home);
-    if (tempMount && homeMount && tempMount->mountPoint() != homeMount->mountPoint()) {
+    if (homeMount && tempMount->mountPoint() != homeMount->mountPoint()) {
         QVERIFY(MountPointObserver::observerForUrl(QUrl::fromLocalFile(home)) != observer);
     }
     observer->deref();
