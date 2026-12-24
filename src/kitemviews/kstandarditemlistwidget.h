@@ -317,6 +317,7 @@ private:
 
     friend class KStandardItemListWidgetInformant; // Accesses private static methods to be able to
                                                    // share a common layout calculation
+    friend class KFileItemListViewTest; // For unit testing
 };
 
 #endif

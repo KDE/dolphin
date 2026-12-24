@@ -5,15 +5,18 @@
  */
 
 #include "kitemviews/kfileitemlistview.h"
+#include "dolphin_contentdisplaysettings.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "kitemviews/kitemlistcontainer.h"
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistgroupheader.h"
+#include "kitemviews/kstandarditemlistwidget.h"
 #include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
 #include "testenvironment.h"
 
 #include <KDirLister>
+#include <KFormat>
 
 #include <QGraphicsView>
 #include <QGraphicsWidget>
@@ -37,6 +40,7 @@ private Q_SLOTS:
     void testGroupedItemChanges();
     void testEmptiedFolderShowsNoGroupHeader();
     void testInstantAnimationDuration();
+    void testRelativeDateFollowsTheClock();
 
 private:
     KFileItemListView *m_listView;
@@ -165,6 +169,62 @@ public:
         return QProxyStyle::styleHint(hint, option, widget, returnData);
     }
 };
+}
+
+/**
+ * A relative date such as "Just now" reads differently as time passes, and the view shows the new
+ * text without a reload, while an old date stays as it is. See bug 530589.
+ */
+void KFileItemListViewTest::testRelativeDateFollowsTheClock()
+{
+    ContentDisplaySettings::setUseShortRelativeDates(true);
+    auto *model = new KFileItemModel();
+    model->m_dirLister->setAutoUpdate(false);
+    auto *view = new KFileItemListView();
+    std::unique_ptr<KItemListContainer> container(new KItemListContainer(new KItemListController(model, view)));
+    container->resize(500, 500);
+    container->show();
+    QVERIFY(QTest::qWaitForWindowExposed(container.get()));
+
+    view->setVisibleRoles({"text", "modificationtime"});
+    QVERIFY(view->m_relativeDatesTimer->isActive());
+
+    // "Just now" becomes "2 minutes ago" when the file is 120 seconds old
+    const QDateTime recentTime = QDateTime::fromSecsSinceEpoch(QDateTime::currentSecsSinceEpoch() - 117);
+    m_testDir->createFile(QStringLiteral("recent"), QByteArray("test"), recentTime);
+    m_testDir->createFile(QStringLiteral("old"), QByteArray("test"), recentTime.addDays(-10));
+    QSignalSpy itemsInsertedSpy(model, &KFileItemModel::itemsInserted);
+    model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QTRY_COMPARE(view->visibleItemListWidgets().count(), 2);
+
+    auto widgetFor = [view](const QString &name) {
+        const QList<KItemListWidget *> widgets = view->visibleItemListWidgets();
+        const auto it = std::find_if(widgets.cbegin(), widgets.cend(), [&name](KItemListWidget *widget) {
+            return widget->value("text").toString() == name;
+        });
+        return it == widgets.cend() ? nullptr : static_cast<KStandardItemListWidget *>(*it);
+    };
+    auto shownDate = [](KStandardItemListWidget *widget) {
+        widget->triggerCacheRefreshing();
+        return widget->m_textInfo.value("modificationtime")->staticText.text();
+    };
+    KStandardItemListWidget *recent = widgetFor(QStringLiteral("recent"));
+    KStandardItemListWidget *old = widgetFor(QStringLiteral("old"));
+    QVERIFY(recent && old);
+
+    const KFormat formatter;
+    const QString justNow = formatter.formatRelativeDateTime(recentTime, QLocale::ShortFormat);
+    QCOMPARE(shownDate(recent), justNow);
+    shownDate(old);
+    QTRY_VERIFY_WITH_TIMEOUT(formatter.formatRelativeDateTime(recentTime, QLocale::ShortFormat) != justNow, 10000);
+
+    view->refreshRelativeDates();
+    QVERIFY(!old->m_dirtyContent);
+    QCOMPARE(shownDate(recent), formatter.formatRelativeDateTime(recentTime, QLocale::ShortFormat));
+
+    view->setVisibleRoles({"text", "size"});
+    QVERIFY(!view->m_relativeDatesTimer->isActive());
 }
 
 void KFileItemListViewTest::testInstantAnimationDuration()

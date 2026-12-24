@@ -25,6 +25,12 @@ public:
     KFileItemListWidgetInformant();
     ~KFileItemListWidgetInformant() override;
 
+    /**
+     * @return The date and time held by a date role such as "modificationtime" or
+     *         "deletiontime", or an invalid QDateTime if the item has none.
+     */
+    static QDateTime roleDateTime(const QByteArray &role, const QVariant &value);
+
 protected:
     QString itemText(int index, const KItemListView *view) const override;
     bool itemIsLink(int index, const KItemListView *view) const override;
