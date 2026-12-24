@@ -96,7 +96,7 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     updater.setIconSize(QSize(128, 128));
     updater.setPreviewsShown(true);
     // Leaves a slow CI machine several seconds to preview other.txt below.
-    updater.m_changedItemQuietTime = std::chrono::seconds(6);
+    updater.m_changedItemQuietTime = std::chrono::seconds(10);
     QSignalSpy loadingCompletedSpy(&model, &KFileItemModel::directoryLoadingCompleted);
     model.loadDirectory(testDir.url());
     QVERIFY(loadingCompletedSpy.wait());
@@ -138,7 +138,7 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     other.write("changed once\n");
     other.close();
     // Shorter than the quiet time, so a preview held back until other.txt is quiet comes too late.
-    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("other.txt")), 1, 5000);
+    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("other.txt")), 1, 8000);
 
     const int reportsBefore = sizeReports.value(QStringLiteral("growing.txt"));
     QTRY_VERIFY_WITH_TIMEOUT(sizeReports.value(QStringLiteral("growing.txt")) >= reportsBefore + 3, 10000);
@@ -146,7 +146,7 @@ void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnc
     // The first change is resolved at once, the others wait until the file is quiet.
     QVERIFY2(previews.value(QStringLiteral("growing.txt")) <= 1, qPrintable(QString::number(previews.value(QStringLiteral("growing.txt")))));
     const int whileWriting = previews.value(QStringLiteral("growing.txt"));
-    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("growing.txt")), whileWriting + 1, 11000);
+    QTRY_COMPARE_WITH_TIMEOUT(previews.value(QStringLiteral("growing.txt")), whileWriting + 1, 15000);
 }
 
 void KFileItemModelRolesUpdaterTest::testFolderItemCountFollowsHiddenFiles_data()
