@@ -11,6 +11,7 @@
 #include "dolphin_generalsettings.h"
 #include "dolphinconfigsync.h"
 #include "dolphindebug.h"
+#include "dolphinremotestorage.h"
 #include "views/dolphinview.h"
 
 #include <QBuffer>
@@ -364,7 +365,7 @@ ViewProperties::ViewProperties(const QUrl &url)
         bool useDestinationDir = !isPartOfHome(m_filePath);
         if (!useDestinationDir) {
             const KFileItem fileItem(canonicalUrl);
-            useDestinationDir = fileItem.isSlow();
+            useDestinationDir = Dolphin::isOnRemoteStorage(fileItem);
         }
 
         if (!useDestinationDir) {

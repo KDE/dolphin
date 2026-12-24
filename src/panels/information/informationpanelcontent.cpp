@@ -34,6 +34,7 @@
 #include <QVBoxLayout>
 
 #include "dolphin_informationpanelsettings.h"
+#include "dolphinremotestorage.h"
 #include "mediawidget.h"
 #include "pixmapviewer.h"
 
@@ -193,7 +194,7 @@ void InformationPanelContent::refreshPixmapView()
     // Asking for a preview to be kept lets it be handed out again for this file until the file changes,
     // which is told from the time the file was modified and its size.
     m_previewJob->setScaleType(KIO::PreviewJob::ScaledAndCached);
-    m_previewJob->setIgnoreMaximumSize(m_item.isLocalFile() && !m_item.isSlow());
+    m_previewJob->setIgnoreMaximumSize(m_item.isLocalFile() && !Dolphin::isOnRemoteStorage(m_item));
     m_previewJob->setDevicePixelRatio(devicePixelRatioF());
     if (m_previewJob->uiDelegate()) {
         KJobWidgets::setWindow(m_previewJob, this);
