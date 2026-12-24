@@ -6,6 +6,7 @@
 
 #include "kfileitemlistview.h"
 
+#include "dolphin_contentdisplaysettings.h"
 #include "kfileitemlistwidget.h"
 #include "kfileitemmodel.h"
 #include "kfileitemmodelrolesupdater.h"
@@ -35,6 +36,12 @@ const int ShortInterval = 50;
 // the expensive re-generation of all previews is triggered repeatedly when
 // changing the zoom level.
 const int LongInterval = 300;
+
+const QSet<QByteArray> &dateRoles()
+{
+    static const QSet<QByteArray> roles{"modificationtime", "creationtime", "accesstime", "deletiontime", "imageDateTime"};
+    return roles;
+}
 }
 
 KFileItemListView::KFileItemListView(QGraphicsWidget *parent)
@@ -42,6 +49,7 @@ KFileItemListView::KFileItemListView(QGraphicsWidget *parent)
     , m_modelRolesUpdater(nullptr)
     , m_updateVisibleIndexRangeTimer(nullptr)
     , m_updateIconSizeTimer(nullptr)
+    , m_relativeDatesTimer(nullptr)
 {
     setAcceptDrops(true);
 
@@ -56,6 +64,11 @@ KFileItemListView::KFileItemListView(QGraphicsWidget *parent)
     m_updateIconSizeTimer->setSingleShot(true);
     m_updateIconSizeTimer->setInterval(LongInterval);
     connect(m_updateIconSizeTimer, &QTimer::timeout, this, &KFileItemListView::updateIconSize);
+
+    // A relative date counts minutes, so it can change once a minute
+    m_relativeDatesTimer = new QTimer(this);
+    m_relativeDatesTimer->setInterval(std::chrono::minutes(1));
+    connect(m_relativeDatesTimer, &QTimer::timeout, this, &KFileItemListView::refreshRelativeDates);
 
     setVisibleRoles({"text"});
 }
@@ -271,6 +284,42 @@ void KFileItemListView::onVisibleRolesChanged(const QList<QByteArray> &current, 
 {
     KStandardItemListView::onVisibleRolesChanged(current, previous);
     applyRolesToModel();
+
+    const bool showsDate = std::any_of(current.cbegin(), current.cend(), [](const QByteArray &role) {
+        return dateRoles().contains(role);
+    });
+    if (!showsDate) {
+        m_relativeDatesTimer->stop();
+    } else if (!m_relativeDatesTimer->isActive()) {
+        m_relativeDatesTimer->start();
+    }
+}
+
+void KFileItemListView::refreshRelativeDates()
+{
+    if (!ContentDisplaySettings::useShortRelativeDates()) {
+        return;
+    }
+
+    // A date two days or more away from today reads as a plain date, which no longer changes
+    const QDate today = QDate::currentDate();
+    const QList<QByteArray> roles = visibleRoles();
+    const QList<KItemListWidget *> widgets = visibleItemListWidgets();
+    for (KItemListWidget *widget : widgets) {
+        QSet<QByteArray> changedRoles;
+        for (const QByteArray &role : roles) {
+            if (!dateRoles().contains(role)) {
+                continue;
+            }
+            const QDateTime time = KFileItemListWidgetInformant::roleDateTime(role, widget->value(role));
+            if (time.isValid() && std::abs(time.date().daysTo(today)) <= 2) {
+                changedRoles.insert(role);
+            }
+        }
+        if (!changedRoles.isEmpty()) {
+            widget->setData(widget->data(), changedRoles);
+        }
+    }
 }
 
 void KFileItemListView::onStyleOptionChanged(const KItemListStyleOption &current, const KItemListStyleOption &previous)

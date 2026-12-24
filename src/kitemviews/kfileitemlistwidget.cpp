@@ -43,6 +43,17 @@ bool KFileItemListWidgetInformant::itemIsLink(int index, const KItemListView *vi
     return item.isLink();
 }
 
+QDateTime KFileItemListWidgetInformant::roleDateTime(const QByteArray &role, const QVariant &value)
+{
+    if (role == "deletiontime" || role == "imageDateTime") {
+        return value.toDateTime();
+    }
+    // The other date roles hold the seconds since the epoch, -1 when unknown
+    bool ok;
+    const long long time = value.toLongLong(&ok);
+    return ok && time != -1 ? QDateTime::fromSecsSinceEpoch(time) : QDateTime();
+}
+
 QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const SmallHash &values, ForUsageAs forUsageAs) const
 {
     QString text;
@@ -82,15 +93,8 @@ QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const Sma
             const KIO::filesize_t size = roleValue.value<KIO::filesize_t>();
             text = formatter.formatByteSize(size);
         }
-    } else if (role == "modificationtime" || role == "creationtime" || role == "accesstime") {
-        bool ok;
-        const long long time = roleValue.toLongLong(&ok);
-        if (ok && time != -1) {
-            const QDateTime dateTime = QDateTime::fromSecsSinceEpoch(time);
-            text = formatDate(dateTime);
-        }
-    } else if (role == "deletiontime" || role == "imageDateTime") {
-        const QDateTime dateTime = roleValue.toDateTime();
+    } else if (role == "modificationtime" || role == "creationtime" || role == "accesstime" || role == "deletiontime" || role == "imageDateTime") {
+        const QDateTime dateTime = roleDateTime(role, roleValue);
         if (dateTime.isValid()) {
             text = formatDate(dateTime);
         }

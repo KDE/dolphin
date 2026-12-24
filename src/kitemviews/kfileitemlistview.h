@@ -103,6 +103,12 @@ private Q_SLOTS:
     void triggerIconSizeUpdate();
     void updateIconSize();
 
+    /**
+     * Rebuilds the text of the visible items whose relative date can read differently now,
+     * such as "5 minutes ago" or "Yesterday".
+     */
+    void refreshRelativeDates();
+
 private:
     /**
      * Applies the roles defined by KItemListView::visibleRoles() to the
@@ -125,6 +131,7 @@ private:
     KFileItemModelRolesUpdater *m_modelRolesUpdater;
     QTimer *m_updateVisibleIndexRangeTimer;
     QTimer *m_updateIconSizeTimer;
+    QTimer *m_relativeDatesTimer;
 
     friend class KFileItemListViewTest; // For unit testing
     friend class DolphinMainWindowTest; // For unit testing
