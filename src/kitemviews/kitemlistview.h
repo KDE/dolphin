@@ -607,6 +607,11 @@ private:
     void updateVisibleGroupHeaders();
 
     /**
+     * Removes all group headers from the view.
+     */
+    void recycleGroupHeaders();
+
+    /**
      * @return Index for the item in the list returned by KItemModelBase::groups()
      *         that represents the group where the item with the index \a index
      *         belongs to. -1 is returned if no groups are available.
