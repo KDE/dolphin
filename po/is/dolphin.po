@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:13+0000\n"
+"POT-Creation-Date: 2026-12-25 01:06+0000\n"
 "PO-Revision-Date: 2026-11-25 15:51+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -2645,7 +2645,7 @@ msgctxt "width × height"
 msgid "%1 × %2"
 msgstr "%1 × %2"
 
-#: kitemviews/kfileitemmodel.cpp:1321
+#: kitemviews/kfileitemmodel.cpp:1325
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2655,7 +2655,7 @@ msgstr ""
 "Skráaleit er óvirk. Virkjaðu hana í kerfisstillingunum til að sjá þessar "
 "upplýsingar."
 
-#: kitemviews/kfileitemmodel.cpp:1324
+#: kitemviews/kfileitemmodel.cpp:1328
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2665,13 +2665,13 @@ msgstr ""
 "Skráaleit skráir einungis skráaheiti. Virkjaðu atriðaskráningu efnis í skrám "
 "í kerfisstillingunum til að sjá þessar upplýsingar."
 
-#: kitemviews/kfileitemmodel.cpp:1327
+#: kitemviews/kfileitemmodel.cpp:1331
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
 msgstr "Þessi mappa er ekki með í atriðaskráningu fyrir skráaleit."
 
-#: kitemviews/kfileitemmodel.cpp:1332
+#: kitemviews/kfileitemmodel.cpp:1336
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2681,92 +2681,106 @@ msgstr ""
 "Þessar upplýsingar koma úr skráaleitinni, sem þessi útgáfa af Dolphin var "
 "samsett án."
 
-#: kitemviews/kfileitemmodel.cpp:2856
-#, kde-format
-msgctxt "@title:group Groups that start with a digit"
-msgid "0 - 9"
-msgstr "0 - 9"
-
-#: kitemviews/kfileitemmodel.cpp:2858
+#: kitemviews/kfileitemmodel.cpp:2687
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "Annað"
 
-#: kitemviews/kfileitemmodel.cpp:2890
+#: kitemviews/kfileitemmodel.cpp:2690
+#, kde-format
+msgctxt "@title:group Groups that start with a digit"
+msgid "0 - 9"
+msgstr "0 - 9"
+
+#: kitemviews/kfileitemmodel.cpp:2722
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "Möppur"
 
-#: kitemviews/kfileitemmodel.cpp:2898
+#: kitemviews/kfileitemmodel.cpp:2724
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "Lítið"
 
-#: kitemviews/kfileitemmodel.cpp:2900
+#: kitemviews/kfileitemmodel.cpp:2726
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "Miðlungs"
 
-#: kitemviews/kfileitemmodel.cpp:2902
+#: kitemviews/kfileitemmodel.cpp:2728
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "Stórt"
 
-#: kitemviews/kfileitemmodel.cpp:2948
+#: kitemviews/kfileitemmodel.cpp:3144
+#, fuzzy, kde-format
+#| msgctxt "@label"
+#| msgid "Date"
+msgctxt "@title:group Date"
+msgid "No Date"
+msgstr "Dagsetning"
+
+#: kitemviews/kfileitemmodel.cpp:3147
+#, kde-format
+msgctxt "@title:group Date"
+msgid "In the Future"
+msgstr ""
+
+#: kitemviews/kfileitemmodel.cpp:3159
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "Í dag"
 
-#: kitemviews/kfileitemmodel.cpp:2951
+#: kitemviews/kfileitemmodel.cpp:3162
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "Í gær"
 
-#: kitemviews/kfileitemmodel.cpp:2954
+#: kitemviews/kfileitemmodel.cpp:3165
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "dddd"
 
-#: kitemviews/kfileitemmodel.cpp:2958
+#: kitemviews/kfileitemmodel.cpp:3169
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:2963
+#: kitemviews/kfileitemmodel.cpp:3174
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "Fyrir viku"
 
-#: kitemviews/kfileitemmodel.cpp:2966
+#: kitemviews/kfileitemmodel.cpp:3177
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "Fyrir tveimur vikum"
 
-#: kitemviews/kfileitemmodel.cpp:2969
+#: kitemviews/kfileitemmodel.cpp:3180
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "Fyrir þremur vikum"
 
-#: kitemviews/kfileitemmodel.cpp:2973
+#: kitemviews/kfileitemmodel.cpp:3184
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "Fyrr í mánuðinum"
 
-#: kitemviews/kfileitemmodel.cpp:2987
+#: kitemviews/kfileitemmodel.cpp:3198
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2776,7 +2790,7 @@ msgctxt ""
 msgid "'Yesterday' (MMMM, yyyy)"
 msgstr "'Í gær' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:2994
+#: kitemviews/kfileitemmodel.cpp:3205
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2784,7 +2798,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3007
+#: kitemviews/kfileitemmodel.cpp:3217
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
@@ -2792,7 +2806,7 @@ msgctxt ""
 msgid "dddd (MMMM, yyyy)"
 msgstr "dddd (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3011
+#: kitemviews/kfileitemmodel.cpp:3221
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2800,7 +2814,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3019
+#: kitemviews/kfileitemmodel.cpp:3229
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2810,7 +2824,7 @@ msgctxt ""
 msgid "'One Week Ago' (MMMM, yyyy)"
 msgstr "'Fyrir einni viku' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3026
+#: kitemviews/kfileitemmodel.cpp:3236
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2818,7 +2832,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3040
+#: kitemviews/kfileitemmodel.cpp:3249
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2828,7 +2842,7 @@ msgctxt ""
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
 msgstr "'Fyrir tveimur vikum' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3047
+#: kitemviews/kfileitemmodel.cpp:3256
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2836,7 +2850,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3061
+#: kitemviews/kfileitemmodel.cpp:3269
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2846,7 +2860,7 @@ msgctxt ""
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
 msgstr "'Fyrir þremur vikum' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3068
+#: kitemviews/kfileitemmodel.cpp:3276
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2854,7 +2868,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3082
+#: kitemviews/kfileitemmodel.cpp:3289
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2864,7 +2878,7 @@ msgctxt ""
 msgid "'Earlier on' MMMM, yyyy"
 msgstr "'Fyrr þann' MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3089
+#: kitemviews/kfileitemmodel.cpp:3296
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2872,7 +2886,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3103
+#: kitemviews/kfileitemmodel.cpp:3309
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
@@ -2880,7 +2894,7 @@ msgctxt ""
 msgid "MMMM, yyyy"
 msgstr "MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3107
+#: kitemviews/kfileitemmodel.cpp:3313
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2888,288 +2902,288 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3147 kitemviews/kfileitemmodel.cpp:3160
-#: kitemviews/kfileitemmodel.cpp:3173
+#: kitemviews/kfileitemmodel.cpp:3347 kitemviews/kfileitemmodel.cpp:3360
+#: kitemviews/kfileitemmodel.cpp:3373
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "Lesa, "
 
-#: kitemviews/kfileitemmodel.cpp:3150 kitemviews/kfileitemmodel.cpp:3163
-#: kitemviews/kfileitemmodel.cpp:3176
+#: kitemviews/kfileitemmodel.cpp:3350 kitemviews/kfileitemmodel.cpp:3363
+#: kitemviews/kfileitemmodel.cpp:3376
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "Skrifa, "
 
-#: kitemviews/kfileitemmodel.cpp:3153 kitemviews/kfileitemmodel.cpp:3166
-#: kitemviews/kfileitemmodel.cpp:3179
+#: kitemviews/kfileitemmodel.cpp:3353 kitemviews/kfileitemmodel.cpp:3366
+#: kitemviews/kfileitemmodel.cpp:3379
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "Keyra, "
 
-#: kitemviews/kfileitemmodel.cpp:3155 kitemviews/kfileitemmodel.cpp:3168
-#: kitemviews/kfileitemmodel.cpp:3181
+#: kitemviews/kfileitemmodel.cpp:3355 kitemviews/kfileitemmodel.cpp:3368
+#: kitemviews/kfileitemmodel.cpp:3381
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "Bannað"
 
-#: kitemviews/kfileitemmodel.cpp:3183
+#: kitemviews/kfileitemmodel.cpp:3383
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "Notandi: %1 | Hópur: %2 | Aðrir: %3"
 
-#: kitemviews/kfileitemmodel.cpp:3276
+#: kitemviews/kfileitemmodel.cpp:3451
 msgctxt "@label"
 msgid "Name"
 msgstr "Heiti"
 
-#: kitemviews/kfileitemmodel.cpp:3277
+#: kitemviews/kfileitemmodel.cpp:3452
 msgctxt "@label"
 msgid "Size"
 msgstr "Stærð"
 
-#: kitemviews/kfileitemmodel.cpp:3278
+#: kitemviews/kfileitemmodel.cpp:3453
 msgctxt "@label"
 msgid "Modified"
 msgstr "Breytt"
 
-#: kitemviews/kfileitemmodel.cpp:3278 kitemviews/kfileitemmodel.cpp:3279
-#: kitemviews/kfileitemmodel.cpp:3280
+#: kitemviews/kfileitemmodel.cpp:3453 kitemviews/kfileitemmodel.cpp:3454
+#: kitemviews/kfileitemmodel.cpp:3455
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "Snið dagsetninga er hægt að velja í stillingunum."
 
-#: kitemviews/kfileitemmodel.cpp:3279
+#: kitemviews/kfileitemmodel.cpp:3454
 msgctxt "@label"
 msgid "Created"
 msgstr "Búið til"
 
-#: kitemviews/kfileitemmodel.cpp:3280
+#: kitemviews/kfileitemmodel.cpp:3455
 msgctxt "@label"
 msgid "Accessed"
 msgstr "Opnað"
 
-#: kitemviews/kfileitemmodel.cpp:3281
+#: kitemviews/kfileitemmodel.cpp:3456
 msgctxt "@label"
 msgid "Type"
 msgstr "Gerð"
 
-#: kitemviews/kfileitemmodel.cpp:3282
+#: kitemviews/kfileitemmodel.cpp:3457
 msgctxt "@label"
 msgid "Rating"
 msgstr "Einkunn"
 
-#: kitemviews/kfileitemmodel.cpp:3283
+#: kitemviews/kfileitemmodel.cpp:3458
 msgctxt "@label"
 msgid "Tags"
 msgstr "Merki"
 
-#: kitemviews/kfileitemmodel.cpp:3284
+#: kitemviews/kfileitemmodel.cpp:3459
 msgctxt "@label"
 msgid "Comment"
 msgstr "Athugasemd"
 
-#: kitemviews/kfileitemmodel.cpp:3285
+#: kitemviews/kfileitemmodel.cpp:3460
 msgctxt "@label"
 msgid "Title"
 msgstr "Titill"
 
-#: kitemviews/kfileitemmodel.cpp:3285 kitemviews/kfileitemmodel.cpp:3286
-#: kitemviews/kfileitemmodel.cpp:3287 kitemviews/kfileitemmodel.cpp:3288
-#: kitemviews/kfileitemmodel.cpp:3289 kitemviews/kfileitemmodel.cpp:3290
+#: kitemviews/kfileitemmodel.cpp:3460 kitemviews/kfileitemmodel.cpp:3461
+#: kitemviews/kfileitemmodel.cpp:3462 kitemviews/kfileitemmodel.cpp:3463
+#: kitemviews/kfileitemmodel.cpp:3464 kitemviews/kfileitemmodel.cpp:3465
 msgctxt "@label"
 msgid "Document"
 msgstr "Skjal"
 
-#: kitemviews/kfileitemmodel.cpp:3286
+#: kitemviews/kfileitemmodel.cpp:3461
 msgctxt "@label"
 msgid "Author"
 msgstr "Höfundur"
 
-#: kitemviews/kfileitemmodel.cpp:3287
+#: kitemviews/kfileitemmodel.cpp:3462
 msgctxt "@label"
 msgid "Publisher"
 msgstr "Útgefandi"
 
-#: kitemviews/kfileitemmodel.cpp:3288
+#: kitemviews/kfileitemmodel.cpp:3463
 msgctxt "@label"
 msgid "Page Count"
 msgstr "Síðufjöldi"
 
-#: kitemviews/kfileitemmodel.cpp:3289
+#: kitemviews/kfileitemmodel.cpp:3464
 msgctxt "@label"
 msgid "Word Count"
 msgstr "Orðafjöldi"
 
-#: kitemviews/kfileitemmodel.cpp:3290
+#: kitemviews/kfileitemmodel.cpp:3465
 msgctxt "@label"
 msgid "Line Count"
 msgstr "Línufjöldi"
 
-#: kitemviews/kfileitemmodel.cpp:3291
+#: kitemviews/kfileitemmodel.cpp:3466
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr "Tökudagur"
 
-#: kitemviews/kfileitemmodel.cpp:3291 kitemviews/kfileitemmodel.cpp:3292
-#: kitemviews/kfileitemmodel.cpp:3293 kitemviews/kfileitemmodel.cpp:3294
-#: kitemviews/kfileitemmodel.cpp:3295
+#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
+#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
+#: kitemviews/kfileitemmodel.cpp:3470
 msgctxt "@label"
 msgid "Image"
 msgstr "Mynd"
 
-#: kitemviews/kfileitemmodel.cpp:3292 kitemviews/kfileitemmodel.cpp:3308
+#: kitemviews/kfileitemmodel.cpp:3467 kitemviews/kfileitemmodel.cpp:3483
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "Stærðir"
 
-#: kitemviews/kfileitemmodel.cpp:3293 kitemviews/kfileitemmodel.cpp:3311
+#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3486
 msgctxt "@label"
 msgid "Height"
 msgstr "Hæð"
 
-#: kitemviews/kfileitemmodel.cpp:3294
+#: kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Orientation"
 msgstr "Stefna"
 
-#: kitemviews/kfileitemmodel.cpp:3295 kitemviews/kfileitemmodel.cpp:3314
+#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3489
 msgctxt "@label"
 msgid "Width"
 msgstr "Breidd"
 
-#: kitemviews/kfileitemmodel.cpp:3296
+#: kitemviews/kfileitemmodel.cpp:3471
 msgctxt "@label"
 msgid "Album"
 msgstr "Plata"
 
-#: kitemviews/kfileitemmodel.cpp:3296 kitemviews/kfileitemmodel.cpp:3297
-#: kitemviews/kfileitemmodel.cpp:3298 kitemviews/kfileitemmodel.cpp:3299
-#: kitemviews/kfileitemmodel.cpp:3300 kitemviews/kfileitemmodel.cpp:3301
-#: kitemviews/kfileitemmodel.cpp:3302 kitemviews/kfileitemmodel.cpp:3303
+#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3472
+#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3474
+#: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3476
+#: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3478
 msgctxt "@label"
 msgid "Audio"
 msgstr "Hljóð"
 
-#: kitemviews/kfileitemmodel.cpp:3297
+#: kitemviews/kfileitemmodel.cpp:3472
 msgctxt "@label"
 msgid "Artist"
 msgstr "Flytjandi"
 
-#: kitemviews/kfileitemmodel.cpp:3298 kitemviews/kfileitemmodel.cpp:3305
+#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3480
 msgctxt "@label"
 msgid "Audio Codec"
 msgstr "Hljóðkóðunarlykill"
 
-#: kitemviews/kfileitemmodel.cpp:3299 kitemviews/kfileitemmodel.cpp:3306
+#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3481
 msgctxt "@label"
 msgid "Bitrate"
 msgstr "Bitahraði"
 
-#: kitemviews/kfileitemmodel.cpp:3300 kitemviews/kfileitemmodel.cpp:3309
+#: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3484
 msgctxt "@label"
 msgid "Duration"
 msgstr "Tímalengd"
 
-#: kitemviews/kfileitemmodel.cpp:3301
+#: kitemviews/kfileitemmodel.cpp:3476
 msgctxt "@label"
 msgid "Genre"
 msgstr "Tegund"
 
-#: kitemviews/kfileitemmodel.cpp:3302
+#: kitemviews/kfileitemmodel.cpp:3477
 msgctxt "@label"
 msgid "Release Year"
 msgstr "Útgáfuár"
 
-#: kitemviews/kfileitemmodel.cpp:3303
+#: kitemviews/kfileitemmodel.cpp:3478
 msgctxt "@label"
 msgid "Track"
 msgstr "Lag"
 
-#: kitemviews/kfileitemmodel.cpp:3304
+#: kitemviews/kfileitemmodel.cpp:3479
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "Myndhlutfall"
 
-#: kitemviews/kfileitemmodel.cpp:3304 kitemviews/kfileitemmodel.cpp:3305
-#: kitemviews/kfileitemmodel.cpp:3306 kitemviews/kfileitemmodel.cpp:3307
-#: kitemviews/kfileitemmodel.cpp:3308 kitemviews/kfileitemmodel.cpp:3309
-#: kitemviews/kfileitemmodel.cpp:3310 kitemviews/kfileitemmodel.cpp:3311
-#: kitemviews/kfileitemmodel.cpp:3312 kitemviews/kfileitemmodel.cpp:3313
-#: kitemviews/kfileitemmodel.cpp:3314
+#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
+#: kitemviews/kfileitemmodel.cpp:3483 kitemviews/kfileitemmodel.cpp:3484
+#: kitemviews/kfileitemmodel.cpp:3485 kitemviews/kfileitemmodel.cpp:3486
+#: kitemviews/kfileitemmodel.cpp:3487 kitemviews/kfileitemmodel.cpp:3488
+#: kitemviews/kfileitemmodel.cpp:3489
 msgctxt "@label"
 msgid "Video"
 msgstr "Myndskeið"
 
-#: kitemviews/kfileitemmodel.cpp:3307
+#: kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Color Space"
 msgstr "Litrýmd"
 
-#: kitemviews/kfileitemmodel.cpp:3310
+#: kitemviews/kfileitemmodel.cpp:3485
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "Rammatíðni"
 
-#: kitemviews/kfileitemmodel.cpp:3312
+#: kitemviews/kfileitemmodel.cpp:3487
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr "Snið mynddíla"
 
-#: kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3488
 msgctxt "@label"
 msgid "Video Codec"
 msgstr "Myndmerkiskóðun"
 
-#: kitemviews/kfileitemmodel.cpp:3315
+#: kitemviews/kfileitemmodel.cpp:3490
 msgctxt "@label"
 msgid "Path"
 msgstr "Slóð"
 
-#: kitemviews/kfileitemmodel.cpp:3315 kitemviews/kfileitemmodel.cpp:3316
-#: kitemviews/kfileitemmodel.cpp:3317 kitemviews/kfileitemmodel.cpp:3318
-#: kitemviews/kfileitemmodel.cpp:3319 kitemviews/kfileitemmodel.cpp:3320
-#: kitemviews/kfileitemmodel.cpp:3321 kitemviews/kfileitemmodel.cpp:3322
-#: kitemviews/kfileitemmodel.cpp:3323
+#: kitemviews/kfileitemmodel.cpp:3490 kitemviews/kfileitemmodel.cpp:3491
+#: kitemviews/kfileitemmodel.cpp:3492 kitemviews/kfileitemmodel.cpp:3493
+#: kitemviews/kfileitemmodel.cpp:3494 kitemviews/kfileitemmodel.cpp:3495
+#: kitemviews/kfileitemmodel.cpp:3496 kitemviews/kfileitemmodel.cpp:3497
+#: kitemviews/kfileitemmodel.cpp:3498
 msgctxt "@label"
 msgid "Other"
 msgstr "Annað"
 
-#: kitemviews/kfileitemmodel.cpp:3316
+#: kitemviews/kfileitemmodel.cpp:3491
 msgctxt "@label"
 msgid "Folder Name"
 msgstr "Möppuheiti"
 
-#: kitemviews/kfileitemmodel.cpp:3317
+#: kitemviews/kfileitemmodel.cpp:3492
 msgctxt "@label"
 msgid "File Extension"
 msgstr "Skráarending"
 
-#: kitemviews/kfileitemmodel.cpp:3318
+#: kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr "Eyðingartími"
 
-#: kitemviews/kfileitemmodel.cpp:3319
+#: kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Link Destination"
 msgstr "Áfangastaður tengils"
 
-#: kitemviews/kfileitemmodel.cpp:3320
+#: kitemviews/kfileitemmodel.cpp:3495
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr "Sótt frá"
 
-#: kitemviews/kfileitemmodel.cpp:3321
+#: kitemviews/kfileitemmodel.cpp:3496
 msgctxt "@label"
 msgid "Permissions"
 msgstr "Heimildir"
 
-#: kitemviews/kfileitemmodel.cpp:3321
+#: kitemviews/kfileitemmodel.cpp:3496
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
@@ -3178,17 +3192,17 @@ msgstr ""
 "Snið aðgangsheimilda er hægt að velja í stillingunum. Valkostirnir eru "
 "Táknrænt, Tölulegt (Octal) eða Samsett"
 
-#: kitemviews/kfileitemmodel.cpp:3322
+#: kitemviews/kfileitemmodel.cpp:3497
 msgctxt "@label"
 msgid "Owner"
 msgstr "Eigandi"
 
-#: kitemviews/kfileitemmodel.cpp:3323
+#: kitemviews/kfileitemmodel.cpp:3498
 msgctxt "@label"
 msgid "User Group"
 msgstr "Notandahópur"
 
-#: kitemviews/kfileitemmodel.cpp:3424
+#: kitemviews/kfileitemmodel.cpp:3599
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -8191,10 +8205,6 @@ msgstr "Aðdráttur"
 #~ msgctxt "@item:inmenu"
 #~ msgid "Open '%1' in New Tab"
 #~ msgstr "Opna '%1' í nýjum flipa"
-
-#~ msgctxt "@label"
-#~ msgid "Date"
-#~ msgstr "Dagsetning"
 
 #, fuzzy
 #~| msgctxt "@option:radio Apply View Properties To"
