@@ -319,9 +319,9 @@ private:
     void updateChangedItems();
 
     /**
-     * Resolves the sort role of the item and applies it to the model.
+     * Resolves the sort role and, for changed items, any distinct group role.
      */
-    void applySortRole(int index);
+    void applySortRole(int index, bool changed = false);
 
     void applySortProgressToModel();
 

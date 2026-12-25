@@ -28,6 +28,7 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <KDirLister>
+#include <KIO/ListJob>
 #include <KIO/SimpleJob>
 #include <KIO/UDSEntry>
 
@@ -36,6 +37,7 @@
 #include <memory>
 
 #include "config-dolphin.h"
+#include "dolphin_contentdisplaysettings.h"
 #include "dolphinconfigsync.h"
 #include "kitemviews/kfileitemmodel.h"
 #include "kitemviews/kfileitemmodelrolesupdater.h"
@@ -147,6 +149,10 @@ private Q_SLOTS:
     void testSetDataWithModifiedSortRole();
     void testChangeSortRole();
     void testOffscreenChangeWhileSortingByType();
+    void testOffscreenChangeUpdatesGroupRole();
+    void testRefreshMimeType_data();
+    void testRefreshMimeType();
+    void testGroupedFolderChangeCountsContentsOnce();
     void testResortAfterChangingName();
     void testRefreshAfterSetDataRename();
     void testDerivedRolesAfterRename_data();
@@ -644,8 +650,142 @@ void KFileItemModelTest::testOffscreenChangeWhileSortingByType()
     QCOMPARE(m_model->data(750).value("type").toString(), m_model->fileItem(750).mimeComment());
     QVERIFY(!progress.wait(250));
 
+    // The other roles are only updated once the item comes into view.
+    QCOMPARE(m_model->data(750).value("iconName").toString(), QStringLiteral("stale"));
     updater.setVisibleIndexRange(750, 10);
     QTRY_COMPARE(m_model->data(750).value("iconName").toString(), iconName);
+}
+
+void KFileItemModelTest::testOffscreenChangeUpdatesGroupRole()
+{
+    // Sorting a folder by size does not resolve its type, which is the group role here.
+    const auto previousMode = ContentDisplaySettings::directorySizeMode();
+    ContentDisplaySettings::setDirectorySizeMode(ContentDisplaySettings::EnumDirectorySizeMode::None);
+    const auto restoreMode = qScopeGuard([previousMode] {
+        ContentDisplaySettings::setDirectorySizeMode(previousMode);
+    });
+
+    // The files after the folders keep the end of the folders away from the last page,
+    // which is always resolved.
+    KFileItemList items;
+    for (int i = 0; i < 800; ++i) {
+        items.append(KFileItem(subDir(m_testDir->url(), QStringLiteral("folder%1").arg(i)), QStringLiteral("inode/directory"), S_IFDIR));
+        items.append(KFileItem(subDir(m_testDir->url(), QStringLiteral("%1.txt").arg(i)), QStringLiteral("text/plain"), S_IFREG));
+    }
+    m_model->setSortRole("size");
+    m_model->setGroupRole("type");
+    m_model->setGroupedSorting(true);
+    m_model->slotItemsAdded(m_testDir->url(), items);
+    m_model->slotCompleted();
+    QCOMPARE(m_model->count(), 1600);
+
+    const QUrl url = subDir(m_testDir->url(), QStringLiteral("folder750"));
+    QCOMPARE(m_model->index(url), 750);
+
+    KFileItemModelRolesUpdater updater(m_model);
+    updater.setRoles({"size", "type"});
+    updater.setVisibleIndexRange(0, 10);
+
+    QSignalSpy progress(m_model, &KFileItemModel::directorySortingProgress);
+    SmallHash data;
+    data.insert("type", QStringLiteral("zzz stale"));
+    QVERIFY(m_model->setData(750, data));
+
+    // The item is offscreen all the time, and still returns to the group it belongs to.
+    QTRY_COMPARE(m_model->data(m_model->index(url)).value("type").toString(), m_model->fileItem(url).mimeComment());
+    QTRY_COMPARE(m_model->index(url), 750);
+    progress.clear();
+    QVERIFY(!progress.wait(250));
+}
+
+void KFileItemModelTest::testRefreshMimeType_data()
+{
+    QTest::addColumn<QByteArray>("sortRole");
+    QTest::addColumn<QByteArray>("groupRole");
+
+    QTest::newRow("sort by type, ungrouped") << QByteArrayLiteral("type") << QByteArray();
+    QTest::newRow("sort by size, group by type") << QByteArrayLiteral("size") << QByteArrayLiteral("type");
+    QTest::newRow("sort by type, group by size") << QByteArrayLiteral("type") << QByteArrayLiteral("size");
+#if HAVE_BALOO
+    QTest::newRow("sort by size, group by rating") << QByteArrayLiteral("size") << QByteArrayLiteral("rating");
+#endif
+}
+
+void KFileItemModelTest::testRefreshMimeType()
+{
+    QFETCH(QByteArray, sortRole);
+    QFETCH(QByteArray, groupRole);
+
+    const QString name = QStringLiteral("file");
+    m_testDir->createFile(name, "plain readable text\n");
+    const QUrl url = subDir(m_testDir->url(), name);
+    const KFileItem oldItem(url, QStringLiteral("application/zip"), S_IFREG);
+    m_model->setSortRole(sortRole);
+    m_model->setGroupRole(groupRole);
+    m_model->setGroupedSorting(!groupRole.isEmpty());
+    m_model->slotItemsAdded(m_testDir->url(), {oldItem});
+    m_model->slotCompleted();
+
+    KFileItemModelRolesUpdater updater(m_model);
+    updater.setRoles({sortRole, m_model->groupRole()});
+
+    // Capture the sort result before the icon pass can determine the MIME type.
+    bool mimeKnown = false;
+    QString type;
+    QSignalSpy progress(m_model, &KFileItemModel::directorySortingProgress);
+    connect(m_model, &KFileItemModel::directorySortingProgress, &updater, [&] {
+        mimeKnown = m_model->fileItem(0).isMimeTypeKnown();
+        type = m_model->data(0).value("type").toString();
+    });
+
+    KIO::UDSEntry entry;
+    entry.fastInsert(KIO::UDSEntry::UDS_NAME, name);
+    entry.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFREG);
+    const KFileItem refreshedItem(entry, url, true);
+    m_model->slotRefreshItems({{oldItem, refreshedItem}});
+    QVERIFY(!m_model->fileItem(0).isMimeTypeKnown());
+    QVERIFY(progress.wait());
+    const bool needsType = sortRole == "type" || groupRole == "type";
+    QCOMPARE(mimeKnown, needsType);
+    if (needsType) {
+        QCOMPARE(type, KFileItem(url, QStringLiteral("text/plain"), S_IFREG).mimeComment());
+    }
+}
+
+void KFileItemModelTest::testGroupedFolderChangeCountsContentsOnce()
+{
+#if !HAVE_BALOO
+    QSKIP("The rating can only be resolved with Baloo");
+#endif
+
+    const auto previousMode = ContentDisplaySettings::directorySizeMode();
+    ContentDisplaySettings::setDirectorySizeMode(ContentDisplaySettings::EnumDirectorySizeMode::ContentCount);
+    const auto restoreMode = qScopeGuard([previousMode] {
+        ContentDisplaySettings::setDirectorySizeMode(previousMode);
+    });
+
+    m_testDir->createDir(QStringLiteral("folder"));
+    m_model->setSortRole("size");
+    m_model->setGroupRole("rating");
+    m_model->setGroupedSorting(true);
+    QSignalSpy loaded(m_model, &KFileItemModel::directoryLoadingCompleted);
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(loaded.wait());
+    QCOMPARE(m_model->count(), 1);
+
+    KFileItemModelRolesUpdater updater(m_model);
+    updater.setRoles({"size", "rating"});
+    // Count jobs at the end of sorting, before the visible item pass.
+    int listings = 0;
+    connect(m_model, &KFileItemModel::directorySortingProgress, &updater, [&] {
+        listings = updater.findChildren<KIO::ListJob *>(Qt::FindDirectChildrenOnly).size();
+    });
+    QSignalSpy progress(m_model, &KFileItemModel::directorySortingProgress);
+    SmallHash data;
+    data.insert("rating", 3);
+    QVERIFY(m_model->setData(0, data));
+    QVERIFY(progress.wait());
+    QCOMPARE(listings, 1);
 }
 
 void KFileItemModelTest::testResortAfterChangingName()

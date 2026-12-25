@@ -780,7 +780,7 @@ void KFileItemModelRolesUpdater::resolveNextSortRole()
             continue;
         }
 
-        applySortRole(index);
+        applySortRole(index, changed);
         m_pendingSortRoleItems.erase(it);
         break;
     }
@@ -1247,26 +1247,36 @@ void KFileItemModelRolesUpdater::setModelData(int index, const SmallHash &data)
     m_model->setData(index, data);
 }
 
-void KFileItemModelRolesUpdater::applySortRole(int index)
+void KFileItemModelRolesUpdater::applySortRole(int index, bool changed)
 {
-    SmallHash data;
     const KFileItem item = m_model->fileItem(index);
+    const QByteArray sortRole = m_model->sortRole();
+    if (changed && m_model->groupedSorting()) {
+        const QByteArray groupRole = m_model->groupRole();
+        if (groupRole != sortRole && m_resolvableRoles.contains(groupRole)) {
+            if ((sortRole == "type" || groupRole == "type") && !item.isMimeTypeKnown()) {
+                item.determineMimeType();
+            }
 
-    if (m_model->sortRole() == "type") {
+            // Resolve both roles together so directory counting starts only once.
+            setModelData(index, rolesData(item, index));
+            return;
+        }
+    }
+
+    if (sortRole == "type") {
         if (!item.isMimeTypeKnown()) {
             item.determineMimeType();
         }
 
+        SmallHash data;
         data.insert("type", item.mimeComment());
-    } else if (m_model->sortRole() == "size" && item.isLocalFile() && item.isDir()) {
+        setModelData(index, data);
+    } else if (sortRole == "size" && item.isLocalFile() && item.isDir()) {
         startDirectorySizeCounting(item, index);
-        return;
     } else {
-        // Probably the sort role is a baloo role - just determine all roles.
-        data = rolesData(item, index);
+        setModelData(index, rolesData(item, index));
     }
-
-    setModelData(index, data);
 }
 
 void KFileItemModelRolesUpdater::applySortProgressToModel()
