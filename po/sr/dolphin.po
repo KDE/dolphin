@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:06+0000\n"
+"POT-Creation-Date: 2026-12-26 01:16+0000\n"
 "PO-Revision-Date: 2026-11-14 16:15+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -199,7 +199,7 @@ msgstr[2] "Врати на пређашње локације"
 msgstr[3] "Врати на пређашњу локацију"
 
 # Без „…нови“ јер се реченица прелива на ставке подменија.
-#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1845
+#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1848
 #, kde-format
 msgctxt "@title:menu Create new folder, file, link, etc."
 msgid "Create New"
@@ -323,7 +323,7 @@ msgctxt "@action:inmenu Tools"
 msgid "Open %1"
 msgstr "Отвори %1"
 
-#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2242
+#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2245
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Preferred Search Tool"
@@ -382,19 +382,19 @@ msgctxt "@action:inmenu menu for configure actions"
 msgid "Configure"
 msgstr "Подеси"
 
-#: dolphinmainwindow.cpp:1854
+#: dolphinmainwindow.cpp:1857
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New &Window"
 msgstr "Нови &прозор"
 
-#: dolphinmainwindow.cpp:1855
+#: dolphinmainwindow.cpp:1858
 #, kde-format
 msgctxt "@info"
 msgid "Open a new Dolphin window"
 msgstr "Отвори нови прозор Делфина"
 
-#: dolphinmainwindow.cpp:1857
+#: dolphinmainwindow.cpp:1860
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -404,13 +404,13 @@ msgstr ""
 "Ово отвара нови прозор, баш као и овај, са тренутном локацијом.<nl/>Можете "
 "превлачити и пуштати ставке између прозора."
 
-#: dolphinmainwindow.cpp:1864
+#: dolphinmainwindow.cpp:1867
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New Tab"
 msgstr "Нови језичак"
 
-#: dolphinmainwindow.cpp:1866
+#: dolphinmainwindow.cpp:1869
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -422,31 +422,31 @@ msgstr ""
 ">Језичци вам омогућавају да брзо прелазите између више локација и приказа "
 "унутар овог прозора. Можете превлачити и пуштати ставке између језичака."
 
-#: dolphinmainwindow.cpp:1875
+#: dolphinmainwindow.cpp:1878
 #, kde-format
 msgctxt "@action:inmenu Add current folder to places"
 msgid "Add to Places"
 msgstr "Додај у Места"
 
-#: dolphinmainwindow.cpp:1877
+#: dolphinmainwindow.cpp:1880
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
 msgstr "Ово додаје изабрану фасциклу у панел места."
 
-#: dolphinmainwindow.cpp:1883
+#: dolphinmainwindow.cpp:1886
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Close Tab"
 msgstr "Затвори језичак"
 
-#: dolphinmainwindow.cpp:1884
+#: dolphinmainwindow.cpp:1887
 #, kde-format
 msgctxt "@info"
 msgid "Close Tab"
 msgstr "Затвори језичак"
 
-#: dolphinmainwindow.cpp:1886
+#: dolphinmainwindow.cpp:1889
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -456,13 +456,13 @@ msgstr ""
 "Ово затвара тренутно приказани језичак. Ако више не буде језичака, ово "
 "уместо тога затвара цео прозор."
 
-#: dolphinmainwindow.cpp:1891
+#: dolphinmainwindow.cpp:1894
 #, kde-format
 msgctxt "@info:whatsthis quit"
 msgid "This closes this window."
 msgstr "Ово затвара овај прозор."
 
-#: dolphinmainwindow.cpp:1900
+#: dolphinmainwindow.cpp:1903
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -478,13 +478,13 @@ msgstr ""
 "постављене једна до друге на тастатури: <shortcut>Ctrl+X</shortcut>, "
 "<shortcut>Ctrl+C</shortcut> и <shortcut>Ctrl+V</shortcut>.</para>"
 
-#: dolphinmainwindow.cpp:1907
+#: dolphinmainwindow.cpp:1910
 #, kde-format
 msgctxt "@action"
 msgid "Cut…"
 msgstr "Исеци…"
 
-#: dolphinmainwindow.cpp:1909
+#: dolphinmainwindow.cpp:1912
 #, kde-kuit-format
 msgctxt "@info:whatsthis cut"
 msgid ""
@@ -498,13 +498,13 @@ msgstr ""
 "клипборда на нову локацију. Ставке ће бити уклоњене са своје првобитне "
 "локације."
 
-#: dolphinmainwindow.cpp:1916
+#: dolphinmainwindow.cpp:1919
 #, kde-format
 msgctxt "@action"
 msgid "Copy…"
 msgstr "Копирај…"
 
-#: dolphinmainwindow.cpp:1918
+#: dolphinmainwindow.cpp:1921
 #, kde-kuit-format
 msgctxt "@info:whatsthis copy"
 msgid ""
@@ -516,13 +516,13 @@ msgstr ""
 "користите радњу <emphasis>Налепи</emphasis> да бисте их копирали из "
 "клипборда на нову локацију."
 
-#: dolphinmainwindow.cpp:1927
+#: dolphinmainwindow.cpp:1930
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Paste"
 msgstr "Налепи"
 
-#: dolphinmainwindow.cpp:1929
+#: dolphinmainwindow.cpp:1932
 #, kde-kuit-format
 msgctxt "@info:whatsthis paste"
 msgid ""
@@ -534,19 +534,19 @@ msgstr ""
 "приказану фасциклу.<nl/>Ако су ставке додате у клипборд радњом "
 "<emphasis>Исеци</emphasis>, оне се уклањају са своје старе локације."
 
-#: dolphinmainwindow.cpp:1936
+#: dolphinmainwindow.cpp:1939
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View"
 msgstr "Копирај у други приказ"
 
-#: dolphinmainwindow.cpp:1937
+#: dolphinmainwindow.cpp:1940
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View…"
 msgstr "Копирај у други приказ…"
 
-#: dolphinmainwindow.cpp:1939
+#: dolphinmainwindow.cpp:1942
 #, kde-kuit-format
 msgctxt "@info:whatsthis Copy"
 msgid ""
@@ -556,25 +556,25 @@ msgstr ""
 "Ово копира изабране ставке из приказа који је у фокусу у други приказ. "
 "(Доступно је само у режиму подељеног приказа.)"
 
-#: dolphinmainwindow.cpp:1943
+#: dolphinmainwindow.cpp:1946
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Copy to Other View"
 msgstr "Копирај у други приказ"
 
-#: dolphinmainwindow.cpp:1948
+#: dolphinmainwindow.cpp:1951
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View"
 msgstr "Премести у други приказ"
 
-#: dolphinmainwindow.cpp:1949
+#: dolphinmainwindow.cpp:1952
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View…"
 msgstr "Премести у други приказ…"
 
-#: dolphinmainwindow.cpp:1951
+#: dolphinmainwindow.cpp:1954
 #, kde-kuit-format
 msgctxt "@info:whatsthis Move"
 msgid ""
@@ -584,37 +584,37 @@ msgstr ""
 "Ово премешта изабране ставке из приказа који је у фокусу у други приказ. "
 "(Доступно је само у режиму подељеног приказа.)"
 
-#: dolphinmainwindow.cpp:1955
+#: dolphinmainwindow.cpp:1958
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Move to Other View"
 msgstr "Премести у други приказ"
 
-#: dolphinmainwindow.cpp:1960
+#: dolphinmainwindow.cpp:1963
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Focus Other View"
 msgstr "Фокусирај други приказ"
 
-#: dolphinmainwindow.cpp:1961
+#: dolphinmainwindow.cpp:1964
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
 msgstr "Помери фокус тастатуре на неактивни приказ."
 
-#: dolphinmainwindow.cpp:1967
+#: dolphinmainwindow.cpp:1970
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Filter…"
 msgstr "Филтрирај…"
 
-#: dolphinmainwindow.cpp:1968
+#: dolphinmainwindow.cpp:1971
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show Filter Bar"
 msgstr "Прикажи филтерску траку"
 
-#: dolphinmainwindow.cpp:1970
+#: dolphinmainwindow.cpp:1973
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -627,31 +627,31 @@ msgstr ""
 "можете унети текст за филтрирање фајлова и фасцикла који су тренутно "
 "приказани. Остаће приказани само они који садрже тај текст у свом имену."
 
-#: dolphinmainwindow.cpp:1982
+#: dolphinmainwindow.cpp:1985
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Filter Bar"
 msgstr "Укључи/искључи филтерску траку"
 
-#: dolphinmainwindow.cpp:1983
+#: dolphinmainwindow.cpp:1986
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Filter"
 msgstr "Филтрирај"
 
 # >> @title:window
-#: dolphinmainwindow.cpp:1991 search/bar.cpp:218
+#: dolphinmainwindow.cpp:1994 search/bar.cpp:218
 #, kde-format
 msgid "Search…"
 msgstr "Тражи…"
 
-#: dolphinmainwindow.cpp:1992
+#: dolphinmainwindow.cpp:1995
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "Тражи фајлове и фасцикле"
 
-#: dolphinmainwindow.cpp:1994
+#: dolphinmainwindow.cpp:1997
 #, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
@@ -663,21 +663,21 @@ msgstr ""
 "за претрагу</emphasis>. Тамо можете унети изразе за претрагу и одредити "
 "поставке како бисте нашли ставке које тражите.</para>"
 
-#: dolphinmainwindow.cpp:2003
+#: dolphinmainwindow.cpp:2006
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Search Bar"
 msgstr "Укључи/искључи траку за претрагу"
 
 # >> @title:window
-#: dolphinmainwindow.cpp:2004
+#: dolphinmainwindow.cpp:2007
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "Тражи"
 
 #. i18n: This action toggles a selection mode.
-#: dolphinmainwindow.cpp:2019
+#: dolphinmainwindow.cpp:2022
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select Files and Folders"
@@ -685,13 +685,13 @@ msgstr "Изабери фајлове и фасцикле"
 
 #. i18n: Opens a selection mode for selecting files/folders.
 #. The text is kept so unspecific because it will be shown on the toolbar where space is at a premium.
-#: dolphinmainwindow.cpp:2022
+#: dolphinmainwindow.cpp:2025
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Select"
 msgstr "Изабери"
 
-#: dolphinmainwindow.cpp:2025
+#: dolphinmainwindow.cpp:2028
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -709,19 +709,19 @@ msgstr ""
 "брзи приступ на дну приказује доступне радње за тренутно изабране ставке.</"
 "para>"
 
-#: dolphinmainwindow.cpp:2048
+#: dolphinmainwindow.cpp:2051
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This selects all files and folders in the current location."
 msgstr "Ово бира све фајлове и фасцикле на тренутној локацији."
 
-#: dolphinmainwindow.cpp:2052 dolphinpart.cpp:179
+#: dolphinmainwindow.cpp:2055 dolphinpart.cpp:179
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
 msgstr "Изврни избор"
 
-#: dolphinmainwindow.cpp:2054
+#: dolphinmainwindow.cpp:2057
 #, kde-kuit-format
 msgctxt "@info:whatsthis invert"
 msgid ""
@@ -731,7 +731,7 @@ msgstr ""
 "Ово уместо тога бира све ставке које тренутно <emphasis>нисте</emphasis> "
 "изабрали."
 
-#: dolphinmainwindow.cpp:2074
+#: dolphinmainwindow.cpp:2077
 #, kde-kuit-format
 msgctxt "@info:whatsthis split"
 msgid ""
@@ -745,13 +745,13 @@ msgstr ""
 "para><para>Приказ који није „у фокусу“ биће затамњен.</para>Поново кликните "
 "на ово дугме да затворите један од приказа."
 
-#: dolphinmainwindow.cpp:2088
+#: dolphinmainwindow.cpp:2091
 #, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
 msgstr "Подели приказ у језичке"
 
-#: dolphinmainwindow.cpp:2089
+#: dolphinmainwindow.cpp:2092
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -761,7 +761,7 @@ msgstr ""
 "Ако је приказ подељен, ово ће преместити оба приказа у језичке и затворити "
 "подељени приказ."
 
-#: dolphinmainwindow.cpp:2096
+#: dolphinmainwindow.cpp:2099
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -769,25 +769,25 @@ msgid ""
 "window."
 msgstr "Ако је приказ подељен, ово ће издвојити приказ у фокусу у нови прозор."
 
-#: dolphinmainwindow.cpp:2104
+#: dolphinmainwindow.cpp:2107
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
 msgstr "Спреми"
 
-#: dolphinmainwindow.cpp:2105
+#: dolphinmainwindow.cpp:2108
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
 msgstr "Отвара виртуелну фасциклу за спремање у подељеном прозору"
 
-#: dolphinmainwindow.cpp:2114
+#: dolphinmainwindow.cpp:2117
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
 msgstr "Освежи приказ"
 
-#: dolphinmainwindow.cpp:2116
+#: dolphinmainwindow.cpp:2119
 #, kde-kuit-format
 msgctxt "@info:whatsthis refresh"
 msgid ""
@@ -801,31 +801,31 @@ msgstr ""
 "приказ фајлова и фасцикла који се овде налазе.</para><para>Ако је приказ "
 "подељен, ово освежава онај који је тренутно у фокусу.</para>"
 
-#: dolphinmainwindow.cpp:2123
+#: dolphinmainwindow.cpp:2126
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Stop"
 msgstr "Заустави"
 
-#: dolphinmainwindow.cpp:2124
+#: dolphinmainwindow.cpp:2127
 #, kde-format
 msgctxt "@info"
 msgid "Stop loading"
 msgstr "Заустави учитавање"
 
-#: dolphinmainwindow.cpp:2125
+#: dolphinmainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "This stops the loading of the contents of the current folder."
 msgstr "Ово зауставља учитавање садржаја тренутне фасцикле."
 
-#: dolphinmainwindow.cpp:2130
+#: dolphinmainwindow.cpp:2133
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Editable Location"
 msgstr "Уредива локација"
 
-#: dolphinmainwindow.cpp:2132
+#: dolphinmainwindow.cpp:2135
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -839,13 +839,13 @@ msgstr ""
 "на уређивање кликом десно од локације, а вратити се потврђивањем измењене "
 "локације."
 
-#: dolphinmainwindow.cpp:2140
+#: dolphinmainwindow.cpp:2143
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
 msgstr "Замени локацију"
 
-#: dolphinmainwindow.cpp:2145
+#: dolphinmainwindow.cpp:2148
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -855,19 +855,19 @@ msgstr ""
 "Ово пребацује на уређивање локације и бира је, тако да можете брзо унети "
 "другу локацију."
 
-#: dolphinmainwindow.cpp:2175
+#: dolphinmainwindow.cpp:2178
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Undo close tab"
 msgstr "Опозови затварање језичка"
 
-#: dolphinmainwindow.cpp:2176
+#: dolphinmainwindow.cpp:2179
 #, kde-format
 msgctxt "@info:whatsthis undo close tab"
 msgid "This returns you to the previously closed tab."
 msgstr "Ово вас враћа на претходно затворени језичак."
 
-#: dolphinmainwindow.cpp:2184
+#: dolphinmainwindow.cpp:2187
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -883,7 +883,7 @@ msgstr ""
 "другу локацију или у <filename>Смеће</filename>.<nl/>За било какве измене "
 "које се не могу опозвати, биће претходно тражена ваша потврда."
 
-#: dolphinmainwindow.cpp:2194
+#: dolphinmainwindow.cpp:2197
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -899,7 +899,7 @@ msgstr ""
 "у <filename>Смеће</filename>.<nl/>За било какве измене које се не могу "
 "опозвати, биће претходно тражена ваша потврда."
 
-#: dolphinmainwindow.cpp:2223
+#: dolphinmainwindow.cpp:2226
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -911,19 +911,19 @@ msgstr ""
 "налог има своју <filename>домаћу</filename> фасциклу која садржи личне "
 "фајлове, као и скривене фасцикле за податке и поставне фајлове програма."
 
-#: dolphinmainwindow.cpp:2230
+#: dolphinmainwindow.cpp:2233
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Compare Files"
 msgstr "Упореди фајлове"
 
-#: dolphinmainwindow.cpp:2236
+#: dolphinmainwindow.cpp:2239
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
 msgstr "Управљај употребом простора на диску"
 
-#: dolphinmainwindow.cpp:2244
+#: dolphinmainwindow.cpp:2247
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -935,13 +935,13 @@ msgstr ""
 "para><para>Користите мени <emphasis>Више алатки за претрагу</emphasis> да је "
 "подесите.</para>"
 
-#: dolphinmainwindow.cpp:2258
+#: dolphinmainwindow.cpp:2261
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal"
 msgstr "Отвори терминал"
 
-#: dolphinmainwindow.cpp:2260
+#: dolphinmainwindow.cpp:2263
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -954,13 +954,13 @@ msgstr ""
 "могућности помоћи у самом терминалу.</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
-#: dolphinmainwindow.cpp:2268
+#: dolphinmainwindow.cpp:2271
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal Here"
 msgstr "Отвори терминал овде"
 
-#: dolphinmainwindow.cpp:2270
+#: dolphinmainwindow.cpp:2273
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -972,13 +972,13 @@ msgstr ""
 "изабраних ставки.</para><para>Да бисте сазнали више о терминалима, користите "
 "могућности помоћи у самом терминалу.</para>"
 
-#: dolphinmainwindow.cpp:2278
+#: dolphinmainwindow.cpp:2281
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Bookmarks"
 msgstr "&Обележивачи"
 
-#: dolphinmainwindow.cpp:2288
+#: dolphinmainwindow.cpp:2291
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -996,73 +996,73 @@ msgstr ""
 "једноставније и мање, што чини да покретање напредних радњи изискује више "
 "времена.</para>"
 
-#: dolphinmainwindow.cpp:2313
+#: dolphinmainwindow.cpp:2316
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
 msgstr "Иди на језичак %1"
 
-#: dolphinmainwindow.cpp:2326
+#: dolphinmainwindow.cpp:2329
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Last Tab"
 msgstr "Последњи језичак"
 
-#: dolphinmainwindow.cpp:2327
+#: dolphinmainwindow.cpp:2330
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Last Tab"
 msgstr "Иди на последњи језичак"
 
-#: dolphinmainwindow.cpp:2333
+#: dolphinmainwindow.cpp:2336
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Next Tab"
 msgstr "Следећи језичак"
 
-#: dolphinmainwindow.cpp:2334
+#: dolphinmainwindow.cpp:2337
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Next Tab"
 msgstr "Иди на следећи језичак"
 
-#: dolphinmainwindow.cpp:2340
+#: dolphinmainwindow.cpp:2343
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Previous Tab"
 msgstr "Претходни језичак"
 
-#: dolphinmainwindow.cpp:2341
+#: dolphinmainwindow.cpp:2344
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Previous Tab"
 msgstr "Иди на претходни језичак"
 
-#: dolphinmainwindow.cpp:2348
+#: dolphinmainwindow.cpp:2351
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Target"
 msgstr "Прикажи циљ"
 
-#: dolphinmainwindow.cpp:2354
+#: dolphinmainwindow.cpp:2357
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tab"
 msgstr "Отвори у новом језичку"
 
-#: dolphinmainwindow.cpp:2359
+#: dolphinmainwindow.cpp:2362
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tabs"
 msgstr "Отвори у новим језичцима"
 
-#: dolphinmainwindow.cpp:2364
+#: dolphinmainwindow.cpp:2367
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Window"
 msgstr "Отвори у новом прозору"
 
-#: dolphinmainwindow.cpp:2369 panels/places/placespanel.cpp:45
+#: dolphinmainwindow.cpp:2372 panels/places/placespanel.cpp:45
 #: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
 #: tests/placespaneltest.cpp:167
 #, kde-format
@@ -1070,24 +1070,24 @@ msgctxt "@action:inmenu"
 msgid "Open in Split View"
 msgstr "Отвори у подељеном приказу"
 
-#: dolphinmainwindow.cpp:2381
+#: dolphinmainwindow.cpp:2384
 #, kde-format
 msgid "&Window Color Scheme"
 msgstr "Шема боја про&зора"
 
-#: dolphinmainwindow.cpp:2394
+#: dolphinmainwindow.cpp:2397
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Unlock Panels"
 msgstr "Откључај панеле"
 
-#: dolphinmainwindow.cpp:2396
+#: dolphinmainwindow.cpp:2399
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Lock Panels"
 msgstr "Закључај панеле"
 
-#: dolphinmainwindow.cpp:2399
+#: dolphinmainwindow.cpp:2402
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1101,13 +1101,13 @@ msgstr ""
 "на другу страну прозора и имају дугме за затварање.<nl/>Закључани панели су "
 "чистије угнежђени."
 
-#: dolphinmainwindow.cpp:2408
+#: dolphinmainwindow.cpp:2411
 #, kde-format
 msgctxt "@title:window"
 msgid "Information"
 msgstr "Подаци"
 
-#: dolphinmainwindow.cpp:2431
+#: dolphinmainwindow.cpp:2434
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1118,7 +1118,7 @@ msgstr ""
 "<interface>Мени→Панели</interface> или <interface>Приказ→Панели</interface>."
 "</para>"
 
-#: dolphinmainwindow.cpp:2438
+#: dolphinmainwindow.cpp:2441
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1134,7 +1134,7 @@ msgstr ""
 "ставкама. У супротном, он вас обавештава о тренутно приказаној фасцикли.<nl/"
 ">За појединачне ставке приказује се преглед њиховог садржаја.</para>"
 
-#: dolphinmainwindow.cpp:2446
+#: dolphinmainwindow.cpp:2449
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1150,13 +1150,13 @@ msgstr ""
 "њиховог садржаја.</para><para>Десним кликом можете подесити који ће се "
 "детаљи овде приказивати и како.</para>"
 
-#: dolphinmainwindow.cpp:2455
+#: dolphinmainwindow.cpp:2458
 #, kde-format
 msgctxt "@title:window"
 msgid "Folders"
 msgstr "Фасцикле"
 
-#: dolphinmainwindow.cpp:2476
+#: dolphinmainwindow.cpp:2479
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1168,7 +1168,7 @@ msgstr ""
 "на левој страни прозора.<nl/><nl/>Он приказује фасцикле <emphasis>фајл "
 "система</emphasis> у <emphasis>приказу стабла</emphasis>."
 
-#: dolphinmainwindow.cpp:2481
+#: dolphinmainwindow.cpp:2484
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1183,13 +1183,13 @@ msgstr ""
 "потфасцикле. Ово омогућава брзо пребацивање између било које две фасцикле.</"
 "para>"
 
-#: dolphinmainwindow.cpp:2491
+#: dolphinmainwindow.cpp:2494
 #, kde-format
 msgctxt "@title:window Shell terminal"
 msgid "Terminal"
 msgstr "Терминал"
 
-#: dolphinmainwindow.cpp:2517
+#: dolphinmainwindow.cpp:2520
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1208,7 +1208,7 @@ msgstr ""
 "користите могућности помоћи у самосталном терминалском програму као што је "
 "Конзола.</para>"
 
-#: dolphinmainwindow.cpp:2525
+#: dolphinmainwindow.cpp:2528
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1226,25 +1226,25 @@ msgstr ""
 "Да бисте сазнали више о терминалима, користите могућности помоћи у "
 "самосталном терминалском програму као што је Конзола.</para>"
 
-#: dolphinmainwindow.cpp:2535 dolphinmainwindow.cpp:3227
+#: dolphinmainwindow.cpp:2538 dolphinmainwindow.cpp:3230
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
 msgstr "Фокусирај панел терминала"
 
-#: dolphinmainwindow.cpp:2536
+#: dolphinmainwindow.cpp:2539
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
 msgstr "Помери фокус тастатуре у панел терминала и из њега."
 
-#: dolphinmainwindow.cpp:2542
+#: dolphinmainwindow.cpp:2545
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Follow Directory Switch"
 msgstr "Прати промену фасцикле"
 
-#: dolphinmainwindow.cpp:2544
+#: dolphinmainwindow.cpp:2547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1254,19 +1254,19 @@ msgstr ""
 "Одређује да ли тренутна радна фасцикла мора бити усклађена са терминалом кад "
 "год се фасцикла промени."
 
-#: dolphinmainwindow.cpp:2560
+#: dolphinmainwindow.cpp:2563
 #, kde-format
 msgctxt "@title:window"
 msgid "Places"
 msgstr "Места"
 
-#: dolphinmainwindow.cpp:2588
+#: dolphinmainwindow.cpp:2591
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Show Hidden Places"
 msgstr "Прикажи скривена места"
 
-#: dolphinmainwindow.cpp:2592
+#: dolphinmainwindow.cpp:2595
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1277,7 +1277,7 @@ msgstr ""
 "Ово приказује сва места у панелу места која су скривена. Она ће бити "
 "полупровидна и омогућиће вам да искључите њихово својство „Сакриј“."
 
-#: dolphinmainwindow.cpp:2604
+#: dolphinmainwindow.cpp:2607
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1293,7 +1293,7 @@ msgstr ""
 "рачунару или мрежи. Такође садржи одељке за проналажење недавно сачуваних "
 "фајлова или фајлова одређеног типа.</para>"
 
-#: dolphinmainwindow.cpp:2611
+#: dolphinmainwindow.cpp:2614
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1318,25 +1318,25 @@ msgstr ""
 "простор на овом панелу и изаберите <interface>Прикажи скривена места</"
 "interface> да бисте их поново приказали.</para>"
 
-#: dolphinmainwindow.cpp:2625 dolphinmainwindow.cpp:3245
+#: dolphinmainwindow.cpp:2628 dolphinmainwindow.cpp:3248
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
 msgstr "Фокусирај панел места"
 
-#: dolphinmainwindow.cpp:2626
+#: dolphinmainwindow.cpp:2629
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
 msgstr "Помери фокус тастатуре у панел места и из њега."
 
-#: dolphinmainwindow.cpp:2632
+#: dolphinmainwindow.cpp:2635
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Show Panels"
 msgstr "Прикажи панеле"
 
-#: dolphinmainwindow.cpp:2723
+#: dolphinmainwindow.cpp:2726
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1345,21 +1345,21 @@ msgstr ""
 "Не могу да преименујем: немате дозволу за преименовање ставки у овој "
 "фасцикли."
 
-#: dolphinmainwindow.cpp:2726 dolphinmainwindow.cpp:2743
+#: dolphinmainwindow.cpp:2729 dolphinmainwindow.cpp:2746
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot delete: You do not have permission to remove items from this folder."
 msgstr "Не могу да обришем: немате дозволу за уклањање ставки из ове фасцикле."
 
-#: dolphinmainwindow.cpp:2728
+#: dolphinmainwindow.cpp:2731
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
 msgstr ""
 "Не могу да исечем: немате дозволу за премештање ставки из ове фасцикле."
 
-#: dolphinmainwindow.cpp:2733
+#: dolphinmainwindow.cpp:2736
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1368,32 +1368,32 @@ msgid ""
 msgstr ""
 "Не могу да дуплирам овде: немате дозволу за стварање ставки у овој фасцикли."
 
-#: dolphinmainwindow.cpp:2755
+#: dolphinmainwindow.cpp:2758
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: No files selected."
 msgstr "Не могу да копирам у други приказ: није изабран ниједан фајл."
 
-#: dolphinmainwindow.cpp:2757
+#: dolphinmainwindow.cpp:2760
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
 msgstr "Не могу да преместим у други приказ: није изабран ниједан фајл."
 
-#: dolphinmainwindow.cpp:2776
+#: dolphinmainwindow.cpp:2779
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: The other view already contains these items."
 msgstr "Не могу да копирам у други приказ: други приказ већ садржи ове ставке."
 
-#: dolphinmainwindow.cpp:2779
+#: dolphinmainwindow.cpp:2782
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
 msgstr ""
 "Не могу да преместим у други приказ: други приказ већ садржи ове ставке."
 
-#: dolphinmainwindow.cpp:2784
+#: dolphinmainwindow.cpp:2787
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1403,7 +1403,7 @@ msgstr ""
 "Не могу да копирам у други приказ: немате дозволу за писање у одредишну "
 "фасциклу."
 
-#: dolphinmainwindow.cpp:2788
+#: dolphinmainwindow.cpp:2791
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1413,7 +1413,7 @@ msgstr ""
 "Не могу да преместим у други приказ: немате дозволу за писање у одредишну "
 "фасциклу."
 
-#: dolphinmainwindow.cpp:2794
+#: dolphinmainwindow.cpp:2797
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1423,7 +1423,7 @@ msgstr ""
 "Не могу да преместим у други приказ: немате дозволу за премештање ставки из "
 "ове фасцикле."
 
-#: dolphinmainwindow.cpp:2821
+#: dolphinmainwindow.cpp:2824
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1439,109 +1439,109 @@ msgstr ""
 "податке повезане са овим рачунаром — <emphasis>корена фасцикла</emphasis>.</"
 "para>"
 
-#: dolphinmainwindow.cpp:2922 dolphinmainwindow.cpp:2943
+#: dolphinmainwindow.cpp:2925 dolphinmainwindow.cpp:2946
 #, kde-format
 msgctxt "@action:intoolbar Close left view"
 msgid "Close"
 msgstr "Затвори"
 
-#: dolphinmainwindow.cpp:2923 dolphinmainwindow.cpp:2944
+#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Left Pane"
 msgstr "Подељени приказ: затвори лево окно"
 
-#: dolphinmainwindow.cpp:2924 dolphinmainwindow.cpp:2945
+#: dolphinmainwindow.cpp:2927 dolphinmainwindow.cpp:2948
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Left View"
 msgstr "Затвори леви приказ"
 
-#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
+#: dolphinmainwindow.cpp:2929 dolphinmainwindow.cpp:2950
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Left View"
 msgstr "Затвори леви приказ"
 
-#: dolphinmainwindow.cpp:2928 dolphinmainwindow.cpp:2949
+#: dolphinmainwindow.cpp:2931 dolphinmainwindow.cpp:2952
 #, kde-format
 msgctxt "@action:intoolbar Move left split view to a new window"
 msgid "Pop out Left View"
 msgstr "Издвоји леви приказ"
 
-#: dolphinmainwindow.cpp:2929 dolphinmainwindow.cpp:2950
+#: dolphinmainwindow.cpp:2932 dolphinmainwindow.cpp:2953
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move left split view to a new window"
 msgstr "Премести леви подељени приказ у нови прозор"
 
-#: dolphinmainwindow.cpp:2931 dolphinmainwindow.cpp:2952
-#: dolphinmainwindow.cpp:2963
+#: dolphinmainwindow.cpp:2934 dolphinmainwindow.cpp:2955
+#: dolphinmainwindow.cpp:2966
 #, kde-format
 msgctxt "@action:intoolbar Close right view"
 msgid "Close"
 msgstr "Затвори"
 
-#: dolphinmainwindow.cpp:2932 dolphinmainwindow.cpp:2953
-#: dolphinmainwindow.cpp:2964
+#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
+#: dolphinmainwindow.cpp:2967
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Right Pane"
 msgstr "Подељени приказ: затвори десно окно"
 
-#: dolphinmainwindow.cpp:2933 dolphinmainwindow.cpp:2954
-#: dolphinmainwindow.cpp:2965
+#: dolphinmainwindow.cpp:2936 dolphinmainwindow.cpp:2957
+#: dolphinmainwindow.cpp:2968
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Right View"
 msgstr "Затвори десни приказ"
 
-#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
-#: dolphinmainwindow.cpp:2967
+#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
+#: dolphinmainwindow.cpp:2970
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Right View"
 msgstr "Затвори десни приказ"
 
-#: dolphinmainwindow.cpp:2937 dolphinmainwindow.cpp:2958
-#: dolphinmainwindow.cpp:2969
+#: dolphinmainwindow.cpp:2940 dolphinmainwindow.cpp:2961
+#: dolphinmainwindow.cpp:2972
 #, kde-format
 msgctxt "@action:intoolbar Move right split view to a new window"
 msgid "Pop out Right View"
 msgstr "Издвоји десни приказ"
 
-#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
-#: dolphinmainwindow.cpp:2970
+#: dolphinmainwindow.cpp:2941 dolphinmainwindow.cpp:2962
+#: dolphinmainwindow.cpp:2973
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "Премести десни подељени приказ у нови прозор"
 
-#: dolphinmainwindow.cpp:2987
+#: dolphinmainwindow.cpp:2990
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "Подели"
 
-#: dolphinmainwindow.cpp:2988
+#: dolphinmainwindow.cpp:2991
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "Подељени приказ"
 
-#: dolphinmainwindow.cpp:2990
+#: dolphinmainwindow.cpp:2993
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "Подели приказ"
 
-#: dolphinmainwindow.cpp:2992
+#: dolphinmainwindow.cpp:2995
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "Издвоји"
 
-#: dolphinmainwindow.cpp:3053
+#: dolphinmainwindow.cpp:3056
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1560,7 +1560,7 @@ msgstr ""
 "дугмета <interface>Мени</interface> на <emphasis>траци алатки</emphasis>.</"
 "para>"
 
-#: dolphinmainwindow.cpp:3060
+#: dolphinmainwindow.cpp:3063
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1583,7 +1583,7 @@ msgstr ""
 "појављује десним кликом. Кликните десним дугметом миша на дугме ако желите "
 "да прикажете или сакријете његов текст.</para>"
 
-#: dolphinmainwindow.cpp:3072
+#: dolphinmainwindow.cpp:3075
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1611,7 +1611,7 @@ msgstr ""
 "овде</link>. Ово ће отворити страницу из <emphasis>приручника</emphasis> "
 "која покрива основе.</para>"
 
-#: dolphinmainwindow.cpp:3088
+#: dolphinmainwindow.cpp:3091
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1625,7 +1625,7 @@ msgstr ""
 "када се они притисну истовремено. Све наредбе у овом програму могу се "
 "покренути на овај начин.</para>"
 
-#: dolphinmainwindow.cpp:3094
+#: dolphinmainwindow.cpp:3097
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1638,7 +1638,7 @@ msgstr ""
 "<interface>менију</interface> такође се могу поставити на траку алатки.</"
 "para>"
 
-#: dolphinmainwindow.cpp:3098
+#: dolphinmainwindow.cpp:3101
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1656,7 +1656,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3118
+#: dolphinmainwindow.cpp:3121
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1672,7 +1672,7 @@ msgstr ""
 "userbase.kde.org/Dolphin/File_Management'>кликните овде</link>. Ово ће "
 "отворити наменску страницу на Корисничкој бази КДЕ‑а.</para>"
 
-#: dolphinmainwindow.cpp:3123
+#: dolphinmainwindow.cpp:3126
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1694,7 +1694,7 @@ msgstr ""
 "КДЕ‑а</link>.</para><para>Помоћ „Шта је ово?“ недостаје у већини осталих "
 "прозора, тако да се не навикавајте превише на ово.</para>"
 
-#: dolphinmainwindow.cpp:3134
+#: dolphinmainwindow.cpp:3137
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1710,7 +1710,7 @@ msgstr ""
 "о грешци учините што ефикаснијим, <link url='https://community.kde.org/"
 "Get_Involved/Bug_Reporting'>кликните овде</link>.</para>"
 
-#: dolphinmainwindow.cpp:3143
+#: dolphinmainwindow.cpp:3146
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1732,7 +1732,7 @@ msgstr ""
 "В.</emphasis> је непрофитна организација која стоји иза заједнице КДЕ‑а.</"
 "para>"
 
-#: dolphinmainwindow.cpp:3156
+#: dolphinmainwindow.cpp:3159
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1744,7 +1744,7 @@ msgstr ""
 "можете поставити и помоћне језике који ће се користити ако текстови нису "
 "доступни на вашем примарном језику."
 
-#: dolphinmainwindow.cpp:3161
+#: dolphinmainwindow.cpp:3164
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1754,7 +1754,7 @@ msgstr ""
 "Ово отвара прозор који вас информише о верзији, лиценци, коришћеним "
 "библиотекама и одржаваоцима овог програма."
 
-#: dolphinmainwindow.cpp:3166
+#: dolphinmainwindow.cpp:3169
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1768,19 +1768,19 @@ msgstr ""
 "коришћење овог програма, али не знате за КДЕ или желите да видите слатког "
 "змаја, погледајте!"
 
-#: dolphinmainwindow.cpp:3221 dolphinmainwindow.cpp:3232
+#: dolphinmainwindow.cpp:3224 dolphinmainwindow.cpp:3235
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "Дефокусирај панел терминала"
 
-#: dolphinmainwindow.cpp:3239
+#: dolphinmainwindow.cpp:3242
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "Дефокусирај панел терминала"
 
-#: dolphinmainwindow.cpp:3250
+#: dolphinmainwindow.cpp:3253
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
@@ -3676,13 +3676,13 @@ msgctxt "@action:inmenu"
 msgid "Condensed Date"
 msgstr "Скраћен датум"
 
-#: panels/information/informationpanelcontent.cpp:104
+#: panels/information/informationpanelcontent.cpp:105
 #, kde-format
 msgctxt "@label::textbox"
 msgid "Select which data should be shown:"
 msgstr "Подаци које желите у приказу:"
 
-#: panels/information/informationpanelcontent.cpp:324
+#: panels/information/informationpanelcontent.cpp:325
 #, kde-format
 msgctxt "@label"
 msgid "%1 item selected"

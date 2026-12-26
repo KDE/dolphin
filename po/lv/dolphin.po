@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:06+0000\n"
+"POT-Creation-Date: 2026-12-26 01:16+0000\n"
 "PO-Revision-Date: 2026-12-16 10:15+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -89,7 +89,7 @@ msgid ""
 "install <application>%1</application> or %3 to cancel."
 msgstr ""
 "„<application>Dolphin</application>“ nepieciešama „<application>%1</"
-"application>“ programma, lai pārvaldītu sistēmas kontrolētās datnes, bet tā "
+"application>“ lietotne, lai pārvaldītu sistēmas kontrolētās datnes, bet tā "
 "nav instalēta.<nl/>Spiediet %2, lai instalētu „<application>%1</"
 "application>“ vai %3, lai atceltu."
 
@@ -200,7 +200,7 @@ msgstr[0] "Atjaunot uz agrāko vietu"
 msgstr[1] "Atjaunot uz agrākajām vietām"
 msgstr[2] "Atjaunot uz agrākajām vietām"
 
-#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1845
+#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1848
 #, kde-format
 msgctxt "@title:menu Create new folder, file, link, etc."
 msgid "Create New"
@@ -323,7 +323,7 @@ msgctxt "@action:inmenu Tools"
 msgid "Open %1"
 msgstr "Atvērt %1"
 
-#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2242
+#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2245
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Preferred Search Tool"
@@ -377,19 +377,19 @@ msgctxt "@action:inmenu menu for configure actions"
 msgid "Configure"
 msgstr "Konfigurēt"
 
-#: dolphinmainwindow.cpp:1854
+#: dolphinmainwindow.cpp:1857
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New &Window"
 msgstr "Jauns &logs"
 
-#: dolphinmainwindow.cpp:1855
+#: dolphinmainwindow.cpp:1858
 #, kde-format
 msgctxt "@info"
 msgid "Open a new Dolphin window"
 msgstr "Atvērt jaunu „Dolphin“ logu"
 
-#: dolphinmainwindow.cpp:1857
+#: dolphinmainwindow.cpp:1860
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -399,13 +399,13 @@ msgstr ""
 "Šī darbība atver jaunu logu šajā pašā vietā.<nl/>Varat ievilkt un nomest "
 "vienumus starp logiem."
 
-#: dolphinmainwindow.cpp:1864
+#: dolphinmainwindow.cpp:1867
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New Tab"
 msgstr "Jauna cilne"
 
-#: dolphinmainwindow.cpp:1866
+#: dolphinmainwindow.cpp:1869
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -417,31 +417,31 @@ msgstr ""
 ">Cilnes ļauj ātri pārslēgties starp dažādām vietām un skatiem vienā logā. "
 "Varat vilkt un nomest vienumus starp cilnēm."
 
-#: dolphinmainwindow.cpp:1875
+#: dolphinmainwindow.cpp:1878
 #, kde-format
 msgctxt "@action:inmenu Add current folder to places"
 msgid "Add to Places"
 msgstr "Pievienot vietām"
 
-#: dolphinmainwindow.cpp:1877
+#: dolphinmainwindow.cpp:1880
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
 msgstr "Šī darbība atlasīto mapi pievieno panelim „Vietas“."
 
-#: dolphinmainwindow.cpp:1883
+#: dolphinmainwindow.cpp:1886
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Close Tab"
 msgstr "Aizvērt cilni"
 
-#: dolphinmainwindow.cpp:1884
+#: dolphinmainwindow.cpp:1887
 #, kde-format
 msgctxt "@info"
 msgid "Close Tab"
 msgstr "Aizvērt cilni"
 
-#: dolphinmainwindow.cpp:1886
+#: dolphinmainwindow.cpp:1889
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -451,13 +451,13 @@ msgstr ""
 "Šī darbība aizver šobrīd atvērto cilni. Ja šī ir pēdējā cilne, tad kopā ar "
 "to aizvērsies viss logs."
 
-#: dolphinmainwindow.cpp:1891
+#: dolphinmainwindow.cpp:1894
 #, kde-format
 msgctxt "@info:whatsthis quit"
 msgid "This closes this window."
 msgstr "Šī darbība aizver šo logu."
 
-#: dolphinmainwindow.cpp:1900
+#: dolphinmainwindow.cpp:1903
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -468,18 +468,18 @@ msgid ""
 "<shortcut>Ctrl+C</shortcut> and <shortcut>Ctrl+V</shortcut>.</para>"
 msgstr ""
 "<para><emphasis>Izgriezt, kopēt</emphasis> un <emphasis>ielīmēt</emphasis> "
-"darbojas starp daudzām programmām un ir starp visbiežāk lietotajām komandām. "
+"darbojas starp daudzām lietotnēm un ir starp visbiežāk lietotajām komandām. "
 "Tieši tāpēc to <emphasis>tastatūras saīsnes</emphasis> uz tastatūras ir "
 "uzskatāmi novietotas viena otrai blakus: <shortcut>Ctrl+X</shortcut>, "
 "<shortcut>Ctrl+C</shortcut> un <shortcut>Ctrl+V</shortcut>.</para>"
 
-#: dolphinmainwindow.cpp:1907
+#: dolphinmainwindow.cpp:1910
 #, kde-format
 msgctxt "@action"
 msgid "Cut…"
 msgstr "Izgriezt…"
 
-#: dolphinmainwindow.cpp:1909
+#: dolphinmainwindow.cpp:1912
 #, kde-kuit-format
 msgctxt "@info:whatsthis cut"
 msgid ""
@@ -493,13 +493,13 @@ msgstr ""
 "starpliktuves nokopētu jaunā vietā. Pēc šīs darbības vienumi tiks noņemti no "
 "savas sākotnējās atrašanās vietas."
 
-#: dolphinmainwindow.cpp:1916
+#: dolphinmainwindow.cpp:1919
 #, kde-format
 msgctxt "@action"
 msgid "Copy…"
 msgstr "Kopēt…"
 
-#: dolphinmainwindow.cpp:1918
+#: dolphinmainwindow.cpp:1921
 #, kde-kuit-format
 msgctxt "@info:whatsthis copy"
 msgid ""
@@ -511,13 +511,13 @@ msgstr ""
 ">Pēc tam izmantojiet <emphasis>Ielīmēt</emphasis> darbību, lai tos no "
 "starpliktuves nokopētu izvēlētajā jaunajā vietā."
 
-#: dolphinmainwindow.cpp:1927
+#: dolphinmainwindow.cpp:1930
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Paste"
 msgstr "Ielīmēt"
 
-#: dolphinmainwindow.cpp:1929
+#: dolphinmainwindow.cpp:1932
 #, kde-kuit-format
 msgctxt "@info:whatsthis paste"
 msgid ""
@@ -530,19 +530,19 @@ msgstr ""
 "<emphasis>Izgriezt</emphasis> darbību, tie tiks dzēsti no savas sākotnējās "
 "atrašanās vietas."
 
-#: dolphinmainwindow.cpp:1936
+#: dolphinmainwindow.cpp:1939
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View"
 msgstr "Kopēt uz otru skatu"
 
-#: dolphinmainwindow.cpp:1937
+#: dolphinmainwindow.cpp:1940
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View…"
 msgstr "Kopēt uz otru skatu…"
 
-#: dolphinmainwindow.cpp:1939
+#: dolphinmainwindow.cpp:1942
 #, kde-kuit-format
 msgctxt "@info:whatsthis Copy"
 msgid ""
@@ -552,25 +552,25 @@ msgstr ""
 "Šī darbība kopē atlasītos vienumus no aktīvā skata uz otru skatu. (Pieejams "
 "tikai sadalītā skata režīmā.)"
 
-#: dolphinmainwindow.cpp:1943
+#: dolphinmainwindow.cpp:1946
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Copy to Other View"
 msgstr "Kopēt uz otru skatu"
 
-#: dolphinmainwindow.cpp:1948
+#: dolphinmainwindow.cpp:1951
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View"
 msgstr "Pārvietot uz otru skatu"
 
-#: dolphinmainwindow.cpp:1949
+#: dolphinmainwindow.cpp:1952
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View…"
 msgstr "Pārvietot uz otru skatu…"
 
-#: dolphinmainwindow.cpp:1951
+#: dolphinmainwindow.cpp:1954
 #, kde-kuit-format
 msgctxt "@info:whatsthis Move"
 msgid ""
@@ -580,37 +580,37 @@ msgstr ""
 "Šī darbība pārvieto atlasītos vienumus no aktīvā skata uz otru skatu. "
 "(Pieejams tikai sadalītā skata režīmā.)"
 
-#: dolphinmainwindow.cpp:1955
+#: dolphinmainwindow.cpp:1958
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Move to Other View"
 msgstr "Pārvietot uz otru skatu"
 
-#: dolphinmainwindow.cpp:1960
+#: dolphinmainwindow.cpp:1963
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Focus Other View"
 msgstr "Fokusēt otru skatu"
 
-#: dolphinmainwindow.cpp:1961
+#: dolphinmainwindow.cpp:1964
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
 msgstr "Pārvietot tastatūras fokusu uz neaktīvo skatu."
 
-#: dolphinmainwindow.cpp:1967
+#: dolphinmainwindow.cpp:1970
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Filter…"
 msgstr "Filtrēt…"
 
-#: dolphinmainwindow.cpp:1968
+#: dolphinmainwindow.cpp:1971
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show Filter Bar"
 msgstr "Parādīt filtra joslu"
 
-#: dolphinmainwindow.cpp:1970
+#: dolphinmainwindow.cpp:1973
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -623,30 +623,30 @@ msgstr ""
 ">Tajā varat ievadīt tekstu, lai filtrētu parādītās datnes un mapes. Skatā "
 "būs parādītas tikai tās datnes un mapes, kas nosaukumā satur ievadīto tekstu."
 
-#: dolphinmainwindow.cpp:1982
+#: dolphinmainwindow.cpp:1985
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Filter Bar"
 msgstr "Pārslēgt filtra joslu"
 
-#: dolphinmainwindow.cpp:1983
+#: dolphinmainwindow.cpp:1986
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Filter"
 msgstr "Filtrs"
 
-#: dolphinmainwindow.cpp:1991 search/bar.cpp:218
+#: dolphinmainwindow.cpp:1994 search/bar.cpp:218
 #, kde-format
 msgid "Search…"
 msgstr "Meklēt…"
 
-#: dolphinmainwindow.cpp:1992
+#: dolphinmainwindow.cpp:1995
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "Meklēt datnes un mapes"
 
-#: dolphinmainwindow.cpp:1994
+#: dolphinmainwindow.cpp:1997
 #, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
@@ -658,20 +658,20 @@ msgstr ""
 "joslu</emphasis>. Šajā joslā varat ievadīt meklējamo tekstu un norādīt "
 "meklēšanas iestatījumus.</para>"
 
-#: dolphinmainwindow.cpp:2003
+#: dolphinmainwindow.cpp:2006
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Search Bar"
 msgstr "Pārslēgt meklēšanas joslu"
 
-#: dolphinmainwindow.cpp:2004
+#: dolphinmainwindow.cpp:2007
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "Meklēt"
 
 #. i18n: This action toggles a selection mode.
-#: dolphinmainwindow.cpp:2019
+#: dolphinmainwindow.cpp:2022
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select Files and Folders"
@@ -679,13 +679,13 @@ msgstr "Atlasīt datnes un mapes"
 
 #. i18n: Opens a selection mode for selecting files/folders.
 #. The text is kept so unspecific because it will be shown on the toolbar where space is at a premium.
-#: dolphinmainwindow.cpp:2022
+#: dolphinmainwindow.cpp:2025
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Select"
 msgstr "Atlasīt"
 
-#: dolphinmainwindow.cpp:2025
+#: dolphinmainwindow.cpp:2028
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -696,26 +696,26 @@ msgid ""
 "access bar at the bottom shows available actions for the currently selected "
 "items.</para>"
 msgstr ""
-"<para>Šī programma var saprast, ar kurām datnēm un mapēm tai ir jāveic "
+"<para>Šī lietotne var saprast, ar kurām datnēm un mapēm tai ir jāveic "
 "darbības tikai tad, ja tās ir <emphasis>atlasītas</emphasis>. Nospiediet šo, "
 "lai pārslēgtu <emphasis>Atlases režīmu</emphasis>, kas atlasīšanu un "
 "izņemšanu no atlases vienkāršo līdz vienam klikšķim.</para><para>Esot šajā "
 "režīmā, jums ir pieejama ātrās piekļuves josla, kurā ir redzamas pieejamās "
 "un ar atlasītajiem vienumiem veicamās darbības.</para>"
 
-#: dolphinmainwindow.cpp:2048
+#: dolphinmainwindow.cpp:2051
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This selects all files and folders in the current location."
 msgstr "Šī darbība atlasa visas datnes un mapes pašreizējā atvērtajā vietā."
 
-#: dolphinmainwindow.cpp:2052 dolphinpart.cpp:179
+#: dolphinmainwindow.cpp:2055 dolphinpart.cpp:179
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
 msgstr "Invertēt atlasi"
 
-#: dolphinmainwindow.cpp:2054
+#: dolphinmainwindow.cpp:2057
 #, kde-kuit-format
 msgctxt "@info:whatsthis invert"
 msgid ""
@@ -724,7 +724,7 @@ msgid ""
 msgstr ""
 "Šī darbība atlasa tikai tos vienumus, kurus <emphasis>neatlasījāt</emphasis>."
 
-#: dolphinmainwindow.cpp:2074
+#: dolphinmainwindow.cpp:2077
 #, kde-kuit-format
 msgctxt "@info:whatsthis split"
 msgid ""
@@ -738,13 +738,13 @@ msgstr ""
 "para><para>Neaktīvais skats būs tumšāks. </para>Lai aizvērtu vienu no "
 "skatiem, spiediet vēlreiz uz šīs pogas."
 
-#: dolphinmainwindow.cpp:2088
+#: dolphinmainwindow.cpp:2091
 #, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
 msgstr "Sadalīt skatu cilnēs"
 
-#: dolphinmainwindow.cpp:2089
+#: dolphinmainwindow.cpp:2092
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -754,7 +754,7 @@ msgstr ""
 "Ja ir dalīts skats, abi skati pārvietosies cilnēs, bet dalītais skats tiks "
 "aizvērts."
 
-#: dolphinmainwindow.cpp:2096
+#: dolphinmainwindow.cpp:2099
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -762,25 +762,25 @@ msgid ""
 "window."
 msgstr "Ja mapes skats ir sadalīts, jaunā logā atvērsies aktīvās mapes skats."
 
-#: dolphinmainwindow.cpp:2104
+#: dolphinmainwindow.cpp:2107
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
 msgstr "Krātuve"
 
-#: dolphinmainwindow.cpp:2105
+#: dolphinmainwindow.cpp:2108
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
 msgstr "Atver virtuālu krātuves mapi sadalītā skatā."
 
-#: dolphinmainwindow.cpp:2114
+#: dolphinmainwindow.cpp:2117
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
 msgstr "Atsvaidzināt skatu"
 
-#: dolphinmainwindow.cpp:2116
+#: dolphinmainwindow.cpp:2119
 #, kde-kuit-format
 msgctxt "@info:whatsthis refresh"
 msgid ""
@@ -794,31 +794,31 @@ msgstr ""
 "datņu un mapju skatu.</para><para>Ja skats ir sadalīts, atsvaidzināts tiks "
 "tikai aktīvais skats.</para>"
 
-#: dolphinmainwindow.cpp:2123
+#: dolphinmainwindow.cpp:2126
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Stop"
 msgstr "Apturēt"
 
-#: dolphinmainwindow.cpp:2124
+#: dolphinmainwindow.cpp:2127
 #, kde-format
 msgctxt "@info"
 msgid "Stop loading"
 msgstr "Apturēt ielādi"
 
-#: dolphinmainwindow.cpp:2125
+#: dolphinmainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "This stops the loading of the contents of the current folder."
 msgstr "Šī rīcība apturēs mapes satura ielādi."
 
-#: dolphinmainwindow.cpp:2130
+#: dolphinmainwindow.cpp:2133
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Editable Location"
 msgstr "Rediģējama atrašanās vieta"
 
-#: dolphinmainwindow.cpp:2132
+#: dolphinmainwindow.cpp:2135
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -832,13 +832,13 @@ msgstr ""
 "varat pārslēgties uz rediģēšanu, klikšķinot pa labi no atrašanās vietas un "
 "pārslēdzoties atpakaļ, apstiprinot rediģēto vietu."
 
-#: dolphinmainwindow.cpp:2140
+#: dolphinmainwindow.cpp:2143
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
 msgstr "Aizstāt vietu"
 
-#: dolphinmainwindow.cpp:2145
+#: dolphinmainwindow.cpp:2148
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -848,19 +848,19 @@ msgstr ""
 "Šī darbība pārslēdzas uz vietas rediģēšanu un to atlasa, ļaujot jums ātri "
 "ievadīt citu vietu."
 
-#: dolphinmainwindow.cpp:2175
+#: dolphinmainwindow.cpp:2178
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Undo close tab"
 msgstr "Atsaukt cilnes aizvēršanu"
 
-#: dolphinmainwindow.cpp:2176
+#: dolphinmainwindow.cpp:2179
 #, kde-format
 msgctxt "@info:whatsthis undo close tab"
 msgid "This returns you to the previously closed tab."
 msgstr "Šī darbība jūs atgriež iepriekš aizvērtajā cilnē."
 
-#: dolphinmainwindow.cpp:2184
+#: dolphinmainwindow.cpp:2187
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -876,7 +876,7 @@ msgstr ""
 "<filename>Atkritni</filename>. <nl/>Mēģinot veikt neatsaucamas izmaiņas, tās "
 "būs jāapstiprina."
 
-#: dolphinmainwindow.cpp:2194
+#: dolphinmainwindow.cpp:2197
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -892,7 +892,7 @@ msgstr ""
 "citu vietu vai uz <filename>Atkritni</filename>. <nl/>Mēģinot veikt "
 "neatsaucamas izmaiņas, tās būs jāapstiprina."
 
-#: dolphinmainwindow.cpp:2223
+#: dolphinmainwindow.cpp:2226
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -902,22 +902,22 @@ msgid ""
 msgstr ""
 "Dodieties uz savu <filename>Mājas</filename> mapi.<nl/>Katram lietotāja "
 "kontam ir sava <filename>Mājas</filename> mape, kas satur visus lietotāja "
-"personīgos datus, kā arī slēptās mapes ar programmu datiem un konfigurācijas "
+"personīgos datus, kā arī slēptās mapes ar lietotņu datiem un konfigurācijas "
 "datnēm."
 
-#: dolphinmainwindow.cpp:2230
+#: dolphinmainwindow.cpp:2233
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Compare Files"
 msgstr "Salīdzināt datnes"
 
-#: dolphinmainwindow.cpp:2236
+#: dolphinmainwindow.cpp:2239
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
 msgstr "Pārvaldīt diska vietas lietojumu"
 
-#: dolphinmainwindow.cpp:2244
+#: dolphinmainwindow.cpp:2247
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -929,13 +929,13 @@ msgstr ""
 "para><para>Lietojiet <emphasis>Vairāk meklēšanas rīku</emphasis> izvēlni, "
 "lai to pārvaldītu.</para>"
 
-#: dolphinmainwindow.cpp:2258
+#: dolphinmainwindow.cpp:2261
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal"
 msgstr "Atvērt termināli"
 
-#: dolphinmainwindow.cpp:2260
+#: dolphinmainwindow.cpp:2263
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -944,17 +944,17 @@ msgid ""
 "the terminal application.</para>"
 msgstr ""
 "<para>Šī darbība apskatāmajā vietā atver <emphasis>termināļa</emphasis> "
-"programmu.</para><para>Lai uzzinātu vairāk par termināļu lietošanu, "
-"iepazīstieties ar palīdzības sadaļu termināļa programmā.</para>"
+"lietotni.</para><para>Lai uzzinātu vairāk par termināļu lietošanu, "
+"iepazīstieties ar palīdzības sadaļu termināļa lietotnē.</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
-#: dolphinmainwindow.cpp:2268
+#: dolphinmainwindow.cpp:2271
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal Here"
 msgstr "Atvērt termināli šeit"
 
-#: dolphinmainwindow.cpp:2270
+#: dolphinmainwindow.cpp:2273
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -963,16 +963,16 @@ msgid ""
 "features in the terminal application.</para>"
 msgstr ""
 "<para>Atlasīto vienumu atrašanās vietās atver <emphasis>termināļa</emphasis> "
-"programmu.</para><para>Lai uzzinātu vairāk par termināļu lietošanu, "
-"iepazīstieties ar palīdzības sadaļu termināļa programmā.</para>"
+"lietotni.</para><para>Lai uzzinātu vairāk par termināļu lietošanu, "
+"iepazīstieties ar palīdzības sadaļu termināļa lietotnē.</para>"
 
-#: dolphinmainwindow.cpp:2278
+#: dolphinmainwindow.cpp:2281
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Bookmarks"
 msgstr "&Grāmatzīmes"
 
-#: dolphinmainwindow.cpp:2288
+#: dolphinmainwindow.cpp:2291
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -986,77 +986,77 @@ msgstr ""
 "<para>Šī darbība pārslēdzas starp <emphasis>Izvēļņu joslu</emphasis> un "
 "<interface>%1</interface> pogu. Abas iespējas satur gandrīz vienādas "
 "darbības un konfigurācijas iespējas.</para><para>Izvēļņu josla aizņem vairāk "
-"vietas, bet sniedz ātru un sakārtotu pieeju pie visām programmas darbībām.</"
+"vietas, bet sniedz ātru un sakārtotu pieeju pie visām lietotnes darbībām.</"
 "para><para>Savukārt <interface>%1</interface> poga ir vienkārša un maza, bet "
 "var paildzināt dažādu retāk izmantotu darbību atrašanu un piekļuvi.</para>"
 
-#: dolphinmainwindow.cpp:2313
+#: dolphinmainwindow.cpp:2316
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
 msgstr "Iet uz %1. cilni"
 
-#: dolphinmainwindow.cpp:2326
+#: dolphinmainwindow.cpp:2329
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Last Tab"
 msgstr "Pēdējā cilne"
 
-#: dolphinmainwindow.cpp:2327
+#: dolphinmainwindow.cpp:2330
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Last Tab"
 msgstr "Iet uz pēdējo cilni"
 
-#: dolphinmainwindow.cpp:2333
+#: dolphinmainwindow.cpp:2336
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Next Tab"
 msgstr "Nākamā cilne"
 
-#: dolphinmainwindow.cpp:2334
+#: dolphinmainwindow.cpp:2337
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Next Tab"
 msgstr "Iet uz nākamo cilni"
 
-#: dolphinmainwindow.cpp:2340
+#: dolphinmainwindow.cpp:2343
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Previous Tab"
 msgstr "Iepriekšējā cilne"
 
-#: dolphinmainwindow.cpp:2341
+#: dolphinmainwindow.cpp:2344
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Previous Tab"
 msgstr "Iet uz iepriekšējo cilni"
 
-#: dolphinmainwindow.cpp:2348
+#: dolphinmainwindow.cpp:2351
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Target"
 msgstr "Rādīt mērķi"
 
-#: dolphinmainwindow.cpp:2354
+#: dolphinmainwindow.cpp:2357
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tab"
 msgstr "Atvērt jaunā cilnē"
 
-#: dolphinmainwindow.cpp:2359
+#: dolphinmainwindow.cpp:2362
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tabs"
 msgstr "Atvērt jaunās cilnēs"
 
-#: dolphinmainwindow.cpp:2364
+#: dolphinmainwindow.cpp:2367
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Window"
 msgstr "Atvērt jaunā logā"
 
-#: dolphinmainwindow.cpp:2369 panels/places/placespanel.cpp:45
+#: dolphinmainwindow.cpp:2372 panels/places/placespanel.cpp:45
 #: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
 #: tests/placespaneltest.cpp:167
 #, kde-format
@@ -1064,24 +1064,24 @@ msgctxt "@action:inmenu"
 msgid "Open in Split View"
 msgstr "Atvērt sadalītā skatā"
 
-#: dolphinmainwindow.cpp:2381
+#: dolphinmainwindow.cpp:2384
 #, kde-format
 msgid "&Window Color Scheme"
 msgstr "&Loga krāsu shēma"
 
-#: dolphinmainwindow.cpp:2394
+#: dolphinmainwindow.cpp:2397
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Unlock Panels"
 msgstr "Atslēgt paneļus"
 
-#: dolphinmainwindow.cpp:2396
+#: dolphinmainwindow.cpp:2399
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Lock Panels"
 msgstr "Slēgt paneļus"
 
-#: dolphinmainwindow.cpp:2399
+#: dolphinmainwindow.cpp:2402
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1095,13 +1095,13 @@ msgstr ""
 "vilkt uz loga otru pusi un tiem ir aizvēršanas poga.<nl/>Slēgti paneļi daudz "
 "vienmērīgāk iegulstas logā."
 
-#: dolphinmainwindow.cpp:2408
+#: dolphinmainwindow.cpp:2411
 #, kde-format
 msgctxt "@title:window"
 msgid "Information"
 msgstr "Informācija"
 
-#: dolphinmainwindow.cpp:2431
+#: dolphinmainwindow.cpp:2434
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1112,7 +1112,7 @@ msgstr ""
 "<interface>Izvēlne|Paneļi</interface> vai <interface>Skats|Paneļi</"
 "interface>.</para>"
 
-#: dolphinmainwindow.cpp:2438
+#: dolphinmainwindow.cpp:2441
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1129,7 +1129,7 @@ msgstr ""
 "pašreiz atvērto mapi.<nl/>Atsevišķi atlasītiem vienumiem tiek sniegts satura "
 "priekšskatījums.</para>"
 
-#: dolphinmainwindow.cpp:2446
+#: dolphinmainwindow.cpp:2449
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1146,13 +1146,13 @@ msgstr ""
 "pielāgot, kāda informācija un kādā veidā tiek sniegta, ar peles labo klikšķi."
 "</para>"
 
-#: dolphinmainwindow.cpp:2455
+#: dolphinmainwindow.cpp:2458
 #, kde-format
 msgctxt "@title:window"
 msgid "Folders"
 msgstr "Mapes"
 
-#: dolphinmainwindow.cpp:2476
+#: dolphinmainwindow.cpp:2479
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1164,7 +1164,7 @@ msgstr ""
 "<nl/><nl/>Šis panelis rāda <emphasis>datņu sistēmas</emphasis> mapes, "
 "izmantojot <emphasis>koka skatu</emphasis>."
 
-#: dolphinmainwindow.cpp:2481
+#: dolphinmainwindow.cpp:2484
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1178,13 +1178,13 @@ msgstr ""
 "lai to atvērtu. Spiediet uz bultas pa kreisi no mapes, lai redzētu tās "
 "apakšmapes. Tas ļauj ātri pārslēgties starp mapēm.</para>"
 
-#: dolphinmainwindow.cpp:2491
+#: dolphinmainwindow.cpp:2494
 #, kde-format
 msgctxt "@title:window Shell terminal"
 msgid "Terminal"
 msgstr "Terminālis"
 
-#: dolphinmainwindow.cpp:2517
+#: dolphinmainwindow.cpp:2520
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1200,9 +1200,9 @@ msgstr ""
 "navigācijai varat izmantot abus.</para><para>Termināļa panelis nav "
 "nepieciešams ikdienišķai datora lietošanai, bet var būt noderīgs sarežģītāku "
 "uzdevumu veikšanai. Lai uzzinātu vairāk par termināļiem, skatiet atsevišķu "
-"termināļa programmu (piemēram, „Konsole“) palīdzības sadaļu.</para>"
+"termināļa lietotni (piemēram, „Konsole“) palīdzības sadaļu.</para>"
 
-#: dolphinmainwindow.cpp:2525
+#: dolphinmainwindow.cpp:2528
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1218,27 +1218,27 @@ msgstr ""
 "navigācijai varat izmantot jebkuru no tiem.</para><para>Termināļa panelis "
 "nav nepieciešams ikdienišķai datora lietošanai, bet var būt noderīgs "
 "sarežģītāku uzdevumu veikšanai. Lai uzzinātu vairāk par termināļiem, skatiet "
-"atsevišķu termināļa programmu (piemēram, „Konsole“) palīdzības sadaļu.</para>"
+"atsevišķu termināļa lietotni (piemēram, „Konsole“) palīdzības sadaļu.</para>"
 
-#: dolphinmainwindow.cpp:2535 dolphinmainwindow.cpp:3227
+#: dolphinmainwindow.cpp:2538 dolphinmainwindow.cpp:3230
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
 msgstr "Padarīt aktīvu termināļa paneli"
 
-#: dolphinmainwindow.cpp:2536
+#: dolphinmainwindow.cpp:2539
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
 msgstr "Pārvietot tastatūras fokusu uz termināļa paneli vai no tā."
 
-#: dolphinmainwindow.cpp:2542
+#: dolphinmainwindow.cpp:2545
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Follow Directory Switch"
 msgstr "Sekot mapju pārslēgšanai"
 
-#: dolphinmainwindow.cpp:2544
+#: dolphinmainwindow.cpp:2547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1248,19 +1248,19 @@ msgstr ""
 "Nosaka, vai pašreizējai darba mapei jātiek sinhronizētai ar termināli, kad "
 "mape tiek mainīta."
 
-#: dolphinmainwindow.cpp:2560
+#: dolphinmainwindow.cpp:2563
 #, kde-format
 msgctxt "@title:window"
 msgid "Places"
 msgstr "Vietas"
 
-#: dolphinmainwindow.cpp:2588
+#: dolphinmainwindow.cpp:2591
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Show Hidden Places"
 msgstr "Rādīt slēptās vietas"
 
-#: dolphinmainwindow.cpp:2592
+#: dolphinmainwindow.cpp:2595
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1271,7 +1271,7 @@ msgstr ""
 "Šī iespēja panelī parāda visas slēptās vietas. Tās būs parādītas "
 "puscaurspīdīgas un ļaus noņemt to paslēpšanas īpašību."
 
-#: dolphinmainwindow.cpp:2604
+#: dolphinmainwindow.cpp:2607
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1287,7 +1287,7 @@ msgstr ""
 "Tāpat tas satur sadaļas, lai atrastu nesen saglabātās datnes vai noteikta "
 "tipa datnes.</para>"
 
-#: dolphinmainwindow.cpp:2611
+#: dolphinmainwindow.cpp:2614
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1312,45 +1312,45 @@ msgstr ""
 "panelī un atlasiet <interface>Rādīt slēptās vietas</interface>, lai to atkal "
 "parādītu.</para>"
 
-#: dolphinmainwindow.cpp:2625 dolphinmainwindow.cpp:3245
+#: dolphinmainwindow.cpp:2628 dolphinmainwindow.cpp:3248
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
 msgstr "Fokusēties uz vietu paneli"
 
-#: dolphinmainwindow.cpp:2626
+#: dolphinmainwindow.cpp:2629
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
 msgstr "Pārvietot tastatūras fokusu uz vai no vietu paneļa."
 
-#: dolphinmainwindow.cpp:2632
+#: dolphinmainwindow.cpp:2635
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Show Panels"
 msgstr "Rādīt paneļus"
 
-#: dolphinmainwindow.cpp:2723
+#: dolphinmainwindow.cpp:2726
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot rename: You do not have permission to rename items in this folder."
 msgstr "Nevar pārdēvēt — jums nav atļaujas šīs mapes vienuma pārdēvēšanai."
 
-#: dolphinmainwindow.cpp:2726 dolphinmainwindow.cpp:2743
+#: dolphinmainwindow.cpp:2729 dolphinmainwindow.cpp:2746
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Cannot delete: You do not have permission to remove items from this folder."
 msgstr "Nevar dzēst — jums nav atļaujas šīs mapes vienuma noņemšanai."
 
-#: dolphinmainwindow.cpp:2728
+#: dolphinmainwindow.cpp:2731
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
 msgstr "Nevar izgriezt — jums nav atļaujas šīs mapes vienuma pārvietošanai."
 
-#: dolphinmainwindow.cpp:2733
+#: dolphinmainwindow.cpp:2736
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1358,31 +1358,31 @@ msgid ""
 "folder."
 msgstr "Nevar te dublēt — jums nav atļaujas šajā mapē izveidot vienumus."
 
-#: dolphinmainwindow.cpp:2755
+#: dolphinmainwindow.cpp:2758
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: No files selected."
 msgstr "Nevar kopēt uz otru skatu — nav atlasīta neviena datne."
 
-#: dolphinmainwindow.cpp:2757
+#: dolphinmainwindow.cpp:2760
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
 msgstr "Nevar pārvietot uz otru skatu — nav atlasīta neviena datne."
 
-#: dolphinmainwindow.cpp:2776
+#: dolphinmainwindow.cpp:2779
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: The other view already contains these items."
 msgstr "Nevar kopēt uz otru skatu — otrs skats jau satur šos vienumus."
 
-#: dolphinmainwindow.cpp:2779
+#: dolphinmainwindow.cpp:2782
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
 msgstr "Nevar pārvietot uz otru skatu — otrs skats jau satur šos vienumus."
 
-#: dolphinmainwindow.cpp:2784
+#: dolphinmainwindow.cpp:2787
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1390,7 +1390,7 @@ msgid ""
 "destination folder."
 msgstr "Nevar kopēt uz otru skatu — jums nav atļaujas rakstīt galamērķa mapē."
 
-#: dolphinmainwindow.cpp:2788
+#: dolphinmainwindow.cpp:2791
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1399,7 +1399,7 @@ msgid ""
 msgstr ""
 "Nevar pārvietot uz otru skatu — jums nav atļaujas rakstīt galamērķa mapē."
 
-#: dolphinmainwindow.cpp:2794
+#: dolphinmainwindow.cpp:2797
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1409,7 +1409,7 @@ msgstr ""
 "Nevar pārvietot uz otru skatu — jums nav atļauju pārvietot vienumus no šīs "
 "mapes."
 
-#: dolphinmainwindow.cpp:2821
+#: dolphinmainwindow.cpp:2824
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1424,109 +1424,109 @@ msgstr ""
 "emphasis>. Šīs hierarhijas augšā ir mape, kas satur visus datoram "
 "pievienotos datus — datora <emphasis>saknes mape</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:2922 dolphinmainwindow.cpp:2943
+#: dolphinmainwindow.cpp:2925 dolphinmainwindow.cpp:2946
 #, kde-format
 msgctxt "@action:intoolbar Close left view"
 msgid "Close"
 msgstr "Aizvērt"
 
-#: dolphinmainwindow.cpp:2923 dolphinmainwindow.cpp:2944
+#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Left Pane"
 msgstr "Dalītais skats: aizvērt kreiso pusi"
 
-#: dolphinmainwindow.cpp:2924 dolphinmainwindow.cpp:2945
+#: dolphinmainwindow.cpp:2927 dolphinmainwindow.cpp:2948
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Left View"
 msgstr "Aizvērt kreiso pusi"
 
-#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
+#: dolphinmainwindow.cpp:2929 dolphinmainwindow.cpp:2950
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Left View"
 msgstr "Aizvērt kreiso pusi"
 
-#: dolphinmainwindow.cpp:2928 dolphinmainwindow.cpp:2949
+#: dolphinmainwindow.cpp:2931 dolphinmainwindow.cpp:2952
 #, kde-format
 msgctxt "@action:intoolbar Move left split view to a new window"
 msgid "Pop out Left View"
 msgstr "Atdalīt kreiso pusi"
 
-#: dolphinmainwindow.cpp:2929 dolphinmainwindow.cpp:2950
+#: dolphinmainwindow.cpp:2932 dolphinmainwindow.cpp:2953
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move left split view to a new window"
 msgstr "Pārvietot kreiso pusi uz jaunu logu"
 
-#: dolphinmainwindow.cpp:2931 dolphinmainwindow.cpp:2952
-#: dolphinmainwindow.cpp:2963
+#: dolphinmainwindow.cpp:2934 dolphinmainwindow.cpp:2955
+#: dolphinmainwindow.cpp:2966
 #, kde-format
 msgctxt "@action:intoolbar Close right view"
 msgid "Close"
 msgstr "Aizvērt"
 
-#: dolphinmainwindow.cpp:2932 dolphinmainwindow.cpp:2953
-#: dolphinmainwindow.cpp:2964
+#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
+#: dolphinmainwindow.cpp:2967
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Right Pane"
 msgstr "Dalītais skats: aizvērt labo pusi"
 
-#: dolphinmainwindow.cpp:2933 dolphinmainwindow.cpp:2954
-#: dolphinmainwindow.cpp:2965
+#: dolphinmainwindow.cpp:2936 dolphinmainwindow.cpp:2957
+#: dolphinmainwindow.cpp:2968
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Right View"
 msgstr "Aizvērt labo pusi"
 
-#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
-#: dolphinmainwindow.cpp:2967
+#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
+#: dolphinmainwindow.cpp:2970
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Right View"
 msgstr "Aizvērt labo pusi"
 
-#: dolphinmainwindow.cpp:2937 dolphinmainwindow.cpp:2958
-#: dolphinmainwindow.cpp:2969
+#: dolphinmainwindow.cpp:2940 dolphinmainwindow.cpp:2961
+#: dolphinmainwindow.cpp:2972
 #, kde-format
 msgctxt "@action:intoolbar Move right split view to a new window"
 msgid "Pop out Right View"
 msgstr "Atdalīt labo pusi"
 
-#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
-#: dolphinmainwindow.cpp:2970
+#: dolphinmainwindow.cpp:2941 dolphinmainwindow.cpp:2962
+#: dolphinmainwindow.cpp:2973
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "Pārvietot labo pusi uz jaunu logu"
 
-#: dolphinmainwindow.cpp:2987
+#: dolphinmainwindow.cpp:2990
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "Sadalīt"
 
-#: dolphinmainwindow.cpp:2988
+#: dolphinmainwindow.cpp:2991
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "Sadalīt skatu"
 
-#: dolphinmainwindow.cpp:2990
+#: dolphinmainwindow.cpp:2993
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "Sadalīt skatu"
 
-#: dolphinmainwindow.cpp:2992
+#: dolphinmainwindow.cpp:2995
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "Atdalīt"
 
-#: dolphinmainwindow.cpp:3053
+#: dolphinmainwindow.cpp:3056
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1544,7 +1544,7 @@ msgstr ""
 "lielākā daļa tās satura būs pieejama <interface>Izvēlnes</interface> pogā, "
 "kuru redzēsiet <emphasis>Rīkjoslā</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:3060
+#: dolphinmainwindow.cpp:3063
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1567,7 +1567,7 @@ msgstr ""
 "spiežot peles labo pogu. Tāpat spiediet peles labo pogu, ja vēlaties parādīt "
 "vai paslēpt tekstu pie ikonām.</para>"
 
-#: dolphinmainwindow.cpp:3072
+#: dolphinmainwindow.cpp:3075
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1585,17 +1585,17 @@ msgid ""
 msgstr ""
 "<para>Te varat redzēt <emphasis>mapes</emphasis> un <emphasis>datnes</"
 "emphasis>, kas ir vietā, kuru apraksta augšā esošā <interface>Vietas josla</"
-"interface>. Šī zona ir programmas centrālā daļa — tajā jūs atrodat datnes, "
+"interface>. Šī zona ir lietotnes centrālā daļa — tajā jūs atrodat datnes, "
 "kuras vēlaties izmantot.</para><para>Lai iegūtu izsmeļošāku un vispārīgāku "
-"informāciju par šo programmu <link url='https://userbase.kde.org/Dolphin/"
+"informāciju par šo lietotni <link url='https://userbase.kde.org/Dolphin/"
 "File_Management#Introduction_to_Dolphin'>spiediet te</link>. Šī saite satur "
 "iepazīstinošu rakstu no <emphasis>KDE Lietotāju vikilapas</emphasis>.</"
 "para><para>Tomēr īsiem visu šī <emphasis>skata</emphasis> iespēju "
 "skaidrojumiem <link url='help:/dolphin/dolphin-view.html'>klikšķiniet te</"
 "link>. Tas atvērs <emphasis>Rokasgrāmatu</emphasis>, kur ir aprakstīti "
-"programmas lietošanas pamati.</para>"
+"lietotnes lietošanas pamati.</para>"
 
-#: dolphinmainwindow.cpp:3088
+#: dolphinmainwindow.cpp:3091
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1606,10 +1606,10 @@ msgid ""
 msgstr ""
 "<para>Šī darbība atver logu, kurā uzskaitītas <emphasis>tastatūras saīsnes</"
 "emphasis>.<nl/>No šīs vietas varat iestatīt taustiņu kombinācijas, kuras, "
-"reizē nospiestas, izraisīs kādu darbību. Visas šajā programmā esošās "
-"darbības iespējams šādi izsaukt.</para>"
+"reizē nospiestas, izraisīs kādu darbību. Visas šajā lietotnē esošās darbības "
+"iespējams šādi izsaukt.</para>"
 
-#: dolphinmainwindow.cpp:3094
+#: dolphinmainwindow.cpp:3097
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1621,7 +1621,7 @@ msgstr ""
 "<emphasis>rīkjoslā</emphasis>.</para><para>Visus ierakstus, kurus redzat "
 "<interface>izvēlnē</interface>, varat novietot arī rīkjoslā.</para>"
 
-#: dolphinmainwindow.cpp:3098
+#: dolphinmainwindow.cpp:3101
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1630,9 +1630,9 @@ msgid ""
 "<emphasis>Configuring Dolphin</emphasis> in <interface>Help|Dolphin "
 "Handbook</interface>."
 msgstr ""
-"Šī darbība atver logu, kurā varat mainīt dažādus šīs programmas "
-"iestatījumus. Lai iegūtu dažādo iestatījumu skaidrojumus, dodieties uz "
-"nodaļu <emphasis>„Dolphin“ konfigurēšana</emphasis>, ko varat atrast "
+"Šī darbība atver logu, kurā varat mainīt dažādus šīs lietotnes iestatījumus. "
+"Lai iegūtu dažādo iestatījumu skaidrojumus, dodieties uz nodaļu "
+"<emphasis>„Dolphin“ konfigurēšana</emphasis>, ko varat atrast "
 "<interface>Palīdzība|„Dolphin“ rokasgrāmata</interface>."
 
 #. i18n: If the external link isn't available in your language it might make
@@ -1640,7 +1640,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3118
+#: dolphinmainwindow.cpp:3121
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1650,13 +1650,13 @@ msgid ""
 "emphasis> <link url='https://userbase.kde.org/Dolphin/File_Management'>click "
 "here</link>. It will open the dedicated page in the KDE UserBase Wiki.</para>"
 msgstr ""
-"<para>Šī darbība atver programmas rokasgrāmatu. Tā sniedz skaidrojumus visām "
+"<para>Šī darbība atver lietotnes rokasgrāmatu. Tā sniedz skaidrojumus visām "
 "<emphasis>„Dolphin“</emphasis> daļām.</para><para>Ja vēlaties sīkākus "
 "skaidrojumus par dažādām <emphasis>„Dolphin“</emphasis> iespējām <link "
 "url='https://userbase.kde.org/Dolphin/File_Management'>spiediet te</link>. "
 "Atvērsies atsevišķa lapa KDE Lietotāju vikilapā.</para>"
 
-#: dolphinmainwindow.cpp:3123
+#: dolphinmainwindow.cpp:3126
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1670,7 +1670,7 @@ msgid ""
 "windows so don't get too used to this.</para>"
 msgstr ""
 "<para>Šī poga ieslēdz palīdzības iespēju, kuru šobrīd jau lietojat! Spiediet "
-"uz tās, bet pēc tam spiediet uz jebkuras programmas daļas, lai uzzinātu "
+"uz tās, bet pēc tam spiediet uz jebkuras lietotnes daļas, lai uzzinātu "
 "atbildi uz „Kas tas ir?“. Peles kursors mainīs izskatu, ja šajā vietā "
 "palīdzība nav pieejama.</para><para>Palīdzību varat iegūt vēl divos veidos: "
 "<link url='help:/dolphin/index.html'>„Dolphin“ rokasgrāmatā</link> un <link "
@@ -1678,7 +1678,7 @@ msgstr ""
 "vikilapā</link>.</para><para>„Kas tas ir?“ palīdzība daudzos logos nav "
 "pieejama, tāpēc pie tās pārāk nepierodiet.</para>"
 
-#: dolphinmainwindow.cpp:3134
+#: dolphinmainwindow.cpp:3137
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1688,13 +1688,13 @@ msgid ""
 "effective as possible <link url='https://community.kde.org/Get_Involved/"
 "Bug_Reporting'>click here</link>.</para>"
 msgstr ""
-"<para>Šī darbība atver logu, kas jūs izvadīs cauri šīs programmas vai citu "
-"KDE programmu kļūdu un nepilnību ziņošanas procesam.</"
-"para><para>Izstrādātāji ir ļoti pateicīgi par augstvērtīgiem kļūdu "
-"ziņojumiem. Lai uzzinātu, kā iesniegt labus kļūdu ziņojumus, spiediet <link "
-"url='https://community.kde.org/Get_Involved/Bug_Reporting'>te</link>.</para>"
+"<para>Šī darbība atver logu, kas jūs izvadīs cauri šīs lietotnes vai citu "
+"KDE lietotņu kļūdu un nepilnību ziņošanas procesam.</para><para>Izstrādātāji "
+"ir ļoti pateicīgi par augstvērtīgiem kļūdu ziņojumiem. Lai uzzinātu, kā "
+"iesniegt labus kļūdu ziņojumus, spiediet <link url='https://community.kde."
+"org/Get_Involved/Bug_Reporting'>te</link>.</para>"
 
-#: dolphinmainwindow.cpp:3143
+#: dolphinmainwindow.cpp:3146
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1708,7 +1708,7 @@ msgid ""
 "behind the KDE community.</para>"
 msgstr ""
 "<para>Šeit spiežot, atvērsies <emphasis>tīmekļa lapa</emphasis>, kur varat "
-"ziedot, lai atbalstītu nepārtraukto darbu pie šīs programmas un citiem "
+"ziedot, lai atbalstītu nepārtraukto darbu pie šīs lietotnes un citiem "
 "<emphasis>KDE</emphasis> kopienas projektiem.</para><para>Ziedošana ir "
 "vieglākais un ātrākais veids, kā efektīvi atbalstīt KDE un tā projektus. KDE "
 "projekti ir pieejami bez maksas, tāpēc jūsu ziedojums ir nepieciešams, lai "
@@ -1716,7 +1716,7 @@ msgstr ""
 "tikšanās u.c.</para><para><emphasis>KDE e.V.</emphasis> ir bezpeļņas "
 "organizācija, zem kuras darbojas KDE kopiena.</para>"
 
-#: dolphinmainwindow.cpp:3156
+#: dolphinmainwindow.cpp:3159
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1724,11 +1724,11 @@ msgid ""
 "even set secondary languages which will be used if texts are not available "
 "in your preferred language."
 msgstr ""
-"Ar šo varat mainīt valodu, kuru izmanto šī programma.<nl/>Varat arī norādīt "
+"Ar šo varat mainīt valodu, kuru izmanto šī lietotne.<nl/>Varat arī norādīt "
 "sekundāro valodu, kas tiks izmantota tad, ja kaut kur trūkst teksta jūsu "
 "vēlamajā valodā."
 
-#: dolphinmainwindow.cpp:3161
+#: dolphinmainwindow.cpp:3164
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1736,9 +1736,9 @@ msgid ""
 "libraries and maintainers of this application."
 msgstr ""
 "Spiežot te, atveras logs, kas jūs informēs par versiju, licenci, "
-"izmantotajām bibliotēkām un šīs programmas uzturētājiem."
+"izmantotajām bibliotēkām un šīs lietotnes uzturētājiem."
 
-#: dolphinmainwindow.cpp:3166
+#: dolphinmainwindow.cpp:3169
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1749,22 +1749,22 @@ msgid ""
 msgstr ""
 "Spiežot te, atvērsies logs ar informāciju par <emphasis>KDE</emphasis>. KDE "
 "kopiena ir cilvēki, kas veido šo brīvo programmatūru.<nl/>Ja ar prieku "
-"lietojat šo programmu, bet nezināt, kas ir KDE, vai vēlaties redzēt jauko "
+"lietojat šo lietotni, bet nezināt, kas ir KDE, vai vēlaties redzēt jauko "
 "pūķi, tad apskatieties!"
 
-#: dolphinmainwindow.cpp:3221 dolphinmainwindow.cpp:3232
+#: dolphinmainwindow.cpp:3224 dolphinmainwindow.cpp:3235
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "Termināļa paneli padarīt neaktīvu"
 
-#: dolphinmainwindow.cpp:3239
+#: dolphinmainwindow.cpp:3242
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "Noņemt fokusu no termināļa paneļa"
 
-#: dolphinmainwindow.cpp:3250
+#: dolphinmainwindow.cpp:3253
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
@@ -1859,7 +1859,7 @@ msgstr "Noņemt visu atlasi"
 #, kde-format
 msgctxt "@action:inmenu Go"
 msgid "App&lications"
-msgstr "&Programmas"
+msgstr "&Lietotnes"
 
 #: dolphinpart.cpp:191
 #, kde-format
@@ -2155,7 +2155,7 @@ msgctxt "@info:status"
 msgid ""
 "Protocol not supported by Dolphin, default application has been launched"
 msgstr ""
-"„Dolphin“ neatbalsta šo protokolu, tāpēc ir atvērta noklusējuma programma"
+"„Dolphin“ neatbalsta šo protokolu, tāpēc ir atvērta noklusējuma lietotne"
 
 #: dolphinviewcontainer.cpp:1133
 #, kde-format
@@ -2704,11 +2704,11 @@ msgstr "Lielas"
 
 #: kitemviews/kfileitemmodel.cpp:3144
 #, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Date"
+#| msgctxt "@item:inlistbox"
+#| msgid "Any Date"
 msgctxt "@title:group Date"
 msgid "No Date"
-msgstr "Datums"
+msgstr "Jebkurš datums"
 
 #: kitemviews/kfileitemmodel.cpp:3147
 #, kde-format
@@ -3539,13 +3539,13 @@ msgctxt "@action:inmenu"
 msgid "Condensed Date"
 msgstr "Īsais datums"
 
-#: panels/information/informationpanelcontent.cpp:104
+#: panels/information/informationpanelcontent.cpp:105
 #, kde-format
 msgctxt "@label::textbox"
 msgid "Select which data should be shown:"
 msgstr "Izvēlieties parādāmos datus:"
 
-#: panels/information/informationpanelcontent.cpp:324
+#: panels/information/informationpanelcontent.cpp:325
 #, kde-format
 msgctxt "@label"
 msgid "%1 item selected"
@@ -3831,18 +3831,17 @@ msgid ""
 "modifying your copy. If any issues arise, delete your copy <filename>%3</"
 "filename> to revert your changes.</para>"
 msgstr ""
-"<para>Meklēšanai datņu saturā programma <application>%1</application> mēģina "
+"<para>Meklēšanai datņu saturā lietotne <application>%1</application> mēģina "
 "izmantot trešo pušu meklēšanas rīkus, ja tie sistēmā ir pieejami un varētu "
 "sniegt labākus vai ātrākus rezultātus. Meklēšanu varētu uzlabot "
 "<application>ripgrep</application> un <application>ripgrep-all</"
-"application>, ja šīs programmas ir instalētas. Programma "
-"<application>ripgrep-all</application> ļauj veikt meklēšanu dažādākos datņu "
-"tipos (piemēram, pdf, docx, sqlite, jpg, filmu subtitros (mkv, mp4)).</"
-"para><para>To, kā šie meklēšanas rīki tiek izsaukti, varat konfigurēt, "
-"rediģējot skripta datni. Pirms izmaiņu veikšanas nokopējiet <filename>%2</"
-"filename> uz <filename>%3</filename>. Ja saskaraties ar problēmām, izdzēsiet "
-"savu <filename>%3</filename> kopiju, tas atjaunos noklusējuma iestatījumus.</"
-"para>"
+"application>, ja šīs lietotnes ir instalētas. Lietotne <application>ripgrep-"
+"all</application> ļauj veikt meklēšanu dažādākos datņu tipos (piemēram, pdf, "
+"docx, sqlite, jpg, filmu subtitros (mkv, mp4)).</para><para>To, kā šie "
+"meklēšanas rīki tiek izsaukti, varat konfigurēt, rediģējot skripta datni. "
+"Pirms izmaiņu veikšanas nokopējiet <filename>%2</filename> uz <filename>%3</"
+"filename>. Ja saskaraties ar problēmām, izdzēsiet savu <filename>%3</"
+"filename> kopiju, tas atjaunos noklusējuma iestatījumus.</para>"
 
 #: search/popup.cpp:165
 #, kde-format
@@ -3889,7 +3888,7 @@ msgid ""
 "is configured to never create a search index of that location.</para>"
 msgstr ""
 "<para>Šobrīd nav iespējams meklēt vietā <filename>%1</filename>, izmantojot "
-"<application>%2</application>, jo programma <application>%2</application> ir "
+"<application>%2</application>, jo lietotne <application>%2</application> ir "
 "konfigurēta, lai šajā vietā neveidotu indeksu.</para>"
 
 #: search/popup.cpp:283
@@ -3901,7 +3900,7 @@ msgid ""
 "to never create a search index for file contents.</para>"
 msgstr ""
 "<para>Meklēšana datņu saturā, izmantojot <application>%1</application>, "
-"šobrīd nav iespējama, jo programmas <application>%1</application> "
+"šobrīd nav iespējama, jo lietotnes <application>%1</application> "
 "konfigurācijā ir norādīts, lai tā datņu saturu neindeksētu.</para>"
 
 #: search/popup.cpp:292
@@ -3926,7 +3925,7 @@ msgid ""
 "and their contents might also not be searched depending on how <application>"
 "%1</application> is configured.</item></list></para>"
 msgstr ""
-"<para>Programma <application>%1</application> meklēšanai izmanto datubāzi. "
+"<para>Lietotne <application>%1</application> meklēšanai izmanto datubāzi. "
 "Datubāzi veido, indeksējot datnes fonā, balstoties uz to, kā ir konfigurēta "
 "<application>%1</application>.<list><item><application>%1</application> "
 "rezultātus sniedz ļoti ātri.</item><item>Ļauj meklēt datņu tipus, datumus, "
@@ -3935,7 +3934,7 @@ msgstr ""
 "item><item>Ja meklējamā vieta satur saites uz citām datnēm vai mapēm, tad "
 "norādes galamērķos meklēts netiks un tie meklēšanas rezultātos neparādīsies."
 "</item><item>Atkarībā no <application>%1</application> konfigurācijas ir "
-"iespējams, ka programma nemeklēs paslēptās datnēs un mapēs.</item></list></"
+"iespējams, ka lietotne nemeklēs paslēptās datnēs un mapēs.</item></list></"
 "para>"
 
 #: search/popup.cpp:307
@@ -4144,7 +4143,7 @@ msgid ""
 msgstr ""
 "<para>Atlasītās datnes un mapes ir pievienotas starpliktuvei. Tagad ar "
 "darbību <emphasis>Ielīmēt</emphasis> tās varat pārnest no starpliktuves uz "
-"jebkuru citu vietu. Tās var pārnest pat uz citām programmām, izmantojot to "
+"jebkuru citu vietu. Tās var pārnest pat uz citām lietotnēm, izmantojot to "
 "<emphasis>Ielīmēt</emphasis> darbības.</para>"
 
 #: selectionmode/bottombarcontentscontainer.cpp:435
@@ -5125,7 +5124,7 @@ msgstr "Brīdinājums"
 #, kde-format
 msgctxt "@title:group"
 msgid "Ask for confirmation in KDE applications when:"
-msgstr "Prasīt apstiprinājumu KDE programmās, kad:"
+msgstr "Prasīt apstiprinājumu KDE lietotnēs, kad:"
 
 #: settings/interface/confirmationssettingspage.cpp:59
 #, kde-format
@@ -5207,7 +5206,7 @@ msgstr "Vienmēr vaicāt"
 #: settings/interface/confirmationssettingspage.cpp:83
 #, kde-format
 msgid "Open in application"
-msgstr "Atvērt programmā"
+msgstr "Atvērt lietotnē"
 
 #: settings/interface/confirmationssettingspage.cpp:83
 #, kde-format
@@ -5564,7 +5563,7 @@ msgstr ""
 "<para><emphasis>Priekšskatījumu</emphasis> izveidošana attālinātām mapēm "
 "prasa ļoti daudz tīkla resursu.</para><para>Izslēdziet šo iespēju, ja "
 "navigācija ar „Dolphin“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
-"interneta savienojumu ar ierobežotiem datiem.</para>"
+"mērītu interneta savienojumu.</para>"
 
 #: settings/interface/previewssettingspage.cpp:113
 #, kde-format
@@ -5880,7 +5879,7 @@ msgstr "Atsevišķus vienumus pārdēvēt esošajā logā"
 #: settings/viewmodes/generalviewsettingspage.cpp:88
 #, kde-format
 msgid "Renaming multiple items is always done with a dialog window."
-msgstr "Vairāku vienumu pārdēvēšana vienmēr notiek atsevišķā lodziņā."
+msgstr "Vairāku vienumu pārdēvēšana vienmēr notiek atsevišķā dialoglodziņā."
 
 #: settings/viewmodes/generalviewsettingspage.cpp:91
 #, kde-format
@@ -6692,7 +6691,7 @@ msgid ""
 "Do you still want to rename it?"
 msgstr ""
 "Šī darbība datnes tipu padarīs nezināmu.\n"
-"Datnes saturs nemainīsies, bet programmas to var vairs neatpazīt.\n"
+"Datnes saturs nemainīsies, bet lietotnes to var vairs neatpazīt.\n"
 "Vai tik un tā vēlaties to pārdēvēt?"
 
 #: views/dolphinview.cpp:2527
@@ -6704,7 +6703,7 @@ msgid ""
 "Do you still want to rename it?"
 msgstr ""
 "Šī darbība mainīs datnes tipu no „%1“ uz „%2“.\n"
-"Datnes saturs nemainīsies, bet programmas to var vairs neatpazīt.\n"
+"Datnes saturs nemainīsies, bet lietotnes to var vairs neatpazīt.\n"
 "Vai tik un tā vēlaties to pārdēvēt?"
 
 #: views/dolphinview.cpp:2533
@@ -7398,8 +7397,6 @@ msgstr "Tālummaiņa"
 #~ msgstr "Pārstartēt tagad?"
 
 #, fuzzy
-#~| msgctxt "@action:intoolbar as in sort by file attribute"
-#~| msgid "Sort By: %1"
 #~ msgctxt "@action:intoolbar as in sort by file attribute"
 #~ msgid "Sort by: %1"
 #~ msgstr "Kārtot pēc: %1"
@@ -7863,8 +7860,6 @@ msgstr "Tālummaiņa"
 #~ msgstr "Dolphin daļa"
 
 #, fuzzy
-#~| msgctxt "@title:group"
-#~| msgid "Navigation"
 #~ msgctxt "@action:inmenu"
 #~ msgid "Url Navigator"
 #~ msgid_plural "Url Navigators"
@@ -7916,15 +7911,11 @@ msgstr "Tālummaiņa"
 #~ msgstr "Rādīt aspektu logdaļu"
 
 #, fuzzy
-#~| msgctxt "action:button"
-#~| msgid "Fewer Options"
 #~ msgctxt "@action:button"
 #~ msgid "Fewer Options"
 #~ msgstr "Mazāk opciju"
 
 #, fuzzy
-#~| msgctxt "action:button"
-#~| msgid "More Options"
 #~ msgctxt "@action:button"
 #~ msgid "More Options"
 #~ msgstr "Vairāk opciju"
@@ -7934,8 +7925,6 @@ msgstr "Tālummaiņa"
 #~ msgstr "Jebkurš"
 
 #, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Folders"
 #~ msgctxt "@option:check"
 #~ msgid "Folders"
 #~ msgstr "Mapes"
@@ -8050,8 +8039,6 @@ msgstr "Tālummaiņa"
 #~ msgstr "Īpašības"
 
 #, fuzzy
-#~| msgctxt "@title:window"
-#~| msgid "Additional Information"
 #~ msgctxt "@title:group"
 #~ msgid "Additional Information Shown"
 #~ msgstr "Papildu informācija"
@@ -8201,22 +8188,16 @@ msgstr "Tālummaiņa"
 #~ msgstr "Atvērt '%1' jaunā cilnē"
 
 #, fuzzy
-#~| msgctxt "@option:radio Apply View Properties To"
-#~| msgid "Current folder"
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - current folder"
 #~ msgstr "Pašreizējai mapei"
 
 #, fuzzy
-#~| msgctxt "@option:radio Apply View Properties To"
-#~| msgid "Current folder"
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - current device"
 #~ msgstr "Pašreizējai mapei"
 
 #, fuzzy
-#~| msgctxt "@item"
-#~| msgid "Devices"
 #~ msgctxt "@action:inmenu %1 service name"
 #~ msgid "%1 - all devices"
 #~ msgstr "Ierīces"
