@@ -486,14 +486,18 @@ bool KItemListController::keyPressEvent(QKeyEvent *event)
         }
         Q_FALLTHROUGH(); // fall through to the default case and add the Space to the current search string.
     default: {
-        // Shift+letter searches backwards. Since the type-ahead search is
-        // case-insensitive the capital letter is redundant for matching, so it
-        // can be repurposed for backward navigation (bug 374392). Other
-        // Shift-produced characters (e.g. punctuation) keep their literal
-        // meaning so they remain searchable.
         const QString text = event->text();
-        const bool searchBackwards = shiftPressed && text.size() == 1 && text.at(0).isLetter();
-        m_keyboardManager->addKeys(text, searchBackwards);
+        // e.g. Backspace, Delete or Ctrl+letter
+        const bool isControlCharacter = !text.isEmpty() && text.at(0).category() == QChar::Other_Control;
+        if (!isControlCharacter) {
+            // Shift+letter searches backwards. Since the type-ahead search is
+            // case-insensitive the capital letter is redundant for matching, so it
+            // can be repurposed for backward navigation (bug 374392). Other
+            // Shift-produced characters (e.g. punctuation) keep their literal
+            // meaning so they remain searchable.
+            const bool searchBackwards = shiftPressed && text.size() == 1 && text.at(0).isLetter();
+            m_keyboardManager->addKeys(text, searchBackwards);
+        }
         // Make sure unconsumed events get propagated up the chain. #302329
         event->ignore();
         return false;

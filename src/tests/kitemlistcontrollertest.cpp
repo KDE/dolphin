@@ -97,6 +97,8 @@ private Q_SLOTS:
     void testCollapsibleGroups();
     void testRestartingInlineRenameKeepsEditor();
 
+    void testTypeControlKeysOnSearch();
+
 private:
     /**
      * Make sure that the number of columns in the view is equal to \a count
@@ -1536,6 +1538,22 @@ void KItemListControllerTest::testRestartingInlineRenameKeepsEditor()
     // Sanity check that the edit really was live: clearing the edited role now cancels it.
     m_view->editRole(0, QByteArray());
     QVERIFY(canceledSpy.count() >= 1);
+}
+
+void KItemListControllerTest::testTypeControlKeysOnSearch()
+{
+    QTest::keyClick(m_container, 'd');
+    QCOMPARE(m_selectionManager->currentItem(), 9);
+
+    QTest::keyClick(m_container, Qt::Key_Backspace);
+    QCOMPARE(m_selectionManager->currentItem(), 9);
+
+    // keyClick() would send "g" as the text, a real Ctrl+G sends the BEL character
+    QTest::sendKeyEvent(QTest::Click, m_container, Qt::Key_G, QStringLiteral("\a"), Qt::ControlModifier);
+    QCOMPARE(m_selectionManager->currentItem(), 9);
+
+    QTest::keyClick(m_container, '4');
+    QCOMPARE(m_selectionManager->currentItem(), 12);
 }
 
 QTEST_MAIN(KItemListControllerTest)
