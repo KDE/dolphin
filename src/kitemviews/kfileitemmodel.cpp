@@ -1756,11 +1756,15 @@ void KFileItemModel::slotRefreshItems(const QList<std::pair<KFileItem, KFileItem
         }
         const bool newItemMatchesFilter = m_filter.matches(newItem);
         if (indexForItem >= 0) {
-            m_itemData[indexForItem]->item = newItem;
+            ItemData *const itemData = m_itemData.at(indexForItem);
+            // url is not stored in values, data() adds it, so the role comparison below cannot see a rename.
+            if (itemData->item.url() != newItem.url()) {
+                changedRoles.insert("url");
+            }
+            itemData->item = newItem;
 
             // Keep old values as long as possible if they could not retrieved synchronously yet.
             // The update of the values will be done asynchronously by KFileItemModelRolesUpdater.
-            ItemData *const itemData = m_itemData.at(indexForItem);
             const SmallHash newData = retrieveData(newItem, itemData->parent);
             for (const auto &[role, value] : newData) {
                 if (itemData->values.value(role) != value) {

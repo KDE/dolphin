@@ -22,6 +22,7 @@
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistselectionmanager.h"
 #include "kitemviews/kitemlistwidget.h"
+#include "kitemviews/kstandarditemlistwidget.h"
 #include "kitemviews/private/kitemlistroleeditor.h"
 #include "search/bar.h"
 #include "settings/viewmodes/viewmodesettings.h"
@@ -41,6 +42,7 @@
 
 #include <QAccessible>
 #include <QApplication>
+#include <QClipboard>
 #include <QDomDocument>
 #include <QFileSystemWatcher>
 #include <QKeySequence>
@@ -108,6 +110,7 @@ private Q_SLOTS:
     void testScrollToRenamedItem();
     void testRenameWithoutResortDoesNotScroll();
     void testRenameThatHidesItemDoesNotScroll();
+    void testCutAfterInlineRename();
     void testThumbnailAfterRename();
     void testViewModeAfterDynamicView();
     void testActivationAndTabTitleAfterRenameOpeningFolder();
@@ -2021,6 +2024,32 @@ void DolphinMainWindowTest::testRenameThatHidesItemDoesNotScroll()
 
     // The item is hidden, so there is nothing to scroll to and the view stays where it was.
     QCOMPARE(view->m_view->firstVisibleIndex(), firstVisibleBefore);
+}
+
+void DolphinMainWindowTest::testCutAfterInlineRename()
+{
+    GeneralSettings::setConfirmRenameFileType(false);
+
+    TestDir testDir;
+    testDir.createFile("a.txt");
+    m_mainWindow->openDirectories({testDir.url()}, false);
+    m_mainWindow->show();
+    DolphinView *view = m_mainWindow->activeViewContainer()->view();
+    QTRY_VERIFY(view->m_view->m_visibleItems.contains(0));
+
+    view->selectAll();
+    view->slotRoleEditingFinished(0, "text", QVariant::fromValue(EditResult{QStringLiteral("b.txt"), EditDone}));
+    const QUrl newUrl = QUrl::fromLocalFile(testDir.filePath("b.txt"));
+    QTRY_COMPARE(view->selectedItems().urlList(), QList<QUrl>{newUrl});
+
+    const auto *widget = qobject_cast<KStandardItemListWidget *>(view->m_view->m_visibleItems.value(0));
+    QVERIFY(widget);
+    QVERIFY(!widget->m_isCut);
+    const auto cleanup = qScopeGuard([] {
+        QApplication::clipboard()->clear();
+    });
+    view->cutSelectedItemsToClipboard();
+    QVERIFY(widget->m_isCut);
 }
 
 void DolphinMainWindowTest::testThumbnailAfterRename()
