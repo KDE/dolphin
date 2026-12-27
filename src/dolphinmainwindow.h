@@ -50,6 +50,7 @@ class QToolButton;
 class PlacesPanel;
 class TerminalPanel;
 class ServiceMenuShortcutManager;
+class MiddleClickActionEventFilter;
 
 /** Used to identify that a custom command should be triggered on a view background double-click.*/
 constexpr QLatin1String customCommand{"CUSTOM_COMMAND"};
@@ -821,6 +822,7 @@ private:
 
     KRecentFilesAction *m_recentFiles = nullptr;
 
+    MiddleClickActionEventFilter *m_toolBarMiddleClickFilter = nullptr;
     friend class DolphinMainWindowTest;
 };
 

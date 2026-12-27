@@ -270,9 +270,9 @@ DolphinMainWindow::DolphinMainWindow()
     updateNavigatorsBackground();
 
     // enable middle-click on back/forward/up to open in a new tab
-    auto *middleClickEventFilter = new MiddleClickActionEventFilter(this);
-    connect(middleClickEventFilter, &MiddleClickActionEventFilter::actionMiddleClicked, this, &DolphinMainWindow::slotToolBarActionMiddleClicked);
-    toolBar()->installEventFilter(middleClickEventFilter);
+    m_toolBarMiddleClickFilter = new MiddleClickActionEventFilter(this);
+    connect(m_toolBarMiddleClickFilter, &MiddleClickActionEventFilter::actionMiddleClicked, this, &DolphinMainWindow::slotToolBarActionMiddleClicked);
+    toolBar()->installEventFilter(m_toolBarMiddleClickFilter);
 
     setupWhatsThis();
 
@@ -3228,6 +3228,8 @@ void DolphinMainWindow::saveNewToolbarConfig()
     updateAllowedToolbarAreas();
     updateNavigatorsBackground();
     (static_cast<KHamburgerMenu *>(actionCollection()->action(KStandardAction::name(KStandardAction::HamburgerMenu))))->hideActionsOf(toolBar());
+
+    toolBar()->installEventFilter(m_toolBarMiddleClickFilter);
 }
 
 void DolphinMainWindow::toggleTerminalPanelFocus()

@@ -42,6 +42,12 @@
 #include <KProtocolManager>
 #include <KStandardAction>
 
+#include <KEditToolBar>
+#include <KToolBar>
+#include <QDialogButtonBox>
+#include <QListWidget>
+#include <QPointer>
+
 #include <QAccessible>
 #include <QApplication>
 #include <QClipboard>
@@ -130,6 +136,7 @@ private Q_SLOTS:
     void testTheSecondViewOfASplitReportsARedirectionAsTheFirst();
     void testNavigatorButtonsKeepTheRowHeight();
     void testConfigureTrashReusesTheSettingsDialog();
+    void testMiddleClickOnBackAfterConfiguringTheToolbar();
     void cleanupTestCase();
 
 private:
@@ -2930,6 +2937,60 @@ void DolphinMainWindowTest::testConfigureTrashReusesTheSettingsDialog()
     QVERIFY(triggerConfigureTrash(m_mainWindow->m_placesPanel));
     QCOMPARE(settingsDialogs().count(), 1);
     QCOMPARE(dialog->currentPage(), dialog->trashSettings);
+}
+
+/** Applying a toolbar configuration replaces the toolbar, and middle-clicking its buttons has to keep working. */
+void DolphinMainWindowTest::testMiddleClickOnBackAfterConfiguringTheToolbar()
+{
+    QScopedPointer<TestDir> testDir{new TestDir()};
+    testDir->createDir("a");
+    const QUrl parentUrl = testDir->url();
+    const QUrl childUrl = QUrl::fromLocalFile(testDir->path() + QStringLiteral("/a"));
+
+    m_mainWindow->openDirectories({parentUrl}, false);
+    m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.data()));
+    m_mainWindow->changeUrl(childUrl);
+
+    QAction *backAction = m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::Back));
+    QTRY_VERIFY(backAction->isEnabled());
+
+    auto middleClickBack = [&]() {
+        QWidget *backButton = m_mainWindow->toolBar()->widgetForAction(backAction);
+        QVERIFY(backButton);
+        QTest::mouseClick(backButton, Qt::MiddleButton);
+    };
+
+    const int tabCount = m_mainWindow->m_tabWidget->count();
+    middleClickBack();
+    QCOMPARE(m_mainWindow->m_tabWidget->count(), tabCount + 1);
+
+    // The other tests expect the default toolbar.
+    const auto restoreToolBar = qScopeGuard([this]() {
+        QFile::remove(m_mainWindow->localXMLFile());
+    });
+
+    // Remove the last button from the toolbar in the dialog.
+    m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::ConfigureToolbars))->trigger();
+    KEditToolBar *dialog = nullptr;
+    QTRY_VERIFY(dialog = m_mainWindow->findChild<KEditToolBar *>()); // The action opens it through a queued connection.
+    const auto actionLists = dialog->findChildren<QListWidget *>();
+    QCOMPARE(actionLists.count(), 2); // The available actions and the current ones
+    QListWidget *currentActions = actionLists.last();
+    const int currentActionsCount = currentActions->count();
+    currentActions->setCurrentRow(currentActionsCount - 1);
+    Q_EMIT currentActions->itemDoubleClicked(currentActions->currentItem());
+    QCOMPARE(currentActions->count(), currentActionsCount - 1);
+
+    const QPointer<KToolBar> oldToolBar = m_mainWindow->toolBar();
+    dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Ok)->click();
+    QVERIFY(!oldToolBar);
+
+    middleClickBack();
+    QCOMPARE(m_mainWindow->m_tabWidget->count(), tabCount + 2);
+    const DolphinViewContainer *newTabContainer = m_mainWindow->m_tabWidget->tabPageAt(tabCount + 1)->activeViewContainer();
+    QCOMPARE(newTabContainer->url(), parentUrl);
+    QTRY_COMPARE(newTabContainer->view()->itemsCount(), 1); // Quitting while the folder is loading leaks the KIO worker.
 }
 
 void DolphinMainWindowTest::cleanupTestCase()
