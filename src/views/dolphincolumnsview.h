@@ -85,6 +85,8 @@ protected:
 
     KItemListSelectionManager *activeSelectionManager() const override;
     KFileItemModel *activeModel() const override;
+    /// Of the last column, as rootItem().
+    bool isLoadingCanceled() const override;
     DolphinItemListView *activeItemListView() const override;
 
     /// The folders of the columns, when more than one column is open.

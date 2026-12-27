@@ -340,6 +340,14 @@ KItemListSelectionManager *DolphinColumnsView::activeSelectionManager() const
     return DolphinView::activeSelectionManager();
 }
 
+bool DolphinColumnsView::isLoadingCanceled() const
+{
+    if (!m_columns.isEmpty()) {
+        return m_columns.constLast()->isLoadingCanceled();
+    }
+    return DolphinView::isLoadingCanceled();
+}
+
 KFileItemModel *DolphinColumnsView::activeModel() const
 {
     if (auto *pane = activePane()) {

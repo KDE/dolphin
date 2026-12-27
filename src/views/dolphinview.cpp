@@ -775,6 +775,10 @@ void DolphinView::requestStatusBarText()
     } else { // has no selection
         const KFileItem root = rootItem();
         if (!root.url().isValid()) {
+            if (isLoadingCanceled()) {
+                // The folder could not be read. Do not keep the text of the previous folder.
+                Q_EMIT statusBarTextChanged(QString());
+            }
             return;
         }
 
@@ -2905,6 +2909,11 @@ KItemListSelectionManager *DolphinView::activeSelectionManager() const
 
 void DolphinView::activateUrlFolder()
 {
+}
+
+bool DolphinView::isLoadingCanceled() const
+{
+    return m_loadingState == LoadingState::Canceled;
 }
 
 KFileItemModel *DolphinView::activeModel() const

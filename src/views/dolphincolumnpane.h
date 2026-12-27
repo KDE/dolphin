@@ -74,6 +74,9 @@ public:
     /// Whether the folder of the column is being listed.
     bool isLoading() const;
 
+    /// Whether the last listing of the folder was stopped or failed.
+    bool isLoadingCanceled() const;
+
     void setZoomLevel(int level);
 
     /** In selection mode a click selects the item, and @p style is the style of the item view. */

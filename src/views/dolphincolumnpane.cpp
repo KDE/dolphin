@@ -352,6 +352,11 @@ bool DolphinColumnPane::isLoading() const
     return m_loadingState == LoadingState::Loading;
 }
 
+bool DolphinColumnPane::isLoadingCanceled() const
+{
+    return m_loadingState == LoadingState::Canceled;
+}
+
 void DolphinColumnPane::setZoomLevel(int level)
 {
     m_view->setZoomLevel(level);

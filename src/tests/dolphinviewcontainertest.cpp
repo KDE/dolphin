@@ -36,6 +36,7 @@
 #include <KCoreDirLister>
 #include <KMessageWidget>
 #include <KSharedConfig>
+#include <KSqueezedTextLabel>
 #include <KUrlComboBox>
 
 #include <QApplication>
@@ -43,6 +44,7 @@
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QFile>
 #include <QGraphicsView>
 #include <QLineEdit>
 #include <QPointer>
@@ -54,6 +56,10 @@
 #include <QStandardPaths>
 #include <QTest>
 #include <QTimer>
+
+#ifdef Q_OS_UNIX
+#include <unistd.h>
+#endif
 
 class DolphinViewContainerTest : public QObject
 {
@@ -112,6 +118,8 @@ private Q_SLOTS:
     void testARemovedFolderMovesTheViewToItsParent();
     void testALocationThatRedirectsShowsItsTarget_data();
     void testALocationThatRedirectsShowsItsTarget();
+    void testAFolderWithoutAccessClearsTheStatusBarText_data();
+    void testAFolderWithoutAccessClearsTheStatusBarText();
 
 private:
     void waitForViewReady();
@@ -1342,6 +1350,64 @@ void DolphinViewContainerTest::testALocationThatRedirectsShowsItsTarget()
     QTRY_COMPARE_WITH_TIMEOUT(m_container->view()->url().adjusted(QUrl::StripTrailingSlash), folderUrl, 5000);
     QTRY_COMPARE_WITH_TIMEOUT(m_container->url().adjusted(QUrl::StripTrailingSlash), folderUrl, 5000);
     QTRY_VERIFY_WITH_TIMEOUT(m_container->view()->itemsCount() > 0, 5000);
+}
+
+void DolphinViewContainerTest::testAFolderWithoutAccessClearsTheStatusBarText_data()
+{
+    addViewModeRows();
+}
+
+/**
+ * A folder that the user may not read has no items to count. The status bar does not keep the text of
+ * the folder shown before it, and shows a text again in the next folder that can be read.
+ */
+void DolphinViewContainerTest::testAFolderWithoutAccessClearsTheStatusBarText()
+{
+#ifndef Q_OS_UNIX
+    QSKIP("Only Unix permissions keep the user out of the folder.");
+#else
+    if (getuid() == 0) {
+        QSKIP("Running as root, permission checks are not enforced.");
+    }
+    QFETCH(DolphinView::Mode, mode);
+    QFETCH(bool, globalViewProps);
+    GeneralSettings::setGlobalViewProps(globalViewProps);
+    m_testDir->createDir("readable");
+    m_testDir->createFile("readable/a-file.txt");
+    m_testDir->createDir("locked");
+    const QString lockedPath = m_testDir->path() + QStringLiteral("/locked");
+    const QUrl lockedUrl = QUrl::fromLocalFile(lockedPath);
+    waitForItemListed(lockedUrl);
+    QVERIFY(QFile::setPermissions(lockedPath, QFileDevice::Permissions()));
+    auto restore = qScopeGuard([&lockedPath]() {
+        QFile::setPermissions(lockedPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        GeneralSettings::setGlobalViewProps(false);
+    });
+
+    m_container->setViewMode(mode);
+    waitForViewReady();
+    auto *statusBar = m_container->findChild<DolphinStatusBar *>();
+    QVERIFY(statusBar);
+    auto *label = statusBar->findChild<KSqueezedTextLabel *>();
+    QVERIFY(label);
+    QTRY_VERIFY_WITH_TIMEOUT(label->fullText().contains(QStringLiteral("2 files")), 5000);
+
+    m_container->setUrl(lockedUrl);
+
+    auto *messageWidget = m_container->findChild<KMessageWidget *>();
+    QVERIFY(messageWidget);
+    QTRY_VERIFY_WITH_TIMEOUT(messageWidget->isVisible(), 5000);
+    QCOMPARE(m_container->view()->url().adjusted(QUrl::StripTrailingSlash), lockedUrl);
+    if (globalViewProps) {
+        // With a display style for each folder, the locked folder opens in the default mode.
+        QCOMPARE(m_container->view()->viewMode(), mode);
+    }
+    QTRY_COMPARE_WITH_TIMEOUT(label->fullText(), QString(), 5000);
+
+    // Not the parent folder: going up selects the folder left behind, and the text describes that one.
+    m_container->setUrl(QUrl::fromLocalFile(m_testDir->path() + QStringLiteral("/readable")));
+    QTRY_VERIFY_WITH_TIMEOUT(label->fullText().contains(QStringLiteral("1 file ")), 5000);
+#endif
 }
 
 QTEST_MAIN(DolphinViewContainerTest)

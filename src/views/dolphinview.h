@@ -885,6 +885,12 @@ protected:
     virtual KFileItemModel *activeModel() const;
 
     /**
+     * Returns whether the listing of the folder of rootItem() ended early, because it was stopped
+     * or because the folder cannot be read.
+     */
+    virtual bool isLoadingCanceled() const;
+
+    /**
      * Returns the item list view of the currently active view, such as the active column.
      */
     virtual DolphinItemListView *activeItemListView() const;

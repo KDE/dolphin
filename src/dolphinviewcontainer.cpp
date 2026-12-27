@@ -851,6 +851,7 @@ void DolphinViewContainer::slotDirectoryLoadingCompleted()
 void DolphinViewContainer::slotDirectoryLoadingCanceled()
 {
     m_statusBar->showProgress(QString(), 100);
+    updateStatusBar();
 }
 
 void DolphinViewContainer::slotUrlIsFileError(const QUrl &url)
