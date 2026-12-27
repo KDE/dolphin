@@ -14,7 +14,6 @@
 #include "dolphin_generalsettings.h"
 #include "dolphin_placespanelsettings.h"
 #include "dolphinplacesmodelsingleton.h"
-#include "settings/dolphinsettingsdialog.h"
 #include "views/draganddrophelper.h"
 
 #include <KFilePlacesModel>
@@ -52,7 +51,7 @@ PlacesPanel::PlacesPanel(QWidget *parent)
 
     m_configureTrashAction = std::make_unique<QAction>(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:inmenu", "Configure Trash…"));
     m_configureTrashAction->setPriority(QAction::HighPriority);
-    connect(m_configureTrashAction.get(), &QAction::triggered, this, &PlacesPanel::slotConfigureTrash);
+    connect(m_configureTrashAction.get(), &QAction::triggered, this, &PlacesPanel::configureTrashRequested);
     addAction(m_configureTrashAction.get());
 
     connect(this, &PlacesPanel::contextMenuAboutToShow, this, &PlacesPanel::slotContextMenuAboutToShow);
@@ -156,16 +155,6 @@ void PlacesPanel::dragMoveEvent(QDragMoveEvent *event)
     }
 
     KFilePlacesView::dragMoveEvent(event);
-}
-
-void PlacesPanel::slotConfigureTrash()
-{
-    const QUrl url = currentIndex().data(KFilePlacesModel::UrlRole).toUrl();
-
-    DolphinSettingsDialog *settingsDialog = new DolphinSettingsDialog(url, this);
-    settingsDialog->setCurrentPage(settingsDialog->trashSettings);
-    settingsDialog->setAttribute(Qt::WA_DeleteOnClose);
-    settingsDialog->show();
 }
 
 void PlacesPanel::slotUrlsDropped(const QUrl &dest, QDropEvent *event, QWidget *parent)

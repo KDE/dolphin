@@ -144,6 +144,9 @@ public:
      */
     void slotDoubleClickViewBackground(Qt::MouseButton button);
 
+    /** Opens the settings dialog for Dolphin on the Trash page. */
+    void configureTrash();
+
 public Q_SLOTS:
     /**
      * Opens each directory in \p dirs in a separate tab. If \a splitView is set,

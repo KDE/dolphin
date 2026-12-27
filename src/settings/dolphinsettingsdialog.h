@@ -23,10 +23,10 @@ class DolphinSettingsDialog : public KPageDialog
     Q_OBJECT
 
 public:
-    explicit DolphinSettingsDialog(const QUrl &url, QWidget *parent = nullptr, KActionCollection *actions = {});
+    explicit DolphinSettingsDialog(const QUrl &url, QWidget *parent, KActionCollection *actions);
     ~DolphinSettingsDialog() override;
 
-    KPageWidgetItem *trashSettings;
+    KPageWidgetItem *trashSettings = nullptr;
 
 Q_SIGNALS:
     void settingsChanged();

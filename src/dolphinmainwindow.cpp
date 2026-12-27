@@ -1512,6 +1512,14 @@ void DolphinMainWindow::editSettings()
     }
 }
 
+void DolphinMainWindow::configureTrash()
+{
+    editSettings();
+    if (m_settingsDialog->trashSettings) {
+        m_settingsDialog->setCurrentPage(m_settingsDialog->trashSettings);
+    }
+}
+
 void DolphinMainWindow::handleUrl(const QUrl &url)
 {
     delete m_lastHandleUrlOpenJob;
@@ -2579,6 +2587,7 @@ void DolphinMainWindow::setupDockWidgets()
         Dolphin::openNewWindow({url}, this);
     });
     connect(m_placesPanel, &PlacesPanel::openInSplitViewRequested, this, &DolphinMainWindow::openInSplitView);
+    connect(m_placesPanel, &PlacesPanel::configureTrashRequested, this, &DolphinMainWindow::configureTrash);
     connect(m_placesPanel, &PlacesPanel::errorMessage, this, &DolphinMainWindow::showErrorMessage);
     connect(this, &DolphinMainWindow::urlChanged, m_placesPanel, &PlacesPanel::setUrl);
     connect(placesDock, &DolphinDockWidget::visibilityChanged, &DolphinUrlNavigatorsController::slotPlacesPanelVisibilityChanged);

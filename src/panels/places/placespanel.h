@@ -52,12 +52,12 @@ Q_SIGNALS:
     void storageTearDownExternallyRequested(const QString &mountPath);
     void storageTearDownSuccessful();
     void openInSplitViewRequested(const QUrl &url);
+    void configureTrashRequested();
 
 protected:
     void dragMoveEvent(QDragMoveEvent *event) override;
 
 private Q_SLOTS:
-    void slotConfigureTrash();
     void slotUrlsDropped(const QUrl &dest, QDropEvent *event, QWidget *parent);
     void slotContextMenuAboutToShow(const QModelIndex &index, QMenu *menu);
     void slotTearDownRequested(const QModelIndex &index);

@@ -24,7 +24,9 @@
 #include "kitemviews/kitemlistwidget.h"
 #include "kitemviews/kstandarditemlistwidget.h"
 #include "kitemviews/private/kitemlistroleeditor.h"
+#include "panels/places/placespanel.h"
 #include "search/bar.h"
+#include "settings/dolphinsettingsdialog.h"
 #include "settings/viewmodes/viewmodesettings.h"
 #include "testdir.h"
 #include "views/dolphincolumnpane.h"
@@ -127,6 +129,7 @@ private Q_SLOTS:
     void testTheSelectionModeBarFollowsAViewOfAnotherMode();
     void testTheSecondViewOfASplitReportsARedirectionAsTheFirst();
     void testNavigatorButtonsKeepTheRowHeight();
+    void testConfigureTrashReusesTheSettingsDialog();
     void cleanupTestCase();
 
 private:
@@ -2885,6 +2888,48 @@ void DolphinMainWindowTest::testNavigatorButtonsKeepTheRowHeight()
         QCOMPARE(navigatorWidget->sizeHint().height(), rowHeight);
         button->hide();
     }
+}
+
+void DolphinMainWindowTest::testConfigureTrashReusesTheSettingsDialog()
+{
+    const QUrl trashUrl(QStringLiteral("trash:/"));
+    const auto triggerConfigureTrash = [](const QWidget *widget) {
+        const QList<QAction *> actions = widget->actions();
+        for (QAction *action : actions) {
+            if (action->text() == QStringLiteral("Configure Trash…")) {
+                action->trigger();
+                return true;
+            }
+        }
+        return false;
+    };
+    const auto settingsDialogs = [this]() {
+        return m_mainWindow->findChildren<DolphinSettingsDialog *>();
+    };
+
+    m_mainWindow->openDirectories({QUrl::fromLocalFile(QDir::homePath())}, false);
+
+    // Open the dialog on another page first, "Configure Trash…" has to switch to the Trash page.
+    m_mainWindow->actionCollection()->action(KStandardAction::name(KStandardAction::Preferences))->trigger();
+    QCOMPARE(settingsDialogs().count(), 1);
+    DolphinSettingsDialog *dialog = settingsDialogs().constFirst();
+    QVERIFY(dialog->trashSettings);
+    KPageWidgetItem *otherPage = dialog->currentPage();
+    QVERIFY(otherPage != dialog->trashSettings);
+
+    // Every opening of the context menu creates a new DolphinContextMenu.
+    for (int i = 0; i < 2; ++i) {
+        dialog->setCurrentPage(otherPage);
+        DolphinContextMenu contextMenu(m_mainWindow.data(), KFileItem(), KFileItemList(), trashUrl, m_mainWindow->m_fileItemActions);
+        QVERIFY(triggerConfigureTrash(&contextMenu));
+        QCOMPARE(settingsDialogs().count(), 1);
+        QCOMPARE(dialog->currentPage(), dialog->trashSettings);
+    }
+
+    dialog->setCurrentPage(otherPage);
+    QVERIFY(triggerConfigureTrash(m_mainWindow->m_placesPanel));
+    QCOMPARE(settingsDialogs().count(), 1);
+    QCOMPARE(dialog->currentPage(), dialog->trashSettings);
 }
 
 void DolphinMainWindowTest::cleanupTestCase()

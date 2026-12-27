@@ -15,7 +15,6 @@
 #include "dolphinviewcontainer.h"
 #include "global.h"
 #include "search/dolphinquery.h"
-#include "settings/dolphinsettingsdialog.h"
 #include "trash/dolphintrash.h"
 #include "views/dolphinview.h"
 
@@ -167,10 +166,7 @@ void DolphinContextMenu::addTrashContextMenu()
 
 void DolphinContextMenu::configureTrash()
 {
-    DolphinSettingsDialog *settingsDialog = new DolphinSettingsDialog(m_baseUrl, m_mainWindow);
-    settingsDialog->setCurrentPage(settingsDialog->trashSettings);
-    settingsDialog->setAttribute(Qt::WA_DeleteOnClose);
-    settingsDialog->show();
+    m_mainWindow->configureTrash();
 }
 
 void DolphinContextMenu::addTrashItemContextMenu()
