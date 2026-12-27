@@ -3063,16 +3063,8 @@ void DolphinMainWindow::createPanelAction(const QIcon &icon, const QKeySequence 
     actionCollection()->setDefaultShortcut(panelAction, shortcut);
 }
 // clang-format off
-void DolphinMainWindow::setupWhatsThis()
+void DolphinMainWindow::setupToolBarWhatsThis()
 {
-    // main widgets
-    menuBar()->setWhatsThis(xi18nc("@info:whatsthis", "<para>This is the "
-        "<emphasis>Menubar</emphasis>. It provides access to commands and "
-        "configuration options. Left-click on any of the menus on this "
-        "bar to see its contents.</para><para>The Menubar can be hidden "
-        "by unchecking <interface>Settings|Show Menubar</interface>. Then "
-        "most of its contents become available through a <interface>Menu"
-        "</interface> button on the <emphasis>Toolbar</emphasis>.</para>"));
     toolBar()->setWhatsThis(xi18nc("@info:whatsthis", "<para>This is the "
         "<emphasis>Toolbar</emphasis>. It allows quick access to "
         "frequently used actions.</para><para>It is highly customizable. "
@@ -3084,6 +3076,19 @@ void DolphinMainWindow::setupWhatsThis()
         "</para><para>The location of the bar and the style of its "
         "buttons can also be changed in the right-click menu. Right-click "
         "a button if you want to show or hide its text.</para>"));
+}
+// clang-format off
+void DolphinMainWindow::setupWhatsThis()
+{
+    // main widgets
+    menuBar()->setWhatsThis(xi18nc("@info:whatsthis", "<para>This is the "
+        "<emphasis>Menubar</emphasis>. It provides access to commands and "
+        "configuration options. Left-click on any of the menus on this "
+        "bar to see its contents.</para><para>The Menubar can be hidden "
+        "by unchecking <interface>Settings|Show Menubar</interface>. Then "
+        "most of its contents become available through a <interface>Menu"
+        "</interface> button on the <emphasis>Toolbar</emphasis>.</para>"));
+    setupToolBarWhatsThis();
     m_tabWidget->setWhatsThis(xi18nc("@info:whatsthis main view",
         "<para>Here you can see the <emphasis>folders</emphasis> and "
         "<emphasis>files</emphasis> that are at the location described in "
@@ -3230,6 +3235,7 @@ void DolphinMainWindow::saveNewToolbarConfig()
     (static_cast<KHamburgerMenu *>(actionCollection()->action(KStandardAction::name(KStandardAction::HamburgerMenu))))->hideActionsOf(toolBar());
 
     toolBar()->installEventFilter(m_toolBarMiddleClickFilter);
+    setupToolBarWhatsThis();
 }
 
 void DolphinMainWindow::toggleTerminalPanelFocus()

@@ -2982,9 +2982,13 @@ void DolphinMainWindowTest::testMiddleClickOnBackAfterConfiguringTheToolbar()
     Q_EMIT currentActions->itemDoubleClicked(currentActions->currentItem());
     QCOMPARE(currentActions->count(), currentActionsCount - 1);
 
+    const QString whatsThis = m_mainWindow->toolBar()->whatsThis();
+    QVERIFY(!whatsThis.isEmpty());
+
     const QPointer<KToolBar> oldToolBar = m_mainWindow->toolBar();
     dialog->findChild<QDialogButtonBox *>()->button(QDialogButtonBox::Ok)->click();
     QVERIFY(!oldToolBar);
+    QCOMPARE(m_mainWindow->toolBar()->whatsThis(), whatsThis);
 
     middleClickBack();
     QCOMPARE(m_mainWindow->m_tabWidget->count(), tabCount + 2);

@@ -754,6 +754,9 @@ private:
     /** Adds "What's This?" texts to many widgets and StandardActions. */
     void setupWhatsThis();
 
+    /** Sets the "What's This?" text of the toolbar. Has to be called again whenever the toolbar was recreated. */
+    void setupToolBarWhatsThis();
+
     /** Returns preferred search tool as configured in "More Search Tools" menu. */
     QPointer<QAction> preferredSearchTool();
 
