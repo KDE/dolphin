@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:16+0000\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
 "PO-Revision-Date: 2026-12-09 00:21+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -284,7 +284,7 @@ msgid ""
 msgstr "您在此視窗中開啟了多個分頁。您確定要離開嗎？"
 
 #: dolphinmainwindow.cpp:678 dolphinmainwindow.cpp:728
-#: views/dolphinview.cpp:2536
+#: views/dolphinview.cpp:2541
 #, kde-format
 msgid "Do not ask again"
 msgstr "不要再詢問"
@@ -2321,19 +2321,19 @@ msgctxt "@label %1 is a folder icon name (Red, Music...) etc"
 msgid "Set folder icon to %1"
 msgstr "設定資料夾圖示為「%1」"
 
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:142
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:169
 #, kde-format
 msgctxt "@info"
 msgid "hidden"
 msgstr "隱藏"
 
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:164
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:191
 #, kde-format
 msgctxt "@info enumeration saying this is a link to $1, %1 is mimeType"
 msgid ", link to %1 at %2"
 msgstr "，連結到位於 %2 的 %1"
 
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:166
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:193
 #, kde-format
 msgctxt "@info enumeration, %1 is mimeType"
 msgid ", %1"
@@ -2345,13 +2345,13 @@ msgstr "，%1"
 #. because screen readers would read the colon literally as "colon", which is just a waste of time for users who might go through a list of
 #. hundreds of items. So, if you want to add any more punctuation there to improve structure, try to make sure that it will not lead to
 #. annoying announcements when read out by a screen reader.
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:186
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:213
 #, kde-format
 msgctxt "@info accessibility enumeration, %1 is property, %2 is value"
 msgid ", %1 %2"
 msgstr "，%1 %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:268
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:275
 #, kde-format
 msgctxt ""
 "@info 1 states that the folder is empty and sometimes why, 2 is the full "
@@ -2359,19 +2359,19 @@ msgctxt ""
 msgid "%1 at location %2"
 msgstr "在位置 %2 %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:284
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:291
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in a grid layout in selection mode in location %1"
 msgstr "在位置 %1 處於網格佈局中，已啟用選取模式"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:286
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:293
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in a grid layout in location %1"
 msgstr "在位置 %1 處於網格佈局中"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:290
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:297
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in a grid layout in selection mode in location %2"
@@ -2379,46 +2379,46 @@ msgid_plural ""
 "%1 selected items in a grid layout in selection mode in location %2"
 msgstr[0] "在位置 %2 已選 %1 個項目，處於網格佈局中，已啟用選取模式"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:296
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:303
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in a grid layout in location %2"
 msgid_plural "%1 selected items in a grid layout in location %2"
 msgstr[0] "在位置 %2 已選 %1 個項目，處於網格佈局中"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:307
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:314
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in selection mode in location %1"
 msgstr "在位置 %1，已啟用選取模式"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:309
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:316
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in location %1"
 msgstr "在位置 %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:313
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:320
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in selection mode in location %2"
 msgid_plural "%1 selected items in selection mode in location %2"
 msgstr[0] "在位置 %2 已選 %1 個項目，處於網格佈局中，已啟用選取模式"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:319
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:326
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in location %2"
 msgid_plural "%1 selected items in location %2"
 msgstr[0] "在位置 %2 已選 %1 個項目"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:521
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:528
 #, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode enabled"
 msgstr "選取模式已啟用"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:522
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:529
 #, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode disabled"
@@ -2551,43 +2551,43 @@ msgid ""
 msgstr ""
 "此資訊來自檔案搜尋功能，但目前執行的 Dolphin 版本編譯時沒有包含此功能。"
 
-#: kitemviews/kfileitemmodel.cpp:2687
+#: kitemviews/kfileitemmodel.cpp:2691
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "其他"
 
-#: kitemviews/kfileitemmodel.cpp:2690
+#: kitemviews/kfileitemmodel.cpp:2694
 #, kde-format
 msgctxt "@title:group Groups that start with a digit"
 msgid "0 - 9"
 msgstr "0 - 9"
 
-#: kitemviews/kfileitemmodel.cpp:2722
+#: kitemviews/kfileitemmodel.cpp:2726
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "資料夾"
 
-#: kitemviews/kfileitemmodel.cpp:2724
+#: kitemviews/kfileitemmodel.cpp:2728
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "小"
 
-#: kitemviews/kfileitemmodel.cpp:2726
+#: kitemviews/kfileitemmodel.cpp:2730
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "中"
 
-#: kitemviews/kfileitemmodel.cpp:2728
+#: kitemviews/kfileitemmodel.cpp:2732
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "大"
 
-#: kitemviews/kfileitemmodel.cpp:3144
+#: kitemviews/kfileitemmodel.cpp:3148
 #, fuzzy, kde-format
 #| msgctxt "@item:inlistbox"
 #| msgid "Any Date"
@@ -2595,62 +2595,62 @@ msgctxt "@title:group Date"
 msgid "No Date"
 msgstr "任何日期"
 
-#: kitemviews/kfileitemmodel.cpp:3147
+#: kitemviews/kfileitemmodel.cpp:3151
 #, kde-format
 msgctxt "@title:group Date"
 msgid "In the Future"
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:3159
+#: kitemviews/kfileitemmodel.cpp:3163
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "今天"
 
-#: kitemviews/kfileitemmodel.cpp:3162
+#: kitemviews/kfileitemmodel.cpp:3166
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "昨天"
 
-#: kitemviews/kfileitemmodel.cpp:3165
+#: kitemviews/kfileitemmodel.cpp:3169
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "dddd"
 
-#: kitemviews/kfileitemmodel.cpp:3169
+#: kitemviews/kfileitemmodel.cpp:3173
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3174
+#: kitemviews/kfileitemmodel.cpp:3178
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "一週前"
 
-#: kitemviews/kfileitemmodel.cpp:3177
+#: kitemviews/kfileitemmodel.cpp:3181
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "兩週前"
 
-#: kitemviews/kfileitemmodel.cpp:3180
+#: kitemviews/kfileitemmodel.cpp:3184
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "三週前"
 
-#: kitemviews/kfileitemmodel.cpp:3184
+#: kitemviews/kfileitemmodel.cpp:3188
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "這個月之前"
 
-#: kitemviews/kfileitemmodel.cpp:3198
+#: kitemviews/kfileitemmodel.cpp:3202
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2660,7 +2660,7 @@ msgctxt ""
 msgid "'Yesterday' (MMMM, yyyy)"
 msgstr "'昨天'（yyyy 年 MMMM）"
 
-#: kitemviews/kfileitemmodel.cpp:3205
+#: kitemviews/kfileitemmodel.cpp:3209
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2668,7 +2668,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3217
+#: kitemviews/kfileitemmodel.cpp:3221
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
@@ -2676,7 +2676,7 @@ msgctxt ""
 msgid "dddd (MMMM, yyyy)"
 msgstr "dddd（yyyy 年 MMMM）"
 
-#: kitemviews/kfileitemmodel.cpp:3221
+#: kitemviews/kfileitemmodel.cpp:3225
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2684,7 +2684,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3229
+#: kitemviews/kfileitemmodel.cpp:3233
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2694,7 +2694,7 @@ msgctxt ""
 msgid "'One Week Ago' (MMMM, yyyy)"
 msgstr "'一週前'（yyyy 年 MMMM）"
 
-#: kitemviews/kfileitemmodel.cpp:3236
+#: kitemviews/kfileitemmodel.cpp:3240
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2702,7 +2702,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3249
+#: kitemviews/kfileitemmodel.cpp:3253
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2712,7 +2712,7 @@ msgctxt ""
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
 msgstr "'兩週前'（yyyy 年 MMMM）"
 
-#: kitemviews/kfileitemmodel.cpp:3256
+#: kitemviews/kfileitemmodel.cpp:3260
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2720,7 +2720,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3269
+#: kitemviews/kfileitemmodel.cpp:3273
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2730,7 +2730,7 @@ msgctxt ""
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
 msgstr "'三週前'（yyyy 年 MMMM）"
 
-#: kitemviews/kfileitemmodel.cpp:3276
+#: kitemviews/kfileitemmodel.cpp:3280
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2738,7 +2738,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3289
+#: kitemviews/kfileitemmodel.cpp:3293
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2748,7 +2748,7 @@ msgctxt ""
 msgid "'Earlier on' MMMM, yyyy"
 msgstr "'稍早於' yyyy 年 MMMM"
 
-#: kitemviews/kfileitemmodel.cpp:3296
+#: kitemviews/kfileitemmodel.cpp:3300
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2756,7 +2756,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3309
+#: kitemviews/kfileitemmodel.cpp:3313
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
@@ -2764,7 +2764,7 @@ msgctxt ""
 msgid "MMMM, yyyy"
 msgstr "yyyy 年 MMMM"
 
-#: kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3317
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2772,305 +2772,305 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3347 kitemviews/kfileitemmodel.cpp:3360
-#: kitemviews/kfileitemmodel.cpp:3373
+#: kitemviews/kfileitemmodel.cpp:3351 kitemviews/kfileitemmodel.cpp:3364
+#: kitemviews/kfileitemmodel.cpp:3377
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "讀取，"
 
-#: kitemviews/kfileitemmodel.cpp:3350 kitemviews/kfileitemmodel.cpp:3363
-#: kitemviews/kfileitemmodel.cpp:3376
+#: kitemviews/kfileitemmodel.cpp:3354 kitemviews/kfileitemmodel.cpp:3367
+#: kitemviews/kfileitemmodel.cpp:3380
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "寫入，"
 
-#: kitemviews/kfileitemmodel.cpp:3353 kitemviews/kfileitemmodel.cpp:3366
-#: kitemviews/kfileitemmodel.cpp:3379
+#: kitemviews/kfileitemmodel.cpp:3357 kitemviews/kfileitemmodel.cpp:3370
+#: kitemviews/kfileitemmodel.cpp:3383
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "執行，"
 
-#: kitemviews/kfileitemmodel.cpp:3355 kitemviews/kfileitemmodel.cpp:3368
-#: kitemviews/kfileitemmodel.cpp:3381
+#: kitemviews/kfileitemmodel.cpp:3359 kitemviews/kfileitemmodel.cpp:3372
+#: kitemviews/kfileitemmodel.cpp:3385
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "拒絕"
 
-#: kitemviews/kfileitemmodel.cpp:3383
+#: kitemviews/kfileitemmodel.cpp:3387
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "使用者：%1 | 群組：%2 | 其它：%3"
 
-#: kitemviews/kfileitemmodel.cpp:3451
+#: kitemviews/kfileitemmodel.cpp:3455
 msgctxt "@label"
 msgid "Name"
 msgstr "名稱"
 
-#: kitemviews/kfileitemmodel.cpp:3452
+#: kitemviews/kfileitemmodel.cpp:3456
 msgctxt "@label"
 msgid "Size"
 msgstr "大小"
 
-#: kitemviews/kfileitemmodel.cpp:3453
+#: kitemviews/kfileitemmodel.cpp:3457
 msgctxt "@label"
 msgid "Modified"
 msgstr "已變更"
 
-#: kitemviews/kfileitemmodel.cpp:3453 kitemviews/kfileitemmodel.cpp:3454
-#: kitemviews/kfileitemmodel.cpp:3455
+#: kitemviews/kfileitemmodel.cpp:3457 kitemviews/kfileitemmodel.cpp:3458
+#: kitemviews/kfileitemmodel.cpp:3459
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "日期格式可以在設定裡選擇。"
 
-#: kitemviews/kfileitemmodel.cpp:3454
+#: kitemviews/kfileitemmodel.cpp:3458
 msgctxt "@label"
 msgid "Created"
 msgstr "已建立"
 
-#: kitemviews/kfileitemmodel.cpp:3455
+#: kitemviews/kfileitemmodel.cpp:3459
 msgctxt "@label"
 msgid "Accessed"
 msgstr "已存取"
 
-#: kitemviews/kfileitemmodel.cpp:3456
+#: kitemviews/kfileitemmodel.cpp:3460
 msgctxt "@label"
 msgid "Type"
 msgstr "類型"
 
-#: kitemviews/kfileitemmodel.cpp:3457
+#: kitemviews/kfileitemmodel.cpp:3461
 msgctxt "@label"
 msgid "Rating"
 msgstr "評分"
 
-#: kitemviews/kfileitemmodel.cpp:3458
+#: kitemviews/kfileitemmodel.cpp:3462
 msgctxt "@label"
 msgid "Tags"
 msgstr "標籤"
 
-#: kitemviews/kfileitemmodel.cpp:3459
+#: kitemviews/kfileitemmodel.cpp:3463
 msgctxt "@label"
 msgid "Comment"
 msgstr "註解"
 
-#: kitemviews/kfileitemmodel.cpp:3460
+#: kitemviews/kfileitemmodel.cpp:3464
 msgctxt "@label"
 msgid "Title"
 msgstr "標題"
 
-#: kitemviews/kfileitemmodel.cpp:3460 kitemviews/kfileitemmodel.cpp:3461
-#: kitemviews/kfileitemmodel.cpp:3462 kitemviews/kfileitemmodel.cpp:3463
 #: kitemviews/kfileitemmodel.cpp:3464 kitemviews/kfileitemmodel.cpp:3465
+#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
+#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Document"
 msgstr "文件"
 
-#: kitemviews/kfileitemmodel.cpp:3461
+#: kitemviews/kfileitemmodel.cpp:3465
 msgctxt "@label"
 msgid "Author"
 msgstr " 作者"
 
-#: kitemviews/kfileitemmodel.cpp:3462
+#: kitemviews/kfileitemmodel.cpp:3466
 msgctxt "@label"
 msgid "Publisher"
 msgstr "出版社"
 
-#: kitemviews/kfileitemmodel.cpp:3463
+#: kitemviews/kfileitemmodel.cpp:3467
 msgctxt "@label"
 msgid "Page Count"
 msgstr "頁面數"
 
-#: kitemviews/kfileitemmodel.cpp:3464
+#: kitemviews/kfileitemmodel.cpp:3468
 msgctxt "@label"
 msgid "Word Count"
 msgstr "字數"
 
-#: kitemviews/kfileitemmodel.cpp:3465
+#: kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Line Count"
 msgstr "行數"
 
-#: kitemviews/kfileitemmodel.cpp:3466
+#: kitemviews/kfileitemmodel.cpp:3470
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr "照片日期"
 
-#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
-#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
-#: kitemviews/kfileitemmodel.cpp:3470
+#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3471
+#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3473
+#: kitemviews/kfileitemmodel.cpp:3474
 msgctxt "@label"
 msgid "Image"
 msgstr "影像"
 
-#: kitemviews/kfileitemmodel.cpp:3467 kitemviews/kfileitemmodel.cpp:3483
+#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3487
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "尺寸"
 
-#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3486
+#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3490
 msgctxt "@label"
 msgid "Height"
 msgstr "高度"
 
-#: kitemviews/kfileitemmodel.cpp:3469
+#: kitemviews/kfileitemmodel.cpp:3473
 msgctxt "@label"
 msgid "Orientation"
 msgstr "方向"
 
-#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3489
+#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Width"
 msgstr "寬度"
 
-#: kitemviews/kfileitemmodel.cpp:3471
+#: kitemviews/kfileitemmodel.cpp:3475
 msgctxt "@label"
 msgid "Album"
 msgstr "專輯"
 
-#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3472
-#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3474
 #: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3476
 #: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3478
+#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Audio"
 msgstr "音效"
 
-#: kitemviews/kfileitemmodel.cpp:3472
+#: kitemviews/kfileitemmodel.cpp:3476
 msgctxt "@label"
 msgid "Artist"
 msgstr "演出者"
 
-#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3484
 msgctxt "@label"
 msgid "Audio Codec"
 msgstr "音訊編碼"
 
-#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3481
+#: kitemviews/kfileitemmodel.cpp:3478 kitemviews/kfileitemmodel.cpp:3485
 msgctxt "@label"
 msgid "Bitrate"
 msgstr "位元率"
 
-#: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3484
+#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3488
 msgctxt "@label"
 msgid "Duration"
 msgstr "期間"
 
-#: kitemviews/kfileitemmodel.cpp:3476
+#: kitemviews/kfileitemmodel.cpp:3480
 msgctxt "@label"
 msgid "Genre"
 msgstr "風格"
 
-#: kitemviews/kfileitemmodel.cpp:3477
+#: kitemviews/kfileitemmodel.cpp:3481
 msgctxt "@label"
 msgid "Release Year"
 msgstr "發行年份"
 
-#: kitemviews/kfileitemmodel.cpp:3478
+#: kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Track"
 msgstr "音軌"
 
-#: kitemviews/kfileitemmodel.cpp:3479
+#: kitemviews/kfileitemmodel.cpp:3483
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "外觀比例"
 
-#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
-#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
 #: kitemviews/kfileitemmodel.cpp:3483 kitemviews/kfileitemmodel.cpp:3484
 #: kitemviews/kfileitemmodel.cpp:3485 kitemviews/kfileitemmodel.cpp:3486
 #: kitemviews/kfileitemmodel.cpp:3487 kitemviews/kfileitemmodel.cpp:3488
-#: kitemviews/kfileitemmodel.cpp:3489
+#: kitemviews/kfileitemmodel.cpp:3489 kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3491 kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Video"
 msgstr "影片"
 
-#: kitemviews/kfileitemmodel.cpp:3482
+#: kitemviews/kfileitemmodel.cpp:3486
 msgctxt "@label"
 msgid "Color Space"
 msgstr "色彩空間"
 
-#: kitemviews/kfileitemmodel.cpp:3485
+#: kitemviews/kfileitemmodel.cpp:3489
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "影格速率"
 
-#: kitemviews/kfileitemmodel.cpp:3487
+#: kitemviews/kfileitemmodel.cpp:3491
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr "像素格式"
 
-#: kitemviews/kfileitemmodel.cpp:3488
+#: kitemviews/kfileitemmodel.cpp:3492
 msgctxt "@label"
 msgid "Video Codec"
 msgstr "視訊編碼"
 
-#: kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Path"
 msgstr "路徑"
 
-#: kitemviews/kfileitemmodel.cpp:3490 kitemviews/kfileitemmodel.cpp:3491
-#: kitemviews/kfileitemmodel.cpp:3492 kitemviews/kfileitemmodel.cpp:3493
 #: kitemviews/kfileitemmodel.cpp:3494 kitemviews/kfileitemmodel.cpp:3495
 #: kitemviews/kfileitemmodel.cpp:3496 kitemviews/kfileitemmodel.cpp:3497
-#: kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3498 kitemviews/kfileitemmodel.cpp:3499
+#: kitemviews/kfileitemmodel.cpp:3500 kitemviews/kfileitemmodel.cpp:3501
+#: kitemviews/kfileitemmodel.cpp:3502
 msgctxt "@label"
 msgid "Other"
 msgstr "其他"
 
-#: kitemviews/kfileitemmodel.cpp:3491
+#: kitemviews/kfileitemmodel.cpp:3495
 msgctxt "@label"
 msgid "Folder Name"
 msgstr "資料夾名稱"
 
-#: kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3496
 msgctxt "@label"
 msgid "File Extension"
 msgstr "檔案副檔名："
 
-#: kitemviews/kfileitemmodel.cpp:3493
+#: kitemviews/kfileitemmodel.cpp:3497
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr "刪除時間"
 
-#: kitemviews/kfileitemmodel.cpp:3494
+#: kitemviews/kfileitemmodel.cpp:3498
 msgctxt "@label"
 msgid "Link Destination"
 msgstr "連結目的"
 
-#: kitemviews/kfileitemmodel.cpp:3495
+#: kitemviews/kfileitemmodel.cpp:3499
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr "已下載從"
 
-#: kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3500
 msgctxt "@label"
 msgid "Permissions"
 msgstr "權限"
 
-#: kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3500
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
 "Numeric (Octal) or Combined formats"
 msgstr "權限格式可以在設定裡修改。可用的格式選項有符號、數字（八進制）或合併。"
 
-#: kitemviews/kfileitemmodel.cpp:3497
+#: kitemviews/kfileitemmodel.cpp:3501
 msgctxt "@label"
 msgid "Owner"
 msgstr "擁有者"
 
-#: kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3502
 msgctxt "@label"
 msgid "User Group"
 msgstr "使用者群組"
 
-#: kitemviews/kfileitemmodel.cpp:3599
+#: kitemviews/kfileitemmodel.cpp:3603
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -6314,12 +6314,12 @@ msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "A subset of Dolphin settings."
 msgstr "設定的一部分。"
 
-#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3023
+#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3028
 #, kde-format
 msgid "Loading…"
 msgstr "載入中…"
 
-#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3115
+#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3120
 #, kde-format
 msgid "Loading canceled"
 msgstr "已取消載入"
@@ -6339,108 +6339,108 @@ msgstr "預設"
 msgid "Reload"
 msgstr "重新載入"
 
-#: views/dolphinview.cpp:791
+#: views/dolphinview.cpp:796
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder selected"
 msgid_plural "%1 folders selected"
 msgstr[0] "已選取 %1 個資料夾"
 
-#: views/dolphinview.cpp:792
+#: views/dolphinview.cpp:797
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file selected"
 msgid_plural "%1 files selected"
 msgstr[0] "已選取 %1 個檔案"
 
-#: views/dolphinview.cpp:794
+#: views/dolphinview.cpp:799
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder"
 msgid_plural "%1 folders"
 msgstr[0] "%1 個資料夾"
 
-#: views/dolphinview.cpp:795
+#: views/dolphinview.cpp:800
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 個檔案"
 
-#: views/dolphinview.cpp:799
+#: views/dolphinview.cpp:804
 #, kde-format
 msgctxt "@info:status folders, files (size)"
 msgid "%1, %2 (%3)"
 msgstr "%1，%2（%3）"
 
-#: views/dolphinview.cpp:801
+#: views/dolphinview.cpp:806
 #, kde-format
 msgctxt "@info:status files (size)"
 msgid "%1 (%2)"
 msgstr "%1（%2）"
 
-#: views/dolphinview.cpp:805
+#: views/dolphinview.cpp:810
 #, kde-format
 msgctxt "@info:status"
 msgid "0 folders, 0 files"
 msgstr "0 個資料夾，0 個檔案"
 
-#: views/dolphinview.cpp:1075 views/dolphinview.cpp:1084
+#: views/dolphinview.cpp:1080 views/dolphinview.cpp:1089
 #, kde-format
 msgctxt "<filename> copy"
 msgid "%1 copy"
 msgstr "%1 的複本"
 
-#: views/dolphinview.cpp:1302
+#: views/dolphinview.cpp:1307
 #, kde-format
 msgid "Are you sure you want to open 1 item?"
 msgid_plural "Are you sure you want to open %1 items?"
 msgstr[0] "您確定要開啟這 %1 個項目嗎？"
 
-#: views/dolphinview.cpp:1307
+#: views/dolphinview.cpp:1312
 #, kde-format
 msgctxt "@action:button"
 msgid "Open %1 Item"
 msgid_plural "Open %1 Items"
 msgstr[0] "開啟 %1 個項目"
 
-#: views/dolphinview.cpp:1448
+#: views/dolphinview.cpp:1453
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Side Padding"
 msgstr "側邊填充"
 
-#: views/dolphinview.cpp:1452
+#: views/dolphinview.cpp:1457
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Automatic Column Widths"
 msgstr "自動調整欄位寬度"
 
-#: views/dolphinview.cpp:1457
+#: views/dolphinview.cpp:1462
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Custom Column Widths"
 msgstr "自訂欄位寬度"
 
-#: views/dolphinview.cpp:2273
+#: views/dolphinview.cpp:2278
 #, kde-format
 msgctxt "@info:status"
 msgid "Trash operation completed."
 msgstr "移動到垃圾桶已完成。"
 
-#: views/dolphinview.cpp:2283
+#: views/dolphinview.cpp:2288
 #, kde-format
 msgctxt "@info:status"
 msgid "Delete operation completed."
 msgstr "刪除已完成。"
 
-#: views/dolphinview.cpp:2484
+#: views/dolphinview.cpp:2489
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename and Hide"
 msgstr "重新命名並隱藏"
 
-#: views/dolphinview.cpp:2488
+#: views/dolphinview.cpp:2493
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this file's name will hide it from view.\n"
@@ -6449,7 +6449,7 @@ msgstr ""
 "在檔案名稱開頭加個點 (.) 會將該檔案從檢視中隱藏。\n"
 "仍然重新命名？"
 
-#: views/dolphinview.cpp:2490
+#: views/dolphinview.cpp:2495
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this folder's name will hide it from view.\n"
@@ -6458,23 +6458,23 @@ msgstr ""
 "在資料夾名稱開頭加個點 (.) 會將該資料夾從檢視中隱藏。\n"
 "仍然重新命名？"
 
-#: views/dolphinview.cpp:2492
+#: views/dolphinview.cpp:2497
 #, kde-format
 msgid "Hide this File?"
 msgstr "隱藏此檔案？"
 
-#: views/dolphinview.cpp:2492
+#: views/dolphinview.cpp:2497
 #, kde-format
 msgid "Hide this Folder?"
 msgstr "隱藏此資料夾？"
 
-#: views/dolphinview.cpp:2513
+#: views/dolphinview.cpp:2518
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "重新命名"
 
-#: views/dolphinview.cpp:2523
+#: views/dolphinview.cpp:2528
 #, kde-format
 msgid ""
 "This will make the file type unknown.\n"
@@ -6486,7 +6486,7 @@ msgstr ""
 "檔案的內容不會改變，但是別的應用程式可能會無法辨別它。\n"
 "您確定還是要重新命名它嗎？"
 
-#: views/dolphinview.cpp:2527
+#: views/dolphinview.cpp:2532
 #, kde-format
 msgid ""
 "This will change the file type from \"%1\" to \"%2\".\n"
@@ -6498,90 +6498,90 @@ msgstr ""
 "檔案的內容不會改變，但是別的應用程式可能會無法辨別它。\n"
 "您確定還是要重新命名它嗎？"
 
-#: views/dolphinview.cpp:2533
+#: views/dolphinview.cpp:2538
 #, kde-format
 msgctxt "@title:window"
 msgid "Change File Type"
 msgstr "變更檔案型態"
 
-#: views/dolphinview.cpp:2584
+#: views/dolphinview.cpp:2589
 #, kde-format
 msgctxt "@info:status"
 msgid "The location is empty."
 msgstr "此位置是空的。"
 
-#: views/dolphinview.cpp:2586
+#: views/dolphinview.cpp:2591
 #, kde-format
 msgctxt "@info:status"
 msgid "The location '%1' is invalid."
 msgstr "此位置 %1 是無效的。"
 
-#: views/dolphinview.cpp:3060
+#: views/dolphinview.cpp:3065
 #, kde-format
 msgid "No items matching the filter"
 msgstr "沒有符合過濾器的項目"
 
-#: views/dolphinview.cpp:3062
+#: views/dolphinview.cpp:3067
 #, kde-format
 msgid "No items matching the search"
 msgstr "沒有符合搜尋的項目"
 
-#: views/dolphinview.cpp:3064
+#: views/dolphinview.cpp:3069
 #, kde-format
 msgid "Trash is empty"
 msgstr "垃圾桶是空的"
 
-#: views/dolphinview.cpp:3067
+#: views/dolphinview.cpp:3072
 #, kde-format
 msgid "No tags"
 msgstr "沒有標籤"
 
-#: views/dolphinview.cpp:3070
+#: views/dolphinview.cpp:3075
 #, kde-format
 msgid "No files tagged with \"%1\""
 msgstr "沒有使用 \"%1\" 標籤的檔案"
 
-#: views/dolphinview.cpp:3073
+#: views/dolphinview.cpp:3078
 #, kde-format
 msgid "No recently used items"
 msgstr "沒有最近使用的項目"
 
-#: views/dolphinview.cpp:3075
+#: views/dolphinview.cpp:3080
 #, kde-format
 msgid "No shared folders found"
 msgstr "找不到共享資料夾"
 
-#: views/dolphinview.cpp:3077
+#: views/dolphinview.cpp:3082
 #, kde-format
 msgid "No relevant network resources found"
 msgstr "找不到有關的網路資源"
 
-#: views/dolphinview.cpp:3079
+#: views/dolphinview.cpp:3084
 #, kde-format
 msgid "No MTP-compatible devices found"
 msgstr "找不到支援 MTP 的裝置"
 
-#: views/dolphinview.cpp:3081
+#: views/dolphinview.cpp:3086
 #, kde-format
 msgid "No Apple devices found"
 msgstr "找不到任何 Apple 裝置"
 
-#: views/dolphinview.cpp:3084
+#: views/dolphinview.cpp:3089
 #, kde-format
 msgid "No KDE Connect devices found"
 msgstr "找不到任何 KDE Connect 裝置"
 
-#: views/dolphinview.cpp:3086
+#: views/dolphinview.cpp:3091
 #, kde-format
 msgid "No storage found on this device"
 msgstr "找不到此裝置的儲存空間"
 
-#: views/dolphinview.cpp:3089
+#: views/dolphinview.cpp:3094
 #, kde-format
 msgid "No Bluetooth devices found"
 msgstr "找不到藍牙裝置"
 
-#: views/dolphinview.cpp:3091
+#: views/dolphinview.cpp:3096
 #, kde-format
 msgid "Folder is empty"
 msgstr "資料夾是空的"

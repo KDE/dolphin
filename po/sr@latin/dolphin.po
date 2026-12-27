@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:16+0000\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
 "PO-Revision-Date: 2026-11-14 16:15+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -286,7 +286,7 @@ msgid ""
 msgstr "Ovaj prozor sadrži više jezičaka, želite li zaista da napustite?"
 
 #: dolphinmainwindow.cpp:678 dolphinmainwindow.cpp:728
-#: views/dolphinview.cpp:2536
+#: views/dolphinview.cpp:2541
 #, kde-format
 msgid "Do not ask again"
 msgstr "Ne pitaj više"
@@ -2430,19 +2430,19 @@ msgid "Set folder icon to %1"
 msgstr "Postavi ikonicu fascikle: %1"
 
 # >> @item:intext Access permission, concatenated
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:142
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:169
 #, kde-format
 msgctxt "@info"
 msgid "hidden"
 msgstr "skriveno"
 
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:164
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:191
 #, kde-format
 msgctxt "@info enumeration saying this is a link to $1, %1 is mimeType"
 msgid ", link to %1 at %2"
 msgstr ", veza ka %2, tip %1"
 
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:166
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:193
 #, kde-format
 msgctxt "@info enumeration, %1 is mimeType"
 msgid ", %1"
@@ -2454,13 +2454,13 @@ msgstr ", %1"
 #. because screen readers would read the colon literally as "colon", which is just a waste of time for users who might go through a list of
 #. hundreds of items. So, if you want to add any more punctuation there to improve structure, try to make sure that it will not lead to
 #. annoying announcements when read out by a screen reader.
-#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:186
+#: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:213
 #, kde-format
 msgctxt "@info accessibility enumeration, %1 is property, %2 is value"
 msgid ", %1 %2"
 msgstr ", %1 %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:268
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:275
 #, kde-format
 msgctxt ""
 "@info 1 states that the folder is empty and sometimes why, 2 is the full "
@@ -2468,19 +2468,19 @@ msgctxt ""
 msgid "%1 at location %2"
 msgstr "%1 na lokaciji %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:284
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:291
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in a grid layout in selection mode in location %1"
 msgstr "u mrežnom rasporedu u režimu izbora na lokaciji %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:286
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:293
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in a grid layout in location %1"
 msgstr "u mrežnom rasporedu na lokaciji %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:290
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:297
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in a grid layout in selection mode in location %2"
@@ -2495,7 +2495,7 @@ msgstr[2] ""
 msgstr[3] ""
 "jedna izabrana stavka u mrežnom rasporedu u režimu izbora na lokaciji %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:296
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:303
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in a grid layout in location %2"
@@ -2505,19 +2505,19 @@ msgstr[1] "%1 izabrane stavke u mrežnom rasporedu na lokaciji %2"
 msgstr[2] "%1 izabranih stavki u mrežnom rasporedu na lokaciji %2"
 msgstr[3] "jedna izabrana stavka u mrežnom rasporedu na lokaciji %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:307
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:314
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in selection mode in location %1"
 msgstr "u režimu izbora na lokaciji %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:309
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:316
 #, kde-format
 msgctxt "@info accessibility, 1 is path"
 msgid "in location %1"
 msgstr "na lokaciji %1"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:313
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:320
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in selection mode in location %2"
@@ -2527,7 +2527,7 @@ msgstr[1] "%1 izabrane stavke u režimu izbora na lokaciji %2"
 msgstr[2] "%1 izabranih stavki u režimu izbora na lokaciji %2"
 msgstr[3] "jedna izabrana stavka u režimu izbora na lokaciji %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:319
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:326
 #, kde-format
 msgctxt "@info accessibility, 2 is path"
 msgid "%1 selected item in location %2"
@@ -2537,13 +2537,13 @@ msgstr[1] "%1 izabrane stavke na lokaciji %2"
 msgstr[2] "%1 izabranih stavki na lokaciji %2"
 msgstr[3] "jedna izabrana stavka na lokaciji %2"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:521
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:528
 #, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode enabled"
 msgstr "Režim izbora je uključen"
 
-#: kitemviews/accessibility/kitemlistviewaccessible.cpp:522
+#: kitemviews/accessibility/kitemlistviewaccessible.cpp:529
 #, kde-format
 msgctxt "accessibility announcement"
 msgid "Selection mode disabled"
@@ -2702,43 +2702,43 @@ msgstr ""
 "Ovaj podatak dolazi iz pretrage fajlova, bez koje je ova verzija Dolphina "
 "izgrađena."
 
-#: kitemviews/kfileitemmodel.cpp:2687
+#: kitemviews/kfileitemmodel.cpp:2691
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "Drugo"
 
-#: kitemviews/kfileitemmodel.cpp:2690
+#: kitemviews/kfileitemmodel.cpp:2694
 #, kde-format
 msgctxt "@title:group Groups that start with a digit"
 msgid "0 - 9"
 msgstr "0–9"
 
-#: kitemviews/kfileitemmodel.cpp:2722
+#: kitemviews/kfileitemmodel.cpp:2726
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "Fascikle"
 
-#: kitemviews/kfileitemmodel.cpp:2724
+#: kitemviews/kfileitemmodel.cpp:2728
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "Malo"
 
-#: kitemviews/kfileitemmodel.cpp:2726
+#: kitemviews/kfileitemmodel.cpp:2730
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "Srednje"
 
-#: kitemviews/kfileitemmodel.cpp:2728
+#: kitemviews/kfileitemmodel.cpp:2732
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "Veliko"
 
-#: kitemviews/kfileitemmodel.cpp:3144
+#: kitemviews/kfileitemmodel.cpp:3148
 #, fuzzy, kde-format
 #| msgctxt "@item:inlistbox"
 #| msgid "Any Date"
@@ -2746,62 +2746,62 @@ msgctxt "@title:group Date"
 msgid "No Date"
 msgstr "bilo koji datum"
 
-#: kitemviews/kfileitemmodel.cpp:3147
+#: kitemviews/kfileitemmodel.cpp:3151
 #, kde-format
 msgctxt "@title:group Date"
 msgid "In the Future"
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:3159
+#: kitemviews/kfileitemmodel.cpp:3163
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "Danas"
 
-#: kitemviews/kfileitemmodel.cpp:3162
+#: kitemviews/kfileitemmodel.cpp:3166
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "Juče"
 
-#: kitemviews/kfileitemmodel.cpp:3165
+#: kitemviews/kfileitemmodel.cpp:3169
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "dddd"
 
-#: kitemviews/kfileitemmodel.cpp:3169
+#: kitemviews/kfileitemmodel.cpp:3173
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3174
+#: kitemviews/kfileitemmodel.cpp:3178
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "Pre jedne sedmice"
 
-#: kitemviews/kfileitemmodel.cpp:3177
+#: kitemviews/kfileitemmodel.cpp:3181
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "Pre dve sedmice"
 
-#: kitemviews/kfileitemmodel.cpp:3180
+#: kitemviews/kfileitemmodel.cpp:3184
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "Pre tri sedmice"
 
-#: kitemviews/kfileitemmodel.cpp:3184
+#: kitemviews/kfileitemmodel.cpp:3188
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "Ranije ovog meseca"
 
-#: kitemviews/kfileitemmodel.cpp:3198
+#: kitemviews/kfileitemmodel.cpp:3202
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2811,7 +2811,7 @@ msgctxt ""
 msgid "'Yesterday' (MMMM, yyyy)"
 msgstr "'Juče' (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3205
+#: kitemviews/kfileitemmodel.cpp:3209
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2819,7 +2819,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3217
+#: kitemviews/kfileitemmodel.cpp:3221
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
@@ -2827,7 +2827,7 @@ msgctxt ""
 msgid "dddd (MMMM, yyyy)"
 msgstr "dddd (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3221
+#: kitemviews/kfileitemmodel.cpp:3225
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2835,7 +2835,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3229
+#: kitemviews/kfileitemmodel.cpp:3233
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2845,7 +2845,7 @@ msgctxt ""
 msgid "'One Week Ago' (MMMM, yyyy)"
 msgstr "'Pre jedne sedmice' (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3236
+#: kitemviews/kfileitemmodel.cpp:3240
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2853,7 +2853,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3249
+#: kitemviews/kfileitemmodel.cpp:3253
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2863,7 +2863,7 @@ msgctxt ""
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
 msgstr "'Pre dve sedmice' (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3256
+#: kitemviews/kfileitemmodel.cpp:3260
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2871,7 +2871,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3269
+#: kitemviews/kfileitemmodel.cpp:3273
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2881,7 +2881,7 @@ msgctxt ""
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
 msgstr "'Pre tri sedmice' (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3276
+#: kitemviews/kfileitemmodel.cpp:3280
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2889,7 +2889,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3289
+#: kitemviews/kfileitemmodel.cpp:3293
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2899,7 +2899,7 @@ msgctxt ""
 msgid "'Earlier on' MMMM, yyyy"
 msgstr "'Ranije' (MMMM yyyy.)"
 
-#: kitemviews/kfileitemmodel.cpp:3296
+#: kitemviews/kfileitemmodel.cpp:3300
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2907,7 +2907,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3309
+#: kitemviews/kfileitemmodel.cpp:3313
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
@@ -2915,7 +2915,7 @@ msgctxt ""
 msgid "MMMM, yyyy"
 msgstr "MMMM yyyy."
 
-#: kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3317
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2924,45 +2924,45 @@ msgid "%1"
 msgstr "%1"
 
 # >> @item:intext Access permission, concatenated
-#: kitemviews/kfileitemmodel.cpp:3347 kitemviews/kfileitemmodel.cpp:3360
-#: kitemviews/kfileitemmodel.cpp:3373
+#: kitemviews/kfileitemmodel.cpp:3351 kitemviews/kfileitemmodel.cpp:3364
+#: kitemviews/kfileitemmodel.cpp:3377
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "čitanje, "
 
 # >> @item:intext Access permission, concatenated
-#: kitemviews/kfileitemmodel.cpp:3350 kitemviews/kfileitemmodel.cpp:3363
-#: kitemviews/kfileitemmodel.cpp:3376
+#: kitemviews/kfileitemmodel.cpp:3354 kitemviews/kfileitemmodel.cpp:3367
+#: kitemviews/kfileitemmodel.cpp:3380
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "pisanje, "
 
 # >> @item:intext Access permission, concatenated
-#: kitemviews/kfileitemmodel.cpp:3353 kitemviews/kfileitemmodel.cpp:3366
-#: kitemviews/kfileitemmodel.cpp:3379
+#: kitemviews/kfileitemmodel.cpp:3357 kitemviews/kfileitemmodel.cpp:3370
+#: kitemviews/kfileitemmodel.cpp:3383
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "izvršavanje, "
 
 # >> @item:intext Access permission, concatenated
-#: kitemviews/kfileitemmodel.cpp:3355 kitemviews/kfileitemmodel.cpp:3368
-#: kitemviews/kfileitemmodel.cpp:3381
+#: kitemviews/kfileitemmodel.cpp:3359 kitemviews/kfileitemmodel.cpp:3372
+#: kitemviews/kfileitemmodel.cpp:3385
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "zabranjeno"
 
-#: kitemviews/kfileitemmodel.cpp:3383
+#: kitemviews/kfileitemmodel.cpp:3387
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "Korisnik: %1 | grupa: %2 | ostali: %3"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3451
+#: kitemviews/kfileitemmodel.cpp:3455
 msgctxt "@label"
 msgid "Name"
 msgstr ""
@@ -2970,7 +2970,7 @@ msgstr ""
 "ime' spiskovno 'dopunski detalji: ime']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3452
+#: kitemviews/kfileitemmodel.cpp:3456
 msgctxt "@label"
 msgid "Size"
 msgstr ""
@@ -2978,21 +2978,21 @@ msgstr ""
 "veličina' spiskovno 'dopunski detalji: veličina']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3453
+#: kitemviews/kfileitemmodel.cpp:3457
 msgctxt "@label"
 msgid "Modified"
 msgstr ""
 "izmenjeno|/|$[svojstva naredbeno 'detalji:\n"
 "izmenjeno' spiskovno 'dopunski detalji: izmenjeno']"
 
-#: kitemviews/kfileitemmodel.cpp:3453 kitemviews/kfileitemmodel.cpp:3454
-#: kitemviews/kfileitemmodel.cpp:3455
+#: kitemviews/kfileitemmodel.cpp:3457 kitemviews/kfileitemmodel.cpp:3458
+#: kitemviews/kfileitemmodel.cpp:3459
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "Format datuma možete izabrati u postavkama."
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3454
+#: kitemviews/kfileitemmodel.cpp:3458
 msgctxt "@label"
 msgid "Created"
 msgstr ""
@@ -3000,7 +3000,7 @@ msgstr ""
 "stvoreno' spiskovno 'dopunski detalji: stvoreno']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3455
+#: kitemviews/kfileitemmodel.cpp:3459
 msgctxt "@label"
 msgid "Accessed"
 msgstr ""
@@ -3008,7 +3008,7 @@ msgstr ""
 "pristupljeno' spiskovno 'dopunski detalji: pristupljeno']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3456
+#: kitemviews/kfileitemmodel.cpp:3460
 msgctxt "@label"
 msgid "Type"
 msgstr ""
@@ -3016,7 +3016,7 @@ msgstr ""
 "tip' spiskovno 'dopunski detalji: tip']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3457
+#: kitemviews/kfileitemmodel.cpp:3461
 msgctxt "@label"
 msgid "Rating"
 msgstr ""
@@ -3024,7 +3024,7 @@ msgstr ""
 "ocena' spiskovno 'dopunski detalji: ocena']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3458
+#: kitemviews/kfileitemmodel.cpp:3462
 msgctxt "@label"
 msgid "Tags"
 msgstr ""
@@ -3032,7 +3032,7 @@ msgstr ""
 "oznake' spiskovno 'dopunski detalji: oznake']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3459
+#: kitemviews/kfileitemmodel.cpp:3463
 msgctxt "@label"
 msgid "Comment"
 msgstr ""
@@ -3040,7 +3040,7 @@ msgstr ""
 "komentar' spiskovno 'dopunski detalji: komentar']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3460
+#: kitemviews/kfileitemmodel.cpp:3464
 msgctxt "@label"
 msgid "Title"
 msgstr ""
@@ -3048,33 +3048,33 @@ msgstr ""
 "naslov' spiskovno 'dopunski detalji: naslov']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3460 kitemviews/kfileitemmodel.cpp:3461
-#: kitemviews/kfileitemmodel.cpp:3462 kitemviews/kfileitemmodel.cpp:3463
 #: kitemviews/kfileitemmodel.cpp:3464 kitemviews/kfileitemmodel.cpp:3465
+#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
+#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Document"
 msgstr ""
 "dokument|/|$[svojstva naredbeno 'detalji:\n"
 "dokument' spiskovno 'dopunski detalji: dokument']"
 
-#: kitemviews/kfileitemmodel.cpp:3461
+#: kitemviews/kfileitemmodel.cpp:3465
 msgctxt "@label"
 msgid "Author"
 msgstr "autor"
 
-#: kitemviews/kfileitemmodel.cpp:3462
+#: kitemviews/kfileitemmodel.cpp:3466
 msgctxt "@label"
 msgid "Publisher"
 msgstr "izdavač"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3463
+#: kitemviews/kfileitemmodel.cpp:3467
 msgctxt "@label"
 msgid "Page Count"
 msgstr "broj stranica"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3464
+#: kitemviews/kfileitemmodel.cpp:3468
 msgctxt "@label"
 msgid "Word Count"
 msgstr ""
@@ -3082,7 +3082,7 @@ msgstr ""
 "broj reči' spiskovno 'dopunski detalji: broj reči']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3465
+#: kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Line Count"
 msgstr ""
@@ -3090,7 +3090,7 @@ msgstr ""
 "broj redova' spiskovno 'dopunski detalji: broj redova']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3466
+#: kitemviews/kfileitemmodel.cpp:3470
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr ""
@@ -3098,21 +3098,21 @@ msgstr ""
 "datum fotografisanja' spiskovno 'dopunski detalji: datum fotografisanja']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
-#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
-#: kitemviews/kfileitemmodel.cpp:3470
+#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3471
+#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3473
+#: kitemviews/kfileitemmodel.cpp:3474
 msgctxt "@label"
 msgid "Image"
 msgstr ""
 "slika|/|$[svojstva naredbeno 'detalji:\n"
 "slika' spiskovno 'dopunski detalji: slika']"
 
-#: kitemviews/kfileitemmodel.cpp:3467 kitemviews/kfileitemmodel.cpp:3483
+#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3487
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "dimenzije"
 
-#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3486
+#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3490
 msgctxt "@label"
 msgid "Height"
 msgstr ""
@@ -3120,14 +3120,14 @@ msgstr ""
 "visina' spiskovno 'dopunski detalji: visina']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3469
+#: kitemviews/kfileitemmodel.cpp:3473
 msgctxt "@label"
 msgid "Orientation"
 msgstr ""
 "orijentacija|/|$[svojstva naredbeno 'detalji:\n"
 "orijentacija' spiskovno 'dopunski detalji: orijentacija']"
 
-#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3489
+#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Width"
 msgstr ""
@@ -3135,7 +3135,7 @@ msgstr ""
 "širina' spiskovno 'dopunski detalji: širina']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3471
+#: kitemviews/kfileitemmodel.cpp:3475
 msgctxt "@label"
 msgid "Album"
 msgstr ""
@@ -3143,10 +3143,10 @@ msgstr ""
 "album' spiskovno 'dopunski detalji: album']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3472
-#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3474
 #: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3476
 #: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3478
+#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Audio"
 msgstr ""
@@ -3154,19 +3154,19 @@ msgstr ""
 "audio' spiskovno 'dopunski detalji: audio']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3472
+#: kitemviews/kfileitemmodel.cpp:3476
 msgctxt "@label"
 msgid "Artist"
 msgstr ""
 "izvođač|/|$[svojstva naredbeno 'detalji:\n"
 "izvođač' spiskovno 'dopunski detalji: izvođač']"
 
-#: kitemviews/kfileitemmodel.cpp:3473 kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3484
 msgctxt "@label"
 msgid "Audio Codec"
 msgstr "audio kodek"
 
-#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3481
+#: kitemviews/kfileitemmodel.cpp:3478 kitemviews/kfileitemmodel.cpp:3485
 msgctxt "@label"
 msgid "Bitrate"
 msgstr ""
@@ -3174,14 +3174,14 @@ msgstr ""
 "bitski protok' spiskovno 'dopunski detalji: bitski protok']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3484
+#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3488
 msgctxt "@label"
 msgid "Duration"
 msgstr ""
 "trajanje|/|$[svojstva naredbeno 'detalji:\n"
 "trajanje' spiskovno 'dopunski detalji: trajanje']"
 
-#: kitemviews/kfileitemmodel.cpp:3476
+#: kitemviews/kfileitemmodel.cpp:3480
 msgctxt "@label"
 msgid "Genre"
 msgstr ""
@@ -3189,7 +3189,7 @@ msgstr ""
 "žanr' spiskovno 'dopunski detalji: žanr']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3477
+#: kitemviews/kfileitemmodel.cpp:3481
 msgctxt "@label"
 msgid "Release Year"
 msgstr ""
@@ -3197,78 +3197,78 @@ msgstr ""
 "godina izdanja' spiskovno 'dopunski detalji: godina izdanja']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3478
+#: kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Track"
 msgstr ""
 "numera|/|$[svojstva naredbeno 'detalji:\n"
 "numera' spiskovno 'dopunski detalji: numera']"
 
-#: kitemviews/kfileitemmodel.cpp:3479
+#: kitemviews/kfileitemmodel.cpp:3483
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "proporcija"
 
-#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
-#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
 #: kitemviews/kfileitemmodel.cpp:3483 kitemviews/kfileitemmodel.cpp:3484
 #: kitemviews/kfileitemmodel.cpp:3485 kitemviews/kfileitemmodel.cpp:3486
 #: kitemviews/kfileitemmodel.cpp:3487 kitemviews/kfileitemmodel.cpp:3488
-#: kitemviews/kfileitemmodel.cpp:3489
+#: kitemviews/kfileitemmodel.cpp:3489 kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3491 kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Video"
 msgstr "video"
 
-#: kitemviews/kfileitemmodel.cpp:3482
+#: kitemviews/kfileitemmodel.cpp:3486
 msgctxt "@label"
 msgid "Color Space"
 msgstr "prostor boja"
 
-#: kitemviews/kfileitemmodel.cpp:3485
+#: kitemviews/kfileitemmodel.cpp:3489
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "broj kadrova"
 
-#: kitemviews/kfileitemmodel.cpp:3487
+#: kitemviews/kfileitemmodel.cpp:3491
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr "format piksela"
 
-#: kitemviews/kfileitemmodel.cpp:3488
+#: kitemviews/kfileitemmodel.cpp:3492
 msgctxt "@label"
 msgid "Video Codec"
 msgstr "video kodek"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Path"
 msgstr ""
 "putanja|/|$[svojstva naredbeno 'detalji:\n"
 "putanja' spiskovno 'dopunski detalji: putanja']"
 
-#: kitemviews/kfileitemmodel.cpp:3490 kitemviews/kfileitemmodel.cpp:3491
-#: kitemviews/kfileitemmodel.cpp:3492 kitemviews/kfileitemmodel.cpp:3493
 #: kitemviews/kfileitemmodel.cpp:3494 kitemviews/kfileitemmodel.cpp:3495
 #: kitemviews/kfileitemmodel.cpp:3496 kitemviews/kfileitemmodel.cpp:3497
-#: kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3498 kitemviews/kfileitemmodel.cpp:3499
+#: kitemviews/kfileitemmodel.cpp:3500 kitemviews/kfileitemmodel.cpp:3501
+#: kitemviews/kfileitemmodel.cpp:3502
 msgctxt "@label"
 msgid "Other"
 msgstr ""
 "drugo|/|$[svojstva naredbeno 'detalji:\n"
 "drugo' spiskovno 'dopunski detalji: drugo']"
 
-#: kitemviews/kfileitemmodel.cpp:3491
+#: kitemviews/kfileitemmodel.cpp:3495
 msgctxt "@label"
 msgid "Folder Name"
 msgstr "ime fascikle"
 
-#: kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3496
 msgctxt "@label"
 msgid "File Extension"
 msgstr "nastavak fajla"
 
-#: kitemviews/kfileitemmodel.cpp:3493
+#: kitemviews/kfileitemmodel.cpp:3497
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr ""
@@ -3276,7 +3276,7 @@ msgstr ""
 "vreme brisanja' spiskovno 'dopunski detalji: vreme brisanja']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3494
+#: kitemviews/kfileitemmodel.cpp:3498
 msgctxt "@label"
 msgid "Link Destination"
 msgstr ""
@@ -3284,7 +3284,7 @@ msgstr ""
 "odredište veze' spiskovno 'dopunski detalji: odredište veze']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3495
+#: kitemviews/kfileitemmodel.cpp:3499
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr ""
@@ -3292,14 +3292,14 @@ msgstr ""
 "preuzeto sa' spiskovno 'dopunski detalji: preuzeto sa']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3500
 msgctxt "@label"
 msgid "Permissions"
 msgstr ""
 "dozvole|/|$[svojstva naredbeno 'detalji:\n"
 "dozvole' spiskovno 'dopunski detalji: dozvole']"
 
-#: kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3500
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
@@ -3309,7 +3309,7 @@ msgstr ""
 "numerički (oktalni) ili kombinovani formati"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3497
+#: kitemviews/kfileitemmodel.cpp:3501
 msgctxt "@label"
 msgid "Owner"
 msgstr ""
@@ -3317,14 +3317,14 @@ msgstr ""
 "vlasnik' spiskovno 'dopunski detalji: vlasnik']"
 
 # >> @item
-#: kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3502
 msgctxt "@label"
 msgid "User Group"
 msgstr ""
 "korisnička grupa|/|$[svojstva naredbeno 'detalji:\n"
 "korisnička grupa' spiskovno 'dopunski detalji: korisnička grupa']"
 
-#: kitemviews/kfileitemmodel.cpp:3599
+#: kitemviews/kfileitemmodel.cpp:3603
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -6690,12 +6690,12 @@ msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "A subset of Dolphin settings."
 msgstr "Podskup postavki Dolphina."
 
-#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3023
+#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3028
 #, kde-format
 msgid "Loading…"
 msgstr "Učitavam…"
 
-#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3115
+#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3120
 #, kde-format
 msgid "Loading canceled"
 msgstr "Učitavanje otkazano"
@@ -6717,7 +6717,7 @@ msgstr "Podrazumevano"
 msgid "Reload"
 msgstr "Učitaj ponovo"
 
-#: views/dolphinview.cpp:791
+#: views/dolphinview.cpp:796
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder selected"
@@ -6727,7 +6727,7 @@ msgstr[1] "%1 izabrane fascikle"
 msgstr[2] "%1 izabranih fascikli"
 msgstr[3] "jedna izabrana fascikla"
 
-#: views/dolphinview.cpp:792
+#: views/dolphinview.cpp:797
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file selected"
@@ -6737,7 +6737,7 @@ msgstr[1] "%1 izabrana fajla"
 msgstr[2] "%1 izabranih fajlova"
 msgstr[3] "jedan izabran fajl"
 
-#: views/dolphinview.cpp:794
+#: views/dolphinview.cpp:799
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder"
@@ -6747,7 +6747,7 @@ msgstr[1] "%1 fascikle"
 msgstr[2] "%1 fascikli"
 msgstr[3] "jedna fascikla"
 
-#: views/dolphinview.cpp:795
+#: views/dolphinview.cpp:800
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file"
@@ -6757,31 +6757,31 @@ msgstr[1] "%1 fajla"
 msgstr[2] "%1 fajlova"
 msgstr[3] "jedan fajl"
 
-#: views/dolphinview.cpp:799
+#: views/dolphinview.cpp:804
 #, kde-format
 msgctxt "@info:status folders, files (size)"
 msgid "%1, %2 (%3)"
 msgstr "%1, %2 (%3)"
 
-#: views/dolphinview.cpp:801
+#: views/dolphinview.cpp:806
 #, kde-format
 msgctxt "@info:status files (size)"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: views/dolphinview.cpp:805
+#: views/dolphinview.cpp:810
 #, kde-format
 msgctxt "@info:status"
 msgid "0 folders, 0 files"
 msgstr "0 fascikli, 0 fajlova"
 
-#: views/dolphinview.cpp:1075 views/dolphinview.cpp:1084
+#: views/dolphinview.cpp:1080 views/dolphinview.cpp:1089
 #, kde-format
 msgctxt "<filename> copy"
 msgid "%1 copy"
 msgstr "kopija %1"
 
-#: views/dolphinview.cpp:1302
+#: views/dolphinview.cpp:1307
 #, kde-format
 msgid "Are you sure you want to open 1 item?"
 msgid_plural "Are you sure you want to open %1 items?"
@@ -6790,7 +6790,7 @@ msgstr[1] "Želite li zaista da otvorite %1 stavke?"
 msgstr[2] "Želite li zaista da otvorite %1 stavki?"
 msgstr[3] "Želite li zaista da otvorite ovu stavku?"
 
-#: views/dolphinview.cpp:1307
+#: views/dolphinview.cpp:1312
 #, kde-format
 msgctxt "@action:button"
 msgid "Open %1 Item"
@@ -6800,43 +6800,43 @@ msgstr[1] "Otvori %1 stavke"
 msgstr[2] "Otvori %1 stavki"
 msgstr[3] "Otvori jednu stavku"
 
-#: views/dolphinview.cpp:1448
+#: views/dolphinview.cpp:1453
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Side Padding"
 msgstr "Bočni razmak"
 
-#: views/dolphinview.cpp:1452
+#: views/dolphinview.cpp:1457
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Automatic Column Widths"
 msgstr "Automatske širine kolona"
 
-#: views/dolphinview.cpp:1457
+#: views/dolphinview.cpp:1462
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Custom Column Widths"
 msgstr "Posebne širine kolona"
 
-#: views/dolphinview.cpp:2273
+#: views/dolphinview.cpp:2278
 #, kde-format
 msgctxt "@info:status"
 msgid "Trash operation completed."
 msgstr "Postupak nad smećem dovršen."
 
-#: views/dolphinview.cpp:2283
+#: views/dolphinview.cpp:2288
 #, kde-format
 msgctxt "@info:status"
 msgid "Delete operation completed."
 msgstr "Brisanje dovršeno."
 
-#: views/dolphinview.cpp:2484
+#: views/dolphinview.cpp:2489
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename and Hide"
 msgstr "Preimenuj i sakrij"
 
-#: views/dolphinview.cpp:2488
+#: views/dolphinview.cpp:2493
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this file's name will hide it from view.\n"
@@ -6845,7 +6845,7 @@ msgstr ""
 "Dodavanje tačke na početak imena ovog fajla će ga sakriti iz prikaza.\n"
 "Želite li i dalje da ga preimenujete?"
 
-#: views/dolphinview.cpp:2490
+#: views/dolphinview.cpp:2495
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this folder's name will hide it from view.\n"
@@ -6854,23 +6854,23 @@ msgstr ""
 "Dodavanje tačke na početak imena ove fascikle će je sakriti iz prikaza.\n"
 "Želite li i dalje da je preimenujete?"
 
-#: views/dolphinview.cpp:2492
+#: views/dolphinview.cpp:2497
 #, kde-format
 msgid "Hide this File?"
 msgstr "Sakriti ovaj fajl?"
 
-#: views/dolphinview.cpp:2492
+#: views/dolphinview.cpp:2497
 #, kde-format
 msgid "Hide this Folder?"
 msgstr "Sakriti ovu fasciklu?"
 
-#: views/dolphinview.cpp:2513
+#: views/dolphinview.cpp:2518
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "Preimenuj"
 
-#: views/dolphinview.cpp:2523
+#: views/dolphinview.cpp:2528
 #, kde-format
 msgid ""
 "This will make the file type unknown.\n"
@@ -6883,7 +6883,7 @@ msgstr ""
 "prepoznaju.\n"
 "Želite li i dalje da ga preimenujete?"
 
-#: views/dolphinview.cpp:2527
+#: views/dolphinview.cpp:2532
 #, kde-format
 msgid ""
 "This will change the file type from \"%1\" to \"%2\".\n"
@@ -6896,90 +6896,90 @@ msgstr ""
 "prepoznaju.\n"
 "Želite li i dalje da ga preimenujete?"
 
-#: views/dolphinview.cpp:2533
+#: views/dolphinview.cpp:2538
 #, kde-format
 msgctxt "@title:window"
 msgid "Change File Type"
 msgstr "Promena tipa fajla"
 
-#: views/dolphinview.cpp:2584
+#: views/dolphinview.cpp:2589
 #, kde-format
 msgctxt "@info:status"
 msgid "The location is empty."
 msgstr "Lokacija je prazna."
 
-#: views/dolphinview.cpp:2586
+#: views/dolphinview.cpp:2591
 #, kde-format
 msgctxt "@info:status"
 msgid "The location '%1' is invalid."
 msgstr "Lokacija „%1“ nije pravilna."
 
-#: views/dolphinview.cpp:3060
+#: views/dolphinview.cpp:3065
 #, kde-format
 msgid "No items matching the filter"
 msgstr "Nema stavki koje odgovaraju filteru"
 
-#: views/dolphinview.cpp:3062
+#: views/dolphinview.cpp:3067
 #, kde-format
 msgid "No items matching the search"
 msgstr "Nema stavki koje odgovaraju pretrazi"
 
-#: views/dolphinview.cpp:3064
+#: views/dolphinview.cpp:3069
 #, kde-format
 msgid "Trash is empty"
 msgstr "Smeće je prazno"
 
-#: views/dolphinview.cpp:3067
+#: views/dolphinview.cpp:3072
 #, kde-format
 msgid "No tags"
 msgstr "Nema oznaka"
 
-#: views/dolphinview.cpp:3070
+#: views/dolphinview.cpp:3075
 #, kde-format
 msgid "No files tagged with \"%1\""
 msgstr "Nema fajlova označenih oznakom „%1“"
 
-#: views/dolphinview.cpp:3073
+#: views/dolphinview.cpp:3078
 #, kde-format
 msgid "No recently used items"
 msgstr "Nema nedavno korišćenih stavki"
 
-#: views/dolphinview.cpp:3075
+#: views/dolphinview.cpp:3080
 #, kde-format
 msgid "No shared folders found"
 msgstr "Nije nađena nijedna zajednička fascikla"
 
-#: views/dolphinview.cpp:3077
+#: views/dolphinview.cpp:3082
 #, kde-format
 msgid "No relevant network resources found"
 msgstr "Nije nađen nijedan relevantan mrežni resurs"
 
-#: views/dolphinview.cpp:3079
+#: views/dolphinview.cpp:3084
 #, kde-format
 msgid "No MTP-compatible devices found"
 msgstr "Nije nađen nijedan uređaj saglasan sa MTP‑om"
 
-#: views/dolphinview.cpp:3081
+#: views/dolphinview.cpp:3086
 #, kde-format
 msgid "No Apple devices found"
 msgstr "Nije nađen nijedan Appleov uređaj"
 
-#: views/dolphinview.cpp:3084
+#: views/dolphinview.cpp:3089
 #, kde-format
 msgid "No KDE Connect devices found"
 msgstr "Nije nađen nijedan uređaj KDE‑konekcije"
 
-#: views/dolphinview.cpp:3086
+#: views/dolphinview.cpp:3091
 #, kde-format
 msgid "No storage found on this device"
 msgstr "Na ovom uređaju nije nađeno skladište"
 
-#: views/dolphinview.cpp:3089
+#: views/dolphinview.cpp:3094
 #, kde-format
 msgid "No Bluetooth devices found"
 msgstr "Nije nađen nijedan bluetooth uređaj"
 
-#: views/dolphinview.cpp:3091
+#: views/dolphinview.cpp:3096
 #, kde-format
 msgid "Folder is empty"
 msgstr "Fascikla je prazna"
