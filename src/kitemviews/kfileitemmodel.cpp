@@ -715,13 +715,20 @@ int KFileItemModel::indexForKeyboardSearch(const QString &text, int startFromInd
 
 bool KFileItemModel::supportsDropping(int index) const
 {
-    KFileItem item;
-    if (index == -1) {
-        item = rootItem();
-    } else {
-        item = fileItem(index);
+    const KFileItem item = (index == -1) ? rootItem() : fileItem(index);
+    if (item.isNull()) {
+        return false;
     }
-    return !item.isNull() && DragAndDropHelper::supportsDropping(item);
+    if (DragAndDropHelper::supportsDropping(item)) {
+        return true;
+    }
+    if (index != -1 && !item.isDir()) {
+        // Matches DolphinView::handleItemDropEvent(): dropping onto a
+        // regular non-container file falls back to the current directory.
+        const KFileItem root = rootItem();
+        return !root.isNull() && DragAndDropHelper::supportsDropping(root);
+    }
+    return false;
 }
 
 bool KFileItemModel::canEnterOnHover(int index) const
