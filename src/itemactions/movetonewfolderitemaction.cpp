@@ -20,6 +20,27 @@
 
 K_PLUGIN_CLASS_WITH_JSON(MoveToNewFolderItemAction, "movetonewfolderitemaction.json")
 
+namespace
+{
+/** Deletes itself once the folder was created, could not be created, or the dialog was canceled. */
+class MoveToNewFolderMenu : public KNewFileMenu
+{
+public:
+    explicit MoveToNewFolderMenu(QObject *parent)
+        : KNewFileMenu(parent)
+    {
+        connect(this, &KNewFileMenu::directoryCreationRejected, this, &QObject::deleteLater);
+    }
+
+protected:
+    void slotResult(KJob *job) override
+    {
+        KNewFileMenu::slotResult(job);
+        deleteLater();
+    }
+};
+}
+
 MoveToNewFolderItemAction::MoveToNewFolderItemAction(QObject *parent)
     : KAbstractFileItemActionPlugin(parent)
 {
@@ -51,16 +72,15 @@ QList<QAction *> MoveToNewFolderItemAction::actions(const KFileItemListPropertie
     QAction *createFolderFromSelected = new QAction(i18nc("@action:inmenu", "Move to New Folder…"), parentWidget);
     createFolderFromSelected->setIcon(QIcon::fromTheme(QStringLiteral("folder-new")));
     connect(createFolderFromSelected, &QAction::triggered, this, [=, this]() {
-        auto newFileMenu = new KNewFileMenu(parentWidget);
+        auto newFileMenu = new MoveToNewFolderMenu(parentWidget);
         newFileMenu->setWorkingDirectory(selectedFileDirPath);
-        newFileMenu->createDirectory();
 
         connect(newFileMenu, &KNewFileMenu::directoryCreated, this, [=](const QUrl &createdUrl) {
             KIO::CopyJob *job = KIO::move(selectedItems.urlList(), createdUrl);
             KJobWidgets::setWindow(job, parentWidget);
             KIO::FileUndoManager::self()->recordCopyJob(job);
-            newFileMenu->deleteLater();
         });
+        newFileMenu->createDirectory();
     });
 
     return {createFolderFromSelected};

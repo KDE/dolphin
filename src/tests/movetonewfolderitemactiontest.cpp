@@ -9,13 +9,39 @@
 
 #include <KFileItem>
 #include <KFileItemListProperties>
+#include <KIO/FileUndoManager>
+#include <KIO/JobUiDelegateFactory>
+#include <KJobUiDelegate>
+#include <KNewFileMenu>
 #include <KProtocolInfo>
 
 #include <QAction>
+#include <QDialog>
+#include <QDir>
 #include <QFile>
+#include <QLineEdit>
+#include <QPointer>
 #include <QScopeGuard>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+
+namespace
+{
+class SilentJobUiDelegateFactory : public KIO::JobUiDelegateFactory
+{
+public:
+    KJobUiDelegate *createDelegate() const override
+    {
+        return new KJobUiDelegate;
+    }
+
+    KJobUiDelegate *createDelegate(KJobUiDelegate::Flags flags, QWidget * /*window*/) const override
+    {
+        return new KJobUiDelegate(flags);
+    }
+};
+}
 
 class MoveToNewFolderItemActionTest : public QObject
 {
@@ -31,6 +57,9 @@ private Q_SLOTS:
     void offeredForFilesInAWritableFolder();
     void notOfferedInAReadOnlyFolder();
     void notOfferedForRecentlyUsedItems();
+    void menuDeletedWhenDialogCanceled();
+    void menuDeletedWhenFolderCreationFails();
+    void menuDeletedWhenFolderCreated();
 
 private:
     static KFileItemList createFiles(const QString &folder);
@@ -99,6 +128,90 @@ void MoveToNewFolderItemActionTest::notOfferedForRecentlyUsedItems()
     }
 
     QCOMPARE(actionCount(items), 0);
+}
+
+void MoveToNewFolderItemActionTest::menuDeletedWhenDialogCanceled()
+{
+    QTemporaryDir dir;
+    MoveToNewFolderItemAction plugin(nullptr);
+    QWidget parentWidget;
+    const QList<QAction *> actions = plugin.actions(KFileItemListProperties(createFiles(dir.path())), &parentWidget);
+    QCOMPARE(actions.count(), 1);
+
+    actions.first()->trigger();
+
+    QPointer<KNewFileMenu> menu;
+    QPointer<QDialog> dialog;
+    QTRY_VERIFY((menu = parentWidget.findChild<KNewFileMenu *>()) != nullptr);
+    QTRY_VERIFY((dialog = parentWidget.findChild<QDialog *>()) != nullptr);
+
+    dialog->reject();
+
+    QTRY_VERIFY(menu.isNull());
+}
+
+void MoveToNewFolderItemActionTest::menuDeletedWhenFolderCreationFails()
+{
+    SilentJobUiDelegateFactory silentFactory;
+    KIO::JobUiDelegateFactory *previousFactory = KIO::defaultJobUiDelegateFactory();
+    KIO::setDefaultJobUiDelegateFactory(&silentFactory);
+    auto restoreFactory = qScopeGuard([previousFactory]() {
+        KIO::setDefaultJobUiDelegateFactory(previousFactory);
+    });
+
+    QTemporaryDir dir;
+    MoveToNewFolderItemAction plugin(nullptr);
+    QWidget parentWidget;
+    const QList<QAction *> actions = plugin.actions(KFileItemListProperties(createFiles(dir.path())), &parentWidget);
+    QCOMPARE(actions.count(), 1);
+
+    actions.first()->trigger();
+
+    QPointer<KNewFileMenu> menu;
+    QPointer<QDialog> dialog;
+    QTRY_VERIFY((menu = parentWidget.findChild<KNewFileMenu *>()) != nullptr);
+    QTRY_VERIFY((dialog = parentWidget.findChild<QDialog *>()) != nullptr);
+
+    auto *lineEdit = dialog->findChild<QLineEdit *>();
+    QVERIFY(lineEdit);
+    // Create the folder behind the dialog's back so KIO::mkdir fails with ERR_DIR_ALREADY_EXIST.
+    QVERIFY(QDir(dir.path()).mkdir(lineEdit->text()));
+
+    dialog->accept();
+
+    QTRY_VERIFY(menu.isNull());
+    QVERIFY(QFile::exists(dir.path() + QStringLiteral("/a.txt")));
+    QVERIFY(QFile::exists(dir.path() + QStringLiteral("/b.txt")));
+}
+
+void MoveToNewFolderItemActionTest::menuDeletedWhenFolderCreated()
+{
+    QTemporaryDir dir;
+    MoveToNewFolderItemAction plugin(nullptr);
+    QWidget parentWidget;
+    const QList<QAction *> actions = plugin.actions(KFileItemListProperties(createFiles(dir.path())), &parentWidget);
+    QCOMPARE(actions.count(), 1);
+
+    actions.first()->trigger();
+
+    QPointer<KNewFileMenu> menu;
+    QPointer<QDialog> dialog;
+    QTRY_VERIFY((menu = parentWidget.findChild<KNewFileMenu *>()) != nullptr);
+    QTRY_VERIFY((dialog = parentWidget.findChild<QDialog *>()) != nullptr);
+
+    auto *lineEdit = dialog->findChild<QLineEdit *>();
+    QVERIFY(lineEdit);
+    const QString createdFolderPath = dir.path() + QLatin1Char('/') + lineEdit->text();
+
+    QSignalSpy recordingFinishedSpy(KIO::FileUndoManager::self(), &KIO::FileUndoManager::jobRecordingFinished);
+    dialog->accept();
+
+    QTRY_VERIFY(menu.isNull());
+    // The move job must not outlive the test.
+    QTRY_VERIFY(!recordingFinishedSpy.isEmpty()
+                && recordingFinishedSpy.last().first().value<KIO::FileUndoManager::CommandType>() == KIO::FileUndoManager::Move);
+    QVERIFY(QFile::exists(createdFolderPath + QStringLiteral("/a.txt")));
+    QVERIFY(QFile::exists(createdFolderPath + QStringLiteral("/b.txt")));
 }
 
 QTEST_MAIN(MoveToNewFolderItemActionTest)
