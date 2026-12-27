@@ -233,6 +233,16 @@ void KFileItemListView::initializeItemListWidget(KItemListWidget *item)
     }
 }
 
+bool KFileItemListView::itemSizeHintUpdateRequired(const QSet<QByteArray> &changedRoles) const
+{
+    // For folders the "size" text can show the number of items, which is stored in "count"
+    // and can change without "size" itself changing.
+    if (changedRoles.contains("count") && visibleRoles().contains("size")) {
+        return true;
+    }
+    return KStandardItemListView::itemSizeHintUpdateRequired(changedRoles);
+}
+
 void KFileItemListView::onPreviewsShownChanged(bool shown)
 {
     Q_UNUSED(shown)

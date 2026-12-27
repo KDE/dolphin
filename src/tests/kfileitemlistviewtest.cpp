@@ -10,6 +10,7 @@
 #include "kitemviews/kitemlistcontainer.h"
 #include "kitemviews/kitemlistcontroller.h"
 #include "kitemviews/kitemlistgroupheader.h"
+#include "kitemviews/kitemlistheader.h"
 #include "kitemviews/kstandarditemlistwidget.h"
 #include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
@@ -21,6 +22,7 @@
 #include <QGraphicsView>
 #include <QGraphicsWidget>
 #include <QProxyStyle>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -41,6 +43,8 @@ private Q_SLOTS:
     void testEmptiedFolderShowsNoGroupHeader();
     void testInstantAnimationDuration();
     void testRelativeDateFollowsTheClock();
+    void testColumnSizeRecalculationAfterItemCountChange_data();
+    void testColumnSizeRecalculationAfterItemCountChange();
 
 private:
     KFileItemListView *m_listView;
@@ -241,6 +245,54 @@ void KFileItemListViewTest::testInstantAnimationDuration()
     // and completes in the next event loop tick.
     QVERIFY(finishedSpy.wait(100));
     QVERIFY(!anim.isStarted(&widget, KItemListViewAnimation::DeleteAnimation));
+}
+
+void KFileItemListViewTest::testColumnSizeRecalculationAfterItemCountChange_data()
+{
+    QTest::addColumn<KStandardItemListView::ItemLayout>("layout");
+    QTest::newRow("details") << KStandardItemListView::DetailsLayout;
+    QTest::newRow("compact") << KStandardItemListView::CompactLayout;
+}
+
+void KFileItemListViewTest::testColumnSizeRecalculationAfterItemCountChange()
+{
+    QFETCH(KStandardItemListView::ItemLayout, layout);
+
+    // Include the element count, then restore it at the end.
+    const auto previousMode = ContentDisplaySettings::directorySizeMode();
+    ContentDisplaySettings::setDirectorySizeMode(ContentDisplaySettings::EnumDirectorySizeMode::ContentCount);
+    const auto restoreMode = qScopeGuard([previousMode] {
+        ContentDisplaySettings::setDirectorySizeMode(previousMode);
+    });
+
+    // Real view with container.
+    auto *model = new KFileItemModel();
+    auto *view = new KFileItemListView();
+    KItemListContainer container(new KItemListController(model, view));
+#ifndef QT_NO_ACCESSIBILITY
+    view->setAccessibleParentsObject(&container);
+#endif
+    view->setItemLayout(layout);
+    view->setVisibleRoles({"text", "size"});
+    container.resize(600, 400);
+    container.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&container));
+
+    // Wait for the actual count, or it will overwrite the value.
+    m_testDir->createFile(QStringLiteral("d/file"));
+    model->loadDirectory(m_testDir->url());
+    QTRY_COMPARE(model->count(), 1);
+    QTRY_COMPARE(model->data(0).value("count").toInt(), 1);
+
+    // Update the item count.
+    SmallHash data;
+    data.insert("count", 1234567);
+    QVERIFY(model->setData(0, data));
+
+    // Text should fit.
+    const qreal textWidth = view->styleOption().fontMetrics.horizontalAdvance(QStringLiteral("1234567 items"));
+    const qreal width = layout == KStandardItemListView::DetailsLayout ? view->header()->columnWidth("size") : view->itemRect(0).width();
+    QVERIFY2(width > textWidth, qPrintable(QStringLiteral("%1 <= %2").arg(width).arg(textWidth)));
 }
 
 QTEST_MAIN(KFileItemListViewTest)
