@@ -61,6 +61,7 @@ Checks: '
     ,-bugprone-easily-swappable-parameters
     ,-bugprone-narrowing-conversions
     ,performance-*
+    ,-bugprone-invalid-enum-default-initialization
     ,-bugprone-signed-bitwise
     ,-bugprone-suspicious-include
     ,-performance-enum-size

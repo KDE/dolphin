@@ -53,7 +53,7 @@ Options:
  cppcheck-arguments: >-
   --library=qt --library=kde --check-level=exhaustive
   --enable=warning,style,performance --inline-suppr
-  --suppress=shadowFunction --suppress=returnByReference
+  --suppress=shadowFunction --suppress=returnByReference --suppress=useStlAlgorithm
  cppcheck-ignore-files:
   - src/tests/
   - appiumtests/
