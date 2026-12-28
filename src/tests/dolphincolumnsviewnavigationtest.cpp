@@ -729,7 +729,8 @@ void DolphinColumnsViewNavigationTest::testAFolderOpensUnderADrag()
     KItemListView *itemView = rootPane->itemListView();
     // A drag only reaches the icon and the name, which can end before the middle of the row.
     QPointF alphaCenter;
-    for (QGraphicsItem *child : itemView->childItems()) {
+    const auto childItems = itemView->childItems();
+    for (QGraphicsItem *child : childItems) {
         const auto *widget = qobject_cast<KItemListWidget *>(child->toGraphicsObject());
         if (widget && widget->index() == alphaIndex) {
             alphaCenter = widget->mapToItem(itemView, widget->selectionRectCore().center());
