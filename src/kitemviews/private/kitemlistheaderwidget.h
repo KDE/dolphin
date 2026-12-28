@@ -148,6 +148,12 @@ private:
     qreal roleXPosition(const QByteArray &role) const;
 
     /**
+     * @returns whether the right edge of the last column follows a change of the right padding. If it does not, dragging that edge has to resize the last
+     *          column instead, because the user would otherwise change the padding without seeing any effect.
+     */
+    bool isRightPaddingResizable() const;
+
+    /**
      * @returns 0 for left-to-right layoutDirection().
      *          Otherwise returns the space that is left over when space is distributed between padding and role columns.
      * Used to make the column headers stay above their information columns for right-to-left layout directions.

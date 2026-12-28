@@ -12,6 +12,7 @@
 #include "kitemviews/kitemlistgroupheader.h"
 #include "kitemviews/kitemlistheader.h"
 #include "kitemviews/kstandarditemlistwidget.h"
+#include "kitemviews/private/kitemlistheaderwidget.h"
 #include "kitemviews/private/kitemlistviewanimation.h"
 #include "testdir.h"
 #include "testenvironment.h"
@@ -19,6 +20,8 @@
 #include <KDirLister>
 #include <KFormat>
 
+#include <QGraphicsScene>
+#include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
 #include <QGraphicsWidget>
 #include <QProxyStyle>
@@ -45,6 +48,8 @@ private Q_SLOTS:
     void testRelativeDateFollowsTheClock();
     void testColumnSizeRecalculationAfterItemCountChange_data();
     void testColumnSizeRecalculationAfterItemCountChange();
+    void testDragRightEdgeOfLastColumn_data();
+    void testDragRightEdgeOfLastColumn();
 
 private:
     KFileItemListView *m_listView;
@@ -293,6 +298,94 @@ void KFileItemListViewTest::testColumnSizeRecalculationAfterItemCountChange()
     const qreal textWidth = view->styleOption().fontMetrics.horizontalAdvance(QStringLiteral("1234567 items"));
     const qreal width = layout == KStandardItemListView::DetailsLayout ? view->header()->columnWidth("size") : view->itemRect(0).width();
     QVERIFY2(width > textWidth, qPrintable(QStringLiteral("%1 <= %2").arg(width).arg(textWidth)));
+}
+
+void KFileItemListViewTest::testDragRightEdgeOfLastColumn_data()
+{
+    QTest::addColumn<bool>("automaticResizing");
+    QTest::addColumn<qreal>("rightPadding");
+    QTest::addColumn<bool>("resizesColumn");
+
+    QTest::newRow("custom widths") << false << 20.0 << true;
+    QTest::newRow("custom widths, huge padding") << false << 3000.0 << true;
+    QTest::newRow("automatic widths") << true << 100.0 << false;
+    QTest::newRow("automatic widths, huge padding") << true << 3000.0 << true;
+}
+
+/**
+ * The right edge of the last column must follow the mouse in both directions, either by
+ * resizing the column or by letting the name column make room for the side padding.
+ */
+void KFileItemListViewTest::testDragRightEdgeOfLastColumn()
+{
+    QFETCH(const bool, automaticResizing);
+    QFETCH(const qreal, rightPadding);
+    QFETCH(const bool, resizesColumn);
+
+    auto *model = new KFileItemModel();
+    model->m_dirLister->setAutoUpdate(false);
+    auto *view = new KFileItemListView();
+    std::unique_ptr<KItemListContainer> container(new KItemListContainer(new KItemListController(model, view)));
+    container->resize(1000, 500);
+    view->setItemLayout(KFileItemListView::DetailsLayout);
+    view->setVisibleRoles({"text", "size"});
+    view->setHeaderVisible(true);
+    container->show();
+    QVERIFY(QTest::qWaitForWindowExposed(container.get()));
+
+    QSignalSpy itemsInsertedSpy(model, &KFileItemModel::itemsInserted);
+    m_testDir->createFiles({"a", "b", "c"});
+    model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+
+    KItemListHeader *header = view->header();
+    header->setAutomaticColumnResizing(automaticResizing);
+    if (!automaticResizing) {
+        header->setColumnWidths({{"text", 300}, {"size", 200}});
+    }
+    header->setSidePadding(20, rightPadding);
+
+    KItemListHeaderWidget *headerWidget = nullptr;
+    const QList<QGraphicsItem *> children = view->childItems();
+    for (QGraphicsItem *child : children) {
+        if (auto *widget = dynamic_cast<KItemListHeaderWidget *>(child)) {
+            headerWidget = widget;
+        }
+    }
+    QVERIFY(headerWidget);
+
+    const auto rightEdge = [header]() {
+        return header->leftPadding() + header->columnWidth("text") + header->columnWidth("size");
+    };
+    const auto moveMouse = [headerWidget](QEvent::Type type, qreal x, qreal lastX) {
+        QGraphicsSceneMouseEvent event(type);
+        event.setButton(type == QEvent::GraphicsSceneMouseMove ? Qt::NoButton : Qt::LeftButton);
+        event.setButtons(type == QEvent::GraphicsSceneMouseRelease ? Qt::NoButton : Qt::LeftButton);
+        event.setPos(QPointF(x, headerWidget->size().height() / 2));
+        event.setLastPos(QPointF(lastX, headerWidget->size().height() / 2));
+        headerWidget->scene()->sendEvent(headerWidget, &event);
+    };
+
+    QSignalSpy widthChangeFinishedSpy(header, &KItemListHeader::columnWidthChangeFinished);
+    for (const int step : {5, -5}) {
+        const qreal oldEdge = rightEdge();
+        const qreal oldWidth = header->columnWidth("size");
+        const qreal oldPadding = header->rightPadding();
+
+        qreal x = oldEdge;
+        moveMouse(QEvent::GraphicsSceneMousePress, x, x);
+        for (int i = 0; i < 6; ++i) {
+            moveMouse(QEvent::GraphicsSceneMouseMove, x + step, x);
+            x += step;
+        }
+        moveMouse(QEvent::GraphicsSceneMouseRelease, x, x);
+
+        QCOMPARE(rightEdge(), oldEdge + 6 * step);
+        QCOMPARE(header->columnWidth("size"), resizesColumn ? oldWidth + 6 * step : oldWidth);
+        QCOMPARE(header->rightPadding(), resizesColumn ? oldPadding : oldPadding - 6 * step);
+    }
+    QCOMPARE(widthChangeFinishedSpy.count(), resizesColumn ? 2 : 0);
+    QCOMPARE(header->automaticColumnResizing(), !resizesColumn);
 }
 
 QTEST_MAIN(KFileItemListViewTest)

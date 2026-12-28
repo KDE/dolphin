@@ -242,8 +242,9 @@ void KItemListHeaderWidget::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 
     if (m_pressedGrip) {
         // Emitting a column width change removes automatic column resizing, so we do not emit if only the padding is being changed.
-        // Exception: In mouseMoveEvent() we also resize the last column if the right padding is at zero but the user still quickly resizes beyond the screen
-        // boarder. Such a resize "of the right padding" is let through when automatic column resizing was disabled by that resize.
+        // Exception: In mouseMoveEvent() we also resize the last column if isRightPaddingResizable() is false, or if the right padding is at zero but the user
+        // still quickly resizes beyond the screen boarder. Such a resize "of the right padding" is let through because automatic column resizing is disabled
+        // then.
         if (m_pressedGrip->roleToTheLeft != "leftPadding" && (m_pressedGrip->roleToTheRight != "rightPadding" || !m_automaticColumnResizing)) {
             const qreal currentWidth = m_columnWidths.value(m_pressedGrip->roleToTheLeft);
             Q_EMIT columnWidthChangeFinished(m_pressedGrip->roleToTheLeft, currentWidth);
@@ -294,7 +295,7 @@ void KItemListHeaderWidget::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
             return;
         }
 
-        if (m_pressedGrip->roleToTheRight == "rightPadding") {
+        if (m_pressedGrip->roleToTheRight == "rightPadding" && isRightPaddingResizable()) {
             qreal currentWidth = m_rightPadding;
             currentWidth -= event->pos().x() - event->lastPos().x();
             m_rightPadding = qMax(0.0, currentWidth);
@@ -634,6 +635,24 @@ qreal KItemListHeaderWidget::roleXPosition(const QByteArray &role) const
     }
 
     return -1;
+}
+
+bool KItemListHeaderWidget::isRightPaddingResizable() const
+{
+    if (layoutDirection() == Qt::RightToLeft) {
+        // The columns are aligned to the right padding, so they always move along with it.
+        return true;
+    }
+    if (!m_automaticColumnResizing) {
+        // The columns have fixed widths and are aligned to the left.
+        return false;
+    }
+    // The name column makes room for the padding until it has reached its minimum width. From then on the contents are wider than the header.
+    qreal requiredWidth = m_leftPadding + m_rightPadding;
+    for (const QByteArray &role : std::as_const(m_columns)) {
+        requiredWidth += m_columnWidths.value(role);
+    }
+    return requiredWidth < size().width() + 1.0; // Tolerate rounding errors.
 }
 
 qreal KItemListHeaderWidget::unusedSpace() const
