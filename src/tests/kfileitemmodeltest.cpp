@@ -159,6 +159,7 @@ private Q_SLOTS:
     void testStringCompare_data();
     void testStringCompare();
     void testIndexForKeyboardSearch();
+    void testIndexForKeyboardSearchWithNonNameSort();
     void testNameFilter();
     void testEmptyPath();
     void testPathOfANameWithASlash();
@@ -1768,8 +1769,28 @@ void KFileItemModelTest::testIndexForKeyboardSearch()
     QCOMPARE(m_model->indexForKeyboardSearch("ž", 0, true), 11); // Wraps past the beginning to Ž
     QCOMPARE(m_model->indexForKeyboardSearch("a", -1, true), 1); // A negative start wraps to the end
     QCOMPARE(m_model->indexForKeyboardSearch("b", 5, true), -1); // No match
+}
 
-    // TODO: Maybe we should also test keyboard searches in directories which are not sorted by Name?
+void KFileItemModelTest::testIndexForKeyboardSearchWithNonNameSort()
+{
+    QSignalSpy itemsInsertedSpy(m_model, &KFileItemModel::itemsInserted);
+
+    m_testDir->createFile("a-last.txt", QByteArray(1, 'x'));
+    m_testDir->createFile("b.txt", QByteArray(2, 'x'));
+    m_testDir->createFile("a-first.txt", QByteArray(3, 'x'));
+
+    m_model->setSortRole("size");
+    m_model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QCOMPARE(itemsInModel(), QStringList({"a-last.txt", "b.txt", "a-first.txt"}));
+
+    // Matches are found in the order of the model, not in the order of their names.
+    QCOMPARE(m_model->indexForKeyboardSearch("a", 0), 0);
+    QCOMPARE(m_model->indexForKeyboardSearch("a", 1), 2);
+    QCOMPARE(m_model->indexForKeyboardSearch("b", 2), 1); // Wraps past the end
+    QCOMPARE(m_model->indexForKeyboardSearch("a", 2, true), 2);
+    QCOMPARE(m_model->indexForKeyboardSearch("a", 1, true), 0);
+    QCOMPARE(m_model->indexForKeyboardSearch("b", 0, true), 1); // Wraps past the beginning
 }
 
 void KFileItemModelTest::testNameFilter()
