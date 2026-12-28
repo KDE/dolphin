@@ -203,7 +203,7 @@ void DolphinMainWindowTest::testSyncDesktopAndPhoneUi()
     QDomElement desktopUiElement = desktopUi.documentElement();
     QDomElement phoneUiElement = phoneUi.documentElement();
 
-    auto nextUiElement = [&exceptions](QDomElement uiElement) -> QDomElement {
+    auto nextUiElement = [&exceptions](const QDomElement &uiElement) -> QDomElement {
         QDomNode nextUiNode{uiElement};
         do {
             // If the current node is an exception, we skip its children as well.

@@ -63,7 +63,7 @@ template<class Selector>
 class Chip : public ChipBase
 {
 public:
-    explicit Chip(std::shared_ptr<const DolphinQuery> dolphinQuery, QWidget *parent = nullptr)
+    explicit Chip(const std::shared_ptr<const DolphinQuery> &dolphinQuery, QWidget *parent = nullptr)
         : ChipBase{dolphinQuery, parent}
         , m_selector{new Selector{dolphinQuery, this}}
     {
