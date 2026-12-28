@@ -22,7 +22,7 @@ class EmbeddedVideoPlayer : public QVideoWidget
     Q_OBJECT
 
 public:
-    EmbeddedVideoPlayer(QWidget *parent = nullptr)
+    explicit EmbeddedVideoPlayer(QWidget *parent = nullptr)
         : QVideoWidget(parent)
     {
     }
@@ -47,7 +47,7 @@ class SeekSlider : public QSlider
     Q_OBJECT
 
 public:
-    SeekSlider(Qt::Orientation orientation, QWidget *parent = nullptr)
+    explicit SeekSlider(Qt::Orientation orientation, QWidget *parent = nullptr)
         : QSlider(orientation, parent)
     {
         grabGesture(Qt::TapAndHoldGesture);
