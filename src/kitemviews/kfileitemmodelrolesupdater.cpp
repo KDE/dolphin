@@ -1070,7 +1070,7 @@ QPixmap KFileItemModelRolesUpdater::transformPreviewImage(const QImage &image)
                                   (largeFrame.height() - scaledImage.height() / scaledImage.devicePixelRatio()) / 2,
                                   scaledImage);
                 painter.end();
-                scaledImage = largeFrame;
+                scaledImage = std::move(largeFrame);
             } else {
                 // The image must be shrunk as it is too large to fit into
                 // the available icon size

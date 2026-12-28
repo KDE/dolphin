@@ -61,6 +61,7 @@
 #include <kwidgetsaddons_version.h>
 
 #include <memory>
+#include <utility>
 
 #include <QAbstractItemView>
 #ifndef QT_NO_ACCESSIBILITY
@@ -814,7 +815,7 @@ void DolphinView::emitStatusBarText(const int folderCount, const int fileCount, 
     } else if (fileCount > 0) {
         summary = i18nc("@info:status files (size)", "%1 (%2)", filesText, KFormat().formatByteSize(totalFileSize));
     } else if (folderCount > 0) {
-        summary = foldersText;
+        summary = std::move(foldersText);
     } else {
         summary = i18nc("@info:status", "0 folders, 0 files");
     }
@@ -1906,10 +1907,10 @@ void DolphinView::restoreState(QDataStream &stream)
     }
 
     // Restore the current item that had the keyboard focus
-    m_currentItemUrl = currentItemUrl;
+    m_currentItemUrl = std::move(currentItemUrl);
 
     // Restore the previously selected items
-    m_selectedUrls = selectedUrls;
+    m_selectedUrls = std::move(selectedUrls);
 
     // Restore the view position
     m_restoredContentsPosition = contentsPosition;

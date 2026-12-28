@@ -34,6 +34,7 @@
 #include <QWheelEvent>
 #include <algorithm>
 #include <numeric>
+#include <utility>
 
 /// How long a new column waits for its folder to list before it takes a width anyway.
 static constexpr int s_pendingWidthTimeoutMs = 200;
@@ -720,7 +721,7 @@ void DolphinColumnsView::prependColumnsUpTo(const QUrl &target)
     for (auto it = m_customColumnWidths.cbegin(); it != m_customColumnWidths.cend(); ++it) {
         customColumnWidths.insert(it.key() + added, it.value());
     }
-    m_customColumnWidths = customColumnWidths;
+    m_customColumnWidths = std::move(customColumnWidths);
     if (m_carriedColumnWidth) {
         m_carriedColumnWidth->first += added;
     }
