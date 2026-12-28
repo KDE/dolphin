@@ -73,8 +73,7 @@ private:
             QTest::qFail(QString("Compared values are not the same\n"
                                  "   Actual   (arguments.at(0).toString()): \"%1\"\n"
                                  "   Expected (QString(\"%2\"))            : \"%2\"")
-                             .arg(actualText)
-                             .arg(expectedString)
+                             .arg(actualText, expectedString)
                              .toUtf8()
                              .constData(),
                          location.file_name(),
