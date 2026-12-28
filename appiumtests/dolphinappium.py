@@ -14,7 +14,7 @@ from xml.etree import ElementTree
 from appium import webdriver
 from appium.options.common.base import AppiumOptions
 from appium.webdriver.common.appiumby import AppiumBy
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -104,19 +104,13 @@ class DolphinTestCase(unittest.TestCase):
     # Waiting
 
     def assertEventually(self, actual, expected, message=None):
-        """Waits until actual() returns expected, and fails with the last value otherwise."""
-        # Each call of actual() reads the accessible tree, which is slow, so the last value is kept
-        last = []
-
-        def matches(_):
-            last[:] = [actual()]
-            return last[0] == expected
-
+        """Waits until actual() returns expected, and fails with the last value or error otherwise."""
+        # Reading fails when an element vanishes meanwhile
+        wait = WebDriverWait(self.driver, WAIT_TIMEOUT, ignored_exceptions=[WebDriverException])
         try:
-            WebDriverWait(self.driver, WAIT_TIMEOUT).until(matches)
+            wait.until(lambda _: actual() == expected)
         except TimeoutException:
-            pass
-        self.assertEqual(last[0], expected, message)
+            self.assertEqual(actual(), expected, message)
 
     # Reading the window
 
