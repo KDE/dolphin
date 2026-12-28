@@ -37,6 +37,7 @@ public:
 
 private Q_SLOTS:
     void testSharesChangedUpdatesOverlays();
+    void testVersionOnlyChangesDoNotScheduleRoleResolution();
     void testDirectoryContentsCounterWorkerDoesNotChangeCwd();
     void testDirectoryContentsCounterWorkerTotals_data();
     void testDirectoryContentsCounterWorkerTotals();
@@ -75,6 +76,32 @@ void KFileItemModelRolesUpdaterTest::testSharesChangedUpdatesOverlays()
     KSambaShare *const shares = KSambaShare::instance();
     Q_EMIT shares->changed();
     QTRY_VERIFY(!model.data(0).value("iconOverlays").toStringList().contains(QStringLiteral("emblem-shared")));
+}
+
+void KFileItemModelRolesUpdaterTest::testVersionOnlyChangesDoNotScheduleRoleResolution()
+{
+    TestDir testDir;
+    testDir.createFile(QStringLiteral("file.txt"));
+
+    KFileItemModel model;
+    QSignalSpy loadingCompletedSpy(&model, &KFileItemModel::directoryLoadingCompleted);
+    model.loadDirectory(testDir.url());
+    QVERIFY(loadingCompletedSpy.wait());
+    QCOMPARE(model.count(), 1);
+
+    KFileItemModelRolesUpdater updater(&model);
+    QVERIFY(updater.m_pendingIndexes.isEmpty());
+
+    SmallHash versionData;
+    versionData.insert("version", QStringLiteral("1"));
+    QVERIFY(model.setData(0, versionData));
+    QVERIFY(updater.m_pendingIndexes.isEmpty());
+    QVERIFY(updater.m_changedItems.isEmpty());
+
+    SmallHash nonVersionData;
+    nonVersionData.insert("iconName", QStringLiteral("text-x-generic"));
+    QVERIFY(model.setData(0, nonVersionData));
+    QVERIFY(!updater.m_pendingIndexes.isEmpty());
 }
 
 void KFileItemModelRolesUpdaterTest::testAFileThatKeepsChangingGetsItsPreviewOnceItIsQuiet()

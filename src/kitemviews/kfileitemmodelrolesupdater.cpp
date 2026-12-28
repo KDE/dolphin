@@ -520,7 +520,10 @@ void KFileItemModelRolesUpdater::slotItemsMoved(KItemRange itemRange, const QLis
 
 void KFileItemModelRolesUpdater::slotItemsChanged(const KItemRangeList &itemRanges, const QSet<QByteArray> &roles)
 {
-    Q_UNUSED(roles)
+    // VersionControlObserver sets the version role, and no role resolved here depends on it.
+    if (roles.size() == 1 && roles.contains("version")) {
+        return;
+    }
 
     // Ignore changes this updater applied itself through setModelData(); they
     // are already resolved and must not trigger another round of resolving.
