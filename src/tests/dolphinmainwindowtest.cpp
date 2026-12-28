@@ -546,9 +546,10 @@ void DolphinMainWindowTest::testOpenInNewTabTitle()
     QCOMPARE(tabWidget->count(), 2);
     QVERIFY(tabWidget->tabText(0) != tabWidget->tabText(1));
 
+    // A tab on a local folder shows a folder icon until the folder is listed.
     QVERIFY2(!tabWidget->tabIcon(0).isNull() && !tabWidget->tabIcon(1).isNull(), "Tabs are supposed to have icons.");
-    QCOMPARE(KIO::iconNameForUrl(homePathUrl), tabWidget->tabIcon(0).name());
-    QCOMPARE(KIO::iconNameForUrl(tempPathUrl), tabWidget->tabIcon(1).name());
+    QTRY_COMPARE(tabWidget->tabIcon(0).name(), KIO::iconNameForUrl(homePathUrl));
+    QTRY_COMPARE(tabWidget->tabIcon(1).name(), KIO::iconNameForUrl(tempPathUrl));
 }
 
 // A URL handed to handleUrl, which is what a link in a tooltip or in the information panel does, ends up in

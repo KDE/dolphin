@@ -552,12 +552,17 @@ void DolphinTabPage::switchActiveView()
     }
 }
 
-void DolphinTabPage::connectToContainerView(DolphinViewContainer *container) const
+void DolphinTabPage::connectToContainerView(DolphinViewContainer *container)
 {
     const DolphinView *view = container->view();
     connect(view, &DolphinView::activated, this, &DolphinTabPage::slotViewActivated);
     connect(view, &DolphinView::toggleActiveViewRequested, this, &DolphinTabPage::switchActiveView);
     connect(view, &DolphinView::redirection, this, &DolphinTabPage::slotViewUrlRedirection);
+    connect(view, &DolphinView::directoryLoadingCompleted, this, [this, container] {
+        if (container == activeViewContainer()) {
+            Q_EMIT activeViewLoadingCompleted();
+        }
+    });
 }
 
 DolphinViewContainer *DolphinTabPage::createViewContainer(const QUrl &url)

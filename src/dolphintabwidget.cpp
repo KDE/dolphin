@@ -27,6 +27,7 @@ DolphinTabWidget::DolphinTabWidget(DolphinNavigatorsWidgetAction *navigatorsWidg
     : QTabWidget(parent)
     , m_lastViewedTab(nullptr)
     , m_navigatorsWidget{navigatorsWidget}
+    , m_pendingFolderIcon(QIcon::fromTheme(QStringLiteral("folder")))
 {
     KAcceleratorManager::setNoAccel(this);
 
@@ -249,6 +250,12 @@ DolphinTabPage *DolphinTabWidget::openNewTab(const QUrl &primaryUrl, const QUrl 
     tabPage->setActive(false);
     connect(tabPage, &DolphinTabPage::activeViewChanged, this, &DolphinTabWidget::activeViewChanged);
     connect(tabPage, &DolphinTabPage::activeViewUrlChanged, this, &DolphinTabWidget::tabUrlChanged);
+    connect(tabPage, &DolphinTabPage::activeViewLoadingCompleted, this, [this, tabPage]() {
+        const int index = indexOf(tabPage);
+        if (index >= 0 && tabBar()->isVisible() && isTabIconPending(index)) {
+            updateTabIcon(index);
+        }
+    });
     connect(tabPage->activeViewContainer(), &DolphinViewContainer::captionChanged, this, [this, tabPage]() {
         updateTabName(indexOf(tabPage));
     });
@@ -549,9 +556,7 @@ void DolphinTabWidget::tabUrlChanged(const QUrl &url)
         updateTabName(index);
         tabBar()->setTabToolTip(index, url.toDisplayString(QUrl::PreferLocalFile));
         if (tabBar()->isVisible()) {
-            // ensure the path url ends with a slash to have proper folder icon for remote folders
-            const QUrl pathUrl = QUrl(url.adjusted(QUrl::StripTrailingSlash).toString(QUrl::FullyEncoded).append("/"));
-            tabBar()->setTabIcon(index, QIcon::fromTheme(KIO::iconNameForUrl(pathUrl)));
+            updateTabIcon(index);
         } else {
             // Mark as dirty, actually load once the tab bar actually gets shown
             tabBar()->setTabIcon(index, QIcon());
@@ -602,10 +607,8 @@ void DolphinTabWidget::tabInserted(int index)
         // Resolve all pending tab icons
         for (int i = 0; i < count(); ++i) {
             const QUrl url = tabPageAt(i)->activeViewContainer()->url();
-            if (tabBar()->tabIcon(i).isNull()) {
-                // ensure the path url ends with a slash to have proper folder icon for remote folders
-                const QUrl pathUrl = QUrl(url.adjusted(QUrl::StripTrailingSlash).toString(QUrl::FullyEncoded).append("/"));
-                tabBar()->setTabIcon(i, QIcon::fromTheme(KIO::iconNameForUrl(pathUrl)));
+            if (isTabIconPending(i)) {
+                updateTabIcon(i);
             }
             if (tabBar()->tabToolTip(i).isEmpty()) {
                 tabBar()->setTabToolTip(i, url.toDisplayString(QUrl::PreferLocalFile));
@@ -622,6 +625,26 @@ void DolphinTabWidget::tabRemoved(int index)
 
     Q_EMIT tabCountChanged(count());
     m_lastViewedTab->setActive(true);
+}
+
+void DolphinTabWidget::updateTabIcon(int index)
+{
+    const DolphinViewContainer *container = tabPageAt(index)->activeViewContainer();
+    const QUrl url = container->url();
+    // The icon of a local folder stats it, so it waits until the folder is listed.
+    if (url.isLocalFile() && !container->rootItem().url().matches(url, QUrl::StripTrailingSlash)) {
+        tabBar()->setTabIcon(index, m_pendingFolderIcon);
+        return;
+    }
+    // ensure the path url ends with a slash to have proper folder icon for remote folders
+    const QUrl pathUrl = QUrl(url.adjusted(QUrl::StripTrailingSlash).toString(QUrl::FullyEncoded).append("/"));
+    tabBar()->setTabIcon(index, QIcon::fromTheme(KIO::iconNameForUrl(pathUrl)));
+}
+
+bool DolphinTabWidget::isTabIconPending(int index) const
+{
+    const QIcon icon = tabBar()->tabIcon(index);
+    return icon.isNull() || icon.cacheKey() == m_pendingFolderIcon.cacheKey();
 }
 
 QString DolphinTabWidget::tabName(DolphinTabPage *tabPage) const

@@ -10,6 +10,7 @@
 #include "dolphinnavigatorswidgetaction.h"
 #include "dolphintabpage.h"
 
+#include <QIcon>
 #include <QTabWidget>
 #include <QUrl>
 
@@ -257,6 +258,12 @@ private:
      */
     QString tabName(DolphinTabPage *tabPage) const;
 
+    /** Sets the icon of the tab at @p index from the folder of its active view. */
+    void updateTabIcon(int index);
+
+    /** @return Whether the tab at @p index still waits for the icon of its folder. */
+    bool isTabIconPending(int index) const;
+
     struct ViewIndex {
         const int tabIndex;
         const bool isInPrimaryView;
@@ -297,6 +304,7 @@ private:
 private:
     QPointer<DolphinTabPage> m_lastViewedTab;
     QPointer<DolphinNavigatorsWidgetAction> m_navigatorsWidget;
+    const QIcon m_pendingFolderIcon;
 };
 
 #endif

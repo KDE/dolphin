@@ -155,6 +155,8 @@ public:
 Q_SIGNALS:
     void activeViewChanged(DolphinViewContainer *viewContainer);
     void activeViewUrlChanged(const QUrl &url);
+    /** The active view finished loading its folder. */
+    void activeViewLoadingCompleted();
 
 private Q_SLOTS:
     /**
@@ -208,7 +210,7 @@ private:
      * Connects the signals of @p container's view that this tab page reacts to.
      * Called again whenever the container replaces its view.
      */
-    void connectToContainerView(DolphinViewContainer *container) const;
+    void connectToContainerView(DolphinViewContainer *container);
 
 private:
     DolphinTabPageSplitter *m_splitter;
