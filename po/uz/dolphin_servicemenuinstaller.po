@@ -124,7 +124,7 @@ msgstr "%1 da öçiriş skripti topilmadi"
 #, kde-format
 msgctxt "@info:shell"
 msgid "Command to execute: install or uninstall."
-msgstr "Bajariladigan buyruq: örnatiş yoki öçiriş."
+msgstr "Bajariladigan buyruq: install (örnatiş) yoki uninstall (öçiriş)."
 
 #: servicemenuinstaller.cpp:444
 #, kde-format

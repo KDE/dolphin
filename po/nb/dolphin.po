@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2026-12-28 01:09+0000\n"
 "PO-Revision-Date: 2026-03-09 23:55+0100\n"
 "Last-Translator: Kjetil Sørlund <translate@sorlund.no>\n"
 "Language-Team: Norwegian Bokmål <l10n-no@nuug.no>\n"
@@ -2645,7 +2645,7 @@ msgid_plural "%1 Items"
 msgstr[0] "Ett element"
 msgstr[1] "%1 filer"
 
-#: kitemviews/kfileitemlistwidget.cpp:74
+#: kitemviews/kfileitemlistwidget.cpp:85
 #, kde-format
 msgctxt "@item:intable"
 msgid "%1 item"
@@ -2653,7 +2653,7 @@ msgid_plural "%1 items"
 msgstr[0] "%1 element"
 msgstr[1] "%1 elementer"
 
-#: kitemviews/kfileitemlistwidget.cpp:100
+#: kitemviews/kfileitemlistwidget.cpp:104
 #, kde-format
 msgctxt "width × height"
 msgid "%1 × %2"

@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2026-12-28 01:09+0000\n"
 "PO-Revision-Date: 2026-11-09 12:37+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -2650,7 +2650,7 @@ msgid_plural "%1 Items"
 msgstr[0] "%1 elemento"
 msgstr[1] "%1 elementos"
 
-#: kitemviews/kfileitemlistwidget.cpp:74
+#: kitemviews/kfileitemlistwidget.cpp:85
 #, kde-format
 msgctxt "@item:intable"
 msgid "%1 item"
@@ -2658,7 +2658,7 @@ msgid_plural "%1 items"
 msgstr[0] "%1 elemento"
 msgstr[1] "%1 elementos"
 
-#: kitemviews/kfileitemlistwidget.cpp:100
+#: kitemviews/kfileitemlistwidget.cpp:104
 #, kde-format
 msgctxt "width × height"
 msgid "%1 × %2"
@@ -2738,18 +2738,16 @@ msgid "Big"
 msgstr "Grande"
 
 #: kitemviews/kfileitemmodel.cpp:3148
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Any Date"
+#, kde-format
 msgctxt "@title:group Date"
 msgid "No Date"
-msgstr "Cualquier fecha"
+msgstr "Sin fecha"
 
 #: kitemviews/kfileitemmodel.cpp:3151
 #, kde-format
 msgctxt "@title:group Date"
 msgid "In the Future"
-msgstr ""
+msgstr "En el futuro"
 
 #: kitemviews/kfileitemmodel.cpp:3163
 #, kde-format

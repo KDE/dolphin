@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2026-12-28 01:09+0000\n"
 "PO-Revision-Date: ۲۰۱۶-۰۸-۲۰ ۱۵:۴۴+0330\n"
 "Last-Translator: Mohi Mirdamadi <mohi@ubuntu.ir>\n"
 "Language-Team: Persian <kde-i18n-fa@kde.org>\n"
@@ -2509,7 +2509,7 @@ msgid_plural "%1 Items"
 msgstr[0] "تغییر نام مورد"
 msgstr[1] ""
 
-#: kitemviews/kfileitemlistwidget.cpp:74
+#: kitemviews/kfileitemlistwidget.cpp:85
 #, fuzzy, kde-format
 msgctxt "@item:intable"
 msgid "%1 item"
@@ -2517,7 +2517,7 @@ msgid_plural "%1 items"
 msgstr[0] "%1 مورد"
 msgstr[1] ""
 
-#: kitemviews/kfileitemlistwidget.cpp:100
+#: kitemviews/kfileitemlistwidget.cpp:104
 #, kde-format
 msgctxt "width × height"
 msgid "%1 × %2"

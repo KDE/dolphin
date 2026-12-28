@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:07+0000\n"
+"POT-Creation-Date: 2026-12-28 01:09+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -824,7 +824,7 @@ msgid ""
 "editing by clicking to the right of the location and switch back by "
 "confirming the edited location."
 msgstr ""
-"Bu özmoqçi bölgan manzilingizni bevosita kiritişingiz uçun <emphasis>Manzil "
+"Bu ötmoqçi bölgan manzilingizni bevosita kiritişingiz uçun <emphasis>Manzil "
 "panelini</emphasis> tahrirlanadigan holatga ötkazadi.<nl/>Şuningdek, "
 "manzilning öng tomoniga bosiş orqali tahrirlaşga ötişingiz va tahrirlangan "
 "manzilni tasdiqlaş orqali orqaga qaytişingiz mumkin."
@@ -2278,7 +2278,7 @@ msgstr "Filtr panelini yaşiriş"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Hide"
-msgstr "Yarişiriş"
+msgstr "Yaşiriş"
 
 #: itemactions/hidefileitemaction.cpp:132
 #, kde-format
@@ -2434,7 +2434,7 @@ msgstr "Jild nişonçasini %1 qilib belgilaş"
 #, kde-format
 msgctxt "@info"
 msgid "hidden"
-msgstr "yarişirilgan"
+msgstr "yaşirilgan"
 
 #: kitemviews/accessibility/kitemlistdelegateaccessible.cpp:191
 #, kde-format
@@ -2626,7 +2626,7 @@ msgid_plural "%1 Items"
 msgstr[0] "Bitta band"
 msgstr[1] "%1 ta band"
 
-#: kitemviews/kfileitemlistwidget.cpp:74
+#: kitemviews/kfileitemlistwidget.cpp:85
 #, kde-format
 msgctxt "@item:intable"
 msgid "%1 item"
@@ -2634,7 +2634,7 @@ msgid_plural "%1 items"
 msgstr[0] "%1 ta element"
 msgstr[1] "%1 ta element"
 
-#: kitemviews/kfileitemlistwidget.cpp:100
+#: kitemviews/kfileitemlistwidget.cpp:104
 #, kde-format
 msgctxt "width × height"
 msgid "%1 × %2"
@@ -2713,18 +2713,16 @@ msgid "Big"
 msgstr "Katta"
 
 #: kitemviews/kfileitemmodel.cpp:3148
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Any Date"
+#, kde-format
 msgctxt "@title:group Date"
 msgid "No Date"
-msgstr "Istalgan sana"
+msgstr "Sanasiz"
 
 #: kitemviews/kfileitemmodel.cpp:3151
 #, kde-format
 msgctxt "@title:group Date"
 msgid "In the Future"
-msgstr ""
+msgstr "Kelajakda"
 
 #: kitemviews/kfileitemmodel.cpp:3163
 #, kde-format
@@ -2944,7 +2942,7 @@ msgstr "Ölçami"
 #: kitemviews/kfileitemmodel.cpp:3457
 msgctxt "@label"
 msgid "Modified"
-msgstr "Özgargan:"
+msgstr "Özgargan"
 
 #: kitemviews/kfileitemmodel.cpp:3457 kitemviews/kfileitemmodel.cpp:3458
 #: kitemviews/kfileitemmodel.cpp:3459
@@ -2970,7 +2968,7 @@ msgstr "Turi"
 #: kitemviews/kfileitemmodel.cpp:3461
 msgctxt "@label"
 msgid "Rating"
-msgstr "Baho böyiça"
+msgstr "Baho"
 
 #: kitemviews/kfileitemmodel.cpp:3462
 msgctxt "@label"
@@ -3137,7 +3135,7 @@ msgstr "Video kodek"
 #: kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Path"
-msgstr "Qöyiş"
+msgstr "Yöl"
 
 #: kitemviews/kfileitemmodel.cpp:3494 kitemviews/kfileitemmodel.cpp:3495
 #: kitemviews/kfileitemmodel.cpp:3496 kitemviews/kfileitemmodel.cpp:3497
@@ -5011,7 +5009,7 @@ msgstr "Holat paneli"
 #: settings/dolphin_generalsettings.kcfg:153
 #, kde-format
 msgid "Show zoom slider in the statusbar"
-msgstr "Holat panelida massştab surgitini körsatiş"
+msgstr "Holat panelida masştab surgiçini körsatiş"
 
 #. i18n: ectx: label, entry (LockPanels), group (General)
 #: settings/dolphin_generalsettings.kcfg:157
@@ -5615,7 +5613,7 @@ msgstr "Töliq kenglikda"
 #, kde-format
 msgctxt "@option:check"
 msgid "Show zoom slider"
-msgstr "Massştab surgitini körsatiş"
+msgstr "Masştab surgiçini körsatiş"
 
 #: settings/interface/statusandlocationbarssettingspage.cpp:46
 #, kde-format
@@ -6431,12 +6429,12 @@ msgstr "Filelight dasturini örnatiş…"
 #, kde-format
 msgctxt "Used as a noun, i.e. 'Here is the zoom level:'"
 msgid "Zoom:"
-msgstr "Massştab:"
+msgstr "Masştab:"
 
 #: statusbar/dolphinstatusbar.cpp:74
 #, kde-format
 msgid "Zoom"
-msgstr "Massştab"
+msgstr "Masştab"
 
 #: statusbar/dolphinstatusbar.cpp:75
 #, kde-format
@@ -6471,7 +6469,7 @@ msgstr ""
 "öz içiga oladi (çapdan öngga):<list><item>Tanlangan elementlarning hajmini "
 "körsatadigan <emphasis>matn maydoni</emphasis>. Agar faqat bitta element "
 "tanlangan bölsa, uning nomi va turi ham körsatiladi.</item><item>Körinişdagi "
-"nişonçalar ölçamini moslaştiriş imkonini beruvçi <emphasis>massştab surgiti</"
+"nişonçalar ölçamini moslaştiriş imkonini beruvçi <emphasis>masştab surgiçi</"
 "emphasis>.</item><item>Joriy maʼlumot saqlaş qurilmasi haqida <emphasis>böş "
 "joy maʼlumoti</emphasis>.</item></list></para>"
 
@@ -6479,7 +6477,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Zoom Slider"
-msgstr "Massştab surgitini körsatiş"
+msgstr "Masştab surgiçini körsatiş"
 
 #: statusbar/statusbarspaceinfo.cpp:130
 #, kde-format
@@ -7020,12 +7018,12 @@ msgstr "Bu nişonça ölçamini kattalaştiradi."
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Reset Zoom Level"
-msgstr "Massştab darajasini tiklaş"
+msgstr "Masştab darajasini tiklaş"
 
 #: views/dolphinviewactionhandler.cpp:262
 #, kde-format
 msgid "Zoom To Default"
-msgstr "Andoza massştabga qaytariş"
+msgstr "Andoza masştabga qaytariş"
 
 #: views/dolphinviewactionhandler.cpp:263
 #, kde-format
@@ -7351,10 +7349,10 @@ msgstr "Talqin haqidagi maʼlumot yangilanmoqda…"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Zoom"
-msgstr "Massştab"
+msgstr "Masştab"
 
 #: views/zoomwidgetaction.cpp:70
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Zoom"
-msgstr "Massştab"
+msgstr "Masştab"
