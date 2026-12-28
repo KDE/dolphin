@@ -17,6 +17,7 @@
 #include <QUrl>
 
 class DolphinSearchBarTest;
+class DolphinViewContainerTest;
 class QHBoxLayout;
 class QLineEdit;
 class QToolButton;
@@ -212,6 +213,7 @@ private:
     QTimer *m_startSearchTimer = nullptr;
 
     friend DolphinSearchBarTest;
+    friend DolphinViewContainerTest;
 };
 
 }

@@ -19,6 +19,8 @@
 #include "kitemviews/kitemliststyleoption.h"
 #include "kitemviews/kitemlistview.h"
 #include "kitemviews/private/kfileitemmodelfilter.h"
+#include "search/bar.h"
+#include "search/dolphinquery.h"
 #include "statusbar/dolphinstatusbar.h"
 
 #include "settings/viewpropertiesdialog.h"
@@ -108,6 +110,7 @@ private Q_SLOTS:
     void testBackAndForwardInColumnsKeepTheColumnsView();
     void testEachViewModeKeepsItsOwnZoomLevel();
     void testOnlyAnExternalUrlChangeClosesColumns();
+    void testSearchPathFollowsTheUrlNavigator();
     void testGoingUpInColumnsStaysUp();
     void testADragRunsWhenItsStartIsReported();
     void testAViewReplacedDuringItsDragStaysUntilTheDragEnds();
@@ -1408,6 +1411,31 @@ void DolphinViewContainerTest::testAFolderWithoutAccessClearsTheStatusBarText()
     m_container->setUrl(QUrl::fromLocalFile(m_testDir->path() + QStringLiteral("/readable")));
     QTRY_VERIFY_WITH_TIMEOUT(label->fullText().contains(QStringLiteral("1 file ")), 5000);
 #endif
+}
+
+void DolphinViewContainerTest::testSearchPathFollowsTheUrlNavigator()
+{
+    // Up, Back and the breadcrumbs move the url navigator first, and the "From Here" search path
+    // has to follow them as it follows setUrl().
+    const QUrl subdirUrl = QUrl::fromLocalFile(m_testDir->path() + QStringLiteral("/subdir"));
+    const QUrl testDirUrl = m_testDir->url().adjusted(QUrl::StripTrailingSlash);
+    auto searchPath = [this]() {
+        return m_container->m_searchBar->m_searchConfiguration->searchPath().adjusted(QUrl::StripTrailingSlash);
+    };
+
+    m_container->setUrl(subdirUrl);
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->view()->url().adjusted(QUrl::StripTrailingSlash), subdirUrl, 5000);
+    m_container->setSearchBarVisible(true);
+    QVERIFY(m_container->m_searchBar);
+    QCOMPARE(searchPath(), subdirUrl);
+
+    QVERIFY(m_container->urlNavigatorInternalWithHistory()->goUp());
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->view()->url().adjusted(QUrl::StripTrailingSlash), testDirUrl, 5000);
+    QCOMPARE(searchPath(), testDirUrl);
+
+    QVERIFY(m_container->urlNavigatorInternalWithHistory()->goBack());
+    QTRY_COMPARE_WITH_TIMEOUT(m_container->view()->url().adjusted(QUrl::StripTrailingSlash), subdirUrl, 5000);
+    QCOMPARE(searchPath(), subdirUrl);
 }
 
 QTEST_MAIN(DolphinViewContainerTest)

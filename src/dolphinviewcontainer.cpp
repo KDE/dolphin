@@ -748,9 +748,6 @@ void DolphinViewContainer::setUrl(const QUrl &newUrl)
 {
     if (newUrl != m_urlNavigator->locationUrl()) {
         m_urlNavigator->setLocationUrl(newUrl);
-        if (m_searchBar && !Search::isSupportedSearchScheme(newUrl.scheme())) {
-            m_searchBar->setSearchPath(newUrl);
-        }
     }
 }
 
@@ -1092,6 +1089,10 @@ void DolphinViewContainer::slotUrlNavigatorLocationChanged(const QUrl &url)
         } else if (m_searchBar && m_searchBar->isSearchConfigured()) {
             // Hide the search bar because it shows an outdated search which the user does not care about anymore.
             setSearchBarVisible(false);
+        }
+        // Every navigation passes here, also the ones that start in the URL navigator.
+        if (m_searchBar && !Search::isSupportedSearchScheme(url.scheme())) {
+            m_searchBar->setSearchPath(url);
         }
 
         // A folder opens in the mode it was saved with. A folder that the columns view opened itself,
