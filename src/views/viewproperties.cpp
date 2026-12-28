@@ -770,16 +770,13 @@ void ViewProperties::save()
     }
 
     // ensures the destination dir exists, in case we don't write metadata directly on the folder
-    QDir destinationDir(m_filePath);
-    if (!destinationDir.exists() && !destinationDir.mkpath(m_filePath)) {
-        qCWarning(DolphinDebug) << "Could not create fake directory to store metadata";
+    if (!QDir().mkpath(m_filePath)) {
+        qCWarning(DolphinDebug) << "Could not create the directory to store view properties" << m_filePath;
     }
 
     KFileMetaData::UserMetaData metaData(m_filePath);
     if (!metaData.isSupported()) {
         // save to dotDirectory file as fallback
-        QDir dir;
-        dir.mkpath(m_filePath);
         m_node->setVersion(CurrentViewPropertiesVersion);
         m_node->save();
 
