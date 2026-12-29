@@ -1545,15 +1545,17 @@ void KItemListControllerTest::testTypeControlKeysOnSearch()
     QTest::keyClick(m_container, 'd');
     QCOMPARE(m_selectionManager->currentItem(), 9);
 
-    QTest::keyClick(m_container, Qt::Key_Backspace);
-    QCOMPARE(m_selectionManager->currentItem(), 9);
-
     // keyClick() would send "g" as the text, a real Ctrl+G sends the BEL character
     QTest::sendKeyEvent(QTest::Click, m_container, Qt::Key_G, QStringLiteral("\a"), Qt::ControlModifier);
     QCOMPARE(m_selectionManager->currentItem(), 9);
 
     QTest::keyClick(m_container, '4');
     QCOMPARE(m_selectionManager->currentItem(), 12);
+
+    // Backspace removes the 4, so typing 2 searches for d2
+    QTest::keyClick(m_container, Qt::Key_Backspace);
+    QTest::keyClick(m_container, '2');
+    QCOMPARE(m_selectionManager->currentItem(), 10);
 }
 
 QTEST_MAIN(KItemListControllerTest)
