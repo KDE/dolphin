@@ -628,6 +628,10 @@ bool DolphinMainWindow::event(QEvent *event)
             event->accept();
             return true;
         }
+        if (keyEvent->key() == Qt::Key_Backspace && keyEvent->modifiers() == Qt::NoModifier && m_activeViewContainer->view()->handleBackspaceAsNormalKey()) {
+            event->accept();
+            return true;
+        }
     }
 
     return KXmlGuiWindow::event(event);

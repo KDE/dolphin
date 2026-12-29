@@ -467,6 +467,16 @@ bool KItemListController::keyPressEvent(QKeyEvent *event)
         Q_EMIT escapePressed();
         break;
 
+    case Qt::Key_Backspace:
+        if (event->modifiers() == Qt::NoModifier && m_keyboardManager->removeLastKey()) {
+            if (!m_keyboardManager->isSearchAsYouTypeActive()) {
+                Q_EMIT typeAheadUsed(QString(), std::nullopt);
+            }
+            return true;
+        }
+        event->ignore();
+        return false;
+
     case Qt::Key_Space:
         if (m_selectionBehavior == MultiSelection) {
             if (controlPressed || m_selectionMode) {

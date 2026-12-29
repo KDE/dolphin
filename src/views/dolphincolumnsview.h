@@ -58,6 +58,7 @@ public:
     int verticalScrollBarWidth() const override;
     void setStatusBarOffset(int offset) override;
     bool handleSpaceAsNormalKey() const override;
+    bool handleBackspaceAsNormalKey() const override;
     /// A drag starts from the controller of one of the columns.
     KItemListController *draggingController() const override;
     /// Moving to another column keeps the selection mode.

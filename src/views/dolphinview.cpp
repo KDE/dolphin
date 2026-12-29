@@ -168,6 +168,11 @@ DolphinView::DolphinView(const QUrl &url, QWidget *parent, std::optional<Mode> i
     controller->setAutoActivationEnabled(GeneralSettings::autoExpandFolders());
     connect(controller, &KItemListController::clickViewBackground, this, &DolphinView::clickViewBackground);
     connect(controller, &KItemListController::typeAheadUsed, this, [this](const QString &typedString, std::optional<int> foundIndex) {
+        if (typedString.isEmpty()) {
+            Q_EMIT showTypeAheadFeedback(QString());
+            return;
+        }
+
         if (foundIndex.has_value()) {
             const KFileItem item = m_model->fileItem(foundIndex.value());
             if (item.isNull()) {
@@ -2257,6 +2262,11 @@ bool DolphinView::urlChangeLeavesTheSelectionBehind() const
 bool DolphinView::handleSpaceAsNormalKey() const
 {
     return !m_container->hasFocus() || m_container->controller()->isSearchAsYouTypeActive();
+}
+
+bool DolphinView::handleBackspaceAsNormalKey() const
+{
+    return m_container->hasFocus() && m_container->controller()->isSearchAsYouTypeActive();
 }
 
 void DolphinView::slotTwoClicksRenamingTimerTimeout()

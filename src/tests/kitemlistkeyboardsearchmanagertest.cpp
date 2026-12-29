@@ -30,6 +30,7 @@ private Q_SLOTS:
     void testRepeatedKeyPress();
     void testPressShift();
     void testBackwardSearch();
+    void testRemoveLastKey();
 
 private:
     KItemListKeyboardSearchManager m_keyboardSearchManager;
@@ -264,6 +265,56 @@ void KItemListKeyboardSearchManagerTest::testBackwardSearch()
     QCOMPARE(arguments.at(0).toString(), QString("a"));
     QCOMPARE(arguments.at(1).toBool(), true);
     QCOMPARE(arguments.at(2).toBool(), true);
+}
+
+void KItemListKeyboardSearchManagerTest::testRemoveLastKey()
+{
+    m_keyboardSearchManager.setTimeout(100);
+
+    QSignalSpy spy(&m_keyboardSearchManager, &KItemListKeyboardSearchManager::changeCurrentItem);
+    QVERIFY(spy.isValid());
+
+    // Inactive search returns false.
+    QVERIFY(!m_keyboardSearchManager.isSearchAsYouTypeActive());
+    QVERIFY(!m_keyboardSearchManager.removeLastKey());
+    QCOMPARE(spy.count(), 0);
+
+    // Type "fil", then backspace one char at a time.
+    m_keyboardSearchManager.addKeys("f");
+    verifySignal(spy, "f", true);
+
+    m_keyboardSearchManager.addKeys("i");
+    verifySignal(spy, "fi", false);
+
+    m_keyboardSearchManager.addKeys("l");
+    verifySignal(spy, "fil", false);
+
+    QVERIFY(m_keyboardSearchManager.isSearchAsYouTypeActive());
+    QVERIFY(m_keyboardSearchManager.removeLastKey());
+    verifySignal(spy, "fi", false);
+    QVERIFY(m_keyboardSearchManager.isSearchAsYouTypeActive());
+
+    QVERIFY(m_keyboardSearchManager.removeLastKey());
+    verifySignal(spy, "f", false);
+    QVERIFY(m_keyboardSearchManager.isSearchAsYouTypeActive());
+
+    // Deleting last char clears search without emitting "".
+    QVERIFY(m_keyboardSearchManager.removeLastKey());
+    QCOMPARE(spy.count(), 0);
+    QVERIFY(!m_keyboardSearchManager.isSearchAsYouTypeActive());
+
+    // Empty buffer returns false.
+    QVERIFY(!m_keyboardSearchManager.removeLastKey());
+    QCOMPARE(spy.count(), 0);
+
+    // Next key starts a new search.
+    m_keyboardSearchManager.addKeys("g");
+    verifySignal(spy, "g", true);
+
+    // Expired timeout returns false.
+    QTRY_VERIFY(!m_keyboardSearchManager.isSearchAsYouTypeActive());
+    QVERIFY(!m_keyboardSearchManager.removeLastKey());
+    QCOMPARE(spy.count(), 0);
 }
 
 QTEST_GUILESS_MAIN(KItemListKeyboardSearchManagerTest)

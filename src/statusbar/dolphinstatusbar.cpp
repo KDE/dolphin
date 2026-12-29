@@ -219,7 +219,11 @@ void DolphinStatusBar::setTemporaryRichText(const QString &temporaryRichText)
 
     m_temporaryRichText = temporaryRichText;
     updateLabelText(); // Show the text instantly because we only show it temporarily anyway.
-    m_clearTemporaryRichTextTimer->start();
+    if (m_temporaryRichText.isEmpty()) {
+        m_clearTemporaryRichTextTimer->stop();
+    } else {
+        m_clearTemporaryRichTextTimer->start();
+    }
 }
 
 void DolphinStatusBar::setHoveredItemText(const QString &hoveredItemText)

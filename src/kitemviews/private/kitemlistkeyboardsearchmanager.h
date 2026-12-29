@@ -53,6 +53,13 @@ public:
      */
     bool isSearchAsYouTypeActive() const;
 
+    /**
+     * Removes the last character from the text buffer used for searching.
+     * @return \c true if search as you type was active and a character was removed,
+     *         or \c false otherwise.
+     */
+    bool removeLastKey();
+
 public Q_SLOTS:
 
     void slotCurrentChanged(int current, int previous);

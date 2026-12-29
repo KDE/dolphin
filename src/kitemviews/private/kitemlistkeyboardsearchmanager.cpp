@@ -92,6 +92,34 @@ void KItemListKeyboardSearchManager::cancelSearch()
     m_searchedString.clear();
 }
 
+bool KItemListKeyboardSearchManager::removeLastKey()
+{
+    if (!isSearchAsYouTypeActive()) {
+        m_searchedString.clear();
+        m_lastSuccessfulSearch.clear();
+        return false;
+    }
+
+    m_searchedString.chop(1);
+    if (m_searchedString.isEmpty()) {
+        m_lastSuccessfulSearch.clear();
+        m_keyboardInputTime.invalidate();
+        return true;
+    }
+
+    bool found = false;
+    Q_EMIT changeCurrentItem(m_searchedString, false, false, &found);
+
+    if (found) {
+        m_lastSuccessfulSearch = m_searchedString;
+    } else {
+        m_lastSuccessfulSearch.clear();
+    }
+
+    m_keyboardInputTime.start();
+    return true;
+}
+
 void KItemListKeyboardSearchManager::slotCurrentChanged(int current, int previous)
 {
     Q_UNUSED(previous)

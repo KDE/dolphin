@@ -410,6 +410,12 @@ public:
      */
     virtual bool handleSpaceAsNormalKey() const;
 
+    /**
+     * Checks if the Backspace key should be handled as a normal key, even if
+     * it's used as a keyboard shortcut.
+     */
+    virtual bool handleBackspaceAsNormalKey() const;
+
     /// Whether a change of url leaves the selection behind, which ends selection mode.
     virtual bool urlChangeLeavesTheSelectionBehind() const;
 

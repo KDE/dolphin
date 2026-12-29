@@ -248,6 +248,14 @@ bool DolphinColumnsView::handleSpaceAsNormalKey() const
     return DolphinView::handleSpaceAsNormalKey();
 }
 
+bool DolphinColumnsView::handleBackspaceAsNormalKey() const
+{
+    if (auto *pane = activePane()) {
+        return pane->container()->hasFocus() && pane->controller()->isSearchAsYouTypeActive();
+    }
+    return DolphinView::handleBackspaceAsNormalKey();
+}
+
 void DolphinColumnsView::reload()
 {
     // Rebuilding would keep only the active column.
