@@ -64,6 +64,8 @@ private Q_SLOTS:
     void testRemotePropsPerFolder();
     void testLocalFallbackMigration();
     void testSymlinkSharesProperties();
+    void testSymlinkMovesTheStyleOfTheFolder_data();
+    void testSymlinkMovesTheStyleOfTheFolder();
 
 private:
     bool m_globalViewProps = false;
@@ -1010,6 +1012,69 @@ void ViewPropertiesTest::testSymlinkSharesProperties()
         ViewProperties props(QUrl::fromLocalFile(linkPath));
         QCOMPARE(props.viewMode(), DolphinView::CompactView);
     }
+}
+
+void ViewPropertiesTest::testSymlinkMovesTheStyleOfTheFolder_data()
+{
+    QTest::addColumn<bool>("inAttribute");
+    QTest::newRow("attribute") << true;
+    QTest::newRow(".directory") << false;
+}
+
+// Before bug 477662, a link in home to a folder outside it kept the style on that folder, which is
+// read through the local store since.
+void ViewPropertiesTest::testSymlinkMovesTheStyleOfTheFolder()
+{
+#ifndef Q_OS_UNIX
+    QSKIP("Only unix is supported, for this test");
+#else
+    QFETCH(bool, inAttribute);
+
+    // The parent of the test home is outside it, and on the same file system.
+    QTemporaryDir target(QFileInfo(m_home.path()).absolutePath() + QStringLiteral("/.viewPropertiesTarget-"));
+    QVERIFY(target.isValid());
+    const QString targetPath = QFileInfo(target.path()).canonicalFilePath();
+    QVERIFY(!targetPath.startsWith(QDir::homePath()));
+    const QString linkPath = m_testDir->path() + QStringLiteral("/link");
+    QVERIFY(QFile::link(targetPath, linkPath));
+
+    const QString style = QStringLiteral(
+        "[Dolphin]\nVersion=4\nViewMode=1\nTimestamp=2023,12,29,10,44,15.793\n"
+        "\n[Settings]\nHiddenFilesShown=true\n");
+    const QString dotDirectoryPath = targetPath + QStringLiteral("/.directory");
+    KFileMetaData::UserMetaData targetMetaData(targetPath);
+    if (inAttribute) {
+        if (!targetMetaData.isSupported()) {
+            QSKIP("need extended attribute/filesystem metadata to be useful");
+        }
+        QCOMPARE(targetMetaData.setAttribute(QStringLiteral("kde.fm.viewproperties#1"), style), KFileMetaData::UserMetaData::NoError);
+    } else {
+        QFile file(dotDirectoryPath);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write(style.toUtf8() + "\n[Desktop Entry]\nIcon=folder-music\n");
+        file.close();
+    }
+
+    {
+        ViewProperties props(QUrl::fromLocalFile(linkPath));
+        QCOMPARE(props.viewMode(), DolphinView::DetailsView);
+        QVERIFY(props.hiddenFilesShown());
+    }
+
+    // The style left the folder, and only the groups of other programs are left there.
+    QVERIFY(!targetMetaData.isSupported() || !targetMetaData.hasAttribute(QStringLiteral("kde.fm.viewproperties#1")));
+    if (inAttribute) {
+        QVERIFY(!QFile::exists(dotDirectoryPath));
+    } else {
+        KConfig dotDirectory(dotDirectoryPath, KConfig::SimpleConfig);
+        QCOMPARE(dotDirectory.groupList(), QStringList{QStringLiteral("Desktop Entry")});
+    }
+
+    ViewProperties props(QUrl::fromLocalFile(targetPath));
+    QCOMPARE(props.viewMode(), DolphinView::DetailsView);
+    QVERIFY(props.hiddenFilesShown());
+    QVERIFY(props.forgetStoredProperties());
+#endif
 }
 
 // The view properties dialog and the settings page write the style every folder starts from through

@@ -187,9 +187,12 @@ private:
      * @returns whether the storage is now empty. A read-only mount keeps what it holds. */
     bool forgetStoredProperties();
 
-    /** Removes the groups this class writes from the .directory file, and the file itself if nothing else is left in it.
+    /** Removes the groups this class writes from the .directory file in @p folderPath, and the file itself if nothing else is left in it.
      * @returns whether nothing of ours is left in it. */
-    bool cleanDotDirectoryFile() const;
+    bool cleanDotDirectoryFile(const QString &folderPath) const;
+
+    /** Moves the style written down on the folder @p folderPath to m_filePath, and removes it from the folder. */
+    void moveFolderStyleToStore(const QString &folderPath);
 
     /*!
      * The display style this folder comes with, which is the one it is read with while nothing is

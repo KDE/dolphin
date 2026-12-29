@@ -241,7 +241,7 @@ bool ViewProperties::forgetStoredProperties()
         }
     }
 
-    if (!cleanDotDirectoryFile()) {
+    if (!cleanDotDirectoryFile(m_filePath)) {
         removed = false;
     }
 
@@ -251,9 +251,9 @@ bool ViewProperties::forgetStoredProperties()
     return removed;
 }
 
-bool ViewProperties::cleanDotDirectoryFile() const
+bool ViewProperties::cleanDotDirectoryFile(const QString &folderPath) const
 {
-    const QString settingsFile = m_filePath + QDir::separator() + ViewPropertiesFileName;
+    const QString settingsFile = folderPath + QDir::separator() + ViewPropertiesFileName;
     if (!QFile::exists(settingsFile)) {
         return true;
     }
@@ -273,6 +273,61 @@ bool ViewProperties::cleanDotDirectoryFile() const
         return Dolphin::syncConfig(cfg);
     }
     return true;
+}
+
+void ViewProperties::moveFolderStyleToStore(const QString &folderPath)
+{
+    bool stored = false;
+    const std::unique_ptr<ViewPropertySettings> folderProps(loadProperties(folderPath, &stored));
+    if (!folderProps || !stored) {
+        return;
+    }
+
+    if (!QDir().mkpath(m_filePath)) {
+        qCWarning(DolphinDebug) << "could not create" << m_filePath;
+        return;
+    }
+
+    auto copyOurGroups = [&folderProps](KConfig &destination) {
+        destination.copyFrom(*folderProps->config());
+        for (const QString &group : destination.groupList()) {
+            if (group != QStringLiteral("Dolphin") && group != QStringLiteral("Settings")) {
+                destination.deleteGroup(group);
+            }
+        }
+    };
+
+    KFileMetaData::UserMetaData store(m_filePath);
+    if (store.isSupported()) {
+        auto buffer = std::make_shared<QBuffer>();
+        if (!buffer->open(QIODevice::ReadWrite)) {
+            qCWarning(DolphinDebug) << "Could not open buffer";
+            return;
+        }
+        KConfig bufferConfig(buffer, KConfig::OpenFlag::SimpleConfig);
+        copyOurGroups(bufferConfig);
+        if (!Dolphin::syncConfig(bufferConfig)) {
+            return;
+        }
+        const auto result = store.setAttribute(MetaDataKey, QString::fromUtf8(buffer->data()));
+        if (result != KFileMetaData::UserMetaData::NoError) {
+            qCWarning(DolphinDebug) << "could not save viewproperties to extended attributes for dir" << m_filePath << "error:" << result;
+            return;
+        }
+    } else {
+        KConfig fileConfig(m_filePath + QDir::separator() + ViewPropertiesFileName, KConfig::SimpleConfig);
+        copyOurGroups(fileConfig);
+        if (!Dolphin::syncConfig(fileConfig)) {
+            qCWarning(DolphinDebug) << "could not save viewproperties to .directory for" << m_filePath;
+            return;
+        }
+    }
+
+    KFileMetaData::UserMetaData folderMetaData(folderPath);
+    if (folderMetaData.isSupported() && folderMetaData.hasAttribute(MetaDataKey)) {
+        folderMetaData.setAttribute(MetaDataKey, QString());
+    }
+    cleanDotDirectoryFile(folderPath);
 }
 
 bool ViewProperties::isDefaults() const
@@ -399,6 +454,13 @@ ViewProperties::ViewProperties(const QUrl &url)
                 if (QFileInfo::exists(oldPath)) {
                     QDir().rename(oldPath, m_filePath);
                 }
+            }
+
+            // Before symlinks were resolved, a folder reached through a link in home held its own style.
+            // TODO: remove this block after 2028-06, as the one above.
+            if (!QFileInfo::exists(m_filePath) && isPartOfHome(localPath) && !isPartOfHome(canonicalUrl.toLocalFile())
+                && !Dolphin::isOnRemoteStorage(KFileItem(canonicalUrl))) {
+                moveFolderStyleToStore(canonicalUrl.toLocalFile());
             }
         }
 
@@ -867,7 +929,7 @@ void ViewProperties::save()
         m_changedProps = false;
         return;
     }
-    cleanDotDirectoryFile();
+    cleanDotDirectoryFile(m_filePath);
 
     m_changedProps = false;
     m_hasStoredProperties = true;
