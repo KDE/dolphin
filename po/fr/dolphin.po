@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-28 01:09+0000\n"
+"POT-Creation-Date: 2026-12-29 01:02+0000\n"
 "PO-Revision-Date: 2026-11-10 13:28+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
@@ -193,20 +193,20 @@ msgctxt "@option:check"
 msgid "Do not warn me about these risks again"
 msgstr "Ne plus m'avertir de ces risques"
 
-#: dolphincontextmenu.cpp:152
+#: dolphincontextmenu.cpp:151
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Empty Trash"
 msgstr "Vider la corbeille"
 
-#: dolphincontextmenu.cpp:163 panels/places/placespanel.cpp:53
+#: dolphincontextmenu.cpp:162 panels/places/placespanel.cpp:52
 #: tests/placespaneltest.cpp:210 tests/placespaneltest.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Trash…"
 msgstr "Configurer la corbeille…"
 
-#: dolphincontextmenu.cpp:184
+#: dolphincontextmenu.cpp:180
 #, kde-format
 msgctxt ""
 "@action:inmenu Restore the selected files that are in the trash to the place "
@@ -217,38 +217,38 @@ msgid_plural "Restore to Former Locations"
 msgstr[0] "Restaurer avec le dernier emplacement"
 msgstr[1] "Restaurer avec les derniers emplacements"
 
-#: dolphincontextmenu.cpp:250 dolphinmainwindow.cpp:1848
+#: dolphincontextmenu.cpp:246 dolphinmainwindow.cpp:1856
 #, kde-format
 msgctxt "@title:menu Create new folder, file, link, etc."
 msgid "Create New"
 msgstr "Créer un nouveau"
 
-#: dolphincontextmenu.cpp:259
+#: dolphincontextmenu.cpp:255
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open Path"
 msgstr "Ouvrir l'emplacement"
 
-#: dolphincontextmenu.cpp:267
+#: dolphincontextmenu.cpp:263
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open Path in New Tab"
 msgstr "Ouvrir l'emplacement dans un nouvel onglet"
 
-#: dolphincontextmenu.cpp:275
+#: dolphincontextmenu.cpp:271
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open Path in New Window"
 msgstr "Ouvrir l'emplacement dans une nouvelle fenêtre"
 
-#: dolphincontextmenu.cpp:527
+#: dolphincontextmenu.cpp:523
 #, kde-format
 msgctxt ""
 "@action:inmenu Shortcut, middle click to trigger menu item, keep short"
 msgid "Middle Click"
 msgstr "Cliquer avec le bouton central"
 
-#: dolphincontextmenu.cpp:538
+#: dolphincontextmenu.cpp:534
 #, kde-format
 msgctxt ""
 "@action:inmenu Shortcut, shift + middle click to trigger menu item, keep "
@@ -306,7 +306,7 @@ msgstr ""
 "quitter ?"
 
 #: dolphinmainwindow.cpp:678 dolphinmainwindow.cpp:728
-#: views/dolphinview.cpp:2541
+#: views/dolphinview.cpp:2545
 #, kde-format
 msgid "Do not ask again"
 msgstr "Ne plus poser la question"
@@ -344,7 +344,7 @@ msgctxt "@action:inmenu Tools"
 msgid "Open %1"
 msgstr "Ouvrir %1"
 
-#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2245
+#: dolphinmainwindow.cpp:1406 dolphinmainwindow.cpp:2253
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Preferred Search Tool"
@@ -365,7 +365,7 @@ msgid_plural "Open %1 Terminals"
 msgstr[0] "Ouvrir un terminal %1"
 msgstr[1] "Ouvrir %1 terminaux"
 
-#: dolphinmainwindow.cpp:1548
+#: dolphinmainwindow.cpp:1556
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -375,7 +375,7 @@ msgstr ""
 "Impossible de créer un nouveau fichier : vous n'êtes pas autorisé à créer "
 "des éléments dans ce dossier."
 
-#: dolphinmainwindow.cpp:1550
+#: dolphinmainwindow.cpp:1558
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -385,7 +385,7 @@ msgstr ""
 "Impossible de créer un nouveau dossier : vous n'êtes pas autorisé à créer "
 "des éléments dans ce dossier."
 
-#: dolphinmainwindow.cpp:1552
+#: dolphinmainwindow.cpp:1560
 #, kde-format
 msgctxt "@info"
 msgid "Cannot create new subfolder: Select a single folder you can write to."
@@ -393,25 +393,25 @@ msgstr ""
 "Impossible de créer un nouveau sous-dossier : sélectionnez un dossier "
 "classique pour lequel vous avez un accès en écriture."
 
-#: dolphinmainwindow.cpp:1663
+#: dolphinmainwindow.cpp:1671
 #, kde-format
 msgctxt "@action:inmenu menu for configure actions"
 msgid "Configure"
 msgstr "Configurer"
 
-#: dolphinmainwindow.cpp:1857
+#: dolphinmainwindow.cpp:1865
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New &Window"
 msgstr "Nouvelle &fenêtre"
 
-#: dolphinmainwindow.cpp:1858
+#: dolphinmainwindow.cpp:1866
 #, kde-format
 msgctxt "@info"
 msgid "Open a new Dolphin window"
 msgstr "Ouvrir une nouvelle fenêtre Dolphin"
 
-#: dolphinmainwindow.cpp:1860
+#: dolphinmainwindow.cpp:1868
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -422,13 +422,13 @@ msgstr ""
 "l'emplacement actuels.<nl/> Vous pouvez faire glisser et déposer des "
 "éléments entre les fenêtres."
 
-#: dolphinmainwindow.cpp:1867
+#: dolphinmainwindow.cpp:1875
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "New Tab"
 msgstr "Nouvel onglet"
 
-#: dolphinmainwindow.cpp:1869
+#: dolphinmainwindow.cpp:1877
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -441,31 +441,31 @@ msgstr ""
 "emplacements et vues au sein d'une fenêtre. Vous pouvez faire un glisser / "
 "déposer des éléments entre les onglets."
 
-#: dolphinmainwindow.cpp:1878
+#: dolphinmainwindow.cpp:1886
 #, kde-format
 msgctxt "@action:inmenu Add current folder to places"
 msgid "Add to Places"
 msgstr "Ajouter aux emplacements"
 
-#: dolphinmainwindow.cpp:1880
+#: dolphinmainwindow.cpp:1888
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This adds the selected folder to the Places panel."
 msgstr "Ajoute le dossier sélectionné au tableau de bord Emplacements."
 
-#: dolphinmainwindow.cpp:1886
+#: dolphinmainwindow.cpp:1894
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Close Tab"
 msgstr "Fermer l'onglet"
 
-#: dolphinmainwindow.cpp:1887
+#: dolphinmainwindow.cpp:1895
 #, kde-format
 msgctxt "@info"
 msgid "Close Tab"
 msgstr "Fermer l'onglet"
 
-#: dolphinmainwindow.cpp:1889
+#: dolphinmainwindow.cpp:1897
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -475,13 +475,13 @@ msgstr ""
 "Ceci ferme l'onglet actuellement affiché. S'il ne reste aucun onglet, la "
 "fenêtre sera fermée."
 
-#: dolphinmainwindow.cpp:1894
+#: dolphinmainwindow.cpp:1902
 #, kde-format
 msgctxt "@info:whatsthis quit"
 msgid "This closes this window."
 msgstr "Ferme cette fenêtre."
 
-#: dolphinmainwindow.cpp:1903
+#: dolphinmainwindow.cpp:1911
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -498,13 +498,13 @@ msgstr ""
 "X</shortcut>, <shortcut>Ctrl + C</shortcut> et <shortcut>Ctrl + V</shortcut>."
 "</para>"
 
-#: dolphinmainwindow.cpp:1910
+#: dolphinmainwindow.cpp:1918
 #, kde-format
 msgctxt "@action"
 msgid "Cut…"
 msgstr "Couper…"
 
-#: dolphinmainwindow.cpp:1912
+#: dolphinmainwindow.cpp:1920
 #, kde-kuit-format
 msgctxt "@info:whatsthis cut"
 msgid ""
@@ -518,13 +518,13 @@ msgstr ""
 "emphasis> ensuite pour les copier du presse-papier vers un autre "
 "emplacement. Les éléments seront supprimés de leur emplacement initial."
 
-#: dolphinmainwindow.cpp:1919
+#: dolphinmainwindow.cpp:1927
 #, kde-format
 msgctxt "@action"
 msgid "Copy…"
 msgstr "Copier..."
 
-#: dolphinmainwindow.cpp:1921
+#: dolphinmainwindow.cpp:1929
 #, kde-kuit-format
 msgctxt "@info:whatsthis copy"
 msgid ""
@@ -536,13 +536,13 @@ msgstr ""
 "papier</emphasis><nl/> Veuillez utiliser l'action <emphasis>Coller</"
 "emphasis> ensuite pour les copier du presse-papier vers un autre emplacement."
 
-#: dolphinmainwindow.cpp:1930
+#: dolphinmainwindow.cpp:1938
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Paste"
 msgstr "Coller"
 
-#: dolphinmainwindow.cpp:1932
+#: dolphinmainwindow.cpp:1940
 #, kde-kuit-format
 msgctxt "@info:whatsthis paste"
 msgid ""
@@ -555,19 +555,19 @@ msgstr ""
 "presse-papier par l'action <emphasis>Couper</emphasis>, ils sont supprimés "
 "de leurs anciens emplacements."
 
-#: dolphinmainwindow.cpp:1939
+#: dolphinmainwindow.cpp:1947
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View"
 msgstr "Copier vers l'autre vue"
 
-#: dolphinmainwindow.cpp:1940
+#: dolphinmainwindow.cpp:1948
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy to Other View…"
 msgstr "Copier vers l'autre vue…"
 
-#: dolphinmainwindow.cpp:1942
+#: dolphinmainwindow.cpp:1950
 #, kde-kuit-format
 msgctxt "@info:whatsthis Copy"
 msgid ""
@@ -578,25 +578,25 @@ msgstr ""
 "emphasis> vers l'autre vue. (Uniquement disponible dans le mode « Vue "
 "fractionnée »)"
 
-#: dolphinmainwindow.cpp:1946
+#: dolphinmainwindow.cpp:1954
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Copy to Other View"
 msgstr "Copier vers l'autre vue"
 
-#: dolphinmainwindow.cpp:1951
+#: dolphinmainwindow.cpp:1959
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View"
 msgstr "Déplacer vers l'autre vue"
 
-#: dolphinmainwindow.cpp:1952
+#: dolphinmainwindow.cpp:1960
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move to Other View…"
 msgstr "Déplacer vers l'autre vue…"
 
-#: dolphinmainwindow.cpp:1954
+#: dolphinmainwindow.cpp:1962
 #, kde-kuit-format
 msgctxt "@info:whatsthis Move"
 msgid ""
@@ -607,37 +607,37 @@ msgstr ""
 "emphasis> vers l'autre vue. (Uniquement disponible dans le mode « Vue "
 "fractionnée »)"
 
-#: dolphinmainwindow.cpp:1958
+#: dolphinmainwindow.cpp:1966
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Move to Other View"
 msgstr "Déplacer vers l'autre vue"
 
-#: dolphinmainwindow.cpp:1963
+#: dolphinmainwindow.cpp:1971
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Focus Other View"
 msgstr "Donner le focus à une autre vue"
 
-#: dolphinmainwindow.cpp:1964
+#: dolphinmainwindow.cpp:1972
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to the inactive view."
 msgstr "Déplacer le focus du clavier vers la vue inactive."
 
-#: dolphinmainwindow.cpp:1970
+#: dolphinmainwindow.cpp:1978
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Filter…"
 msgstr "Filtrer..."
 
-#: dolphinmainwindow.cpp:1971
+#: dolphinmainwindow.cpp:1979
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Show Filter Bar"
 msgstr "Afficher la barre de filtres"
 
-#: dolphinmainwindow.cpp:1973
+#: dolphinmainwindow.cpp:1981
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -651,30 +651,30 @@ msgstr ""
 "dossiers actuellement affichés. Seuls ceux contenant ce texte dans leurs "
 "noms seront affichés dans la vue."
 
-#: dolphinmainwindow.cpp:1985
+#: dolphinmainwindow.cpp:1993
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Filter Bar"
 msgstr "Afficher ou non la barre de filtrage"
 
-#: dolphinmainwindow.cpp:1986
+#: dolphinmainwindow.cpp:1994
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Filter"
 msgstr "Filtrer"
 
-#: dolphinmainwindow.cpp:1994 search/bar.cpp:218
+#: dolphinmainwindow.cpp:2002 search/bar.cpp:218
 #, kde-format
 msgid "Search…"
 msgstr "Rechercher..."
 
-#: dolphinmainwindow.cpp:1995
+#: dolphinmainwindow.cpp:2003
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Search for files and folders"
 msgstr "Rechercher des fichiers et des dossiers"
 
-#: dolphinmainwindow.cpp:1997
+#: dolphinmainwindow.cpp:2005
 #, kde-kuit-format
 msgctxt "@info:whatsthis find"
 msgid ""
@@ -687,20 +687,20 @@ msgstr ""
 "pouvez saisir les termes de recherche et spécifier les paramètres pour "
 "trouver les éléments que vous recherchez.</para>"
 
-#: dolphinmainwindow.cpp:2006
+#: dolphinmainwindow.cpp:2014
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Toggle Search Bar"
 msgstr "Afficher ou non la barre de recherche"
 
-#: dolphinmainwindow.cpp:2007
+#: dolphinmainwindow.cpp:2015
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "Rechercher"
 
 #. i18n: This action toggles a selection mode.
-#: dolphinmainwindow.cpp:2022
+#: dolphinmainwindow.cpp:2030
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select Files and Folders"
@@ -708,13 +708,13 @@ msgstr "Sélectionner des fichiers et des dossiers"
 
 #. i18n: Opens a selection mode for selecting files/folders.
 #. The text is kept so unspecific because it will be shown on the toolbar where space is at a premium.
-#: dolphinmainwindow.cpp:2025
+#: dolphinmainwindow.cpp:2033
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Select"
 msgstr "Sélectionner"
 
-#: dolphinmainwindow.cpp:2028
+#: dolphinmainwindow.cpp:2036
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -733,19 +733,19 @@ msgstr ""
 "élément.</para><para>Dans ce mode, une barre d'accès rapide en bas s'affiche "
 "les actions disponibles pour les éléments actuellement sélectionnés. </para>"
 
-#: dolphinmainwindow.cpp:2051
+#: dolphinmainwindow.cpp:2059
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid "This selects all files and folders in the current location."
 msgstr "Sélectionne tous les fichiers et dossiers dans l'emplacement actuel."
 
-#: dolphinmainwindow.cpp:2055 dolphinpart.cpp:179
+#: dolphinmainwindow.cpp:2063 dolphinpart.cpp:179
 #, kde-format
 msgctxt "@action:inmenu Edit"
 msgid "Invert Selection"
 msgstr "Inverser la sélection"
 
-#: dolphinmainwindow.cpp:2057
+#: dolphinmainwindow.cpp:2065
 #, kde-kuit-format
 msgctxt "@info:whatsthis invert"
 msgid ""
@@ -755,7 +755,7 @@ msgstr ""
 "Ceci sélectionne, à la place, tous les éléments que vous <emphasis>n'avez "
 "pas</emphasis> actuellement sélectionnés."
 
-#: dolphinmainwindow.cpp:2077
+#: dolphinmainwindow.cpp:2085
 #, kde-kuit-format
 msgctxt "@info:whatsthis split"
 msgid ""
@@ -770,13 +770,13 @@ msgstr ""
 "« focus » sera grisée. </para>Veuillez cliquer à nouveau sur ce bouton pour "
 "fermer l'une des vues."
 
-#: dolphinmainwindow.cpp:2091
+#: dolphinmainwindow.cpp:2099
 #, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
 msgstr "Diviser la vue en onglets"
 
-#: dolphinmainwindow.cpp:2092
+#: dolphinmainwindow.cpp:2100
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -786,7 +786,7 @@ msgstr ""
 "Si la vue a été scindée, les deux vues seront déplacées vers des onglets et "
 "la vue scindée sera fermée."
 
-#: dolphinmainwindow.cpp:2099
+#: dolphinmainwindow.cpp:2107
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -796,26 +796,26 @@ msgstr ""
 "Si la vue a été scindée, cela ouvrira la vue ayant le focus dans une "
 "nouvelle fenêtre."
 
-#: dolphinmainwindow.cpp:2107
+#: dolphinmainwindow.cpp:2115
 #, kde-format
 msgctxt "@action:intoolbar Stash"
 msgid "Stash"
 msgstr "Mettre de côté"
 
-#: dolphinmainwindow.cpp:2108
+#: dolphinmainwindow.cpp:2116
 #, kde-format
 msgctxt "@info"
 msgid "Opens the stash virtual directory in a split window"
 msgstr ""
 "Ouvre le dossier virtuel des éléments mis de côté dans une fenêtre séparée"
 
-#: dolphinmainwindow.cpp:2117
+#: dolphinmainwindow.cpp:2125
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Refresh view"
 msgstr "Rafraichir l'affichage"
 
-#: dolphinmainwindow.cpp:2119
+#: dolphinmainwindow.cpp:2127
 #, kde-kuit-format
 msgctxt "@info:whatsthis refresh"
 msgid ""
@@ -830,31 +830,31 @@ msgstr ""
 "contient. </para><para>Si la vue est scindée, ceci actualise celle qui "
 "possède actuellement le focus. </para>"
 
-#: dolphinmainwindow.cpp:2126
+#: dolphinmainwindow.cpp:2134
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Stop"
 msgstr "Arrêter"
 
-#: dolphinmainwindow.cpp:2127
+#: dolphinmainwindow.cpp:2135
 #, kde-format
 msgctxt "@info"
 msgid "Stop loading"
 msgstr "Arrêter le chargement"
 
-#: dolphinmainwindow.cpp:2128
+#: dolphinmainwindow.cpp:2136
 #, kde-format
 msgctxt "@info"
 msgid "This stops the loading of the contents of the current folder."
 msgstr "Interrompt le chargement du contenu du dossier actuel."
 
-#: dolphinmainwindow.cpp:2133
+#: dolphinmainwindow.cpp:2141
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Editable Location"
 msgstr "Emplacement modifiable"
 
-#: dolphinmainwindow.cpp:2135
+#: dolphinmainwindow.cpp:2143
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -869,13 +869,13 @@ msgstr ""
 "modification en faisant un clic droit sur la droite de l'emplacement et en "
 "rebasculant pour confirmer l'emplacement modifié."
 
-#: dolphinmainwindow.cpp:2143
+#: dolphinmainwindow.cpp:2151
 #, kde-format
 msgctxt "@action:inmenu Navigation Bar"
 msgid "Replace Location"
 msgstr "Substituer un emplacement"
 
-#: dolphinmainwindow.cpp:2148
+#: dolphinmainwindow.cpp:2156
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -885,19 +885,19 @@ msgstr ""
 "Ceci permet de basculer en modification d'emplacement et de sélectionner ce "
 "dernier. Ainsi, vous pouvez saisir rapidement un emplacement différent."
 
-#: dolphinmainwindow.cpp:2178
+#: dolphinmainwindow.cpp:2186
 #, kde-format
 msgctxt "@action:inmenu File"
 msgid "Undo close tab"
 msgstr "Annuler la fermeture de l'onglet"
 
-#: dolphinmainwindow.cpp:2179
+#: dolphinmainwindow.cpp:2187
 #, kde-format
 msgctxt "@info:whatsthis undo close tab"
 msgid "This returns you to the previously closed tab."
 msgstr "Ceci vous renvoie vers l'onglet précédemment fermé."
 
-#: dolphinmainwindow.cpp:2187
+#: dolphinmainwindow.cpp:2195
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -914,7 +914,7 @@ msgstr ""
 "<filename>Corbeille</filename>. <nl/> Une confirmation vous sera demandée "
 "pour les modifications ne pouvant être annulées."
 
-#: dolphinmainwindow.cpp:2197
+#: dolphinmainwindow.cpp:2205
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -931,7 +931,7 @@ msgstr ""
 "filename>. <nl/>Une confirmation vous sera demandée pour toute modification "
 "ne pouvant être annulée."
 
-#: dolphinmainwindow.cpp:2226
+#: dolphinmainwindow.cpp:2234
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -945,19 +945,19 @@ msgstr ""
 "masqués pour leurs données des applications et leurs fichiers de "
 "configuration."
 
-#: dolphinmainwindow.cpp:2233
+#: dolphinmainwindow.cpp:2241
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Compare Files"
 msgstr "Comparer des fichiers"
 
-#: dolphinmainwindow.cpp:2239
+#: dolphinmainwindow.cpp:2247
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Manage Disk Space Usage"
 msgstr "Gérer l'utilisation de l'espace disque"
 
-#: dolphinmainwindow.cpp:2247
+#: dolphinmainwindow.cpp:2255
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -969,13 +969,13 @@ msgstr ""
 "</para><para>Utiliser le menu <emphasis>Plus d'outils de recherche</"
 "emphasis> pour le configurer.</para>"
 
-#: dolphinmainwindow.cpp:2261
+#: dolphinmainwindow.cpp:2269
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal"
 msgstr "Ouvrir un terminal"
 
-#: dolphinmainwindow.cpp:2263
+#: dolphinmainwindow.cpp:2271
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -989,13 +989,13 @@ msgstr ""
 "</para>"
 
 #. i18n: "Here" refers to the location(s) of the currently selected item(s) or the currently viewed location if nothing is selected.
-#: dolphinmainwindow.cpp:2271
+#: dolphinmainwindow.cpp:2279
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Open Terminal Here"
 msgstr "Ouvrir un terminal ici"
 
-#: dolphinmainwindow.cpp:2273
+#: dolphinmainwindow.cpp:2281
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1008,13 +1008,13 @@ msgstr ""
 "sur les terminaux, veuillez utiliser les fonctionnalités d'aide pour "
 "l'application de terminal.</para>"
 
-#: dolphinmainwindow.cpp:2281
+#: dolphinmainwindow.cpp:2289
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Bookmarks"
 msgstr "&Signets"
 
-#: dolphinmainwindow.cpp:2291
+#: dolphinmainwindow.cpp:2299
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1033,73 +1033,73 @@ msgstr ""
 "plus simple et de plus petite taille, ce qui rend le lancement d'actions "
 "avancées plus long. </para>"
 
-#: dolphinmainwindow.cpp:2316
+#: dolphinmainwindow.cpp:2324
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Tab %1"
 msgstr "Aller à l'onglet %1"
 
-#: dolphinmainwindow.cpp:2329
+#: dolphinmainwindow.cpp:2337
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Last Tab"
 msgstr "Dernier onglet"
 
-#: dolphinmainwindow.cpp:2330
+#: dolphinmainwindow.cpp:2338
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Last Tab"
 msgstr "Aller au dernier onglet"
 
-#: dolphinmainwindow.cpp:2336
+#: dolphinmainwindow.cpp:2344
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Next Tab"
 msgstr "Onglet suivant"
 
-#: dolphinmainwindow.cpp:2337
+#: dolphinmainwindow.cpp:2345
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Next Tab"
 msgstr "Aller à l'onglet suivant"
 
-#: dolphinmainwindow.cpp:2343
+#: dolphinmainwindow.cpp:2351
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Previous Tab"
 msgstr "Onglet précédent"
 
-#: dolphinmainwindow.cpp:2344
+#: dolphinmainwindow.cpp:2352
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Go to Previous Tab"
 msgstr "Aller à l'onglet précédent"
 
-#: dolphinmainwindow.cpp:2351
+#: dolphinmainwindow.cpp:2359
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Show Target"
 msgstr "Afficher à la cible"
 
-#: dolphinmainwindow.cpp:2357
+#: dolphinmainwindow.cpp:2365
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tab"
 msgstr "Ouvrir dans un nouvel onglet"
 
-#: dolphinmainwindow.cpp:2362
+#: dolphinmainwindow.cpp:2370
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Tabs"
 msgstr "Ouvrir dans de nouveaux onglets"
 
-#: dolphinmainwindow.cpp:2367
+#: dolphinmainwindow.cpp:2375
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open in New Window"
 msgstr "Ouvrir dans une nouvelle fenêtre"
 
-#: dolphinmainwindow.cpp:2372 panels/places/placespanel.cpp:45
+#: dolphinmainwindow.cpp:2380 panels/places/placespanel.cpp:44
 #: tests/placespaneltest.cpp:122 tests/placespaneltest.cpp:144
 #: tests/placespaneltest.cpp:167
 #, kde-format
@@ -1107,24 +1107,24 @@ msgctxt "@action:inmenu"
 msgid "Open in Split View"
 msgstr "Ouvrir dans une fenêtre scindée"
 
-#: dolphinmainwindow.cpp:2384
+#: dolphinmainwindow.cpp:2392
 #, kde-format
 msgid "&Window Color Scheme"
 msgstr "Thème de couleurs de la &fenêtre"
 
-#: dolphinmainwindow.cpp:2397
+#: dolphinmainwindow.cpp:2405
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Unlock Panels"
 msgstr "Déverrouiller les panneaux"
 
-#: dolphinmainwindow.cpp:2399
+#: dolphinmainwindow.cpp:2407
 #, kde-format
 msgctxt "@action:inmenu Panels"
 msgid "Lock Panels"
 msgstr "Verrouiller les panneaux"
 
-#: dolphinmainwindow.cpp:2402
+#: dolphinmainwindow.cpp:2410
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1139,13 +1139,13 @@ msgstr ""
 "fermeture. <nl/> Les panneaux verrouillés sont intégrés d'une façon plus "
 "propre."
 
-#: dolphinmainwindow.cpp:2411
+#: dolphinmainwindow.cpp:2419
 #, kde-format
 msgctxt "@title:window"
 msgid "Information"
 msgstr "Informations"
 
-#: dolphinmainwindow.cpp:2434
+#: dolphinmainwindow.cpp:2442
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1156,7 +1156,7 @@ msgstr ""
 "<interface>Menu|Panneaux</interface> ou <interface>Affichage|Panneaux</"
 "interface>.</para>"
 
-#: dolphinmainwindow.cpp:2441
+#: dolphinmainwindow.cpp:2449
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1173,7 +1173,7 @@ msgstr ""
 "actuellement affiché.<nl/>Pour les éléments simples, il vous propose un "
 "aperçu de leurs contenus.</para>"
 
-#: dolphinmainwindow.cpp:2449
+#: dolphinmainwindow.cpp:2457
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1190,13 +1190,13 @@ msgstr ""
 "configurer en faisant un clic droit, quels détails sont affichés et comment."
 "</para>"
 
-#: dolphinmainwindow.cpp:2458
+#: dolphinmainwindow.cpp:2466
 #, kde-format
 msgctxt "@title:window"
 msgid "Folders"
 msgstr "Dossiers"
 
-#: dolphinmainwindow.cpp:2479
+#: dolphinmainwindow.cpp:2487
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1209,7 +1209,7 @@ msgstr ""
 "fichiers</emphasis> sous forme d'un <emphasis>affichage en arborescence</"
 "emphasis>."
 
-#: dolphinmainwindow.cpp:2484
+#: dolphinmainwindow.cpp:2492
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1224,13 +1224,13 @@ msgstr ""
 "flèche sur le coté gauche d'un dossier pour voir les sous-dossiers. Ceci "
 "permet un basculement rapide entre dossiers.</para>"
 
-#: dolphinmainwindow.cpp:2494
+#: dolphinmainwindow.cpp:2502
 #, kde-format
 msgctxt "@title:window Shell terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: dolphinmainwindow.cpp:2520
+#: dolphinmainwindow.cpp:2528
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1250,7 +1250,7 @@ msgstr ""
 "les fonctionnalités d'aide concernant l'application autonome de terminal "
 "comme Konsole.</para>"
 
-#: dolphinmainwindow.cpp:2528
+#: dolphinmainwindow.cpp:2536
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1270,25 +1270,25 @@ msgstr ""
 "terminaux, veuillez utiliser les fonctionnalités d'aide concernant "
 "l'application autonome de terminal comme Konsole.</para>"
 
-#: dolphinmainwindow.cpp:2538 dolphinmainwindow.cpp:3230
+#: dolphinmainwindow.cpp:2546 dolphinmainwindow.cpp:3239
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Focus Terminal Panel"
 msgstr "Mettre le focus sur le panneau Terminal"
 
-#: dolphinmainwindow.cpp:2539
+#: dolphinmainwindow.cpp:2547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Terminal panel."
 msgstr "Déplacer le focus du clavier vers et depuis le panneau « Terminal »."
 
-#: dolphinmainwindow.cpp:2545
+#: dolphinmainwindow.cpp:2553
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Follow Directory Switch"
 msgstr "Suivre le changement de dossier"
 
-#: dolphinmainwindow.cpp:2547
+#: dolphinmainwindow.cpp:2555
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1298,19 +1298,19 @@ msgstr ""
 "Détermine si le dossier courant de travail doit être maintenu synchronisé "
 "avec le terminal chaque fois que le dossier est modifié."
 
-#: dolphinmainwindow.cpp:2563
+#: dolphinmainwindow.cpp:2571
 #, kde-format
 msgctxt "@title:window"
 msgid "Places"
 msgstr "Emplacements"
 
-#: dolphinmainwindow.cpp:2591
+#: dolphinmainwindow.cpp:2600
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Show Hidden Places"
 msgstr "Afficher les emplacements cachés"
 
-#: dolphinmainwindow.cpp:2595
+#: dolphinmainwindow.cpp:2604
 #, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1322,7 +1322,7 @@ msgstr ""
 "emplacements. Ils ré-apparaitront de façon semi-transparente et vous "
 "permettront de décochez leurs propriété « Masquer »."
 
-#: dolphinmainwindow.cpp:2607
+#: dolphinmainwindow.cpp:2616
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1339,7 +1339,7 @@ msgstr ""
 "aussi des sections pour retrouver les fichiers récemment enregistrés ou des "
 "fichiers d'un certain type.</para>"
 
-#: dolphinmainwindow.cpp:2614
+#: dolphinmainwindow.cpp:2623
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1366,13 +1366,13 @@ msgstr ""
 "panneau et sélectionner <interface>Afficher les emplacements cachés</"
 "interface> pour les afficher de nouveau.</para>"
 
-#: dolphinmainwindow.cpp:2628 dolphinmainwindow.cpp:3248
+#: dolphinmainwindow.cpp:2637 dolphinmainwindow.cpp:3257
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Focus Places Panel"
 msgstr "Mettre le focus sur le panneau « Emplacements »"
 
-#: dolphinmainwindow.cpp:2629
+#: dolphinmainwindow.cpp:2638
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move keyboard focus to and from the Places panel."
@@ -1380,13 +1380,13 @@ msgstr ""
 "Déplacer le focus sur le clavier vers et à partir du tableau de bord "
 "« Emplacements »."
 
-#: dolphinmainwindow.cpp:2635
+#: dolphinmainwindow.cpp:2644
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Show Panels"
 msgstr "Afficher les panneaux"
 
-#: dolphinmainwindow.cpp:2726
+#: dolphinmainwindow.cpp:2735
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1395,7 +1395,7 @@ msgstr ""
 "Impossible de renommer : vous n'êtes pas autorisé à renommer les éléments "
 "dans ce dossier."
 
-#: dolphinmainwindow.cpp:2729 dolphinmainwindow.cpp:2746
+#: dolphinmainwindow.cpp:2738 dolphinmainwindow.cpp:2755
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1404,7 +1404,7 @@ msgstr ""
 "Impossible de supprimer : vous n'êtes pas autorisé à supprimer des éléments "
 "à partir de ce dossier."
 
-#: dolphinmainwindow.cpp:2731
+#: dolphinmainwindow.cpp:2740
 #, kde-format
 msgctxt "@info"
 msgid "Cannot cut: You do not have permission to move items from this folder."
@@ -1412,7 +1412,7 @@ msgstr ""
 "Impossible de couper : vous n'êtes pas autorisé à déplacer des éléments à "
 "partir de ce dossier."
 
-#: dolphinmainwindow.cpp:2736
+#: dolphinmainwindow.cpp:2745
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1422,19 +1422,19 @@ msgstr ""
 "Impossible de dupliquer ici : vous n'êtes pas autorisé à créer des éléments "
 "dans ce dossier."
 
-#: dolphinmainwindow.cpp:2758
+#: dolphinmainwindow.cpp:2767
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: No files selected."
 msgstr "Impossible de copier vers l'autre vue : aucun fichier sélectionné."
 
-#: dolphinmainwindow.cpp:2760
+#: dolphinmainwindow.cpp:2769
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: No files selected."
 msgstr "Impossible de déplacer vers l'autre vue : aucun fichier sélectionné."
 
-#: dolphinmainwindow.cpp:2779
+#: dolphinmainwindow.cpp:2788
 #, kde-format
 msgctxt "@info"
 msgid "Cannot copy to other view: The other view already contains these items."
@@ -1442,7 +1442,7 @@ msgstr ""
 "Impossible de copier vers l'autre vue : l'autre vue contient déjà ces "
 "éléments."
 
-#: dolphinmainwindow.cpp:2782
+#: dolphinmainwindow.cpp:2791
 #, kde-format
 msgctxt "@info"
 msgid "Cannot move to other view: The other view already contains these items."
@@ -1450,7 +1450,7 @@ msgstr ""
 "Impossible de déplacer vers l'autre vue : l'autre vue contient déjà ces "
 "éléments."
 
-#: dolphinmainwindow.cpp:2787
+#: dolphinmainwindow.cpp:2796
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1460,7 +1460,7 @@ msgstr ""
 "Impossible de copier vers l'autre vue : vous n'êtes pas autorisé à écrire "
 "dans le dossier de destination."
 
-#: dolphinmainwindow.cpp:2791
+#: dolphinmainwindow.cpp:2800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1470,7 +1470,7 @@ msgstr ""
 "Impossible de basculer vers l'autre vue : vous n'êtes pas autorisé à écrire "
 "dans le dossier de destination."
 
-#: dolphinmainwindow.cpp:2797
+#: dolphinmainwindow.cpp:2806
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1480,7 +1480,7 @@ msgstr ""
 "Impossible de basculer vers l'autre vue : vous n'êtes pas autorisé à "
 "déplacer des éléments à partir de ce dossier."
 
-#: dolphinmainwindow.cpp:2824
+#: dolphinmainwindow.cpp:2833
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1496,109 +1496,109 @@ msgstr ""
 "contenant toutes les données présentes sur l'ordinateur, le "
 "<emphasis>dossier du système</emphasis>.</para>"
 
-#: dolphinmainwindow.cpp:2925 dolphinmainwindow.cpp:2946
+#: dolphinmainwindow.cpp:2934 dolphinmainwindow.cpp:2955
 #, kde-format
 msgctxt "@action:intoolbar Close left view"
 msgid "Close"
 msgstr "Fermer"
 
-#: dolphinmainwindow.cpp:2926 dolphinmainwindow.cpp:2947
+#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Left Pane"
 msgstr "Vue scindée : fermeture du panneau  de gauche"
 
-#: dolphinmainwindow.cpp:2927 dolphinmainwindow.cpp:2948
+#: dolphinmainwindow.cpp:2936 dolphinmainwindow.cpp:2957
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Left View"
 msgstr "Fermer la vue de gauche"
 
-#: dolphinmainwindow.cpp:2929 dolphinmainwindow.cpp:2950
+#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Left View"
 msgstr "Fermer la vue de gauche"
 
-#: dolphinmainwindow.cpp:2931 dolphinmainwindow.cpp:2952
+#: dolphinmainwindow.cpp:2940 dolphinmainwindow.cpp:2961
 #, kde-format
 msgctxt "@action:intoolbar Move left split view to a new window"
 msgid "Pop out Left View"
 msgstr "Faire apparaitre la vue de gauche"
 
-#: dolphinmainwindow.cpp:2932 dolphinmainwindow.cpp:2953
+#: dolphinmainwindow.cpp:2941 dolphinmainwindow.cpp:2962
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move left split view to a new window"
 msgstr "Déplacer la vue scindée de gauche vers une nouvelle fenêtre"
 
-#: dolphinmainwindow.cpp:2934 dolphinmainwindow.cpp:2955
-#: dolphinmainwindow.cpp:2966
+#: dolphinmainwindow.cpp:2943 dolphinmainwindow.cpp:2964
+#: dolphinmainwindow.cpp:2975
 #, kde-format
 msgctxt "@action:intoolbar Close right view"
 msgid "Close"
 msgstr "Fermer"
 
-#: dolphinmainwindow.cpp:2935 dolphinmainwindow.cpp:2956
-#: dolphinmainwindow.cpp:2967
+#: dolphinmainwindow.cpp:2944 dolphinmainwindow.cpp:2965
+#: dolphinmainwindow.cpp:2976
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View: Close Right Pane"
 msgstr "Vue scindée : fermeture du panneau  de droite"
 
-#: dolphinmainwindow.cpp:2936 dolphinmainwindow.cpp:2957
-#: dolphinmainwindow.cpp:2968
+#: dolphinmainwindow.cpp:2945 dolphinmainwindow.cpp:2966
+#: dolphinmainwindow.cpp:2977
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Close Right View"
 msgstr "Fermer la vue de droite"
 
-#: dolphinmainwindow.cpp:2938 dolphinmainwindow.cpp:2959
-#: dolphinmainwindow.cpp:2970
+#: dolphinmainwindow.cpp:2947 dolphinmainwindow.cpp:2968
+#: dolphinmainwindow.cpp:2979
 #, kde-format
 msgctxt "@action:inmenu View refer here to split view"
 msgid "Close Right View"
 msgstr "Fermer la vue de droite"
 
-#: dolphinmainwindow.cpp:2940 dolphinmainwindow.cpp:2961
-#: dolphinmainwindow.cpp:2972
+#: dolphinmainwindow.cpp:2949 dolphinmainwindow.cpp:2970
+#: dolphinmainwindow.cpp:2981
 #, kde-format
 msgctxt "@action:intoolbar Move right split view to a new window"
 msgid "Pop out Right View"
 msgstr "Faire apparaitre la vue de droite"
 
-#: dolphinmainwindow.cpp:2941 dolphinmainwindow.cpp:2962
-#: dolphinmainwindow.cpp:2973
+#: dolphinmainwindow.cpp:2950 dolphinmainwindow.cpp:2971
+#: dolphinmainwindow.cpp:2982
 #, kde-format
 msgctxt "@info View refer here to split view"
 msgid "Move right split view to a new window"
 msgstr "Déplacer la vue scindée de droite vers une nouvelle fenêtre"
 
-#: dolphinmainwindow.cpp:2990
+#: dolphinmainwindow.cpp:2999
 #, kde-format
 msgctxt "@action:intoolbar Split view"
 msgid "Split"
 msgstr "Scinder"
 
-#: dolphinmainwindow.cpp:2991
+#: dolphinmainwindow.cpp:3000
 #, kde-format
 msgctxt "@action Split view name in configuration dialogs"
 msgid "Split View"
 msgstr "Vue scindée"
 
-#: dolphinmainwindow.cpp:2993
+#: dolphinmainwindow.cpp:3002
 #, kde-format
 msgctxt "@info"
 msgid "Split view"
 msgstr "Scinder la vue"
 
-#: dolphinmainwindow.cpp:2995
+#: dolphinmainwindow.cpp:3004
 #, kde-format
 msgctxt "@action:intoolbar Move view in focus to a new window"
 msgid "Pop out"
 msgstr "Faire apparaitre"
 
-#: dolphinmainwindow.cpp:3056
+#: dolphinmainwindow.cpp:3065
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1618,7 +1618,7 @@ msgstr ""
 "<interface>Menu</interface> sur la <emphasis>barre de menus</emphasis>.</"
 "para>"
 
-#: dolphinmainwindow.cpp:3063
+#: dolphinmainwindow.cpp:3072
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1643,7 +1643,7 @@ msgstr ""
 "avec le clic droit. Faites un clic droit sur un bouton si vous voulez "
 "afficher ou cacher son texte.</para>"
 
-#: dolphinmainwindow.cpp:3075
+#: dolphinmainwindow.cpp:3084
 #, kde-kuit-format
 msgctxt "@info:whatsthis main view"
 msgid ""
@@ -1673,7 +1673,7 @@ msgstr ""
 "dolphin-view.html'>veuillez plutôt cliquer ici</link>. Ceci ouvrira un "
 "<emphasis>Manuel</emphasis> couvrant les principes.</para>"
 
-#: dolphinmainwindow.cpp:3091
+#: dolphinmainwindow.cpp:3100
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1687,7 +1687,7 @@ msgstr ""
 "déclencher une action quand elles sont appuyées simultanément. Toutes les "
 "commandes de cette application peuvent être déclencher de cette façon.</para>"
 
-#: dolphinmainwindow.cpp:3097
+#: dolphinmainwindow.cpp:3106
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1700,7 +1700,7 @@ msgstr ""
 "para><para>Tous les éléments que vous voyez dans le <interface>menu</"
 "interface> peuvent aussi être placés dans la barre d'outils.</para>"
 
-#: dolphinmainwindow.cpp:3101
+#: dolphinmainwindow.cpp:3110
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1720,7 +1720,7 @@ msgstr ""
 #. frustrate the user. If there are multiple languages that the user might
 #. know with a reasonable chance you might want to have 2 external links.
 #. The same might be true for any external link you translate.
-#: dolphinmainwindow.cpp:3121
+#: dolphinmainwindow.cpp:3130
 #, kde-kuit-format
 msgctxt "@info:whatsthis handbook"
 msgid ""
@@ -1737,7 +1737,7 @@ msgstr ""
 "url='https://userbase.kde.org/Dolphin/File_Management'>cliquer ici</link>. "
 "Une page dédiée du wiki « KDE UserBase » s'ouvrira.</para>"
 
-#: dolphinmainwindow.cpp:3126
+#: dolphinmainwindow.cpp:3135
 #, kde-kuit-format
 msgctxt "@info:whatsthis whatsthis button"
 msgid ""
@@ -1762,7 +1762,7 @@ msgstr ""
 "des autres fenêtres. Aussi, ne prenez pas trop l'habitude de cette façon de "
 "procéder.</para>"
 
-#: dolphinmainwindow.cpp:3137
+#: dolphinmainwindow.cpp:3146
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1779,7 +1779,7 @@ msgstr ""
 "plus utile possible, veuillez cliquer <link url='https://community.kde.org/"
 "Get_Involved/Bug_Reporting'>ici</link>.</para>"
 
-#: dolphinmainwindow.cpp:3146
+#: dolphinmainwindow.cpp:3155
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1802,7 +1802,7 @@ msgstr ""
 "etc.</para><para><emphasis>KDE e.V.</emphasis> est une association sans but "
 "lucratif derrière la communauté KDE.</para>"
 
-#: dolphinmainwindow.cpp:3159
+#: dolphinmainwindow.cpp:3168
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1814,7 +1814,7 @@ msgstr ""
 "> Vous pouvez même définir des langues secondaires, pouvant être utilisées "
 "si les messages de texte ne sont pas disponibles dans votre langue préférée."
 
-#: dolphinmainwindow.cpp:3164
+#: dolphinmainwindow.cpp:3173
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1824,7 +1824,7 @@ msgstr ""
 "Ceci ouvre une fenêtre vous informant de la version, de la licence, des "
 "bibliothèques utilisées et des mainteneurs de cette application."
 
-#: dolphinmainwindow.cpp:3169
+#: dolphinmainwindow.cpp:3178
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -1838,19 +1838,19 @@ msgstr ""
 "libres. <nl/> Si vous aimez utiliser cette application mais sans rien savoir "
 "de KDE ou si vous voulez voir un mignon dragon, prenez le temps de regarder !"
 
-#: dolphinmainwindow.cpp:3224 dolphinmainwindow.cpp:3235
+#: dolphinmainwindow.cpp:3233 dolphinmainwindow.cpp:3244
 #, kde-format
 msgctxt "@action:inmenu Tools"
 msgid "Defocus Terminal Panel"
 msgstr "Enlever le focus du panneau Terminal"
 
-#: dolphinmainwindow.cpp:3242
+#: dolphinmainwindow.cpp:3251
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Terminal Panel"
 msgstr "Enlever le focus du panneau « Terminal »"
 
-#: dolphinmainwindow.cpp:3253
+#: dolphinmainwindow.cpp:3262
 #, kde-format
 msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
@@ -2208,39 +2208,39 @@ msgctxt "@info:progress"
 msgid "Sorting…"
 msgstr "Tri en cours..."
 
-#: dolphinviewcontainer.cpp:810
+#: dolphinviewcontainer.cpp:807
 #, kde-format
 msgctxt "@info"
 msgid "Searching…"
 msgstr "Recherche en cours…"
 
-#: dolphinviewcontainer.cpp:830
+#: dolphinviewcontainer.cpp:827
 #, kde-format
 msgctxt "@info:status"
 msgid "No items found."
 msgstr "Aucun élément n'a été trouvé."
 
-#: dolphinviewcontainer.cpp:864
+#: dolphinviewcontainer.cpp:862
 #, kde-format
 msgctxt "@action"
 msgid "Open as File"
 msgstr "Ouvrir en tant que fichier"
 
-#: dolphinviewcontainer.cpp:881
+#: dolphinviewcontainer.cpp:879
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Trying to open a file as a folder: <filename>%1</filename>"
 msgstr ""
 "Tentative d'ouverture d'un fichier comme un dossier : <filename>%1</filename>"
 
-#: dolphinviewcontainer.cpp:1123
+#: dolphinviewcontainer.cpp:1125
 #, kde-format
 msgctxt "@info:status"
 msgid "Dolphin does not support web pages, the web browser has been launched"
 msgstr ""
 "Dolphin ne prend pas en charge les pages web, le navigateur a été lancé"
 
-#: dolphinviewcontainer.cpp:1126
+#: dolphinviewcontainer.cpp:1128
 #, kde-format
 msgctxt "@info:status"
 msgid ""
@@ -2249,49 +2249,49 @@ msgstr ""
 "Protocole non pris en charge par Dolphin, l'application par défaut a été "
 "lancée"
 
-#: dolphinviewcontainer.cpp:1133
+#: dolphinviewcontainer.cpp:1135
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid protocol '%1'"
 msgstr "Protocole non valable « %1 »"
 
-#: dolphinviewcontainer.cpp:1135
+#: dolphinviewcontainer.cpp:1137
 #, kde-format
 msgctxt "@info:status"
 msgid "Invalid protocol"
 msgstr "Protocole non valable"
 
-#: dolphinviewcontainer.cpp:1242
+#: dolphinviewcontainer.cpp:1244
 #, kde-format
 msgctxt "@info"
 msgid "Authorization required to enter this folder."
 msgstr "Autorisation requise pour entrer dans ce dossier."
 
-#: dolphinviewcontainer.cpp:1247
+#: dolphinviewcontainer.cpp:1249
 #, kde-format
 msgctxt "@action"
 msgid "Create missing folder"
 msgstr "Créer le dossier manquant."
 
-#: dolphinviewcontainer.cpp:1264
+#: dolphinviewcontainer.cpp:1266
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Create the folder at this path and open it"
 msgstr "Créer le dossier à cet emplacement et ouvrez-le"
 
-#: dolphinviewcontainer.cpp:1267
+#: dolphinviewcontainer.cpp:1269
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "You do not have permission to create the folder"
 msgstr "Vous ne possédez pas les droits pour créer le dossier."
 
-#: dolphinviewcontainer.cpp:1291
+#: dolphinviewcontainer.cpp:1293
 #, kde-format
 msgctxt "@action:button"
 msgid "Open with %1"
 msgstr "Ouvrir avec %1"
 
-#: dolphinviewcontainer.cpp:1337 dolphinviewcontainer.cpp:1340
+#: dolphinviewcontainer.cpp:1339 dolphinviewcontainer.cpp:1342
 #, kde-kuit-format
 msgid ""
 "Current location changed, <filename>%1</filename> is no longer accessible."
@@ -2720,7 +2720,7 @@ msgctxt "width × height"
 msgid "%1 × %2"
 msgstr "%1 × %2"
 
-#: kitemviews/kfileitemmodel.cpp:1325
+#: kitemviews/kfileitemmodel.cpp:1332
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2730,7 +2730,7 @@ msgstr ""
 "La recherche de fichiers est désactivée. Veuillez l'activer dans la page "
 "« Configuration du système » pour consulter ces informations."
 
-#: kitemviews/kfileitemmodel.cpp:1328
+#: kitemviews/kfileitemmodel.cpp:1335
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2741,13 +2741,13 @@ msgstr ""
 "fichiers. Veuillez activer l'indexation du contenu de fichier dans la page "
 "« Configuration du système » pour consulter ces informations."
 
-#: kitemviews/kfileitemmodel.cpp:1331
+#: kitemviews/kfileitemmodel.cpp:1338
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
 msgstr "Ce dossier n'est pas indexé pour la recherche de fichiers."
 
-#: kitemviews/kfileitemmodel.cpp:1336
+#: kitemviews/kfileitemmodel.cpp:1343
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2757,43 +2757,43 @@ msgstr ""
 "Ces informations proviennent de la recherche de fichier, dont cette version "
 "de Dolphin est dépourvue."
 
-#: kitemviews/kfileitemmodel.cpp:2691
+#: kitemviews/kfileitemmodel.cpp:2703
 #, kde-format
 msgctxt "@title:group"
 msgid "Others"
 msgstr "Autres"
 
-#: kitemviews/kfileitemmodel.cpp:2694
+#: kitemviews/kfileitemmodel.cpp:2706
 #, kde-format
 msgctxt "@title:group Groups that start with a digit"
 msgid "0 - 9"
 msgstr "0 - 9"
 
-#: kitemviews/kfileitemmodel.cpp:2726
+#: kitemviews/kfileitemmodel.cpp:2738
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Folders"
 msgstr "Dossiers"
 
-#: kitemviews/kfileitemmodel.cpp:2728
+#: kitemviews/kfileitemmodel.cpp:2740
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Small"
 msgstr "Petite"
 
-#: kitemviews/kfileitemmodel.cpp:2730
+#: kitemviews/kfileitemmodel.cpp:2742
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Medium"
 msgstr "Moyenne"
 
-#: kitemviews/kfileitemmodel.cpp:2732
+#: kitemviews/kfileitemmodel.cpp:2744
 #, kde-format
 msgctxt "@title:group Size"
 msgid "Big"
 msgstr "Grande"
 
-#: kitemviews/kfileitemmodel.cpp:3148
+#: kitemviews/kfileitemmodel.cpp:3160
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Date"
@@ -2801,62 +2801,62 @@ msgctxt "@title:group Date"
 msgid "No Date"
 msgstr "Date"
 
-#: kitemviews/kfileitemmodel.cpp:3151
+#: kitemviews/kfileitemmodel.cpp:3163
 #, kde-format
 msgctxt "@title:group Date"
 msgid "In the Future"
 msgstr ""
 
-#: kitemviews/kfileitemmodel.cpp:3163
+#: kitemviews/kfileitemmodel.cpp:3175
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: kitemviews/kfileitemmodel.cpp:3166
+#: kitemviews/kfileitemmodel.cpp:3178
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Yesterday"
 msgstr "Hier"
 
-#: kitemviews/kfileitemmodel.cpp:3169
+#: kitemviews/kfileitemmodel.cpp:3181
 #, kde-format
 msgctxt "@title:group Date: The week day name: dddd"
 msgid "dddd"
 msgstr "dddd"
 
-#: kitemviews/kfileitemmodel.cpp:3173
+#: kitemviews/kfileitemmodel.cpp:3185
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd\"with context @title:group Date"
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3178
+#: kitemviews/kfileitemmodel.cpp:3190
 #, kde-format
 msgctxt "@title:group Date"
 msgid "One Week Ago"
 msgstr "Il y a une semaine"
 
-#: kitemviews/kfileitemmodel.cpp:3181
+#: kitemviews/kfileitemmodel.cpp:3193
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Two Weeks Ago"
 msgstr "Il y a deux semaines"
 
-#: kitemviews/kfileitemmodel.cpp:3184
+#: kitemviews/kfileitemmodel.cpp:3196
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Three Weeks Ago"
 msgstr "Il y a trois semaines"
 
-#: kitemviews/kfileitemmodel.cpp:3188
+#: kitemviews/kfileitemmodel.cpp:3200
 #, kde-format
 msgctxt "@title:group Date"
 msgid "Earlier this Month"
 msgstr "Plus tôt ce mois-ci"
 
-#: kitemviews/kfileitemmodel.cpp:3202
+#: kitemviews/kfileitemmodel.cpp:3214
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2866,7 +2866,7 @@ msgctxt ""
 msgid "'Yesterday' (MMMM, yyyy)"
 msgstr "'Hier' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3209
+#: kitemviews/kfileitemmodel.cpp:3221
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Yesterday' (MMMM, yyyy)\" with "
@@ -2874,7 +2874,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3221
+#: kitemviews/kfileitemmodel.cpp:3233
 #, kde-format
 msgctxt ""
 "@title:group Date: The week day name: dddd, MMMM is full month name in "
@@ -2882,7 +2882,7 @@ msgctxt ""
 msgid "dddd (MMMM, yyyy)"
 msgstr "dddd (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3225
+#: kitemviews/kfileitemmodel.cpp:3237
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"dddd (MMMM, yyyy)\" with context "
@@ -2890,7 +2890,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3233
+#: kitemviews/kfileitemmodel.cpp:3245
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2900,7 +2900,7 @@ msgctxt ""
 msgid "'One Week Ago' (MMMM, yyyy)"
 msgstr "'Il y a une semaine' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3240
+#: kitemviews/kfileitemmodel.cpp:3252
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'One Week Ago' (MMMM, yyyy)\" with "
@@ -2908,7 +2908,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3253
+#: kitemviews/kfileitemmodel.cpp:3265
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2918,7 +2918,7 @@ msgctxt ""
 msgid "'Two Weeks Ago' (MMMM, yyyy)"
 msgstr "'Il y a deux semaines' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3260
+#: kitemviews/kfileitemmodel.cpp:3272
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Two Weeks Ago' (MMMM, yyyy)\" with "
@@ -2926,7 +2926,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3273
+#: kitemviews/kfileitemmodel.cpp:3285
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2936,7 +2936,7 @@ msgctxt ""
 msgid "'Three Weeks Ago' (MMMM, yyyy)"
 msgstr "'Il y a trois semaines' (MMMM, yyyy)"
 
-#: kitemviews/kfileitemmodel.cpp:3280
+#: kitemviews/kfileitemmodel.cpp:3292
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Three Weeks Ago' (MMMM, yyyy)\" with "
@@ -2944,7 +2944,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3293
+#: kitemviews/kfileitemmodel.cpp:3305
 #, kde-format
 msgctxt ""
 "@title:group Date: MMMM is full month name in current locale, and yyyy is "
@@ -2954,7 +2954,7 @@ msgctxt ""
 msgid "'Earlier on' MMMM, yyyy"
 msgstr "'Plus tôt en' MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3300
+#: kitemviews/kfileitemmodel.cpp:3312
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"'Earlier on' MMMM, yyyy\" with "
@@ -2962,7 +2962,7 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3313
+#: kitemviews/kfileitemmodel.cpp:3325
 #, kde-format
 msgctxt ""
 "@title:group The month and year: MMMM is full month name in current locale, "
@@ -2970,7 +2970,7 @@ msgctxt ""
 msgid "MMMM, yyyy"
 msgstr "MMMM, yyyy"
 
-#: kitemviews/kfileitemmodel.cpp:3317
+#: kitemviews/kfileitemmodel.cpp:3329
 #, kde-format
 msgctxt ""
 "Can be used to script translation of \"MMMM, yyyy\" with context @title:"
@@ -2978,288 +2978,288 @@ msgctxt ""
 msgid "%1"
 msgstr "%1"
 
-#: kitemviews/kfileitemmodel.cpp:3351 kitemviews/kfileitemmodel.cpp:3364
-#: kitemviews/kfileitemmodel.cpp:3377
+#: kitemviews/kfileitemmodel.cpp:3363 kitemviews/kfileitemmodel.cpp:3376
+#: kitemviews/kfileitemmodel.cpp:3389
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Read, "
 msgstr "Lecture, "
 
-#: kitemviews/kfileitemmodel.cpp:3354 kitemviews/kfileitemmodel.cpp:3367
-#: kitemviews/kfileitemmodel.cpp:3380
+#: kitemviews/kfileitemmodel.cpp:3366 kitemviews/kfileitemmodel.cpp:3379
+#: kitemviews/kfileitemmodel.cpp:3392
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Write, "
 msgstr "Écriture, "
 
-#: kitemviews/kfileitemmodel.cpp:3357 kitemviews/kfileitemmodel.cpp:3370
-#: kitemviews/kfileitemmodel.cpp:3383
+#: kitemviews/kfileitemmodel.cpp:3369 kitemviews/kfileitemmodel.cpp:3382
+#: kitemviews/kfileitemmodel.cpp:3395
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Execute, "
 msgstr "Exécution, "
 
-#: kitemviews/kfileitemmodel.cpp:3359 kitemviews/kfileitemmodel.cpp:3372
-#: kitemviews/kfileitemmodel.cpp:3385
+#: kitemviews/kfileitemmodel.cpp:3371 kitemviews/kfileitemmodel.cpp:3384
+#: kitemviews/kfileitemmodel.cpp:3397
 #, kde-format
 msgctxt "@item:intext Access permission, concatenated"
 msgid "Forbidden"
 msgstr "Interdit"
 
-#: kitemviews/kfileitemmodel.cpp:3387
+#: kitemviews/kfileitemmodel.cpp:3399
 #, kde-format
 msgctxt "@title:group Files and folders by permissions"
 msgid "User: %1 | Group: %2 | Others: %3"
 msgstr "Utilisateur : %1 | Groupe : %2 | Autres : %3"
 
-#: kitemviews/kfileitemmodel.cpp:3455
+#: kitemviews/kfileitemmodel.cpp:3467
 msgctxt "@label"
 msgid "Name"
 msgstr "Nom"
 
-#: kitemviews/kfileitemmodel.cpp:3456
+#: kitemviews/kfileitemmodel.cpp:3468
 msgctxt "@label"
 msgid "Size"
 msgstr "Taille"
 
-#: kitemviews/kfileitemmodel.cpp:3457
+#: kitemviews/kfileitemmodel.cpp:3469
 msgctxt "@label"
 msgid "Modified"
 msgstr "Modifié"
 
-#: kitemviews/kfileitemmodel.cpp:3457 kitemviews/kfileitemmodel.cpp:3458
-#: kitemviews/kfileitemmodel.cpp:3459
+#: kitemviews/kfileitemmodel.cpp:3469 kitemviews/kfileitemmodel.cpp:3470
+#: kitemviews/kfileitemmodel.cpp:3471
 msgctxt "@tooltip"
 msgid "The date format can be selected in settings."
 msgstr "Le format de date peut être sélectionné dans la configuration."
 
-#: kitemviews/kfileitemmodel.cpp:3458
+#: kitemviews/kfileitemmodel.cpp:3470
 msgctxt "@label"
 msgid "Created"
 msgstr "Créé"
 
-#: kitemviews/kfileitemmodel.cpp:3459
+#: kitemviews/kfileitemmodel.cpp:3471
 msgctxt "@label"
 msgid "Accessed"
 msgstr "Accès"
 
-#: kitemviews/kfileitemmodel.cpp:3460
+#: kitemviews/kfileitemmodel.cpp:3472
 msgctxt "@label"
 msgid "Type"
 msgstr "Type"
 
-#: kitemviews/kfileitemmodel.cpp:3461
+#: kitemviews/kfileitemmodel.cpp:3473
 msgctxt "@label"
 msgid "Rating"
 msgstr "Note"
 
-#: kitemviews/kfileitemmodel.cpp:3462
+#: kitemviews/kfileitemmodel.cpp:3474
 msgctxt "@label"
 msgid "Tags"
 msgstr "Étiquettes"
 
-#: kitemviews/kfileitemmodel.cpp:3463
+#: kitemviews/kfileitemmodel.cpp:3475
 msgctxt "@label"
 msgid "Comment"
 msgstr "Commentaire"
 
-#: kitemviews/kfileitemmodel.cpp:3464
+#: kitemviews/kfileitemmodel.cpp:3476
 msgctxt "@label"
 msgid "Title"
 msgstr "Titre"
 
-#: kitemviews/kfileitemmodel.cpp:3464 kitemviews/kfileitemmodel.cpp:3465
-#: kitemviews/kfileitemmodel.cpp:3466 kitemviews/kfileitemmodel.cpp:3467
-#: kitemviews/kfileitemmodel.cpp:3468 kitemviews/kfileitemmodel.cpp:3469
+#: kitemviews/kfileitemmodel.cpp:3476 kitemviews/kfileitemmodel.cpp:3477
+#: kitemviews/kfileitemmodel.cpp:3478 kitemviews/kfileitemmodel.cpp:3479
+#: kitemviews/kfileitemmodel.cpp:3480 kitemviews/kfileitemmodel.cpp:3481
 msgctxt "@label"
 msgid "Document"
 msgstr "Document"
 
-#: kitemviews/kfileitemmodel.cpp:3465
+#: kitemviews/kfileitemmodel.cpp:3477
 msgctxt "@label"
 msgid "Author"
 msgstr "Auteur"
 
-#: kitemviews/kfileitemmodel.cpp:3466
+#: kitemviews/kfileitemmodel.cpp:3478
 msgctxt "@label"
 msgid "Publisher"
 msgstr "Éditeur"
 
-#: kitemviews/kfileitemmodel.cpp:3467
+#: kitemviews/kfileitemmodel.cpp:3479
 msgctxt "@label"
 msgid "Page Count"
 msgstr "Compteur de pages"
 
-#: kitemviews/kfileitemmodel.cpp:3468
+#: kitemviews/kfileitemmodel.cpp:3480
 msgctxt "@label"
 msgid "Word Count"
 msgstr "Nombre de mots"
 
-#: kitemviews/kfileitemmodel.cpp:3469
+#: kitemviews/kfileitemmodel.cpp:3481
 msgctxt "@label"
 msgid "Line Count"
 msgstr "Nombre de lignes"
 
-#: kitemviews/kfileitemmodel.cpp:3470
+#: kitemviews/kfileitemmodel.cpp:3482
 msgctxt "@label"
 msgid "Date Photographed"
 msgstr "Date de prise de vue"
 
-#: kitemviews/kfileitemmodel.cpp:3470 kitemviews/kfileitemmodel.cpp:3471
-#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3473
-#: kitemviews/kfileitemmodel.cpp:3474
+#: kitemviews/kfileitemmodel.cpp:3482 kitemviews/kfileitemmodel.cpp:3483
+#: kitemviews/kfileitemmodel.cpp:3484 kitemviews/kfileitemmodel.cpp:3485
+#: kitemviews/kfileitemmodel.cpp:3486
 msgctxt "@label"
 msgid "Image"
 msgstr "Image"
 
-#: kitemviews/kfileitemmodel.cpp:3471 kitemviews/kfileitemmodel.cpp:3487
+#: kitemviews/kfileitemmodel.cpp:3483 kitemviews/kfileitemmodel.cpp:3499
 msgctxt "@label width x height"
 msgid "Dimensions"
 msgstr "Dimensions"
 
-#: kitemviews/kfileitemmodel.cpp:3472 kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3484 kitemviews/kfileitemmodel.cpp:3502
 msgctxt "@label"
 msgid "Height"
 msgstr "Hauteur"
 
-#: kitemviews/kfileitemmodel.cpp:3473
+#: kitemviews/kfileitemmodel.cpp:3485
 msgctxt "@label"
 msgid "Orientation"
 msgstr "Orientation"
 
-#: kitemviews/kfileitemmodel.cpp:3474 kitemviews/kfileitemmodel.cpp:3493
+#: kitemviews/kfileitemmodel.cpp:3486 kitemviews/kfileitemmodel.cpp:3505
 msgctxt "@label"
 msgid "Width"
 msgstr "Largeur"
 
-#: kitemviews/kfileitemmodel.cpp:3475
+#: kitemviews/kfileitemmodel.cpp:3487
 msgctxt "@label"
 msgid "Album"
 msgstr "Album"
 
-#: kitemviews/kfileitemmodel.cpp:3475 kitemviews/kfileitemmodel.cpp:3476
-#: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3478
-#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3480
-#: kitemviews/kfileitemmodel.cpp:3481 kitemviews/kfileitemmodel.cpp:3482
+#: kitemviews/kfileitemmodel.cpp:3487 kitemviews/kfileitemmodel.cpp:3488
+#: kitemviews/kfileitemmodel.cpp:3489 kitemviews/kfileitemmodel.cpp:3490
+#: kitemviews/kfileitemmodel.cpp:3491 kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3493 kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Audio"
 msgstr "Audio"
 
-#: kitemviews/kfileitemmodel.cpp:3476
+#: kitemviews/kfileitemmodel.cpp:3488
 msgctxt "@label"
 msgid "Artist"
 msgstr "Artiste"
 
-#: kitemviews/kfileitemmodel.cpp:3477 kitemviews/kfileitemmodel.cpp:3484
+#: kitemviews/kfileitemmodel.cpp:3489 kitemviews/kfileitemmodel.cpp:3496
 msgctxt "@label"
 msgid "Audio Codec"
 msgstr "Codec audio"
 
-#: kitemviews/kfileitemmodel.cpp:3478 kitemviews/kfileitemmodel.cpp:3485
+#: kitemviews/kfileitemmodel.cpp:3490 kitemviews/kfileitemmodel.cpp:3497
 msgctxt "@label"
 msgid "Bitrate"
 msgstr "Débit"
 
-#: kitemviews/kfileitemmodel.cpp:3479 kitemviews/kfileitemmodel.cpp:3488
+#: kitemviews/kfileitemmodel.cpp:3491 kitemviews/kfileitemmodel.cpp:3500
 msgctxt "@label"
 msgid "Duration"
 msgstr "Durée"
 
-#: kitemviews/kfileitemmodel.cpp:3480
+#: kitemviews/kfileitemmodel.cpp:3492
 msgctxt "@label"
 msgid "Genre"
 msgstr "Genre"
 
-#: kitemviews/kfileitemmodel.cpp:3481
+#: kitemviews/kfileitemmodel.cpp:3493
 msgctxt "@label"
 msgid "Release Year"
 msgstr "Année de publication"
 
-#: kitemviews/kfileitemmodel.cpp:3482
+#: kitemviews/kfileitemmodel.cpp:3494
 msgctxt "@label"
 msgid "Track"
 msgstr "Piste"
 
-#: kitemviews/kfileitemmodel.cpp:3483
+#: kitemviews/kfileitemmodel.cpp:3495
 msgctxt "@label"
 msgid "Aspect Ratio"
 msgstr "Rapport d'affichage"
 
-#: kitemviews/kfileitemmodel.cpp:3483 kitemviews/kfileitemmodel.cpp:3484
-#: kitemviews/kfileitemmodel.cpp:3485 kitemviews/kfileitemmodel.cpp:3486
-#: kitemviews/kfileitemmodel.cpp:3487 kitemviews/kfileitemmodel.cpp:3488
-#: kitemviews/kfileitemmodel.cpp:3489 kitemviews/kfileitemmodel.cpp:3490
-#: kitemviews/kfileitemmodel.cpp:3491 kitemviews/kfileitemmodel.cpp:3492
-#: kitemviews/kfileitemmodel.cpp:3493
+#: kitemviews/kfileitemmodel.cpp:3495 kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3497 kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3499 kitemviews/kfileitemmodel.cpp:3500
+#: kitemviews/kfileitemmodel.cpp:3501 kitemviews/kfileitemmodel.cpp:3502
+#: kitemviews/kfileitemmodel.cpp:3503 kitemviews/kfileitemmodel.cpp:3504
+#: kitemviews/kfileitemmodel.cpp:3505
 msgctxt "@label"
 msgid "Video"
 msgstr "Vidéo"
 
-#: kitemviews/kfileitemmodel.cpp:3486
+#: kitemviews/kfileitemmodel.cpp:3498
 msgctxt "@label"
 msgid "Color Space"
 msgstr "Espace colorimétrique"
 
-#: kitemviews/kfileitemmodel.cpp:3489
+#: kitemviews/kfileitemmodel.cpp:3501
 msgctxt "@label"
 msgid "Frame Rate"
 msgstr "Fréquence d'image"
 
-#: kitemviews/kfileitemmodel.cpp:3491
+#: kitemviews/kfileitemmodel.cpp:3503
 msgctxt "@label"
 msgid "Pixel Format"
 msgstr "Format de pixel"
 
-#: kitemviews/kfileitemmodel.cpp:3492
+#: kitemviews/kfileitemmodel.cpp:3504
 msgctxt "@label"
 msgid "Video Codec"
 msgstr "Codec vidéo"
 
-#: kitemviews/kfileitemmodel.cpp:3494
+#: kitemviews/kfileitemmodel.cpp:3506
 msgctxt "@label"
 msgid "Path"
 msgstr "Emplacement"
 
-#: kitemviews/kfileitemmodel.cpp:3494 kitemviews/kfileitemmodel.cpp:3495
-#: kitemviews/kfileitemmodel.cpp:3496 kitemviews/kfileitemmodel.cpp:3497
-#: kitemviews/kfileitemmodel.cpp:3498 kitemviews/kfileitemmodel.cpp:3499
-#: kitemviews/kfileitemmodel.cpp:3500 kitemviews/kfileitemmodel.cpp:3501
-#: kitemviews/kfileitemmodel.cpp:3502
+#: kitemviews/kfileitemmodel.cpp:3506 kitemviews/kfileitemmodel.cpp:3507
+#: kitemviews/kfileitemmodel.cpp:3508 kitemviews/kfileitemmodel.cpp:3509
+#: kitemviews/kfileitemmodel.cpp:3510 kitemviews/kfileitemmodel.cpp:3511
+#: kitemviews/kfileitemmodel.cpp:3512 kitemviews/kfileitemmodel.cpp:3513
+#: kitemviews/kfileitemmodel.cpp:3514
 msgctxt "@label"
 msgid "Other"
 msgstr "Autre"
 
-#: kitemviews/kfileitemmodel.cpp:3495
+#: kitemviews/kfileitemmodel.cpp:3507
 msgctxt "@label"
 msgid "Folder Name"
 msgstr "Nom du dossier"
 
-#: kitemviews/kfileitemmodel.cpp:3496
+#: kitemviews/kfileitemmodel.cpp:3508
 msgctxt "@label"
 msgid "File Extension"
 msgstr "Extension de fichier"
 
-#: kitemviews/kfileitemmodel.cpp:3497
+#: kitemviews/kfileitemmodel.cpp:3509
 msgctxt "@label"
 msgid "Deletion Time"
 msgstr "Heure de suppression"
 
-#: kitemviews/kfileitemmodel.cpp:3498
+#: kitemviews/kfileitemmodel.cpp:3510
 msgctxt "@label"
 msgid "Link Destination"
 msgstr "Destination du lien"
 
-#: kitemviews/kfileitemmodel.cpp:3499
+#: kitemviews/kfileitemmodel.cpp:3511
 msgctxt "@label"
 msgid "Downloaded From"
 msgstr "Téléchargé depuis"
 
-#: kitemviews/kfileitemmodel.cpp:3500
+#: kitemviews/kfileitemmodel.cpp:3512
 msgctxt "@label"
 msgid "Permissions"
 msgstr "Droits d'accès"
 
-#: kitemviews/kfileitemmodel.cpp:3500
+#: kitemviews/kfileitemmodel.cpp:3512
 msgctxt "@tooltip"
 msgid ""
 "The permission format can be changed in settings. Options are Symbolic, "
@@ -3268,17 +3268,17 @@ msgstr ""
 "Le format des droits d'accès peut être modifié dans la configuration. Les "
 "options de format sont « Symbolique », « Numérique (Octal) » ou « Combiné »."
 
-#: kitemviews/kfileitemmodel.cpp:3501
+#: kitemviews/kfileitemmodel.cpp:3513
 msgctxt "@label"
 msgid "Owner"
 msgstr "Propriétaire"
 
-#: kitemviews/kfileitemmodel.cpp:3502
+#: kitemviews/kfileitemmodel.cpp:3514
 msgctxt "@label"
 msgid "User Group"
 msgstr "Groupe d'utilisateurs"
 
-#: kitemviews/kfileitemmodel.cpp:3603
+#: kitemviews/kfileitemmodel.cpp:3615
 #, kde-format
 msgctxt "@info:status"
 msgid "Unknown error."
@@ -6673,12 +6673,12 @@ msgctxt "description of kuserfeedback data source provided by dolphin"
 msgid "A subset of Dolphin settings."
 msgstr "Un sous-ensemble des paramètres de Dolphin"
 
-#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3028
+#: views/dolphincolumnpane.cpp:72 views/dolphinview.cpp:3037
 #, kde-format
 msgid "Loading…"
 msgstr "Chargement en cours..."
 
-#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3120
+#: views/dolphincolumnpane.cpp:285 views/dolphinview.cpp:3129
 #, kde-format
 msgid "Loading canceled"
 msgstr "Chargement annulé"
@@ -6698,7 +6698,7 @@ msgstr "Par défaut"
 msgid "Reload"
 msgstr "Recharger"
 
-#: views/dolphinview.cpp:796
+#: views/dolphinview.cpp:800
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder selected"
@@ -6706,7 +6706,7 @@ msgid_plural "%1 folders selected"
 msgstr[0] "Un dossier a été sélectionné"
 msgstr[1] "%1 dossiers ont été sélectionnés"
 
-#: views/dolphinview.cpp:797
+#: views/dolphinview.cpp:801
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file selected"
@@ -6714,7 +6714,7 @@ msgid_plural "%1 files selected"
 msgstr[0] "Un fichier a été sélectionné"
 msgstr[1] "%1 fichiers ont été sélectionnés"
 
-#: views/dolphinview.cpp:799
+#: views/dolphinview.cpp:803
 #, kde-format
 msgctxt "@info:status"
 msgid "1 folder"
@@ -6722,7 +6722,7 @@ msgid_plural "%1 folders"
 msgstr[0] "Un dossier"
 msgstr[1] "%1 dossiers"
 
-#: views/dolphinview.cpp:800
+#: views/dolphinview.cpp:804
 #, kde-format
 msgctxt "@info:status"
 msgid "1 file"
@@ -6730,38 +6730,38 @@ msgid_plural "%1 files"
 msgstr[0] "Un fichier"
 msgstr[1] "%1 fichiers"
 
-#: views/dolphinview.cpp:804
+#: views/dolphinview.cpp:808
 #, kde-format
 msgctxt "@info:status folders, files (size)"
 msgid "%1, %2 (%3)"
 msgstr "%1, %2 (%3)"
 
-#: views/dolphinview.cpp:806
+#: views/dolphinview.cpp:810
 #, kde-format
 msgctxt "@info:status files (size)"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: views/dolphinview.cpp:810
+#: views/dolphinview.cpp:814
 #, kde-format
 msgctxt "@info:status"
 msgid "0 folders, 0 files"
 msgstr "Aucun dossier, aucun fichier"
 
-#: views/dolphinview.cpp:1080 views/dolphinview.cpp:1089
+#: views/dolphinview.cpp:1084 views/dolphinview.cpp:1093
 #, kde-format
 msgctxt "<filename> copy"
 msgid "%1 copy"
 msgstr "%1 copie"
 
-#: views/dolphinview.cpp:1307
+#: views/dolphinview.cpp:1311
 #, kde-format
 msgid "Are you sure you want to open 1 item?"
 msgid_plural "Are you sure you want to open %1 items?"
 msgstr[0] "Voulez-vous vraiment ouvrir un seul élément ?"
 msgstr[1] "Voulez-vous vraiment ouvrir %1 éléments ?"
 
-#: views/dolphinview.cpp:1312
+#: views/dolphinview.cpp:1316
 #, kde-format
 msgctxt "@action:button"
 msgid "Open %1 Item"
@@ -6769,43 +6769,43 @@ msgid_plural "Open %1 Items"
 msgstr[0] "Ouvrir l'élément %1"
 msgstr[1] "Ouvrir les %1 éléments"
 
-#: views/dolphinview.cpp:1453
+#: views/dolphinview.cpp:1457
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Side Padding"
 msgstr "Remplissage sur le côté"
 
-#: views/dolphinview.cpp:1457
+#: views/dolphinview.cpp:1461
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Automatic Column Widths"
 msgstr "Largeurs de colonnes automatiques"
 
-#: views/dolphinview.cpp:1462
+#: views/dolphinview.cpp:1466
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Custom Column Widths"
 msgstr "Largeurs de colonnes personnalisées"
 
-#: views/dolphinview.cpp:2278
+#: views/dolphinview.cpp:2282
 #, kde-format
 msgctxt "@info:status"
 msgid "Trash operation completed."
 msgstr "L'opération de suppression est terminée."
 
-#: views/dolphinview.cpp:2288
+#: views/dolphinview.cpp:2292
 #, kde-format
 msgctxt "@info:status"
 msgid "Delete operation completed."
 msgstr "L'opération de suppression est terminée."
 
-#: views/dolphinview.cpp:2489
+#: views/dolphinview.cpp:2493
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename and Hide"
 msgstr "Renommer et cacher"
 
-#: views/dolphinview.cpp:2493
+#: views/dolphinview.cpp:2497
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this file's name will hide it from view.\n"
@@ -6814,7 +6814,7 @@ msgstr ""
 "Ajouter un point au début du nom de fichier cachera celui-ci de la vue.\n"
 "Voulez-vous vraiment le renommer ?"
 
-#: views/dolphinview.cpp:2495
+#: views/dolphinview.cpp:2499
 #, kde-format
 msgid ""
 "Adding a dot to the beginning of this folder's name will hide it from view.\n"
@@ -6823,23 +6823,23 @@ msgstr ""
 "Ajouter un point au début du nom de dossier cachera celui-ci de la vue.\n"
 "Voulez-vous vraiment le renommer ?"
 
-#: views/dolphinview.cpp:2497
+#: views/dolphinview.cpp:2501
 #, kde-format
 msgid "Hide this File?"
 msgstr "Cacher ce fichier ?"
 
-#: views/dolphinview.cpp:2497
+#: views/dolphinview.cpp:2501
 #, kde-format
 msgid "Hide this Folder?"
 msgstr "Cacher ce dossier ?"
 
-#: views/dolphinview.cpp:2518
+#: views/dolphinview.cpp:2522
 #, kde-format
 msgctxt "@action:button"
 msgid "Rename"
 msgstr "Renommer"
 
-#: views/dolphinview.cpp:2528
+#: views/dolphinview.cpp:2532
 #, kde-format
 msgid ""
 "This will make the file type unknown.\n"
@@ -6852,7 +6852,7 @@ msgstr ""
 "ne plus le reconnaître.\n"
 "Voulez-vous vraiment le renommer ?"
 
-#: views/dolphinview.cpp:2532
+#: views/dolphinview.cpp:2536
 #, kde-format
 msgid ""
 "This will change the file type from \"%1\" to \"%2\".\n"
@@ -6865,90 +6865,90 @@ msgstr ""
 "ne plus le reconnaître.\n"
 "Voulez-vous vraiment le renommer ?"
 
-#: views/dolphinview.cpp:2538
+#: views/dolphinview.cpp:2542
 #, kde-format
 msgctxt "@title:window"
 msgid "Change File Type"
 msgstr "Modifier le type de fichier"
 
-#: views/dolphinview.cpp:2589
+#: views/dolphinview.cpp:2593
 #, kde-format
 msgctxt "@info:status"
 msgid "The location is empty."
 msgstr "L'emplacement est vide."
 
-#: views/dolphinview.cpp:2591
+#: views/dolphinview.cpp:2595
 #, kde-format
 msgctxt "@info:status"
 msgid "The location '%1' is invalid."
 msgstr "L'emplacement « %1 » est incorrect."
 
-#: views/dolphinview.cpp:3065
+#: views/dolphinview.cpp:3074
 #, kde-format
 msgid "No items matching the filter"
 msgstr "Aucun élément correspondant à votre filtrage"
 
-#: views/dolphinview.cpp:3067
+#: views/dolphinview.cpp:3076
 #, kde-format
 msgid "No items matching the search"
 msgstr "Aucun élément correspondant à la recherche"
 
-#: views/dolphinview.cpp:3069
+#: views/dolphinview.cpp:3078
 #, kde-format
 msgid "Trash is empty"
 msgstr "La corbeille est vide."
 
-#: views/dolphinview.cpp:3072
+#: views/dolphinview.cpp:3081
 #, kde-format
 msgid "No tags"
 msgstr "Aucune étiquette"
 
-#: views/dolphinview.cpp:3075
+#: views/dolphinview.cpp:3084
 #, kde-format
 msgid "No files tagged with \"%1\""
 msgstr "Aucun fichier étiqueté avec « %1 »"
 
-#: views/dolphinview.cpp:3078
+#: views/dolphinview.cpp:3087
 #, kde-format
 msgid "No recently used items"
 msgstr "Aucun élément récemment utilisé"
 
-#: views/dolphinview.cpp:3080
+#: views/dolphinview.cpp:3089
 #, kde-format
 msgid "No shared folders found"
 msgstr "Aucun dossier partagé trouvé."
 
-#: views/dolphinview.cpp:3082
+#: views/dolphinview.cpp:3091
 #, kde-format
 msgid "No relevant network resources found"
 msgstr "Aucune ressource appropriée de réseau trouvée."
 
-#: views/dolphinview.cpp:3084
+#: views/dolphinview.cpp:3093
 #, kde-format
 msgid "No MTP-compatible devices found"
 msgstr "Impossible de trouver des périphériques compatibles « MTP »."
 
-#: views/dolphinview.cpp:3086
+#: views/dolphinview.cpp:3095
 #, kde-format
 msgid "No Apple devices found"
 msgstr "Aucun périphérique « Apple » trouvé."
 
-#: views/dolphinview.cpp:3089
+#: views/dolphinview.cpp:3098
 #, kde-format
 msgid "No KDE Connect devices found"
 msgstr "Aucun périphérique de KDEConnect n'a été trouvé."
 
-#: views/dolphinview.cpp:3091
+#: views/dolphinview.cpp:3100
 #, kde-format
 msgid "No storage found on this device"
 msgstr "Aucun média d'enregistrement n'a été trouvé sur ce périphérique."
 
-#: views/dolphinview.cpp:3094
+#: views/dolphinview.cpp:3103
 #, kde-format
 msgid "No Bluetooth devices found"
 msgstr "Aucun périphérique « Bluetooth » trouvé."
 
-#: views/dolphinview.cpp:3096
+#: views/dolphinview.cpp:3105
 #, kde-format
 msgid "Folder is empty"
 msgstr "Le dossier est vide."
