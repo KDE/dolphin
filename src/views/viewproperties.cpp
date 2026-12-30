@@ -40,7 +40,7 @@ const char CustomizedDetailsString[] = "CustomizedDetails";
 const char ViewPropertiesFileName[] = ".directory";
 }
 
-ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath, bool *hasStoredProperties) const
+ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath, bool *hasStoredProperties, bool *fromDotDirectory) const
 {
     const QString settingsFile = folderPath + QDir::separator() + ViewPropertiesFileName;
 
@@ -90,6 +90,9 @@ ViewPropertySettings *ViewProperties::loadProperties(const QString &folderPath, 
 
             auto bufferConfig = std::make_unique<KConfig>(buffer, KConfig::OpenFlag::SimpleConfig);
             bufferConfig->copyFrom(config);
+            if (fromDotDirectory) {
+                *fromDotDirectory = true;
+            }
             return answer(true, new ViewPropertySettings(std::move(bufferConfig)));
         }
     }
@@ -469,7 +472,8 @@ ViewProperties::ViewProperties(const QUrl &url)
 
     // loadProperties() answers with a settings object whether or not anything is written down, so it
     // says which of the two it is rather than the storage being read a second time.
-    auto propsOpt = loadProperties(m_filePath, &m_hasStoredProperties);
+    bool fromDotDirectory = false;
+    auto propsOpt = loadProperties(m_filePath, &m_hasStoredProperties, &fromDotDirectory);
 
     bool useDefaultSettings =
         // If the props timestamp is too old,
@@ -523,6 +527,11 @@ ViewProperties::ViewProperties(const QUrl &url)
         }
 
         m_node->setVersion(CurrentViewPropertiesVersion);
+    }
+
+    if (fromDotDirectory) {
+        // Saving moves the style from the .directory file into the extended attribute.
+        m_changedProps = true;
     }
 }
 

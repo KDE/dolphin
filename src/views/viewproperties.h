@@ -178,8 +178,9 @@ private:
     static bool isPartOfHome(const QString &filePath);
 
     /** @returns a ViewPropertySettings object with properties loaded for the directory at @param filePath. Ownership is returned to the caller.
-     * @param hasStoredProperties, where given, is set to whether a display style is written down for that folder. */
-    ViewPropertySettings *loadProperties(const QString &folderPath, bool *hasStoredProperties = nullptr) const;
+     * @param hasStoredProperties, where given, is set to whether a display style is written down for that folder.
+     * @param fromDotDirectory, where given, is set to whether that style was read from a .directory file in place of an extended attribute. */
+    ViewPropertySettings *loadProperties(const QString &folderPath, bool *hasStoredProperties = nullptr, bool *fromDotDirectory = nullptr) const;
     /** @returns a ViewPropertySettings object with the globally configured default values. Ownership is returned to the caller. */
     ViewPropertySettings *defaultProperties() const;
 
