@@ -77,6 +77,7 @@ private Q_SLOTS:
     void testDoubleClickRightOfTheLastColumnKeepsItInView();
     void testResizingSlidesTheColumnsAPixelAtATime();
     void testANewItemKeepsAColumnCutOnTheLeft();
+    void testWideningTheWindowHidesTheScrollbarForGood();
 };
 
 void DolphinColumnsViewLayoutTest::testDefaultWidths()
@@ -1254,6 +1255,40 @@ void DolphinColumnsViewLayoutTest::testResizingSlidesTheColumnsAPixelAtATime()
     for (int width = 300; width <= widest && !QTest::currentTestFailed(); ++width) {
         step(width);
     }
+}
+
+void DolphinColumnsViewLayoutTest::testWideningTheWindowHidesTheScrollbarForGood()
+{
+    // Once the window is wide enough for the columns, a wider window keeps the horizontal
+    // scrollbar hidden, also while the names are longer than the widest a column gets.
+    const QString first = QStringLiteral("a-first-folder-with-a-name-longer-than-a-column-can-show");
+    const QString second = first + QStringLiteral("/a-second-folder-with-a-name-longer-than-a-column-can-show");
+    const QString third = second + QStringLiteral("/a-third-folder-with-a-name-longer-than-a-column-can-show");
+    m_testDir->createDir(third);
+    m_testDir->createFile(third + QStringLiteral("/a-file.txt"));
+
+    m_view->resize(400, 400);
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->m_scrollArea->viewport()->width() > 0, 5000);
+    m_view->openChild(0, urlOf(first));
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(1) > 0, 5000);
+    m_view->openChild(1, urlOf(second));
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(2) > 0, 5000);
+    m_view->openChild(2, urlOf(third));
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->m_splitter->sizes().at(3) > 0, 5000);
+    QScrollBar *scrollBar = m_view->m_scrollArea->horizontalScrollBar();
+    QTRY_VERIFY_WITH_TIMEOUT(scrollBar->isVisible(), 5000);
+
+    int hiddenAt = 0;
+    for (int width = 400; width <= 1600 && !QTest::currentTestFailed(); ++width) {
+        m_view->resize(width, 400);
+        QCoreApplication::processEvents();
+        if (!scrollBar->isVisible() && hiddenAt == 0) {
+            hiddenAt = width;
+        }
+        QVERIFY2(hiddenAt == 0 || !scrollBar->isVisible(),
+                 qPrintable(QStringLiteral("width %1: the scrollbar shows again after hiding at %2").arg(width).arg(hiddenAt)));
+    }
+    QVERIFY(hiddenAt > 0);
 }
 
 void DolphinColumnsViewLayoutTest::testANewItemKeepsAColumnCutOnTheLeft()

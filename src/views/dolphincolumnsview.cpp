@@ -1447,7 +1447,7 @@ QList<int> DolphinColumnsView::columnWidths(WidthPolicy policy) const
     const int divisor = qMax(1, qMin(ColumnsModeSettings::self()->maxVisibleColumns(), numColumns));
     const int handleWidth = m_splitter->handleWidth();
     // Room for the handles, so a full set of columns fits without a scrollbar.
-    const int availableForColumns = qMax(0, viewportWidth - (divisor - 1) * handleWidth);
+    const int availableForColumns = qMax(0, viewportWidth - divisor * handleWidth);
     const int minColumnWidth = ColumnsModeSettings::self()->minColumnWidth();
     const int defaultWidth = qMax(minColumnWidth, availableForColumns / divisor);
     // While the columns fit, each one shows its names in full. Once they do not, a column before the
@@ -1456,7 +1456,7 @@ QList<int> DolphinColumnsView::columnWidths(WidthPolicy policy) const
     // narrows a column. The last column always shows its names, up to the width of the viewport.
     const int maxVisibleColumns = ColumnsModeSettings::self()->maxVisibleColumns();
     const int minContentWidth = ColumnsModeSettings::self()->minContentColumnWidth();
-    const int maxContentWidth = qMax(minColumnWidth, qMax(0, viewportWidth - (maxVisibleColumns - 1) * handleWidth) / maxVisibleColumns);
+    const int maxContentWidth = qMax(minColumnWidth, qMax(0, viewportWidth - maxVisibleColumns * handleWidth) / maxVisibleColumns);
     const bool dynamicWidth = ColumnsModeSettings::self()->dynamicColumnWidth();
 
     // The width of each column without the cap. For a column that fits its content, the width of the
@@ -1466,7 +1466,7 @@ QList<int> DolphinColumnsView::columnWidths(WidthPolicy policy) const
     QList<bool> fitsItsContent(numColumns, false);
     QList<int> contentWidths(numColumns, 0);
     QList<int> floors(numColumns, 0);
-    int totalWidth = visibleHandlesBefore(numColumns - 1) * handleWidth;
+    int totalWidth = visibleHandlesBefore(numColumns) * handleWidth;
     for (int i = 0; i < numColumns; ++i) {
         int columnWidth;
         if (m_columns.at(i)->isWidthPending()) {
