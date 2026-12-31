@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-27 17:20+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -5558,10 +5558,10 @@ msgid ""
 "navigating remote folders in Dolphin is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
-"<para><emphasis>Priekšskatījumu</emphasis> izveidošana attālinātām mapēm "
-"prasa ļoti daudz tīkla resursu.</para><para>Izslēdziet šo iespēju, ja "
-"navigācija ar „Dolphin“ attālinātās mapēs ir lēna vai ja mēdzat izmantot "
-"mērītu interneta savienojumu.</para>"
+"<para><emphasis>Priekšskatījumu</emphasis> izveidošana attālām mapēm prasa "
+"ļoti daudz tīkla resursu.</para><para>Izslēdziet šo iespēju, ja navigācija "
+"ar „Dolphin“ attālās mapēs ir lēna vai ja mēdzat izmantot mērītu interneta "
+"savienojumu.</para>"
 
 #: settings/interface/previewssettingspage.cpp:113
 #, kde-format
@@ -5573,7 +5573,7 @@ msgstr "Lokālā krātuve:"
 #, kde-format
 msgctxt "@title:group"
 msgid "Remote storage:"
-msgstr "Attālinātā krātuve:"
+msgstr "Attālā krātuve:"
 
 #: settings/interface/statusandlocationbarssettingspage.cpp:43
 #, kde-format
@@ -6521,7 +6521,7 @@ msgstr "Ielāde atcelta"
 #: views/dolphinremoteencoding.cpp:40
 #, kde-format
 msgid "Select Remote Charset"
-msgstr "Izvēlēties attālināto rakstzīmju kopu"
+msgstr "Izvēlēties attālo rakstzīmju kopu"
 
 #: views/dolphinremoteencoding.cpp:90
 #, kde-format
