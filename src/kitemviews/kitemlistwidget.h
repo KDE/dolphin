@@ -103,6 +103,9 @@ public:
     void setPressed(bool enabled);
     bool isPressed() const;
 
+    /** @return The background of an item in the Breeze style. */
+    static QColor itemBackgroundColor(const QPalette &palette, bool selected, bool hovered, bool pressed);
+
     void setExpansionAreaHovered(bool hover);
     bool expansionAreaHovered() const;
 

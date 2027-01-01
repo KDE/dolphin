@@ -627,6 +627,19 @@ void KItemListWidget::setPressed(bool enabled)
     }
 }
 
+QColor KItemListWidget::itemBackgroundColor(const QPalette &palette, bool selected, bool hovered, bool pressed)
+{
+    // A press adds one step to the look under the mouse
+    if (selected) {
+        QColor color = palette.color(QPalette::Highlight);
+        color.setAlphaF(pressed ? 0.48 : (hovered ? 0.40 : 0.32));
+        return color;
+    }
+    QColor color = palette.color(QPalette::Text);
+    color.setAlphaF(pressed ? 0.12 : (hovered ? 0.06 : 0.0));
+    return color;
+}
+
 void KItemListWidget::drawItemStyleOption(QPainter *painter, QWidget *widget, QStyle::State styleState)
 {
     painter->save();
@@ -644,22 +657,8 @@ void KItemListWidget::drawItemStyleOption(QPainter *painter, QWidget *widget, QS
     // TODO: Remove this check after Plasma 6.8 release
     // See: https://invent.kde.org/plasma/breeze/-/merge_requests/595
     if (style()->name() == QStringLiteral("breeze")) {
-        QColor backgroundColor{widget->palette().color(QPalette::Highlight)};
-        backgroundColor.setAlphaF(0.0);
-        if (m_clickHighlighted) {
-            backgroundColor.setAlphaF(1.0);
-        } else if (neutralSelection) {
-            backgroundColor = neutralColor;
-        } else {
-            if (m_selected && m_hovered) {
-                backgroundColor.setAlphaF(0.40);
-            } else if (m_selected) {
-                backgroundColor.setAlphaF(0.32);
-            } else if (m_hovered) {
-                backgroundColor = widget->palette().color(QPalette::Text);
-                backgroundColor.setAlphaF(0.06);
-            }
-        }
+        const QColor backgroundColor =
+            neutralSelection && !m_clickHighlighted ? neutralColor : itemBackgroundColor(widget->palette(), m_selected, m_hovered, m_clickHighlighted);
         painter->setRenderHint(QPainter::Antialiasing);
         constexpr int roundness = 5; // From Breeze style.
         constexpr qreal penWidth = 1.25;

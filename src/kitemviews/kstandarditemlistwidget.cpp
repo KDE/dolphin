@@ -704,7 +704,8 @@ bool KStandardItemListWidget::usesTranslucentSelection() const
 
 QPalette::ColorRole KStandardItemListWidget::normalTextColorRole() const
 {
-    if (isPressed() || (isSelected() && !usesTranslucentSelection())) {
+    // The translucent selection keeps the text color
+    if ((isPressed() || isSelected()) && !usesTranslucentSelection()) {
         return QPalette::HighlightedText;
     } else {
         return QPalette::Text;
@@ -1148,9 +1149,8 @@ void KStandardItemListWidget::updatePixmapCache()
                 iconName = QStringLiteral("unknown");
             }
             const bool hasFocus = scene()->views().constFirst()->parentWidget()->hasFocus();
-            m_pixmap = pixmapForIcon(iconName,
-                                     QSize(maxIconWidth, maxIconHeight),
-                                     m_layout != IconsLayout && isActiveWindow() && isPressed() && hasFocus ? QIcon::Selected : QIcon::Normal);
+            const bool selectedIcon = m_layout != IconsLayout && isActiveWindow() && isPressed() && hasFocus && !usesTranslucentSelection();
+            m_pixmap = pixmapForIcon(iconName, QSize(maxIconWidth, maxIconHeight), selectedIcon ? QIcon::Selected : QIcon::Normal);
 
         } else {
             if (m_pixmap.width() / m_pixmap.devicePixelRatio() != maxIconWidth || m_pixmap.height() / m_pixmap.devicePixelRatio() != maxIconHeight) {

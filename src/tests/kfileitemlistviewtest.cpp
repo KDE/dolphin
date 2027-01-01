@@ -24,6 +24,7 @@
 #include <QProxyStyle>
 #include <QScopeGuard>
 #include <QSignalSpy>
+#include <QStyleFactory>
 #include <QTest>
 
 class KFileItemListViewTest : public QObject
@@ -45,6 +46,8 @@ private Q_SLOTS:
     void testRelativeDateFollowsTheClock();
     void testColumnSizeRecalculationAfterItemCountChange_data();
     void testColumnSizeRecalculationAfterItemCountChange();
+    void testAPressedItemKeepsTheColorOfItsState();
+    void testAPressedItemKeepsItsTextColorInBreeze();
 
 private:
     KFileItemListView *m_listView;
@@ -293,6 +296,59 @@ void KFileItemListViewTest::testColumnSizeRecalculationAfterItemCountChange()
     const qreal textWidth = view->styleOption().fontMetrics.horizontalAdvance(QStringLiteral("1234567 items"));
     const qreal width = layout == KStandardItemListView::DetailsLayout ? view->header()->columnWidth("size") : view->itemRect(0).width();
     QVERIFY2(width > textWidth, qPrintable(QStringLiteral("%1 <= %2").arg(width).arg(textWidth)));
+}
+
+void KFileItemListViewTest::testAPressedItemKeepsTheColorOfItsState()
+{
+    // A press shows the item a little more opaque than under the mouse, in the color of its
+    // selection state, so a Ctrl click that toggles the selection never shows the full highlight.
+    QPalette palette;
+    palette.setColor(QPalette::Highlight, QColor(61, 174, 233));
+    palette.setColor(QPalette::Text, QColor(35, 38, 41));
+
+    const QColor selectedHovered = KItemListWidget::itemBackgroundColor(palette, true, true, false);
+    const QColor selectedPressed = KItemListWidget::itemBackgroundColor(palette, true, true, true);
+    QCOMPARE(selectedPressed.rgb(), palette.color(QPalette::Highlight).rgb());
+    QVERIFY(selectedPressed.alphaF() > selectedHovered.alphaF());
+    QVERIFY(selectedPressed.alphaF() < 0.5);
+
+    const QColor hovered = KItemListWidget::itemBackgroundColor(palette, false, true, false);
+    const QColor pressed = KItemListWidget::itemBackgroundColor(palette, false, true, true);
+    QCOMPARE(pressed.rgb(), palette.color(QPalette::Text).rgb());
+    QVERIFY(pressed.alphaF() > hovered.alphaF());
+    QVERIFY(pressed.alphaF() < selectedHovered.alphaF());
+
+    QCOMPARE(KItemListWidget::itemBackgroundColor(palette, false, false, false).alpha(), 0);
+}
+
+void KFileItemListViewTest::testAPressedItemKeepsItsTextColorInBreeze()
+{
+    std::unique_ptr<QStyle> breeze(QStyleFactory::create(QStringLiteral("breeze")));
+    if (!breeze) {
+        QSKIP("The Breeze widget style is not installed");
+    }
+    auto *model = new KFileItemModel();
+    model->m_dirLister->setAutoUpdate(false);
+    auto *view = new KFileItemListView();
+    std::unique_ptr<KItemListContainer> container(new KItemListContainer(new KItemListController(model, view)));
+    container->resize(500, 500);
+    container->show();
+    QVERIFY(QTest::qWaitForWindowExposed(container.get()));
+
+    m_testDir->createFile(QStringLiteral("a"));
+    QSignalSpy itemsInsertedSpy(model, &KFileItemModel::itemsInserted);
+    model->loadDirectory(m_testDir->url());
+    QVERIFY(itemsInsertedSpy.wait());
+    QTRY_COMPARE(view->visibleItemListWidgets().count(), 1);
+    auto *widget = static_cast<KStandardItemListWidget *>(view->visibleItemListWidgets().constFirst());
+    widget->setStyle(breeze.get());
+
+    widget->setPressed(true);
+    QCOMPARE(widget->normalTextColorRole(), QPalette::Text);
+    widget->setSelected(true);
+    QCOMPARE(widget->normalTextColorRole(), QPalette::Text);
+    widget->setPressed(false);
+    container.reset();
 }
 
 QTEST_MAIN(KFileItemListViewTest)
