@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:16+0000\n"
+"POT-Creation-Date: 2027-01-01 01:06+0000\n"
 "PO-Revision-Date: 2026-12-29 10:58+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -143,9 +143,9 @@ msgstr ""
 "modo irreparabile.</emphasis> L'aggiunta di una sola lettera nel nome di una "
 "cartella o di un file o nel suo contenuto può rendere il sistema "
 "<emphasis>non più avviabile.</emphasis></para><para>Probabilmente non sarà "
-"visualizzato un altro avviso anche se stai per per danneggiare questo "
-"sistema.</para><para>Potresti voler <emphasis>creare una copia di sicurezza "
-"di file e cartelle</emphasis> prima di procedere.</para>"
+"visualizzato un altro avviso anche se stai per danneggiare questo sistema.</"
+"para><para>Potresti voler <emphasis>creare una copia di sicurezza di file e "
+"cartelle</emphasis> prima di procedere.</para>"
 
 #: admin/workerintegration.cpp:161
 #, kde-format
@@ -485,7 +485,7 @@ msgstr ""
 "Copia gli elementi nella tua selezione attuale negli <emphasis>appunti</"
 "emphasis>.<nl/>Utilizza l'azione <emphasis>Incolla</emphasis> dopo averli "
 "copiati dagli appunti a una nuova posizione. Gli elementi saranno rimossi "
-"dalla loro posizione posizione iniziale."
+"dalla loro posizione iniziale."
 
 #: dolphinmainwindow.cpp:1931
 #, kde-format
@@ -2068,7 +2068,7 @@ msgstr "Apri una nuova scheda"
 #. i18n: This accessible name will be announced any time the user moves keyboard focus e.g. from the toolbar or the places panel towards the main working
 #. area of Dolphin. It gives structure. This container does not only contain the main view but also the status bar, the search panel, filter, and selection
 #. mode bars, so calling it just a "View" is a bit wrong, but hopefully still gets the point across.
-#: dolphintabwidget.cpp:57
+#: dolphintabwidget.cpp:58
 #, kde-format
 msgctxt "accessible name of Dolphin's view container"
 msgid "Location View"
@@ -2076,7 +2076,7 @@ msgstr "Vista della posizione"
 
 #. i18n: %1 is the primary view and %2 the secondary view. For left to right languages the primary view is on the left so we also want it to be on the
 #. left in the tab name. In right to left languages the primary view would be on the right so the tab name should match.
-#: dolphintabwidget.cpp:638
+#: dolphintabwidget.cpp:661
 #, kde-format
 msgctxt "@title:tab Active primary view | (Inactive secondary view)"
 msgid "%1 | (%2)"
@@ -2084,7 +2084,7 @@ msgstr "%1 | (%2)"
 
 #. i18n: %1 is the primary view and %2 the secondary view. For left to right languages the primary view is on the left so we also want it to be on the
 #. left in the tab name. In right to left languages the primary view would be on the right so the tab name should match.
-#: dolphintabwidget.cpp:642
+#: dolphintabwidget.cpp:665
 #, kde-format
 msgctxt "@title:tab (Inactive primary view) | Active secondary view"
 msgid "(%1) | %2"
