@@ -1,6 +1,4 @@
-#
 # Translators:
-#
 # SPDX-FileCopyrightText: 2022-2026 Emir SARI <emir_sari@icloud.com>
 # Gökçen Eraslan <gokcen@pardus.org.tr>, 2010.
 # H. İbrahim Güngör <ibrahim@pardus.org.tr>, 2010-2011.
@@ -13,7 +11,7 @@ msgstr ""
 "Project-Id-Version: dolphin-plugins\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 03:53+0000\n"
-"PO-Revision-Date: 2026-12-13 15:55+0300\n"
+"PO-Revision-Date: 2026-12-31 21:55+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -21,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1670,7 +1668,7 @@ msgstr ""
 "<para>Bu, şu anda kullandığınız yardım özelliğini açan düğmedir! Üzerine "
 "tıklayın ve uygulamanın herhangi bir bileşeninin üzerine tıklayarak “Bu "
 "Nedir?” arayüzünü etkinleştirin. Bir nokta için kullanılabilir yardım yoksa "
-"fare imleci biçim değiştirir.</para><para>Yardım almanın iki yolu daha "
+"fare imlecinin görünüşü değişir.</para><para>Yardım almanın iki yolu daha "
 "vardır: <link url='help:/dolphin/index.html'>Dolphin El Kitabı</link> ve "
 "<link url='https://userbase.kde.org/Dolphin/File_Management'>KDE Kullanıcı "
 "Tabanı Vikisi</link>.</para><para>“Bu Nedir?” yardımı genelde diğer "
@@ -2153,7 +2151,7 @@ msgctxt "@info:status"
 msgid ""
 "Protocol not supported by Dolphin, default application has been launched"
 msgstr ""
-"Protokol Dolphin tarafından desteklenmiyor, öntanımlı uygulama başlatıldı"
+"Protokol Dolphin tarafından desteklenmiyor, varsayılan uygulama başlatıldı"
 
 #: dolphinviewcontainer.cpp:1128
 #, kde-format
@@ -2314,7 +2312,7 @@ msgstr "Camgöbeği"
 #, kde-format
 msgctxt "@label: as in default folder icon"
 msgid "Default"
-msgstr "Öntanımlı"
+msgstr "Varsayılan"
 
 #: itemactions/setfoldericonitemaction.cpp:208
 #, kde-format
@@ -3376,7 +3374,7 @@ msgstr "Dolphin’i yönetici görevleri için ayarla."
 #, kde-format
 msgctxt "@info:shell"
 msgid "Start Dolphin Daemon (only required for DBus Interface)."
-msgstr "Dolphin Ardalan Sürecini Başlat (Yalnızca DBus arayüzü için gerekli)."
+msgstr "Dolphin Art Alan Sürecini Başlat (Yalnızca DBus arayüzü için gerekli)."
 
 #: main.cpp:190
 #, kde-format
@@ -4359,7 +4357,7 @@ msgstr "%1: %2"
 #: settings/dolphin_iconsmodesettings.kcfg:12
 #, kde-format
 msgid "Use system font"
-msgstr "Sistem yazıtipini kullan"
+msgstr "Sistem yazı tipini kullan"
 
 #. i18n: ectx: label, entry (IconSize), group (IconsMode)
 #. i18n: ectx: label, entry (IconSize), group (ColumnsMode)
@@ -4647,7 +4645,7 @@ msgid ""
 "When this option is enabled, a preview of the file content is shown as an "
 "icon."
 msgstr ""
-"Bu seçenek etkinleştirildiğinde dosyanın içeriğinin bir önizlemesi simge "
+"Bu seçenek etkinleştirildiğinde dosyanın içeriğinin bir ön izlemesi simge "
 "olarak gösterilir."
 
 #. i18n: ectx: label, entry (GroupedSorting), group (Dolphin)
@@ -4981,7 +4979,7 @@ msgstr "Panellerin yerleşimini kilitle"
 #: settings/dolphin_generalsettings.kcfg:161
 #, kde-format
 msgid "Enlarge Small Previews"
-msgstr "Küçük Önizlemeleri Büyüt"
+msgstr "Küçük Ön İzlemeleri Büyüt"
 
 #. i18n: ectx: label, entry (SortingChoice), group (General)
 #: settings/dolphin_generalsettings.kcfg:170
@@ -5225,7 +5223,7 @@ msgstr "Geçerli Konumu Kullan"
 #, kde-format
 msgctxt "@action:button"
 msgid "Use Default Location"
-msgstr "Öntanımlı Konumu Kullan"
+msgstr "Varsayılan Konumu Kullan"
 
 #: settings/interface/folderstabssettingspage.cpp:96
 #, kde-format
@@ -5484,7 +5482,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group"
 msgid "Show previews in the view for:"
-msgstr "Görünümde önizlemeleri göster:"
+msgstr "Görünümde ön izlemeleri göster:"
 
 #. i18n: This label forms a full sentence together with the spinbox content.
 #. Depending on the option chosen in the spinbox, it reads "Show previews for [files below n MiB]"
@@ -5528,7 +5526,7 @@ msgstr "hiçbir dosya"
 #, kde-format
 msgctxt "@option:check"
 msgid "Show previews for folders"
-msgstr "Klasörlerde önizlemeleri göster"
+msgstr "Klasörlerde ön izlemeleri göster"
 
 #: settings/interface/previewssettingspage.cpp:100
 #, kde-kuit-format
@@ -5539,7 +5537,7 @@ msgid ""
 "navigating remote folders in Dolphin is slow or when accessing storage over "
 "metered connections.</para>"
 msgstr ""
-"<para>Uzak klasörler için <emphasis>önizlemeler</emphasis> oluşturmak, ağ "
+"<para>Uzak klasörler için <emphasis>ön izlemeler</emphasis> oluşturmak, ağ "
 "özkaynaklarını çok yoğun bir biçimde kullanır.</para><para>Ölçülü "
 "bağlantılarda bu tür depolara erişiyorsanız veya Dolphin ile uzak klasörlere "
 "göz atıyorsanız bu ayarı devre dışı bırakın.</para>"
@@ -5749,13 +5747,13 @@ msgstr "Uzun dosya adları:"
 #, kde-format
 msgctxt "@item:inlistbox Font"
 msgid "System Font"
-msgstr "Sistem yazıtipi"
+msgstr "Sistem yazı tipi"
 
 #: settings/viewmodes/dolphinfontrequester.cpp:29
 #, kde-format
 msgctxt "@item:inlistbox Font"
 msgid "Custom Font"
-msgstr "Özel yazıtipi"
+msgstr "Özel yazı tipi"
 
 #: settings/viewmodes/dolphinfontrequester.cpp:32
 #, kde-format
@@ -5959,7 +5957,7 @@ msgstr "Sütunlar"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Default icon size:"
-msgstr "Öntanımlı simge boyutu:"
+msgstr "Varsayılan simge boyutu:"
 
 #: settings/viewmodes/viewsettingstab.cpp:62
 #, kde-format
@@ -5971,14 +5969,14 @@ msgstr "Ön izleme simgesi boyutu:"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Label font:"
-msgstr "Etiket yazıtipi:"
+msgstr "Etiket yazı tipi:"
 
 #: settings/viewmodes/viewsettingstab.cpp:74
 #, kde-format
 msgctxt "@info"
 msgid "Some font styles are reserved by Dolphin and may be overridden."
 msgstr ""
-"Bazı yazıtipi stilleri Dolphin tarafından ayrılmışlardır ve geçersiz "
+"Bazı yazı tipi stilleri Dolphin tarafından ayrılmışlardır ve geçersiz "
 "kılınabilirler."
 
 #: settings/viewmodes/viewsettingstab.cpp:84
@@ -6289,7 +6287,7 @@ msgstr "Şuna uygula:"
 #, kde-format
 msgctxt "@option:check"
 msgid "Use as default view settings"
-msgstr "Öntanımlı görünüm ayarları olarak kullan"
+msgstr "Varsayılan görünüm ayarları olarak kullan"
 
 #: settings/viewpropertiesdialog.cpp:335
 #, kde-format
@@ -6358,7 +6356,7 @@ msgstr "Disk Kullanımı İstatistikleri — Tüm Aygıtlar"
 #: statusbar/diskspaceusagemenu.cpp:122
 #, kde-format
 msgid "KDiskFree"
-msgstr "K Boş Alan"
+msgstr "KDiskFree"
 
 #: statusbar/diskspaceusagemenu.cpp:153
 #, kde-format
@@ -6423,7 +6421,7 @@ msgid ""
 "item><item><emphasis>Space information</emphasis> about the current storage "
 "device.</item></list></para>"
 msgstr ""
-"<para>Bu, <emphasis>Durum Çubuğudur</emphasis>. Öntanımlı olarak (soldan "
+"<para>Bu, <emphasis>Durum Çubuğudur</emphasis>. Varsayılan olarak (soldan "
 "sağa) üç öge içerir: <list> <item>Seçili ögelerin boyutunu görüntüleyen "
 "<emphasis>metin alanı</emphasis>. Yalnızca bir öge seçilirse ad ve tür de "
 "gösterilir. </item> <item>Görünümdeki simgelerin boyutunu ayarlamanıza "
@@ -6511,7 +6509,7 @@ msgstr "Uzak Karakter Kodlamasını Seç"
 #: views/dolphinremoteencoding.cpp:89
 #, kde-format
 msgid "Default"
-msgstr "Öntanımlı"
+msgstr "Varsayılan"
 
 #: views/dolphinremoteencoding.cpp:98
 #, kde-format
@@ -6980,13 +6978,13 @@ msgstr "Yakınlaştırma Düzeyini Sıfırla"
 #: views/dolphinviewactionhandler.cpp:262
 #, kde-format
 msgid "Zoom To Default"
-msgstr "Öntanımlıya Yakınlaştır"
+msgstr "Varsayılana Yakınlaştır"
 
 #: views/dolphinviewactionhandler.cpp:263
 #, kde-format
 msgctxt "@info:whatsthis zoom reset"
 msgid "This resets the icon size to default."
-msgstr "Bu, simge boyutunu öntanımlı değere sıfırlar."
+msgstr "Bu, simge boyutunu varsayılan değere sıfırlar."
 
 #: views/dolphinviewactionhandler.cpp:269
 #, kde-format
@@ -7004,7 +7002,7 @@ msgstr "Ön İzlemeleri Göster"
 #, kde-format
 msgctxt "@info"
 msgid "Show preview of files and folders"
-msgstr "Dosyaların ve klasörlerin önizlemelerini göster"
+msgstr "Dosyaların ve klasörlerin ön izlemelerini göster"
 
 #: views/dolphinviewactionhandler.cpp:278
 #, kde-kuit-format
@@ -7135,13 +7133,13 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Restore to Defaults"
-msgstr "Öntanımlılara Sıfırla"
+msgstr "Varsayılanlara Sıfırla"
 
 #: views/dolphinviewactionhandler.cpp:414
 #, kde-format
 msgctxt "info:tooltip"
 msgid "Restore View Settings to Default Values"
-msgstr "Görünüm ayarlarını öntanımlı değerlere sıfırla"
+msgstr "Görünüm ayarlarını varsayılan değerlere sıfırla"
 
 #: views/dolphinviewactionhandler.cpp:419
 #, kde-format

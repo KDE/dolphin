@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 03:53+0000\n"
-"PO-Revision-Date: 2026-09-27 14:28+0200\n"
+"PO-Revision-Date: 2026-12-31 09:54+0100\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -736,24 +736,19 @@ msgstr ""
 "knappen igen för att stänga en av vyerna."
 
 #: dolphinmainwindow.cpp:2074
-#, fuzzy, kde-format
-#| msgctxt "@action Split view name in configuration dialogs"
-#| msgid "Split View"
+#, kde-format
 msgctxt "@action:intoolbar Splits both views into separate tabs"
 msgid "Split View To Tabs"
-msgstr "Dela vy"
+msgstr "Dela vy i flikar"
 
 #: dolphinmainwindow.cpp:2075
-#, fuzzy, kde-kuit-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "If the view has been split, this will pop the view in focus out into a "
-#| "new window."
+#, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "If the view has been split, this will move both views to tabs and close "
 "split view."
-msgstr "Om vyn har delats visas vyn i fokus i ett nytt fönster."
+msgstr ""
+"Om vyn har delats, flyttas båda vyerna till flikar och den delade vyn stängs."
 
 #: dolphinmainwindow.cpp:2082
 #, kde-kuit-format
@@ -1989,15 +1984,13 @@ msgstr "Koppla loss flik"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Unpin Tab"
-msgstr ""
+msgstr "Ta ner flik"
 
 #: dolphintabbar.cpp:369
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Previous Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Pin Tab"
-msgstr "Föregående flik"
+msgstr "Fäst upp flik"
 
 #: dolphintabbar.cpp:372
 #, kde-format
@@ -2639,6 +2632,8 @@ msgid ""
 "File Search is disabled. Enable it in System Settings to see this "
 "information."
 msgstr ""
+"Filsökning är inaktiverad. Aktivera den i Systeminställningar för att se "
+"informationen."
 
 #: kitemviews/kfileitemmodel.cpp:1318
 #, kde-format
@@ -2647,14 +2642,14 @@ msgid ""
 "File Search indexes only file names. Enable indexing of file content in "
 "System Settings to see this information."
 msgstr ""
+"Filsökning indexerar bara filnamn. Aktivera indexering av filinnehåll i "
+"Systeminställningar för att se  informationen."
 
 #: kitemviews/kfileitemmodel.cpp:1321
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip of a 'locked' symbol in url navigator"
-#| msgid "This folder is not writable for you."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "This folder is not indexed by File Search."
-msgstr "Katalogen är inte skrivbar för dig."
+msgstr "Katalogen är inte indexerbar med filsökning."
 
 #: kitemviews/kfileitemmodel.cpp:1326
 #, kde-format
@@ -2663,6 +2658,8 @@ msgid ""
 "This information comes from File Search, which this version of Dolphin was "
 "built without."
 msgstr ""
+"Informationen kommer från filsökning, som den här versionen av Dolphin inte "
+"byggts med."
 
 #: kitemviews/kfileitemmodel.cpp:2845
 #, kde-format
@@ -3357,7 +3354,7 @@ msgstr "Dokumentation"
 #, kde-format
 msgctxt "@info:credit"
 msgid "Yuma Kakei"
-msgstr ""
+msgstr "Yuma Kakei"
 
 #: main.cpp:176
 #, kde-format
@@ -4394,25 +4391,25 @@ msgstr "Förhandsgranskningsstorlek"
 #: settings/dolphin_columnsmodesettings.kcfg:27
 #, kde-format
 msgid "Minimum column width in pixels"
-msgstr ""
+msgstr "Minimal kolumnbredd i bildpunkter"
 
 #. i18n: ectx: label, entry (MinContentColumnWidth), group (ColumnsMode)
 #: settings/dolphin_columnsmodesettings.kcfg:31
 #, kde-format
 msgid "Minimum width in pixels of a column adjusted to its content"
-msgstr ""
+msgstr "Minimal bredd i bildpunkter för en kolumn justerad till sitt innehåll"
 
 #. i18n: ectx: label, entry (MaxVisibleColumns), group (ColumnsMode)
 #: settings/dolphin_columnsmodesettings.kcfg:35
 #, kde-format
 msgid "Maximum number of visible columns before scrolling"
-msgstr ""
+msgstr "Maximalt antal synliga kolumner innan rullning"
 
 #. i18n: ectx: label, entry (DynamicColumnWidth), group (ColumnsMode)
 #: settings/dolphin_columnsmodesettings.kcfg:40
 #, kde-format
 msgid "Adjust column width to its content"
-msgstr ""
+msgstr "Justera kolumnbredd till innehåll"
 
 #. i18n: ectx: label, entry (MaximumTextWidthIndex), group (CompactMode)
 #: settings/dolphin_compactmodesettings.kcfg:27
@@ -4615,18 +4612,14 @@ msgstr "Visningsläge"
 
 #. i18n: ectx: whatsthis, entry (ViewMode), group (Dolphin)
 #: settings/dolphin_directoryviewpropertysettings.kcfg:26
-#, fuzzy, kde-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "This option controls the style of the view. Currently supported values "
-#| "include icons (0), details (1) and column (2) views."
+#, kde-format
 msgctxt "@info:whatsthis"
 msgid ""
 "This option controls the style of the view. Currently supported values "
 "include icons (0), details (1), compact (2) and columns (3) views."
 msgstr ""
 "Alternativet styr vyns stil. Värden som för närvarande stöds omfattar ikoner "
-"(0), detaljer (1) och kolumner (2)."
+"(0), detaljer (1), kompakt (2) och kolumner (3)."
 
 #. i18n: ectx: label, entry (ZoomLevel), group (Dolphin)
 #: settings/dolphin_directoryviewpropertysettings.kcfg:31
@@ -5041,7 +5034,7 @@ msgstr "Textbreddindex"
 #: settings/dolphin_iconsmodesettings.kcfg:31
 #, kde-format
 msgid "Place the items closer together"
-msgstr ""
+msgstr "Placera objekten närmare varandra"
 
 #. i18n: ectx: label, entry (MaximumTextLines), group (IconsMode)
 #: settings/dolphin_iconsmodesettings.kcfg:35
@@ -5442,11 +5435,10 @@ msgid "Information Panel:"
 msgstr "Informationspanel:"
 
 #: settings/interface/panelsettingspage.cpp:64
-#, fuzzy, kde-format
-#| msgid "Limit folders panel to home directory if inside home"
+#, kde-format
 msgctxt "@option:check"
 msgid "Limit to home directory when inside it"
-msgstr "Begränsa katalogpanelen till hemkatalogen om inne i den"
+msgstr "Begränsa till hemkatalogen om inne i den"
 
 #: settings/interface/panelsettingspage.cpp:65
 #, kde-format
@@ -5455,6 +5447,7 @@ msgid ""
 "Start the folder tree of the Folders panel at your home folder while you are "
 "inside it."
 msgstr ""
+"Börja Katalogpanelens katalogträd i hemkatalogen medan du är inne i den."
 
 #: settings/interface/panelsettingspage.cpp:67
 #, kde-kuit-format
@@ -5466,14 +5459,17 @@ msgid ""
 "para><para>Outside your home folder, the panel shows all folders, starting "
 "from the root folder.</para>"
 msgstr ""
+"<para>När det är aktiverat och den aktuella katalogen finns i din "
+"hemkatalog, visar panelen Kataloger bara hemkatalogen och katalogerna inne i "
+"den. Rotkatalogen och övriga enheter visas då inte i panelen.</"
+"para><para>Utanför hemkatalogen visar panelen alla kataloger, med början "
+"från rotkatalogen.</para>"
 
 #: settings/interface/panelsettingspage.cpp:72
-#, fuzzy, kde-format
-#| msgctxt "@label:checkbox"
-#| msgid "Folders:"
+#, kde-format
 msgctxt "@label:checkbox"
 msgid "Folders Panel:"
-msgstr "Kataloger:"
+msgstr "Katalogpanel:"
 
 #: settings/interface/panelsettingspage.cpp:75
 #, kde-format
@@ -5953,9 +5949,7 @@ msgid "Content Display"
 msgstr "Innehållsvisning"
 
 #: settings/viewmodes/viewsettingspage.cpp:58
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox Arrangement"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:tab"
 msgid "Columns"
 msgstr "Kolumner"
@@ -6057,9 +6051,7 @@ msgid "Maximum lines:"
 msgstr "Maximalt antal rader:"
 
 #: settings/viewmodes/viewsettingstab.cpp:99
-#, fuzzy, kde-format
-#| msgctxt "@title:tab"
-#| msgid "Compact"
+#, kde-format
 msgctxt "@option:check Icons view item spacing"
 msgid "Compact"
 msgstr "Kompakt"
@@ -6068,15 +6060,13 @@ msgstr "Kompakt"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Places the items closer together, so that more of them fit in a row."
-msgstr ""
+msgstr "Placerar objekten närmare varandra, så att fler får plats på en rad."
 
 #: settings/viewmodes/viewsettingstab.cpp:101
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Grid spacing:"
+#, kde-format
 msgctxt "@label:checkbox"
 msgid "Spacing:"
-msgstr "Rutnätsmellanrum:"
+msgstr "Mellanrum:"
 
 #: settings/viewmodes/viewsettingstab.cpp:106
 #, kde-format
@@ -6143,21 +6133,19 @@ msgstr "Öppna filer och kataloger:"
 #, kde-format
 msgctxt "@item:inlistbox Column width"
 msgid "Fixed"
-msgstr ""
+msgstr "Fast"
 
 #: settings/viewmodes/viewsettingstab.cpp:135
 #, kde-format
 msgctxt "@item:inlistbox Column width"
 msgid "Adjust to content"
-msgstr ""
+msgstr "Justera till innehåll"
 
 #: settings/viewmodes/viewsettingstab.cpp:136
-#, fuzzy, kde-format
-#| msgctxt "@label:listbox"
-#| msgid "Maximum width:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Column width:"
-msgstr "Maximal bredd:"
+msgstr "Kolumnbredd:"
 
 #: settings/viewmodes/viewsettingstab.cpp:302
 #: statusbar/dolphinstatusbar.cpp:415
@@ -6193,9 +6181,7 @@ msgid "Details"
 msgstr "Detaljer"
 
 #: settings/viewpropertiesdialog.cpp:71
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox Arrangement"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Columns"
 msgstr "Kolumner"
@@ -6959,6 +6945,10 @@ msgid ""
 "</para><para>Selecting a folder opens its contents in the next column to the "
 "right.</para>"
 msgstr ""
+"<para>Byter till ett kolumnvisningsläge (Miller-kolumner). Varje katalognivå "
+"visas i en egen kolumn, som radas upp horisontellt från vänster till höger.</"
+"para><para>När en katalog markeras öppnas dess innehåll i nästa kolumn till "
+"höger.</para>"
 
 #: views/dolphinviewactionhandler.cpp:239
 #, kde-format
@@ -7209,12 +7199,10 @@ msgid "Columns"
 msgstr "Kolumner"
 
 #: views/dolphinviewactionhandler.cpp:841
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Icons view mode"
+#, kde-format
 msgctxt "@info"
 msgid "Columns view mode"
-msgstr "Ikonvisningsläge"
+msgstr "Kolumnvisningsläge"
 
 #: views/dolphinviewactionhandler.cpp:864
 #, kde-format
