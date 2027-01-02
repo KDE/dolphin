@@ -32,6 +32,7 @@ private Q_SLOTS:
     void testAutoSave();
     void testParamMigrationToFileAttr();
     void testParamMigrationToFileAttrKeepDirectory();
+    void testDotDirectoryConvertedOnVisit();
     void testGlobalDefaultConfigFromDirectory();
     void testExtendedAttributeFull();
     void testExtendedAttributeFullKeepDirectory();
@@ -280,6 +281,34 @@ ThoseShouldBeKept=true
     QCOMPARE(props.viewMode(), DolphinView::Mode::DetailsView);
 
     QVERIFY(QFile::exists(dotDirectoryFilePath));
+}
+
+void ViewPropertiesTest::testDotDirectoryConvertedOnVisit()
+{
+    KFileMetaData::UserMetaData metadata(m_testDir->url().toLocalFile());
+    if (!metadata.isSupported()) {
+        QSKIP("The file system of the test folder has no extended attributes");
+    }
+
+    const QString dotDirectoryFilePath = m_testDir->url().toLocalFile() + "/.directory";
+    QFile dotDirectoryFile(dotDirectoryFilePath);
+    QVERIFY(dotDirectoryFile.open(QIODevice::WriteOnly | QIODevice::Text));
+    dotDirectoryFile.write("[Dolphin]\nVersion=4\nViewMode=1\nTimestamp=2023,12,29,10,44,15.793\n");
+    dotDirectoryFile.close();
+
+    {
+        // Browsing reads the folder style without changing it.
+        const ViewProperties props(m_testDir->url());
+        QCOMPARE(props.viewMode(), DolphinView::Mode::DetailsView);
+    }
+
+    QVERIFY(!QFile::exists(dotDirectoryFilePath));
+    const QString viewProperties = metadata.attribute(QStringLiteral("kde.fm.viewproperties#1"));
+    QVERIFY(viewProperties.contains(QStringLiteral("ViewMode=1")));
+    QVERIFY(viewProperties.contains(QStringLiteral("Timestamp=2023,12,29,10,44,15.793")));
+
+    const ViewProperties props(m_testDir->url());
+    QCOMPARE(props.viewMode(), DolphinView::Mode::DetailsView);
 }
 
 void ViewPropertiesTest::testGlobalDefaultConfigFromDirectory()
