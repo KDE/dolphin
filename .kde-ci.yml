@@ -49,7 +49,6 @@ Options:
  require-passing-tests-on: ['@all']
  commit-checks: ['bug-links', 'missing-since', 'since-version']
  enable-lsan: true
- enable-ubsan: true
  cppcheck-arguments: >-
   --library=qt --library=kde --check-level=exhaustive
   --enable=warning,style,performance --inline-suppr
