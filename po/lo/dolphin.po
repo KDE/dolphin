@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 01:06+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2025-12-12 17:27+0700\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <kde-i18n-doc@kde.org>\n"
@@ -1710,35 +1710,35 @@ msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
 msgstr "ຍົກເລີກໂຟກັສແຖບ Places"
 
-#: dolphinnavigatorswidgetaction.cpp:244
+#: dolphinnavigatorswidgetaction.cpp:262
 #, kde-format
 msgid "Enter server URL (e.g. smb://[ip address])"
 msgstr "ປ້ອນ URL ເຊີບເວີ (ເຊັ່ນ smb://[ip address])"
 
-#: dolphinnavigatorswidgetaction.cpp:271
+#: dolphinnavigatorswidgetaction.cpp:292
 #, kde-format
 msgctxt "@action:button"
 msgid "Empty Trash"
 msgstr "ເທຖັງຂີ້ເຫຍື້ອ"
 
-#: dolphinnavigatorswidgetaction.cpp:272
+#: dolphinnavigatorswidgetaction.cpp:293
 #, kde-format
 msgid "Empties Trash to create free space"
 msgstr "ເທຖັງຂີ້ເຫຍື້ອເພື່ອສ້າງພື້ນທີ່ຫວ່າງ"
 
-#: dolphinnavigatorswidgetaction.cpp:300
+#: dolphinnavigatorswidgetaction.cpp:325
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Network Folder"
 msgstr "ເພີ່ມໂຟນເດີເຄືອຂ່າຍ"
 
-#: dolphinnavigatorswidgetaction.cpp:330
+#: dolphinnavigatorswidgetaction.cpp:359
 #, kde-format
 msgctxt "@action:button"
 msgid "Open KDE Connect"
 msgstr ""
 
-#: dolphinnavigatorswidgetaction.cpp:366
+#: dolphinnavigatorswidgetaction.cpp:395
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Location Bar"

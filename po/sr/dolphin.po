@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dolphin\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2027-01-01 01:06+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-11-14 16:15+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -1786,35 +1786,35 @@ msgctxt "@action:inmenu View"
 msgid "Defocus Places Panel"
 msgstr "Дефокусирај панел места"
 
-#: dolphinnavigatorswidgetaction.cpp:244
+#: dolphinnavigatorswidgetaction.cpp:262
 #, kde-format
 msgid "Enter server URL (e.g. smb://[ip address])"
 msgstr "Унесите УРЛ сервера (нпр. smb://[ИП адреса])"
 
-#: dolphinnavigatorswidgetaction.cpp:271
+#: dolphinnavigatorswidgetaction.cpp:292
 #, kde-format
 msgctxt "@action:button"
 msgid "Empty Trash"
 msgstr "Испразни смеће"
 
-#: dolphinnavigatorswidgetaction.cpp:272
+#: dolphinnavigatorswidgetaction.cpp:293
 #, kde-format
 msgid "Empties Trash to create free space"
 msgstr "Празни смеће како би се створио слободан простор"
 
-#: dolphinnavigatorswidgetaction.cpp:300
+#: dolphinnavigatorswidgetaction.cpp:325
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Network Folder"
 msgstr "Додај мрежну фасциклу"
 
-#: dolphinnavigatorswidgetaction.cpp:330
+#: dolphinnavigatorswidgetaction.cpp:359
 #, kde-format
 msgctxt "@action:button"
 msgid "Open KDE Connect"
 msgstr "Отвори КДЕ‑конекцију"
 
-#: dolphinnavigatorswidgetaction.cpp:366
+#: dolphinnavigatorswidgetaction.cpp:395
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Location Bar"
