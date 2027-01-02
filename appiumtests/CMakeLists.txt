@@ -26,7 +26,7 @@ function(add_dolphin_appium_test name)
     )
     set_tests_properties(${name} PROPERTIES
         TIMEOUT 240
-        ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;TEST_WITH_VIDEO_RECORDER=0;PYTHONDONTWRITEBYTECODE=1;FLASK_PORT=${dolphin_appium_port}"
+        ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;TEST_WITH_VIDEO_RECORDER=0;PYTHONDONTWRITEBYTECODE=1;FLASK_PORT=${dolphin_appium_port};QT_DEBUG_PLUGINS=1"
     )
     math(EXPR next_port "${dolphin_appium_port} + 1")
     set(dolphin_appium_port ${next_port} PARENT_SCOPE)
